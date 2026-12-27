@@ -648,7 +648,7 @@ function maat(){W=document.documentElement.clientWidth;H=innerHeight;gl.setSize(
 const wereld=(x,y)=>[x-W/2,H/2-y];
 let laatste=0;const start=performance.now();
 function teken(nu){
- const t=stil?2.4:(nu-start)/1000;let iets=false;
+ const t=stil?2.4:Math.max(0,nu-start)/1000;let iets=false;
  for(const o of tonelen){const r=o.el.getBoundingClientRect();
   const zie=r.bottom>-60&&r.top<H+60;o.g.visible=zie;if(!zie)continue;iets=true;
   const s=Math.min(r.width/o.maat[0],r.height/o.maat[1]);
