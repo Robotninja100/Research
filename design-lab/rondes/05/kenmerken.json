@@ -1,0 +1,575 @@
+[
+ {
+  "id": "01-etages",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#0a0c12 tekst, lijnen van 1 pixel, plaat Niet doen, Net gebeurd",
+   "#1450ff plaat Draait, staven, Verwacht volgende week",
+   "#a9c6ff plaat In bouw, zijvlakken, hover",
+   "#ffcc14 alleen voor wat op Sanne wacht (vlaggen, paneel, teller)"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 900: getallen en koppen, tot 360 px (teller bij Wacht op jou), 214 px voor de 27 uur",
+   "Hanken Grotesk 800: knoppen, menu en tussenkoppen, tot 22 px",
+   "Hanken Grotesk 500: lopende tekst, 13 tot 19 px"
+  ],
+  "beweging": [
+   "Platen vallen bij het laden op hun plek",
+   "Papier en mail schuiven over de bovenste plaat de blokken in",
+   "Busje rijdt over de weg op de bovenste plaat",
+   "Plaat schuift naar voren bij hover",
+   "Gekozen plaat kantelt plat tot overzicht en de blokken vallen erop",
+   "Gepauzeerd blok zakt in de plaat",
+   "Stempel bij Goedgekeurd en het papier verschuift"
+  ],
+  "handtekening": "Vier schuin getekende platen boven elkaar met precies 6, 3, 12 en 17 blokken, waarop bovenaan het werk rondgaat en gele vlaggen staan op de taken waar iets op Sanne wacht.",
+  "zwak": "De tekeningetjes op de blokken van de stapel zijn klein, vooral op de telefoon. De onderste twee platen staan stil en zijn eenvoudiger dan de bovenste. Bij Taken blijft de rechterkolom onder het zijpaneel grotendeels leeg, en bij 17 blokken staat er een los op de laatste rij. Het kantelen van de plaat is een platte 2D-benadering en ik heb het niet halverwege de animatie op beeld bekeken. Bestand: /home/user/Research/design-lab/rondes/05/sites/01-etages.html"
+ },
+ {
+  "id": "02-plattegrond",
+  "klaar": true,
+  "palet": [
+   "#ffffff gebouwen en panelen",
+   "#bccade schaduwkanten van gebouwen",
+   "#cbd6e6 slagschaduwen en scheidingslijnen",
+   "#e8eef6 terrein",
+   "#1557ff alles wat de AI doet",
+   "#0c1322 inkt, randen en harde paneelschaduw",
+   "#ff3a2f alleen wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "Rethink Sans 800, getallen en koppen, tot 176 px (de 27)",
+   "Rethink Sans 500, tekst, 13 tot 17 px"
+  ],
+  "beweging": [
+   "Mails vliegen naar de bureaus",
+   "Facturen gaan naar het archief",
+   "Offertes reizen de weg op",
+   "Afspraakkaartjes gaan de wijk in",
+   "Werkbonnen gaan van bus naar kantoor",
+   "Dozen komen de stelling in",
+   "Busjes rijden weg en terug",
+   "Bij pauzeren stopt die stroom en stapelt het werk",
+   "Goedgekeurd werk vliegt verder",
+   "De camera zoomt naar afdeling of taak",
+   "Rode borden wippen"
+  ],
+  "handtekening": "Het bedrijf van Kwint als isometrische plattegrond zonder dak, met blauwe stromen werk erdoorheen, telbare urenzuilen per afdeling en rode borden op precies de plek waar iets op Sanne wacht.",
+  "zwak": "Op 1440 breed laten de twee panelen de plattegrond maar de middenstrook, waardoor de details binnen klein zijn en het rond Planning druk is met stromen. Op de telefoon is de kaart vooral sfeer: de rode borden hebben daar geen tekst en de 38 taakblokjes staan dicht op elkaar. De wijk eromheen is vrij herhalend. De stand bij verminderde beweging heb ik niet op beeld bekeken. Het bestand staat op /home/user/Research/design-lab/rondes/05/sites/02-plattegrond.html."
+ },
+ {
+  "id": "03-wand",
+  "klaar": true,
+  "palet": [
+   "#1a56ff vlak (grafiektegel, offerte, werkbon, taken die draaien)",
+   "#ffffff vlak en tekst",
+   "#0a0b10 vlak en tekst (mail, volgende week, Niet doen, gepauzeerd)",
+   "#e9eefb koele grond",
+   "#ff5340 alleen voor wat op Sanne wacht",
+   "#cfdaff licht blauw voor details in de tekeningen"
+  ],
+  "lettertypen": [
+   "Manrope 800: getallen en koppen, tot 250 px (de teller bij Wacht op jou), de 27 op 236 px",
+   "Manrope 700: bijschriften en nadruk, 13 tot 17 px",
+   "Manrope 500: lopende tekst, 13 tot 17 px"
+  ],
+  "beweging": [
+   "blokjes verhuizen en worden groter van 12 naar 4 weken",
+   "offerte vult regel voor regel",
+   "stempel op factuur",
+   "afspraak klikt in agenda",
+   "gesproken golf wordt werkbon",
+   "mails vliegen naar zes vakjes",
+   "dozen vallen in de stelling",
+   "taaktegel groeit en de wand schuift op",
+   "beslissing klapt de kaart om en het gat sluit",
+   "tegels vallen bij binnenkomst op hun plek"
+  ],
+  "handtekening": "Een strakke blauwe tegelwand waarop een reusachtige 27 naast een trap van 182 losse uurblokjes staat, met daaronder het werk zelf in kleine bewegende instrumenten.",
+  "zwak": "Op 1440 x 900 zijn de tafereeltjes onder de grafiek maar deels in beeld (de offerte is afgesneden door de vouw). Het mailtafereel is klein in de taaktegel. Bij Wacht op jou en bij gefilterde taken blijft op een hoog scherm lege grond onder de voet. De bewegingen zijn alleen in stilstaande beelden gecontroleerd, niet vloeiend bekeken. Bestand: /home/user/Research/design-lab/rondes/05/sites/03-wand.html"
+ },
+ {
+  "id": "04-grootboek",
+  "klaar": true,
+  "palet": [
+   "#f4ead5 roomwit papier",
+   "#4a3524 sepia inkt en gravurelijnen",
+   "#7d1f2d wijnrood voor totalen, lakzegels, lint en actieve knoppen",
+   "#b08a3e oud goud voor sierlijnen en randen",
+   "#641824 leren boekomslag",
+   "#24160f donker houten bureau als ondergrond"
+  ],
+  "lettertypen": [
+   "Cormorant Garamond 600 voor koppen en getallen, tot 150 px (teller bij Wacht op jou)",
+   "Cormorant Garamond 500 cursief voor bijschriften, tot 30 px",
+   "EB Garamond 400 voor tekst, 14 tot 18 px"
+  ],
+  "beweging": [
+   "inkt verschijnt rustig",
+   "bladzijde slaat zacht om bij wisselen van tab (brede schermen)",
+   "tabje schuift iets uit bij hover",
+   "lakzegel vervaagt en draait na een besluit"
+  ],
+  "handtekening": "Een opengeslagen kasboek in leren band met tabjes en bladwijzerlint, met op de eerste bladzijde een gravure van Deventer aan de IJssel en daarvoor de warmtepomp, de bus van Kwint en de postzak.",
+  "zwak": "Op de telefoon vervallen de vouw, het lint en het omslaan, zodat het boek daar minder voelbaar is en het opschrift op de bus erg klein wordt. De gravures zijn netjes getekend, maar strakker en minder rijk gearceerd dan een echte staalgravure. Het bestand is /home/user/Research/design-lab/rondes/05/sites/04-grootboek.html."
+ },
+ {
+  "id": "05-cockpit",
+  "klaar": true,
+  "palet": [
+   "#07080a grond",
+   "#0e1014 panelen",
+   "#23262d lijnen van 1 pixel",
+   "#f5f7fa wit voor getallen en koppen",
+   "#9aa1ad grijs voor de rest",
+   "#3d7bff alles wat de AI doet",
+   "#ff7a1a wat op Sanne wacht en de 32 klussen met een mens"
+  ],
+  "lettertypen": [
+   "Inter Tight 700, getallen en koppen, tot 176 px (de 27)",
+   "Inter Tight 450, lopende tekst, 14 px",
+   "Geist Mono 500, tijden en aantallen in lijsten, 13 px"
+  ],
+  "beweging": [
+   "650 cellen lichten een voor een op, met de dagtellers mee",
+   "Blauwe markering schuift van regel naar regel (140 ms)",
+   "Streep onder het menu schuift mee",
+   "Staven passen zich aan bij 4 of 12 weken",
+   "Stempel valt op de offerte, factuur of mail na een besluit",
+   "Aanwijzen van een taak dooft alle andere cellen",
+   "Detailpaneel schuift op tablet en telefoon van onder in beeld",
+   "Alles stil bij prefers-reduced-motion"
+  ],
+  "handtekening": "De hele week als precies 650 haarscherpe cellen in vijf dagblokken, 618 blauw en 32 oranje, onder een reusachtige 27, in een bijna zwarte cockpit van drie naadloos aansluitende vlakken.",
+  "zwak": "De gegevens zeggen niet op welke dag een mens bijsprong; de 32 oranje cellen zijn per taak juist geteld maar gelijkmatig over de dagen verdeeld. In de vlakkenkaart bij Taken hebben de kleinste taken geen naam (wel bij aanwijzen en in de lijst) en 'Niet doen' is erg donker. Op de telefoon is de overzichtspagina lang en staat de vlakkenkaart pas onder de lijst van 38. Op 1440 bij 900 moet je in het detailpaneel van een draaiende taak scrollen om de hele tekening te zien. Bestand: /home/user/Research/design-lab/rondes/05/sites/05-cockpit.html"
+ },
+ {
+  "id": "06-koers",
+  "klaar": true,
+  "palet": [
+   "#ffffff ondergrond",
+   "#000000 cijfers, tekst en de openschuivende wachtbalk",
+   "#00c853 koerslijn, stijging en hoofdknop",
+   "#f1f3f4 rustige knoppen, scheidingen en voet"
+  ],
+  "lettertypen": [
+   "Figtree 800: het grote getal, op computer 47vh (ongeveer 420 px bij 900 px hoog)",
+   "Figtree 700: koppen en namen, grootste maat de kop Taken op 188 px",
+   "Figtree 500: lopende tekst, 17 px"
+  ],
+  "beweging": [
+   "Bij het laden tekent de lijn zich en telt het getal mee op",
+   "Slepen of aanwijzen op de lijn rolt het grote getal cijfer voor cijfer naar die week",
+   "Wisselen tussen 4 en 12 weken rekt de lijn soepel uit",
+   "De zwarte balk schuift open tot een heel scherm",
+   "Verwacht volgende week rolt mee bij pauzeren",
+   "Onder namen in de lijst schuift bij hover een zwarte lijn uit",
+   "Alles staat stil bij verminderde beweging"
+  ],
+  "handtekening": "Een reusachtige zwarte 27 op wit, met daaronder één dikke groene lijn van rand tot rand, die je als een beurskoers kunt aftasten.",
+  "zwak": "De lijn stijgt elke week, dus de knikken zijn flauw en het beeld is vooral rustig. Op de telefoon vallen de drie andere feiten onder de vouw. Op brede schermen blijft rechts naast het getal en onder de drie wachtende zaken veel leeg. De stijging staat als zwarte tekst op groen, omdat groene tekst op wit te weinig contrast geeft. Aanraken en slepen is niet op een echt toestel getest."
+ },
+ {
+  "id": "07-moestuin",
+  "klaar": true,
+  "palet": [
+   "#6bbf3b gras, grote vlakken",
+   "#bfe6ff lucht",
+   "#2f6b2a menubalk, koppen en donkere vakken",
+   "#8a5a34 aarde in bedden en voet",
+   "#d9a062 houten bordjes en bakranden",
+   "#ffcf3f zon, actieve knop en eerste bord",
+   "#ee4b36 tomaten en vogelverschrikker (knoppen in donkerder #c42d19)",
+   "#ff8a1f wortels, buiten het briefpalet",
+   "#fff8e4 kaarten en naambordjes"
+  ],
+  "lettertypen": [
+   "Baloo 2 800, koppen en getallen, tot 104 px (verwachte uren)",
+   "Baloo 2 700, bordteksten en bedieningsregels, tot 22 px",
+   "Baloo 2 500, lopende tekst, 14 tot 21 px"
+  ],
+  "beweging": [
+   "planten en wortelloof wuiven",
+   "planten in de grafiek groeien omhoog",
+   "wortels springen in de mand en tillen op bij aanwijzen",
+   "egel loopt heen en weer met een tomaat",
+   "gieter druppelt",
+   "vogelverschrikker schommelt",
+   "vlinder fladdert",
+   "wolken drijven en zonnestralen draaien",
+   "tomaten slingeren aan de tak",
+   "Goedkeuren plukt een tomaat die in het mandje bij het hek vliegt",
+   "houten knoppen en bordjes wippen bij hover"
+  ],
+  "handtekening": "Een grote gevlochten mand midden in een getekende moestuin, met precies 27 telbare wortels, een wortel per bespaard uur.",
+  "zwak": "De wortels in de mand overlappen elkaar, dus alle 27 natellen kost even moeite. Op de telefoon vallen kas, vogelverschrikker en gieter buiten beeld en is de rij van twaalf planten erg smal. Het bed met een enkele aubergine oogt leeg naast de andere. De onderste helft (afdelingen, net gebeurd, takenlijst) is rustiger en minder rijk getekend dan het eerste scherm. Het bestand staat in design-lab/rondes/05/sites/07-moestuin.html en is niet gecommit."
+ },
+ {
+  "id": "08-vraagbaak",
+  "klaar": true,
+  "palet": [
+   "#ffffff pagina",
+   "#0d0d0f letters, lijnen en onderstrook",
+   "#eef0f2 podium en uitgeklapte taak",
+   "#ff5a1f blokken en gekozen vraag",
+   "#ff9470 bovenkant van de blokken",
+   "#c23c0b zijkant van de blokken",
+   "#cbcfd5 harde schaduw"
+  ],
+  "lettertypen": [
+   "Bricolage Grotesque 800 voor vragen en getallen, tot 108px, letterafstand -0.045em",
+   "Bricolage Grotesque 500 voor tekst, 13 tot 23px"
+  ],
+  "beweging": [
+   "Blokken vallen en landen met indeuken bij het openen",
+   "Per vraag tillen, schuiven en stapelen dezelfde 27 blokken naar hun nieuwe plek, met meereizende schaduw",
+   "Weekkolommen en groepen veren op bij aanwijzen",
+   "Gepauzeerde uren gaan grijs en kleiner opzij",
+   "Kaarten en gebeurtenissen vallen in beeld",
+   "Stempel bij goedkeuren of afwijzen",
+   "Knoppen drukken in hun harde schaduw",
+   "Alles staat stil bij reduced motion"
+  ],
+  "handtekening": "Zevenentwintig stevige oranje blokken, elk een uur, die zich voor iedere vraag opnieuw tot het antwoord bouwen op een podium onder een enorme vraag.",
+  "zwak": "Op de telefoon vallen bij Wat draait er nu, Wat komt eraan en Wacht op jou delen van het antwoord onder de vaste strook, zodat je moet scrollen. Bij Wat gebeurde er net en Wacht op jou zijn de blokken alleen een rij op de vloer en vertellen ze weinig. Op brede schermen zijn de vijf afdelingstorens smal met veel leeg grijs eromheen. De beweging zelf is alleen op stilstaande beelden gecontroleerd, niet als vloeiende animatie bekeken. Het bestand staat in design-lab/rondes/05/sites/08-vraagbaak.html; kijk.js gaf geen meldingen."
+ },
+ {
+  "id": "09-rekenblad",
+  "klaar": true,
+  "palet": [
+   "#ffffff vlak en cellen",
+   "#d5dae1 cellijnen",
+   "#0c1017 inkt en titelbalk",
+   "#0b4fe0 keuzerand, hoofdblauw, vol vlak bij 27 uur",
+   "#7fb0ff middenblauw in warmtereeks en 'was'-staven",
+   "#e6f0ff lichtblauw vlak en begin van de reeks",
+   "#e5341d alleen voor wat wacht",
+   "#f3f5f8 kolomletters, rijnummers en tabbalk"
+  ],
+  "lettertypen": [
+   "IBM Plex Sans 700, tot 200 px (het getal dat wacht), 132 px voor de vier weekcijfers",
+   "IBM Plex Sans 600 voor koppen, knoppen en taaknamen, 500 voor lopende tekst",
+   "IBM Plex Mono 500, 15 px in de formulebalk, 13 px voor rijnummers, kolomletters en tijden"
+  ],
+  "beweging": [
+   "keuzerand schuift van cel naar cel",
+   "herrekende cellen lichten na elkaar kort op",
+   "verwijzingsranden verschijnen zacht",
+   "niets beweegt bij prefers-reduced-motion"
+  ],
+  "handtekening": "Het hele dashboard is één rekenblad waarin twaalf weken als blauwe trap van gevulde cellen staan (één cel is één uur) en elk aangeklikt getal in de formulebalk laat zien hoe het is opgeteld.",
+  "zwak": "Kleine witte tekst op het rode vlak haalt 4,3:1 contrast, net onder de norm, omdat ik het rood uit de brief heb aangehouden. Op de telefoon zijn de uurcellen smal (ongeveer 11 px) en tellen ze minder prettig. Onder de lijst en in de lege stand van Taken blijft veel leeg raster over. Het brede beeld van 1920 px heb ik niet apart bekeken. Bestand: /home/user/Research/design-lab/rondes/05/sites/09-rekenblad.html"
+ },
+ {
+  "id": "10-nachtwand",
+  "klaar": true,
+  "palet": [
+   "#08090c grond",
+   "#15171d tegels en papier (waren wit)",
+   "#f4f6fb tekst en lijnen op donker",
+   "#ffffff omgekeerde tegels met #0a0b10 tekst (waren zwart)",
+   "#232733 hulptint",
+   "#2b64ff blauw vlak",
+   "#ff5340 koraal vlak",
+   "#6b93ff tijdstippen in Net gebeurd"
+  ],
+  "lettertypen": [
+   "Manrope 800, grootste maat 250px (teller bij Wacht op jou; het grote urengetal op het overzicht is 236px)",
+   "Manrope 700, o.a. regels bij afdelingen en weeklabels, rond 13 tot 17px",
+   "Manrope 500, broodtekst 15px"
+  ],
+  "beweging": [
+   "gelijk aan 03-wand",
+   "blokken in de grafiek schuiven en hergroeperen",
+   "tegels vallen binnen bij schermwissel",
+   "tafereeltjes lopen in lus (post, stempel, klik, golf, dozen)",
+   "kaarten herschikken na goedkeuren",
+   "tegels tillen of verschuiven bij hover"
+  ],
+  "handtekening": "Een bijna zwarte wand waarin de volblauwe grafiektegel met de enorme 27 oplicht en de vroeger zwarte tegels nu als witte vlakken het contrast dragen.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/05/sites/10-nachtwand.html; kijk.js geeft geen meldingen. Eén tekstwijziging buiten de kleur: 'De zwarte blokjes niet' is 'De witte blokjes niet' geworden, omdat die blokjes nu wit zijn. Op de blauwe tegels zijn de grafiekblokken en balken wit en zwart gebleven en zijn alleen het papier en de vensters donker, een eigen keuze die de brief niet uitspreekt. Blauwe cijfers op de donkere tegel (95%) hebben minder contrast dan op wit."
+ },
+ {
+  "id": "11-stroom",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#0a2bd6 lint Mail sorteren, knoppen en grote cijfers",
+   "#1448ea lint Afspraken bevestigen",
+   "#2266fa lint Inkoopfacturen boeken",
+   "#2f7bff lint Werkbonnen uitwerken",
+   "#22a2ff lint Voorraad bijbestellen",
+   "#19c8ff lint Offertes opstellen",
+   "#ff6a13 draden en kaders naar een mens",
+   "#0a1330 tekst en lijnen",
+   "#b9c0d4 droge zijtakken"
+  ],
+  "lettertypen": [
+   "Instrument Sans 700 voor koppen en getallen, tot 220 px (verwachte uren), 124 px in de kop, 116 px in de stroom",
+   "Instrument Sans 500 voor tekst, 13 tot 19 px"
+  ],
+  "beweging": [
+   "voorwerpen drijven over de linten",
+   "witte stroomstreepjes",
+   "gepauzeerd lint valt stil en wordt gearceerd",
+   "goedgekeurd stuk schiet via de tak terug de stroom in",
+   "takenlijst stroomt",
+   "oranje takken zakken en keren blauw om",
+   "gekozen lint licht uit, de rest vervaagt"
+  ],
+  "handtekening": "Eén brede blauwe stroom van 650 klussen loopt van rand tot rand, splitst in zes linten op ware breedte en laat dunne oranje draden aftakken naar de drie dingen die op Sanne wachten.",
+  "zwak": "Voorwerpen vervagen of verdwijnen rond de teksten, waardoor vooral op de telefoon weinig enveloppen en facturen te zien zijn. Op telefoon en tablet staan 650, 95 procent en de drie wachtenden boven en onder de stroom in plaats van erin. De oranje draden van de kleine taken zijn maar 2 px dik en daardoor iets ruimer dan op schaal. De bedding van twaalf weken is in kleurlagen verdeeld die alleen decoratief zijn en als taakverdeling gelezen kunnen worden. Vloeiendheid van de animatie is niet op een echte telefoon getest. Bestand: /home/user/Research/design-lab/rondes/05/sites/11-stroom.html"
+ },
+ {
+  "id": "12-oppervlak",
+  "klaar": true,
+  "palet": [
+   "#ff3d1a vermiljoen: vlak dat draait, gestreept voor het deel dat overblijft, actieve knop",
+   "#ffffff wit: grond, vlak in bouw met vermiljoenen rand",
+   "#dfe3e8 lichtgrijs: vlak Later, panelen",
+   "#0c0d10 zwart: vlak Niet doen, tekst, merkblok",
+   "#c42a0a donker vermiljoen: tekst op de witte vlakken in bouw"
+  ],
+  "lettertypen": [
+   "Schibsted Grotesk 900: vlaknamen tot 190 px (berekend per vlak), totaal bij Verwacht tot 240 px, feiten 104 px",
+   "Schibsted Grotesk 800: knoppen, redenen en tussenteksten, tot 30 px",
+   "Schibsted Grotesk 500: lopende tekst, 13 tot 17 px"
+  ],
+  "beweging": [
+   "38 gelijke vlakken groeien bij het laden naar hun echte uren",
+   "filteren en zoeken: vlakken krimpen en groeien zonder gat",
+   "aangeklikt vlak groeit uit tot het halve scherm, de rest schikt zich",
+   "strepen in draaiende vlakken schuiven langzaam",
+   "staven verbreden bij 4 weken",
+   "wachtvlakken versmallen na een keuze",
+   "druppel valt bij de lekkagemail"
+  ],
+  "handtekening": "De hele werkweek als één dichte vlakverdeling van 38 taken op ware grootte, waarin een klein vermiljoenen hoekje AI naast een enorm zwart veld mensenwerk staat en elke naam zijn eigen vlak vult.",
+  "zwak": "De kleinste vlakken (1 à 2 uur) tonen alleen het aantal uren, hun naam staat in het aanwijslabel en in de lijst. Grote namen breken soms lelijk af (Sto-ringen ver-helpen). Op de telefoon is de verdeling lang, waardoor wat op jou wacht op het overzicht ver onder de vouw staat (het menu en het feit bovenaan tonen het aantal wel). De animaties zijn alleen op stilstaande beelden gecontroleerd, niet op soepelheid tijdens het bewegen. Het bestand is /home/user/Research/design-lab/rondes/05/sites/12-oppervlak.html."
+ },
+ {
+  "id": "13-montage",
+  "klaar": true,
+  "palet": [
+   "#16181d grafiet grond",
+   "#20232a sporen en panelen",
+   "#f4f5f7 tekst, papier en Magazijn",
+   "#3f8cff Verkoop",
+   "#8f6bff Administratie (twee sporen)",
+   "#22c98a Planning",
+   "#ffb020 Buitendienst en markering 'wacht op jou'",
+   "#ff3b3b afspeelkop en teller 'wacht'"
+  ],
+  "lettertypen": [
+   "Archivo 700, smal (62-68%), voor koppen en getallen, tot 112 px",
+   "Archivo 450 voor tekst, 13 tot 18 px, met even brede cijfers"
+  ],
+  "beweging": [
+   "niveau 4",
+   "afspeelkop loopt door de week, met afspelen, pauzeren, slepen en dagknoppen",
+   "voorbeeldvenster wisselt per taak: offerte, factuur met stempel, agenda, busje met werkbon, mail in vakken, stelling",
+   "tellers per spoor, klussen en uren tellen mee",
+   "nog niet afgespeeld deel is gedimd",
+   "gepauzeerde taak zet spoor op stil",
+   "stempel valt bij goedkeuren",
+   "stil bij reduced motion"
+  ],
+  "handtekening": "Een montagetijdlijn van zes gekleurde sporen waarop alle 650 klussen als kleine offertes, facturen, agendablaadjes, werkbonnen, enveloppen en dozen getekend staan en te tellen zijn, met een vuurrode afspeelkop erdoorheen.",
+  "zwak": "Op de telefoon zijn de enveloppen en facturen in de sporen erg klein en lezen ze meer als textuur, en de tijdlijn staat daar pas onder de feiten. De golfvorm van de eerste weken is heel plat. Op brede schermen heeft het voorbeeldvenster veel lege donkere ruimte rond de tekening."
+ },
+ {
+  "id": "14-wolk",
+  "klaar": true,
+  "palet": [
+   "#e4dcff lila, bovenkant van het verloop",
+   "#ffe3ee zachtroze, midden van het verloop",
+   "#ffe9d9 perzik, onderkant van het verloop",
+   "#ffffff op halve dekking, melkglazen panelen en wolken",
+   "#5a4f78 gedempt paars, tekst en actieve knoppen",
+   "#aa94f4 naar #f296c2 naar #ffa67c, de twaalf bollen",
+   "#cbeede taak draait",
+   "#d9d0ff taak in bouw",
+   "#ffdfba taak later",
+   "#ffcddd taak niet doen"
+  ],
+  "lettertypen": [
+   "Quicksand 300, koppen en grote getallen, tot 118 px (verwacht uren) en 92 px (hoofdkop)",
+   "Quicksand 500, lopende tekst en knoppen, 13 tot 22 px"
+  ],
+  "beweging": [
+   "bollen zweven, schaduwen ademen mee",
+   "panelen en taakpillen deinen",
+   "wolken drijven traag",
+   "bollen schuiven bij 4 of 12 weken",
+   "goedkeuren lost een bol op in licht"
+  ],
+  "handtekening": "Twaalf zachte bollen die van lila naar perzik omhoog zweven, elk op de hoogte van zijn uren boven een vage schaduw.",
+  "zwak": "Op de telefoon zijn de twaalf bollen klein en vloeit hun gloed samen, en de 38 taakpillen vormen er een lange kolom. Door het zweven staat een bol steeds een paar pixels naast zijn exacte hoogte."
+ },
+ {
+  "id": "15-ringen",
+  "klaar": true,
+  "palet": [
+   "#000000 ondergrond en wijzerplaat",
+   "#101114 panelen en horlogerand",
+   "#b4ff1a bespaard (weekstralen, uren, verwacht volgende week)",
+   "#1ad9ff verwerkt (650 streepjes in de buitenring, aantallen)",
+   "#ff2d6b wacht op Sanne (wijzerplaat met drie vakken, tellers, knoppen)",
+   "#ffffff getallen en tekst",
+   "#a3a7b0 bijtekst"
+  ],
+  "lettertypen": [
+   "Golos Text 900 voor getallen, tot 180 eenheden in de wachtschijf en circa 150px voor het aantal taken",
+   "Golos Text 800 voor koppen en knoppen, tot 34px",
+   "Golos Text 500 voor lopende tekst, 13 tot 15px"
+  ],
+  "beweging": [
+   "weekstralen winden bij laden in tandjes op",
+   "12 naar 4 weken klikt vier stralen open over de hele cirkel",
+   "gekozen taak draait in klikken naar boven",
+   "kroontje rechts draait mee bij elke handeling",
+   "schijf klikt in bij het wisselen van scherm",
+   "witte secondewijzer op de rand verspringt per seconde",
+   "rand van de wachtschijf draait een klik bij elke beslissing",
+   "alles staat stil bij verminderde beweging"
+  ],
+  "handtekening": "Een groot zwart sporthorloge met twaalf limoen weekstralen rond een reusachtige 27, en daaromheen 650 cyaan streepjes, één per klus, verdeeld over vijf dagen, terwijl de blokken links en rechts precies de ronding volgen.",
+  "zwak": "De 650 streepjes zijn op de telefoon niet meer los te tellen. Op de telefoon volgen de blokken de ronding niet en staat alles onder elkaar. Het onderste deel van het overzicht (takenlijst, afdelingen, net gebeurd) is rustiger en minder eigen dan de schijf. Op het scherm Wacht op jou zijn de zijblokken ruim en vrij leeg. Het bestand staat in /home/user/Research/design-lab/rondes/05/sites/15-ringen.html."
+ },
+ {
+  "id": "16-kristal",
+  "klaar": true,
+  "palet": [
+   "#ffffff ondergrond en vloer",
+   "#0a0a10 tekst, lijnen, liniaal en voet",
+   "#1d49ff geslepen glas en actieve keuze",
+   "#0923a8 schaduwzijde van het glas",
+   "#a9baff bovenvlak van het glas",
+   "#ff2f7e wat op Sanne wacht en de lichtbreking",
+   "#ffc400 lichtbreking in het glas"
+  ],
+  "lettertypen": [
+   "Red Hat Display 900, grootste maat 250px (de 27 op bureaublad; 168px op de telefoon)",
+   "Red Hat Display 500, lopende tekst 13 tot 19px"
+  ],
+  "beweging": [
+   "zuilen rijzen uit de vloer bij het openen",
+   "bij 4 weken zakken acht zuilen weg en worden vier breed",
+   "aangewezen zuil komt naar voren en licht op",
+   "lichtveeg en schuivende kleurbanen door het glas",
+   "taken schuiven op hun plek bij filteren",
+   "verwacht-getal springt bij pauzeren",
+   "roze zuil zakt weg na een besluit",
+   "uitslag stempelt in beeld"
+  ],
+  "handtekening": "Twaalf zuilen van helderblauw geslepen glas met roze en gele lichtbreking staan op een zwarte liniaal, met een reusachtige 27 ernaast.",
+  "zwak": "Het glas is nagebootst in een eigen WebGL-shader (zonder three.js, met een getekende canvasversie als terugval), dus er is geen echte breking. De gekleurde schaduwen op de vloer zijn vrij bleek en lopen achter de buurzuil langs. Op tablet en telefoon zijn de zuilen smal, waardoor het slijpwerk daar minder leest."
+ },
+ {
+  "id": "17-vensters",
+  "klaar": true,
+  "palet": [
+   "#0f4bff bureaublad, staven en blokjes",
+   "#0a3fe6 en #0933c2 scherpe cirkelvorm in de achtergrond",
+   "#ffffff vensters",
+   "#0b0d12 tekst en het zwarte venster",
+   "#ff4a1c alleen voor wat wacht"
+  ],
+  "lettertypen": [
+   "Onest 800 getallen, tot 200 px",
+   "Onest 600 venstertitels, 14 px (kop op Wacht op jou 800, 48 px)",
+   "Onest 450 lopende tekst, 14 px"
+  ],
+  "beweging": [
+   "vensters vliegen bij het openen op hun plek",
+   "bij wisselen verhuizen ze of krimpen ze de balk in",
+   "postvak sorteert mails in zes bakken",
+   "agenda loopt vol met 112 blokjes",
+   "staven groeien",
+   "rode kring om het verschil van € 212",
+   "afgehandeld venster vliegt het beeld uit",
+   "Opruimen legt alles strak naast elkaar",
+   "vensters verslepen en naar voren halen"
+  ],
+  "handtekening": "Een blauw bureaublad vol echte werkvensters (een postvak dat zichzelf sorteert, een agenda die volloopt, een offerte en een factuur met oranje titelbalk) die zich per onderdeel opnieuw ordenen.",
+  "zwak": "Op 1440x900 valt de onderste rij (wat er draait, afdelingen, net gebeurd) onder de rand en ligt de vaste balk eroverheen tot je scrolt. Op de telefoon is er geen verslepen of Opruimen en staan de vensters als lange kolom onder elkaar. De Wacht-vensters hebben na afhandelen veel wit. De offerte en de factuur vullen hun regels met grijze balkjes. De afzenders en onderwerpen in het postvak zijn korte voorbeeldteksten die niet uit de gegevens komen. Slepen is niet automatisch getest. Bestand: /home/user/Research/design-lab/rondes/05/sites/17-vensters.html"
+ },
+ {
+  "id": "18-beheer",
+  "klaar": true,
+  "palet": [
+   "#ececec vensterachtergrond, menubalk en statusbalk",
+   "#c9c9c9 randen, rasterlijnen en niet-gekozen tabbladen",
+   "#ffffff tabellen en boom",
+   "#3f5f86 titelbalk, tabelkoppen, gekozen rij en staven",
+   "#222222 tekst en de aangewezen staaf",
+   "#dde4ee hover en aangewezen kolom"
+  ],
+  "lettertypen": [
+   "Arimo 400, 14 px voor bijna alles (13 px in de statusbalk en grafiek)",
+   "Arimo 700, 14 px voor koppen en 20 px voor de weekcijfers als grootste maat"
+  ],
+  "beweging": [
+   "Niveau 0: niets beweegt",
+   "Schermen, filters, sorteren en de grafiek wisselen direct",
+   "Hover en aanwijzen veranderen alleen de kleur, zonder overgang"
+  ],
+  "handtekening": "Een compleet beheerprogramma op één scherm: blauwe tabelkoppen, kaders met de titel in de rand, een afdelingenboom links en een statusbalk onderaan, waarbij de tabel het beeld is.",
+  "zwak": "De brief vraagt geen beeld, dus er is geen blikvanger en het eerste scherm is bewust droog. Bij een korte of gefilterde lijst blijft de takentabel grotendeels leeg wit. Op de telefoon vallen kolommen weg (de rest staat in de details), de takenlijst schuift in een eigen vak en de vijf tabbladen lopen over twee rijen. Bestand: /home/user/Research/design-lab/rondes/05/sites/18-beheer.html"
+ },
+ {
+  "id": "19-weekrooster",
+  "klaar": true,
+  "palet": [
+   "#38a3ff hoofdkleur: kopbalk, lucht achter de ramen, urenblokjes, volgende week",
+   "#ffffff vlak en raamluiken",
+   "#0d1b2e inkt: tekst, contourlijnen, voet",
+   "#ffd12e alleen vandaag en wat op Sanne wacht",
+   "#d6e4f2 lijnen en de volle agenda als muur",
+   "#eef6fe lichte muur en hover"
+  ],
+  "lettertypen": [
+   "Gabarito 800, grootste maat 112 px (urentotalen); feiten tot 72 px, dagnamen tot 40 px",
+   "Gabarito 700 voor bijschriften, knoppen en labels, rond 17 px",
+   "Gabarito 500 voor lopende tekst, 16 px"
+  ],
+  "beweging": [
+   "27 ramen klappen een voor een open",
+   "luiken zwaaien verder open bij aanwijzen",
+   "busje rijdt door het raam",
+   "damp boven koffie en radiator",
+   "ventilator van de warmtepomp draait",
+   "telefoon wiegt",
+   "ramen van volgende week gaan dicht bij pauzeren",
+   "detaillade schuift in",
+   "stil bij prefers-reduced-motion"
+  ],
+  "handtekening": "De werkweek als vijf hoge gevels vol afspraken, met precies 27 openslaande ramen van één uur waarachter in helderblauw het werk te zien is dat nu wel kan.",
+  "zwak": "De tekeningen in de smalle ramen zijn op 1440 breed klein, met veel leeg blauw erboven. Twaalf motieven herhalen zich over 27 ramen. Bij dinsdag en woensdag blijft één plek in de gevel leeg muurvlak. Onder de dagen valt '5 uur vrij' op een tweede regel. Het bestand staat op /home/user/Research/design-lab/rondes/05/sites/19-weekrooster.html."
+ },
+ {
+  "id": "20-punten",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#0b0c10 tekst, lijnen, zwart vlak (Verwacht volgende week, voet, dagweergave)",
+   "#1a4dff punten: 618 zonder hulp, uren, primaire knoppen",
+   "#ff4b3a punten: 32 met hulp en wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "Host Grotesk 800, getallen en koppen, tot 310 px (de 27)",
+   "Host Grotesk 500, tekst, 13 tot 16 px"
+  ],
+  "beweging": [
+   "650 punten vliegen recht en snel naar hun rasterplek",
+   "wisselt vanzelf tussen zonder hulp, per taak en per dag tot er geklikt wordt",
+   "urenpunten herschikken bij 4 of 12 weken",
+   "taken schuiven bij filteren en zoeken",
+   "goedgekeurd koraal punt vliegt naar de blauwe stapel en wordt blauw",
+   "uurpunten vallen in de details op hun plek"
+  ],
+  "handtekening": "Elke klus van de week is één punt: een blauw blok van 618 met een klein koraal blokje van 32 ernaast, dat zich in één ruk herordent per taak of per dag.",
+  "zwak": "De dagweergave is bewust zwart, omdat de gegevens niet zeggen op welke dag er hulp nodig was. Het scherm Taken is rustiger dan het overzicht en houdt onderaan wit over, vooral bij een filter. Op de telefoon staat het puntenveld pas half in het eerste scherm en is het overzicht lang. Rond 768 px heeft de kop met de vier feiten wat loze ruimte. De vliegbeweging zelf heb ik alleen op stilstaande beelden voor en na gecontroleerd, niet als bewegend beeld."
+ }
+]
