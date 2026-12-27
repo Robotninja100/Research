@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuchter</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--wit:#fff;--zilver:#dce1e8;--zwart:#08090b;--oranje:#ff4d00;--lijn:#08090b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,"Segoe UI",sans-serif;background:var(--wit);color:var(--zwart);font-size:17px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.95}
+h2{font-size:clamp(52px,9vw,136px)}
+h3{font-size:clamp(28px,2.6vw,38px);font-weight:700}
+.w{max-width:1440px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px)}
+:focus-visible{outline:3px solid var(--oranje);outline-offset:3px}
+
+nav{position:absolute;left:0;right:0;top:0;z-index:10}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:76px;border-bottom:2px solid var(--zwart)}
+.merk{font-weight:800;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.merk svg{width:34px;height:26px}
+nav ul{display:flex;gap:40px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{padding:8px 0;background:linear-gradient(var(--oranje),var(--oranje)) 0 100%/0 3px no-repeat;transition:background-size .15s}
+nav ul a:hover{background-size:100% 3px}
+.knop{display:inline-flex;align-items:center;justify-content:center;font:700 16px Sora,sans-serif;padding:17px 26px;border:2px solid var(--zwart);border-radius:3px;background:var(--wit);color:var(--zwart);cursor:pointer;box-shadow:4px 4px 0 var(--zwart);transition:transform .1s,box-shadow .1s,background .1s;white-space:nowrap}
+.knop:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--zwart)}
+.knop:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--zwart)}
+.knop.o{background:var(--oranje)}
+nav .knop{padding:10px 18px;font-size:14px}
+.menuknop{display:none}
+
+canvas.v{display:block;width:100%;height:100%;position:absolute;inset:0}
+.beeld{position:relative}
+.beeld>svg.val{position:absolute;inset:0;width:100%;height:100%}
+
+/* kop */
+.hero{position:relative;height:900px;background:linear-gradient(var(--wit) 0 71%,var(--zilver) 71%);isolation:isolate;overflow:hidden}
+.hero h1{font-size:min(11.5vw,166px);text-align:center}
+.hero h1 span{position:absolute;left:0;right:0;white-space:nowrap}
+.r1{top:98px;z-index:1}
+.r2{top:404px;z-index:3;pointer-events:none}
+.r1 br{display:none}
+#vhero{position:absolute;inset:0;z-index:2}
+.onder{position:absolute;z-index:4;left:0;right:0;bottom:36px;pointer-events:none}
+.onder .w{display:flex;justify-content:space-between;align-items:flex-end}
+.onder p{max-width:370px;font-size:17px;font-weight:600;pointer-events:auto;line-height:1.5}
+.onder .kn{display:flex;flex-direction:column;gap:14px;pointer-events:auto;width:300px}
+
+/* meetlat */
+.lat{height:30px;border-top:2px solid var(--zwart);background:
+ repeating-linear-gradient(90deg,var(--zwart) 0 2px,transparent 2px 120px) 0 0/100% 26px no-repeat,
+ repeating-linear-gradient(90deg,var(--zwart) 0 1px,transparent 1px 60px) 0 0/100% 18px no-repeat,
+ repeating-linear-gradient(90deg,var(--zwart) 0 1px,transparent 1px 12px) 0 0/100% 9px no-repeat;background-color:var(--wit)}
+
+/* werkwijze */
+#werkwijze{background:var(--wit);padding-top:96px}
+#werkwijze h2{text-align:center}
+#vwijzer{height:clamp(270px,44vw,640px);margin-top:10px}
+.stappen{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--zwart)}
+.stap{font:inherit;text-align:left;background:var(--wit);border:0;border-right:2px solid var(--zwart);padding:30px clamp(18px,2.4vw,36px) 54px;cursor:pointer;color:inherit;transition:background .12s}
+.stap:last-child{border:0}
+.stap h3{margin-bottom:14px;display:block}
+.stap span{display:block}
+.stap.aan{background:var(--oranje)}
+
+/* voorbeeld */
+#voorbeeld{background:var(--zilver);padding:96px 0 96px;border-top:2px solid var(--zwart)}
+.kopregel{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.merkje{font-weight:700;border:2px solid currentColor;padding:6px 16px;border-radius:99px;font-size:15px;margin-bottom:8px}
+.taken{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border:2px solid var(--zwart);background:var(--wit)}
+.taak{font:700 clamp(16px,2vw,27px) Sora,sans-serif;letter-spacing:-.03em;padding:22px 10px;border:0;border-right:2px solid var(--zwart);background:var(--wit);color:var(--zwart);cursor:pointer}
+.taak:last-child{border:0}
+.taak:hover{background:var(--zilver)}
+.taak[aria-pressed=true]{background:var(--zwart);color:var(--wit)}
+.weeg{border:2px solid var(--zwart);border-top:0;background:var(--wit)}
+#vweeg{height:clamp(340px,40vw,560px)}
+.uitslag{display:grid;grid-template-columns:1fr 1.5fr 1fr;border-top:2px solid var(--zwart)}
+.uitslag>div{padding:24px clamp(16px,2.4vw,34px) 30px}
+.uitslag small{display:block;font-size:14px;font-weight:600}
+.uitslag b{display:block;font-size:clamp(40px,6vw,86px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.uitslag b i{font-style:normal;font-size:.28em;letter-spacing:-.01em;margin-left:8px}
+.uitslag .adv{border-left:2px solid var(--zwart);border-right:2px solid var(--zwart);text-align:center}
+.uitslag .adv b{margin:4px 0 8px}
+.uitslag .adv[data-a="Nu doen"]{background:var(--oranje)}
+.uitslag .adv[data-a="Niet doen"]{background:var(--zwart);color:var(--wit)}
+.uitslag .adv p{max-width:420px;margin:auto;font-weight:600}
+.uitslag>div:last-child{text-align:right}
+
+/* audit */
+#audit{background:var(--zwart);color:var(--wit);padding:96px 0 80px}
+#audit .totaal{font-size:clamp(24px,3vw,40px);font-weight:700;letter-spacing:-.03em;margin-top:18px}
+.rek{display:grid;grid-template-columns:300px 1fr;margin-top:40px}
+.rek .namen div{height:170px;border-top:1px solid #dce1e8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:24px;font-weight:700;font-size:21px}
+.rek .namen b{font-size:92px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.rek .namen div:first-child{color:var(--oranje)}
+#vrek{height:510px}
+
+/* waar begin je */
+#diensten{background:var(--wit);padding:96px 0}
+.meet{display:grid;grid-template-columns:5fr 7fr;margin-top:44px;border:2px solid var(--zwart)}
+.stel{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-right:2px solid var(--zwart)}
+.stel label{font-weight:700;font-size:21px;line-height:1.35;letter-spacing:-.02em}
+.uren{font-size:clamp(96px,13vw,190px);font-weight:800;letter-spacing:-.06em;line-height:.85;font-variant-numeric:tabular-nums}
+.uren i{font-style:normal;font-size:22px;letter-spacing:-.02em;margin-left:12px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:54px;background:repeating-linear-gradient(90deg,var(--zwart) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/16)) 0 100%/100% 14px no-repeat,linear-gradient(var(--zwart),var(--zwart)) 0 50%/100% 4px no-repeat;cursor:ew-resize}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:52px;background:var(--oranje);border:2px solid var(--zwart);border-radius:3px;box-shadow:3px 3px 0 var(--zwart)}
+input[type=range]::-moz-range-thumb{width:26px;height:48px;background:var(--oranje);border:2px solid var(--zwart);border-radius:3px}
+.hoort{font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1;border-top:2px solid var(--zwart);padding-top:20px}
+.schaalvak{background:var(--zilver);min-height:480px}
+#vschaal{position:absolute;inset:0}
+.dienst{display:grid;grid-template-columns:220px 1.3fr 1fr 1.4fr;gap:24px;align-items:center;border:2px solid var(--zwart);border-top:0;padding-right:28px;min-height:170px;transition:background .12s}
+.dienst .beeld{height:168px;align-self:end}
+.dienst h3{font-size:clamp(26px,2.8vw,40px)}
+.dienst .prijs{font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.035em;line-height:1.1}
+.dienst .prijs small{display:block;font-size:14px;font-weight:600;letter-spacing:0;margin-top:6px}
+.dienst p{font-weight:600}
+.dienst:hover{background:var(--zilver)}
+.dienst.aan{background:var(--oranje)}
+
+/* citaat */
+.citaat{background:var(--zilver);border-top:2px solid var(--zwart);padding:90px 0 0;text-align:center}
+blockquote{font-size:clamp(38px,6.6vw,100px);font-weight:800;letter-spacing:-.04em;line-height:.98;max-width:1250px;margin:auto}
+blockquote em{font-style:normal;color:var(--wit);background:linear-gradient(var(--zwart),var(--zwart)) 0 100%/100% 88% no-repeat;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+cite{display:block;font-style:normal;font-weight:600;margin-top:28px}
+#vcitaat{height:clamp(260px,30vw,420px)}
+
+/* vragen */
+#vragen{padding:96px 0;border-top:2px solid var(--zwart)}
+.vraaggrid{display:grid;grid-template-columns:4fr 8fr;gap:40px}
+#vragen h2{font-size:clamp(52px,7.4vw,112px)}
+details{border-top:2px solid var(--zwart)}
+details:last-child{border-bottom:2px solid var(--zwart)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 0;font-weight:700;font-size:clamp(21px,2.6vw,36px);letter-spacing:-.03em;line-height:1.15}
+summary::-webkit-details-marker{display:none}
+summary svg{width:56px;height:56px;flex:none;border:2px solid var(--zwart);border-radius:50%;transition:background .12s}
+summary svg path{transform-origin:28px 28px;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+summary:hover svg{background:var(--zilver)}
+details[open] summary svg{background:var(--oranje)}
+details[open] svg path{transform:rotate(135deg)}
+details p{padding:0 76px 34px 0;font-size:20px;max-width:720px}
+
+/* slot */
+.slot{background:var(--oranje);border-top:2px solid var(--zwart);overflow:hidden}
+.slot .w{display:grid;grid-template-columns:7fr 5fr;align-items:stretch}
+.slot .tekst{padding-top:96px;padding-bottom:88px}
+.slot h2{font-size:clamp(60px,10vw,150px)}
+.slot p{font-size:21px;font-weight:600;margin:26px 0 34px;max-width:520px}
+form{display:flex;gap:16px;flex-wrap:wrap;max-width:660px}
+form input{flex:1 1 260px;font:600 17px Sora,sans-serif;padding:17px 18px;border:2px solid var(--zwart);border-radius:3px;background:var(--wit);color:var(--zwart);min-width:0}
+form .knop{background:var(--zwart);color:var(--wit);box-shadow:4px 4px 0 var(--wit)}
+form .knop:hover{box-shadow:6px 6px 0 var(--wit)}
+.bevestig{font-weight:700;margin-top:18px;min-height:27px}
+#vslot{min-height:420px}
+footer{background:var(--zwart);color:var(--wit);padding:56px 0 30px}
+footer .rij{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer ul{display:flex;gap:12px 24px;list-style:none;flex-wrap:wrap;font-weight:600}
+footer a:hover{color:var(--oranje)}
+footer .groot{font-size:clamp(80px,21.5vw,310px);font-weight:800;letter-spacing:-.06em;line-height:.85;margin:44px 0 26px;text-align:center}
+footer small{font-size:13px}
+
+@media(max-width:1000px){
+ nav ul{display:none;position:absolute;top:76px;left:0;right:0;background:var(--wit);flex-direction:column;gap:0;border-bottom:2px solid var(--zwart);padding:6px 24px 16px}
+ nav ul.open{display:flex}
+ nav ul a{display:block;font-size:22px;padding:12px 0}
+ .menuknop{display:block;font:700 14px Sora,sans-serif;background:var(--wit);border:2px solid var(--zwart);border-radius:3px;padding:10px 14px;margin-left:auto;margin-right:12px;cursor:pointer;color:var(--zwart)}
+ .meet,.slot .w,.vraaggrid{grid-template-columns:1fr}
+ .stel{border-right:0;border-bottom:2px solid var(--zwart)}
+ .schaalvak{min-height:400px}
+ .rek{grid-template-columns:150px 1fr}
+ .rek .namen b{font-size:52px}
+ .rek .namen div{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:16px;padding-right:8px}
+ .dienst{grid-template-columns:150px 1fr 1fr;gap:6px 18px;padding:14px 18px 14px 0}
+ .dienst .beeld{grid-row:span 2;align-self:center}
+ .dienst p{grid-column:2/4}
+}
+@media(min-width:701px) and (max-width:1000px){.hero{height:800px}.onder p{max-width:232px;font-size:15px}.onder .kn{width:230px}}
+@media(max-width:700px){
+ nav .w{height:68px}nav ul{top:68px}
+ nav .knop{padding:9px 11px;font-size:13px;box-shadow:3px 3px 0 var(--zwart)}
+ .merk{font-size:21px}.merk svg{width:26px}
+ .menuknop{padding:9px 10px;margin-right:9px;font-size:13px}
+ .hero{height:auto;background:var(--wit);padding-bottom:36px}
+ .hero h1{font-size:21vw;height:668px;position:relative}
+ .r1{top:92px}.r1 br{display:inline}
+ .r2{top:390px;font-size:17vw}
+ #vhero{height:652px;bottom:auto;top:40px}
+ .onder{position:relative;bottom:0;z-index:4}
+ .onder .w{flex-direction:column;align-items:stretch;gap:24px}
+ .onder .kn{width:100%}
+ .stappen{grid-template-columns:1fr}
+ .stap{border-right:0;border-bottom:2px solid var(--zwart);padding-bottom:30px}
+ .taken{grid-template-columns:1fr}
+ .taak{border-right:0;border-bottom:2px solid var(--zwart);padding:15px}
+ .uitslag{grid-template-columns:1fr 1fr}
+ .uitslag .adv{grid-column:1/3;order:3;border:0;border-top:2px solid var(--zwart)}
+ .uitslag b i{display:block;margin:4px 0 0;font-size:13px}
+ .rek{grid-template-columns:1fr}
+ .rek .namen{display:none}
+ #vrek{height:auto}
+ .dienst{grid-template-columns:110px 1fr}
+ .dienst .beeld{grid-row:span 3;height:130px}
+ .dienst p,.dienst .prijs{grid-column:2}
+ details p{padding-right:0}
+ summary svg{width:44px;height:44px}
+ #vslot{min-height:300px}
+ .slot .tekst{padding-bottom:20px}
+}
+.rektel{display:none}
+@media(max-width:700px){.rektel{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--zilver);padding-top:14px;font-weight:700}.rektel b{font-size:56px;letter-spacing:-.05em;line-height:1}.rektel.n{color:var(--oranje)}.rv{height:var(--h);position:relative}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+ <a class="merk" href="#top"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 8 32 4" stroke="#08090b" stroke-width="3.5"/><path d="M17 6 24 25H10Z" fill="#08090b"/><path d="M17 0v8" stroke="#ff4d00" stroke-width="3.5"/></svg>Nuchter</a>
+ <ul id="menu"><li><a href="#werkwijze">Werkwijze</a></li><li><a href="#voorbeeld">Voorbeeld</a></li><li><a href="#diensten">Diensten</a></li><li><a href="#vragen">Vragen</a></li></ul>
+ <button class="menuknop" aria-expanded="false" aria-controls="menu">Menu</button>
+ <a class="knop o" href="#gesprek">Plan een gesprek</a>
+</div></nav>
+
+<header class="hero" id="top">
+ <h1><span class="r1">Eerst <br>kijken,</span> <span class="r2">dan pas AI</span></h1>
+ <div id="vhero" class="beeld" role="img" aria-label="Een precisiebalans van gepolijst staal met gewichten waarin taken gegraveerd staan"></div>
+ <div class="onder"><div class="w">
+  <p>Nuchter is een adviesbureau voor AI. We lopen een dag mee, kiezen wat de moeite waard is en bouwen het samen met je team.</p>
+  <div class="kn"><a class="knop o" href="#gesprek">Plan een gesprek</a><a class="knop" href="#voorbeeld">Bekijk een voorbeeld</a></div>
+ </div></div>
+</header>
+
+<main>
+<div class="lat" aria-hidden="true"></div>
+<section id="werkwijze">
+ <h2 class="w">Zo werken we</h2>
+ <div id="vwijzer" class="beeld" role="img" aria-label="De wijzer van de balans boven een schaalverdeling"></div>
+ <div class="stappen">
+  <button class="stap aan"><h3>Meekijken</h3><span>We lopen een dag mee en schrijven op waar de tijd blijft.</span></button>
+  <button class="stap"><h3>Kiezen</h3><span>Je krijgt een lijst: nu doen, later of niet doen. Met de reden erbij.</span></button>
+  <button class="stap"><h3>Bouwen</h3><span>We maken het samen met je team en blijven tot het vanzelf loopt.</span></button>
+ </div>
+</section>
+
+<section id="voorbeeld"><div class="w">
+ <div class="kopregel"><h2>Zo ziet ons<br>advies eruit</h2><span class="merkje">Voorbeeld</span></div>
+ <div class="taken" role="group" aria-label="Kies een taak">
+  <button class="taak" aria-pressed="true">Offertes maken</button><button class="taak" aria-pressed="false">Facturen controleren</button><button class="taak" aria-pressed="false">Klachten afhandelen</button>
+ </div>
+ <div class="weeg">
+  <div id="vweeg" class="beeld" role="img" aria-label="De balans weegt de uren van nu tegen de uren met AI"></div>
+  <div class="uitslag" aria-live="polite">
+   <div><small>Nu</small><b><span id="unu">6</span><i>uur per week</i></b></div>
+   <div class="adv" data-a="Nu doen"><small>Advies</small><b id="uadv">Nu doen</b><p id="ured">De gegevens staan al klaar in jullie systeem.</p></div>
+   <div><small>Met AI</small><b><span id="uai">2</span><i>uur per week</i></b></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="audit"><div class="w">
+ <div class="kopregel"><h2>Wat een audit<br>oplevert</h2><span class="merkje">Voorbeeld</span></div>
+ <p class="totaal">Bekeken: 38 taken</p>
+ <div class="rek">
+  <div class="namen"><div>Nu doen: <b>9</b></div><div>Later: <b>12</b></div><div>Niet doen: <b>17</b></div></div>
+  <div id="vrek" class="beeld" role="img" aria-label="Een rek met 38 gewichten: 9 nu doen, 12 later, 17 niet doen"></div>
+ </div>
+</div></section>
+
+<section id="diensten"><div class="w">
+ <h2>Waar begin je?</h2>
+ <div class="meet">
+  <div class="stel">
+   <label for="schuif">Hoeveel uur per week kost terugkerend werk jullie nu?</label>
+   <div class="uren"><span id="uren">20</span><i>uur</i></div>
+   <input type="range" id="schuif" min="1" max="80" step="1" value="20">
+   <div class="hoort" id="hoort" aria-live="polite">AI-audit</div>
+  </div>
+  <div class="schaalvak beeld"><div id="vschaal" role="img" aria-label="Gewichten op een weegschaal, een groot gewicht per tien uur"></div></div>
+ </div>
+ <h2 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden">Diensten</h2>
+ <div class="lijst">
+  <article class="dienst"><div class="beeld" data-g="0"></div><h3>Kennismaking</h3><div class="prijs">Gratis<small>Een uur aan jouw tafel</small></div><p>Als je wilt weten of het iets voor je is</p></article>
+  <article class="dienst aan"><div class="beeld" data-g="1"></div><h3>AI-audit</h3><div class="prijs">€ 3.500<small>Twee weken</small></div><p>Als je wilt weten waar je begint</p></article>
+  <article class="dienst"><div class="beeld" data-g="2"></div><h3>Samen bouwen</h3><div class="prijs">Vanaf € 9.000<small>Vanaf zes weken</small></div><p>Als je weet wat je wilt en het moet gaan werken</p></article>
+ </div>
+</div></section>
+
+<section class="citaat"><div class="w">
+ <blockquote>Ik dacht dat we een chatbot nodig hadden. We hadden een <em>betere planning</em> nodig.</blockquote>
+ <cite>Joost Vermeer, bakker in Deventer</cite>
+</div><div id="vcitaat" class="beeld" role="img" aria-label="Op de balans weegt het blokje Planning zwaarder dan het blokje Chatbot"></div></section>
+
+<section id="vragen"><div class="w vraaggrid">
+ <h2>Vragen</h2>
+ <div>
+  <details open><summary>Is mijn bedrijf te klein voor AI?<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 14v28M14 28h28" stroke="#08090b" stroke-width="4"/></svg></summary><p>Zelden. Als iets elke week terugkomt, is het de moeite van het bekijken waard.</p></details>
+  <details><summary>Wat gebeurt er met onze gegevens?<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 14v28M14 28h28" stroke="#08090b" stroke-width="4"/></svg></summary><p>Die blijven in jullie eigen systemen. We trainen er geen AI mee.</p></details>
+  <details><summary>Kost het banen?<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 14v28M14 28h28" stroke="#08090b" stroke-width="4"/></svg></summary><p>Meestal kost het vooral vervelend werk. Je team beslist mee over wat er verandert.</p></details>
+ </div>
+</div></section>
+
+<section class="slot" id="gesprek"><div class="w">
+ <div class="tekst">
+  <h2>Plan een<br>gesprek</h2>
+  <p>Een uur aan jouw tafel, gratis en zonder verplichting.</p>
+  <form id="form"><input type="email" required aria-label="E-mailadres" placeholder="E-mailadres" autocomplete="email"><button class="knop">Kies een moment</button></form>
+  <div class="bevestig" id="bevestig" role="status"></div>
+ </div>
+ <div id="vslot" class="beeld" role="img" aria-label="Een stalen ijkgewicht met de gravure Een uur"></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <div class="rij"><span class="merk">Nuchter</span><ul><li><a href="#werkwijze">Werkwijze</a></li><li><a href="#voorbeeld">Voorbeeld</a></li><li><a href="#diensten">Diensten</a></li><li><a href="#vragen">Vragen</a></li></ul></div>
+ <div class="groot" aria-hidden="true">Nuchter</div>
+ <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mob=()=>innerWidth<=700;
+const api={weeg(){},schaal(){},wijs(){}};
+
+/* bediening */
+const mk=$('.menuknop'),menu=$('#menu');
+mk.onclick=()=>mk.setAttribute('aria-expanded',menu.classList.toggle('open'));
+menu.onclick=()=>{menu.classList.remove('open');mk.setAttribute('aria-expanded',false)};
+const stappen=$$('.stap');
+stappen.forEach((b,i)=>{const f=()=>{stappen.forEach(x=>x.classList.toggle('aan',x===b));api.wijs(i)};b.onclick=f;b.onfocus=f;b.onmouseenter=f});
+const TAKEN=[['Offertes',6,2,'Nu doen','De gegevens staan al klaar in jullie systeem.'],['Facturen',4,1,'Later','Eerst moeten alle leveranciers digitaal factureren.'],['Klachten',3,3,'Niet doen','Een boze klant wil een mens spreken.']];
+let gekozen=0;
+$$('.taak').forEach((b,i)=>b.onclick=()=>{
+ $$('.taak').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));
+ const t=TAKEN[i];gekozen=i;$('#unu').textContent=t[1];$('#uai').textContent=t[2];$('#uadv').textContent=t[3];$('#ured').textContent=t[4];$('.adv').dataset.a=t[3];api.weeg(i);
+});
+const schuif=$('#schuif');
+schuif.oninput=()=>{const u=+schuif.value,d=u<8?0:u<=40?1:2;$('#uren').textContent=u;$('#hoort').textContent=['Kennismaking','AI-audit','Samen bouwen'][d];$$('.dienst').forEach((e,i)=>e.classList.toggle('aan',i===d));api.schaal(u)};
+$('#form').onsubmit=e=>{e.preventDefault();$('#bevestig').textContent='Dank je. We sturen je een paar momenten om uit te kiezen.'};
+
+/* stilstaand beeld zonder WebGL */
+function val(el){
+ el.insertAdjacentHTML('beforeend','<svg class="val" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#20242b"/><stop offset=".3" stop-color="#f4f6f9"/><stop offset=".55" stop-color="#6c7480"/><stop offset=".8" stop-color="#dce1e8"/><stop offset="1" stop-color="#2b3038"/></linearGradient></defs><g fill="url(#st)" stroke="#08090b"><rect x="388" y="110" width="24" height="340"/><path d="M300 470h200l-30-30H330Z"/><path d="M90 140 400 122 710 140 400 154Z"/><path d="M40 370h200l-25 18H65ZM560 370h200l-25 18H585Z"/></g><path d="M92 140 45 370M92 140l143 230M708 140 565 370M708 140l47 230" stroke="#5a626d" stroke-width="3" fill="none"/><path d="M395 138 400 20l5 118Z" fill="#ff4d00"/></svg>');
+}
+const vakken=['#vhero','#vwijzer','#vweeg','#vrek','#vschaal','#vcitaat','#vslot'];
+let R;
+try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){vakken.forEach(s=>val($(s)));return}
+const T=THREE, PR=Math.min(devicePixelRatio||1,1.5);
+R.setPixelRatio(1);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.setClearColor(0,0);
+
+/* studio */
+function studio(){
+ const s=new T.Scene();
+ const g=new T.SphereGeometry(100,48,32),p=g.attributes.position,c=[];
+ const stops=[[-1,.3],[-.5,.62],[-.16,.05],[.02,.01],[.09,.82],[.3,.1],[.55,.3],[1,.85]];
+ for(let i=0;i<p.count;i++){const y=p.getY(i)/100;let k=0;while(k<stops.length-2&&y>stops[k+1][0])k++;const a=stops[k],b=stops[k+1],t=Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0]))),v=a[1]+(b[1]-a[1])*t;c.push(v*.96,v,v*1.07)}
+ g.setAttribute('color',new T.Float32BufferAttribute(c,3));
+ s.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide})));
+ const bak=(x,y,z,w,h,f)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(f,f,f*1.03),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+ bak(-55,35,40,22,80,5);bak(62,10,25,9,90,3.5);bak(0,80,10,80,30,3);bak(30,5,70,7,60,1.8);
+ bak(-70,0,-5,22,110,0);bak(45,0,62,18,100,0);bak(-22,-6,75,12,70,0);bak(70,0,-20,20,100,0);bak(14,0,75,5,80,2.2);
+ const pm=new T.PMREMGenerator(R);return pm.fromScene(s,.015).texture;
+}
+const ENV=studio();
+const M=(c,r,extra)=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:1,roughness:r,envMap:ENV,envMapIntensity:1.15},extra));
+const staal=M(0xdfe3e9,.07), mat=M(0x98a0ac,.26), schakel=M(0xaeb6c2,.16), donker=M(0x2a2e35,.22), zwartm=M(0x15171b,.35);
+const oranje=new T.MeshBasicMaterial({color:new T.Color(0xff4d00).convertSRGBToLinear(),toneMapped:false});
+const oranjeLak=new T.MeshStandardMaterial({color:new T.Color(0x000000),emissive:new T.Color(0xff4d00).convertSRGBToLinear(),roughness:.25,metalness:0,envMap:ENV,envMapIntensity:.25,toneMapped:false});
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);return o};
+const lathe=(pts,m,seg=72)=>mesh(new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),seg),m);
+const cyl=(r1,r2,h,m,seg=40)=>mesh(new T.CylinderGeometry(r1,r2,h,seg),m);
+/* cilinder met scherpe facetrand: apart gezette profielstukken */
+function draai(profiel,m){const g=new T.Group();for(let i=0;i<profiel.length-1;i++)g.add(lathe([profiel[i],profiel[i+1]],m));return g}
+function staaf(a,b,r,m){const d=b.clone().sub(a),o=cyl(r,r,d.length(),m,10);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o}
+function doek(w,h,teken){const c=document.createElement('canvas');c.width=w;c.height=h;teken(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t}
+function gravure(tekst,w,h){
+ return doek(512,Math.round(512*h/w),(x,W,H)=>{
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#eef1f5');g.addColorStop(.45,'#b9c0ca');g.addColorStop(.55,'#e4e8ee');g.addColorStop(1,'#a8b0bb');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<H;i+=2){x.fillStyle='rgba(255,255,255,'+Math.random()*.22+')';x.fillRect(0,i,W,1)}
+  let f=H*.46;x.textAlign='center';x.textBaseline='middle';x.font='800 '+f+'px Sora, sans-serif';
+  while(x.measureText(tekst).width>W*.88){f-=3;x.font='800 '+f+'px Sora, sans-serif'}
+  x.fillStyle='#fff';x.fillText(tekst,W/2+3,H/2+4);x.fillStyle='#14161a';x.fillText(tekst,W/2,H/2);
+ });
+}
+/* blokje met afgeschuinde randen en gravure voorop */
+function blok(tekst,w,h,d){
+ const b=Math.min(w,h)*.09,s=new T.Shape(),x=w/2-b,y=h/2-b;
+ s.moveTo(-x,-y);s.lineTo(x,-y);s.lineTo(x,y);s.lineTo(-x,y);s.closePath();
+ const g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:1});
+ g.translate(0,0,-(d-2*b)/2);
+ const gr=new T.Group();gr.add(mesh(g,staal));
+ gr.add(mesh(new T.PlaneGeometry(w-2*b,h-2*b),new T.MeshStandardMaterial({map:gravure(tekst,w,h),metalness:.55,roughness:.32,envMap:ENV,envMapIntensity:.9}),0,0,d/2+.4));
+ gr.userData.h=h;return gr;
+}
+/* ijkgewicht: cilinder met knop */
+function ijk(r,h,m=staal,top){
+ const g=new T.Group(),c=r*.09;
+ g.add(draai([[0,0],[r-c,0],[r,c],[r,h-c],[r-c,h],[0,h]],m));
+ g.add(draai([[r*.32,h],[r*.3,h+r*.22],[r*.46,h+r*.34],[r*.46,h+r*.55],[r*.36,h+r*.64],[0,h+r*.64]],top||m));
+ [h*.22,h*.78].forEach(y=>g.add(mesh(new T.TorusGeometry(r+.2,Math.max(.6,r*.018),6,64),donker,0,y,0).rotateX(Math.PI/2)));
+ g.userData.h=h+r*.64;return g;
+}
+function schaduw(rx,rz,a=.5){
+ const t=doek(256,256,x=>{const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(8,9,11,'+a+')');g.addColorStop(.72,'rgba(8,9,11,'+a*.75+')');g.addColorStop(.82,'rgba(8,9,11,0)');x.fillStyle=g;x.fillRect(0,0,256,256)});
+ const m=mesh(new T.PlaneGeometry(rx*2.4,rz*2.4),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;return m;
+}
+const veer=(o,dt,k=38,c=3.4)=>{o.v+=(k*(o.doel-o.x)-c*o.v)*dt;o.x+=o.v*dt};
+const rust=o=>Math.abs(o.v)<.002&&Math.abs(o.doel-o.x)<.0006;
+
+/* de balans; maten in pixels */
+function balans(o){
+ const S=new T.Scene(),g=new T.Group();S.add(g);
+ const {arm,piv,hang,pr,voet,dik}=o;
+ /* voet en zuil */
+ const basis=draai([[0,0],[pr*1.02,0],[pr*1.08,9*dik],[pr*1.08,26*dik],[pr*.98,34*dik],[pr*.6,38*dik],[pr*.55,52*dik],[pr*.2,60*dik],[0,60*dik]],staal);basis.position.y=voet;g.add(basis);
+ g.add(mesh(new T.TorusGeometry(pr*.8,2.5*dik,8,90),oranje,0,voet+37*dik,0).rotateX(Math.PI/2));
+ const h=piv-voet-60*dik;
+ const zuil=draai([[24*dik,0],[24*dik,14*dik],[15*dik,26*dik],[10*dik,h*.8],[15*dik,h*.83],[15*dik,h*.87],[9*dik,h*.9],[9*dik,h-14*dik]],staal);zuil.position.y=voet+60*dik;g.add(zuil);
+ const sc=schaduw(pr*1.5,pr*.8,.38);sc.position.set(pr*.35,voet-1,0);g.add(sc);
+ /* schaalboog */
+ const br=o.boog;
+ if(br){
+  g.add(mesh(new T.TorusGeometry(br,3.2*dik,10,90,1.1),staal,0,piv,-18*dik).rotateZ(Math.PI/2-.55));
+  g.add(mesh(new T.TorusGeometry(br-24*dik,1.4*dik,8,90,1.1),staal,0,piv,-18*dik).rotateZ(Math.PI/2-.55));
+  for(let i=-20;i<=20;i++){const a=i*.0262,l=(i%5?11:22)*dik,t=mesh(new T.BoxGeometry((i%5?1.6:3)*dik,l,2),i?donker:oranje,Math.sin(a)*(br-l/2),piv+Math.cos(a)*(br-l/2),-18*dik);t.rotation.z=-a;g.add(t)}
+  [-.55,.55].forEach(a=>g.add(staaf(new T.Vector3(0,piv,-18*dik),new T.Vector3(Math.sin(a)*br,piv+Math.cos(a)*br,-18*dik),2.2*dik,mat)));
+ }
+ /* arm */
+ const juk=new T.Group();juk.position.set(0,piv,0);g.add(juk);
+ const s=new T.Shape();s.moveTo(-arm,-4*dik);s.quadraticCurveTo(-arm*.4,-9*dik,-30*dik,-22*dik);s.lineTo(30*dik,-22*dik);s.quadraticCurveTo(arm*.4,-9*dik,arm,-4*dik);s.lineTo(arm,6*dik);s.quadraticCurveTo(arm*.4,9*dik,30*dik,20*dik);s.lineTo(-30*dik,20*dik);s.quadraticCurveTo(-arm*.4,9*dik,-arm,6*dik);s.closePath();
+ juk.add(mesh(new T.ExtrudeGeometry(s,{depth:10*dik,bevelThickness:3.5*dik,bevelSize:3*dik,bevelSegments:2}),staal,0,0,-5*dik));
+ for(let i=-30;i<=30;i++){if(Math.abs(i)<3)continue;const t=mesh(new T.BoxGeometry(1.3,(i%5?5:9)*dik,1),zwartm,i*arm/33,0,9*dik);juk.add(t)}
+ [-1,1].forEach(k=>{juk.add(mesh(new T.SphereGeometry(13*dik,32,20),staal,k*arm,0,0));juk.add(mesh(new T.TorusGeometry(9*dik,3*dik,10,28),mat,k*arm,-18*dik,0));
+  juk.add(cyl(4*dik,4*dik,46*dik,mat).translateX(k*(arm+24*dik)).rotateZ(Math.PI/2));juk.add(cyl(10*dik,10*dik,14*dik,staal).translateX(k*(arm+42*dik)).rotateZ(Math.PI/2));});
+ const naaf=cyl(27*dik,27*dik,30*dik,staal);naaf.rotation.x=Math.PI/2;juk.add(naaf);
+ juk.add(mesh(new T.CircleGeometry(10*dik,32),oranje,0,0,16*dik));
+ /* wijzer */
+ const wijzer=new T.Group();wijzer.position.set(0,piv,20*dik);g.add(wijzer);
+ const wl=o.wl;
+ const ws=new T.Shape();ws.moveTo(-8*dik,0);ws.lineTo(-1,wl);ws.lineTo(1,wl);ws.lineTo(8*dik,0);ws.lineTo(3*dik,-40*dik);ws.lineTo(-3*dik,-40*dik);
+ wijzer.add(mesh(new T.ExtrudeGeometry(ws,{depth:3,bevelEnabled:false}),oranje));
+ /* schalen */
+ const pannen=[-1,1].map(k=>{
+  const p=new T.Group();g.add(p);
+  const top=new T.Vector3(0,-28*dik,0);
+  p.add(mesh(new T.TorusGeometry(7*dik,2.4*dik,8,24),staal,0,-31*dik,0).rotateY(Math.PI/2.4));
+  const n=Math.max(12,Math.round(hang/(8*dik+2)));
+  const inst=new T.InstancedMesh(new T.TorusGeometry(4.6*dik+.8,1.35*dik+.4,6,14),schakel,n*3),d=new T.Object3D();let j=0;
+  [Math.PI/2,Math.PI*1.08,Math.PI*1.92].forEach(a=>{
+   const eind=new T.Vector3(Math.cos(a)*pr*.95,-hang+8*dik,-Math.sin(a)*pr*.95),r=eind.clone().sub(top),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),r.clone().normalize());
+   for(let i=0;i<n;i++){d.position.copy(top).addScaledVector(r,(i+.5)/n);d.quaternion.copy(q);d.rotateY(i%2?1.25:-.25);d.scale.set(.82,r.length()/n/(9.2*dik+1.6)*1.45,1);d.updateMatrix();inst.setMatrixAt(j++,d.matrix)}
+   p.add(mesh(new T.SphereGeometry(4*dik+1,12,8),mat,eind.x,eind.y,eind.z));
+  });p.add(inst);
+  const schaal=draai([[0,-13*dik],[pr*.55,-12*dik],[pr*.93,-5*dik],[pr,7*dik],[pr*.965,8*dik],[pr*.92,1],[0,0]],staal);schaal.position.y=-hang;p.add(schaal);
+  p.add(mesh(new T.TorusGeometry(pr*.99,2.2*dik,8,100),staal,0,-hang+7.5*dik,0).rotateX(Math.PI/2));
+  p.add(mesh(new T.TorusGeometry(pr*.62,.8,6,80),donker,0,-hang+1.5,0).rotateX(Math.PI/2));
+  p.userData={k,last:[],m:0};return p;
+ });
+ const hoek={x:0,v:0,doel:0};
+ function doel(){hoek.doel=Math.max(-.11,Math.min(.11,(pannen[0].userData.m-pannen[1].userData.m)*o.gevoel))}
+ function leg(i,blokje,x,y,z,massa,wacht){
+  const p=pannen[i];blokje.position.set(x,-hang+1+y+blokje.userData.h/2*(o.midden?1:0),z);
+  const l={o:blokje,y:blokje.position.y,m:massa,t:-wacht,klaar:false,i};
+  if(wacht<0||stil){l.klaar=true;p.userData.m+=massa}else blokje.visible=false;
+  p.add(blokje);p.userData.last.push(l);
+  if(l.klaar){doel();if(stil){hoek.x=hoek.doel;plaats()}}
+ }
+ function leeg(){pannen.forEach(p=>{p.userData.last.forEach(l=>p.remove(l.o));p.userData.last=[];p.userData.m=0});doel()}
+ function plaats(){
+  juk.rotation.z=hoek.x;wijzer.rotation.z=hoek.x*(o.versterk||3.2);
+  pannen.forEach(p=>{const k=p.userData.k;p.position.set(k*arm*Math.cos(hoek.x),piv+k*arm*Math.sin(hoek.x),0)});
+ }
+ function stap(dt){
+  let bezig=false;
+  pannen.forEach(p=>p.userData.last.forEach(l=>{
+   if(l.klaar)return;bezig=true;l.t+=dt;if(l.t<0)return;
+   l.o.visible=true;const y=l.y+o.val-2400*l.t*l.t;
+   if(y<=l.y){l.o.position.y=l.y;l.klaar=true;p.userData.m+=l.m;doel();hoek.v+=(l.i?-1:1)*.09}else l.o.position.y=y;
+  }));
+  if(!rust(hoek)){bezig=true;veer(hoek,dt)}else{hoek.x=hoek.doel;hoek.v=0}
+  plaats();return bezig;
+ }
+ plaats();
+ return {scene:S,leg,leeg,stap,hoek,doel};
+}
+
+/* een weergave: eigen scene, getekend met de ene renderer en overgezet naar een eigen canvas */
+const weergaven=[];
+function weergave(el,bouw,hoogte=11){
+ const c=document.createElement('canvas');c.className='v';c.setAttribute('aria-hidden','true');el.appendChild(c);
+ const v={el,c,x:c.getContext('2d'),zicht:false,vuil:true,bouw,hoogte,w:0,h:0,st:null};
+ v.maak=()=>{
+  const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+  if(v.w===w&&Math.abs(v.h-h)<2)return;v.w=w;v.h=h;
+  c.width=Math.round(w*PR);c.height=Math.round(h*PR);
+  const fov=20,d=h/2/Math.tan(fov*Math.PI/360),k=d*Math.tan(v.hoogte*Math.PI/180);
+  const cam=new T.PerspectiveCamera(fov,w/h,10,d*4);cam.position.set(0,k,d);cam.setViewOffset(w,h,0,k,w,h);v.cam=cam;
+  /* X en Y: pixels in het vak naar de wereld */
+  v.st=bouw(w,h,px=>px-w/2,py=>h/2-py,v);
+  const l=new T.DirectionalLight(0xffffff,.7);l.position.set(-500,700,600);v.st.scene.add(l);v.st.scene.add(new T.AmbientLight(0xffffff,.18));
+  v.vuil=true;
+ };
+ weergaven.push(v);return v;
+}
+function teken(v){
+ const W=v.c.width,H=v.c.height;
+ if(R.domElement.width<W||R.domElement.height<H)R.setSize(Math.max(W,R.domElement.width),Math.max(H,R.domElement.height),false);
+ R.setViewport(0,0,W,H);R.setScissor(0,0,W,H);R.setScissorTest(true);R.clear();R.render(v.st.scene,v.cam);
+ v.x.clearRect(0,0,W,H);v.x.drawImage(R.domElement,0,R.domElement.height-H,W,H,0,0,W,H);
+}
+
+/* 1 kop */
+const vHero=weergave($('#vhero'),(w,h,X,Y)=>{
+ const m=mob();
+ const arm=m?w*.36:Math.min(w*.375,540),pr=m?w*.13:Math.min(w*.105,150),dik=m?.55:Math.min(1,w/1300);
+ const piv=Y(m?268:(w<1100?330:340)),hang=m?205:Math.min(302,arm*.62),voet=Y(m?588:(w<=1000?748:848));
+ const b=balans({arm,piv,hang,pr,voet,dik,boog:m?96:196*dik,wl:m?126:236*dik,val:150,gevoel:.022,midden:true});
+ const bw=pr*1.04,bh=bw*.42,bd=bw*.46;
+ b.leg(0,blok('Klachten',bw,bh,bd),-pr*.28,0,8,2,-1);
+ b.leg(1,blok('Offertes',bw*1.14,bh*1.2,bd),pr*.02,0,6,4,-1);
+ b.leg(0,blok('Planning',bw*.86,bh,bd),-pr*.2,bh,6,1.5,.15);
+ b.leg(1,blok('Facturen',bw*.92,bh,bd),0,bh*1.2,4,2.5,.55);
+ const k=ijk(pr*.15,pr*.3,staal,oranjeLak);k.userData.h=0;b.leg(0,k,pr*.55,0,30,.5,.85);
+ return b;
+},10);
+
+/* 2 de wijzer van dichtbij */
+let wijsStand=0;const wijsH={x:.42,v:0,doel:.6};
+const vWijzer=weergave($('#vwijzer'),(w,h,X,Y)=>{
+ const S=new T.Scene(),m=w<=700;
+ const br=Math.min(h*.83,w*.52),cy=Y(h*.89),half=Math.asin(Math.min(.98,w*.46/br)),H=Math.min(half,1.1);
+ const boog=(r,t,mt,z=0)=>S.add(mesh(new T.TorusGeometry(r,t,14,160,H*2),mt,0,cy,z).rotateZ(Math.PI/2-H));
+ boog(br,m?5:11,staal);boog(br*.83,m?2.5:5,staal);boog(br*.45,m?3:7,donker);
+ const n=m?48:96;
+ for(let i=0;i<=n;i++){const a=-H+2*H*i/n,gr=i%8==0,l=br*(gr?.12:.065),r=br*.97-l/2,t=mesh(new T.BoxGeometry(gr?(m?3:6):(m?1.2:2.4),l,4),gr?zwartm:donker,Math.sin(a)*r,cy+Math.cos(a)*r,0);t.rotation.z=-a;S.add(t)}
+ const wg=new T.Group();wg.position.set(0,cy,30);S.add(wg);
+ const s=new T.Shape(),b=m?7:15;s.moveTo(-b,0);s.lineTo(-1.5,br*1.02);s.lineTo(1.5,br*1.02);s.lineTo(b,0);
+ wg.add(mesh(new T.ExtrudeGeometry(s,{depth:6,bevelThickness:2,bevelSize:1.5,bevelSegments:1}),oranjeLak));
+ const naaf=draai([[0,0],[br*.16,0],[br*.17,10],[br*.17,30],[br*.13,44],[br*.07,46],[br*.06,60],[0,64]],staal);naaf.rotation.x=Math.PI/2;naaf.position.set(0,cy,0);S.add(naaf);
+ S.add(mesh(new T.CircleGeometry(br*.028,32),oranje,0,cy,66));
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;S.add(mesh(new T.SphereGeometry(br*.012,12,8),donker,Math.sin(a)*br*.11,cy+Math.cos(a)*br*.11,46))}
+ const st={scene:S,stap(dt){let bz=!rust(wijsH);if(bz)veer(wijsH,dt,60,4.2);wg.rotation.z=wijsH.x*Math.min(1,H/.8);return bz}};
+ wg.rotation.z=wijsH.x*Math.min(1,H/.8);return st;
+},0);
+api.wijs=i=>{wijsH.doel=[.6,0,-.6][i];if(stil)wijsH.x=wijsH.doel;vWijzer.vuil=true};
+
+/* 3 de taak op de schaal */
+const vWeeg=weergave($('#vweeg'),(w,h,X,Y)=>{
+ const m=w<=700;
+ const arm=Math.min(w*.33,430),pr=m?w*.155:Math.min(w*.125,160),dik=m?.55:.9;
+ const b=balans({arm,piv:Y(m?95:140),hang:m?170:Math.min(285,h*.54,h-150-pr*.45),pr,voet:Y(h-(m?30:46)),dik,boog:m?66:100,wl:m?84:124,val:130,gevoel:.028,midden:true,versterk:3.6});
+ function vul(i,snel){
+  b.leeg();const t=TAKEN[i],bw=pr*(m?.8:.54),bh=bw*.46;
+  [t[1],t[2]].forEach((n,kant)=>{
+   const rij=(m?[[],[1],[2],[2,1],[2,2],[2,2,1],[2,2,2]]:[[],[1],[2],[3],[3,1],[3,2],[3,2,1]])[n];let c=0;
+   rij.forEach((aantal,r)=>{for(let j=0;j<aantal;j++){b.leg(kant,blok(t[0],bw,bh,bw*.55),(j-(aantal-1)/2)*(bw+3),r*(bh+1),0,1,snel?-1:.02+c*.06+kant*.03);c++}});
+  });b.doel();
+ }
+ vul(gekozen,false);b.vul=vul;return b;
+},11);
+api.weeg=i=>{if(vWeeg.st){vWeeg.st.vul(i,false);vWeeg.vuil=true}};
+
+/* 4 het rek met 38 gewichten */
+const rekEl=$('#vrek');
+const vRek=weergave(rekEl,(w,h,X,Y)=>{
+ const S=new T.Scene(),m=mob(),los=[];
+ const rijen=m?[[9,0,0],[12,150,0],[17,360,0]]:[[9,0,170],[12,170,170],[17,340,170]];
+ const per=m?9:17,stap=(w-24)/per,r=Math.min(stap*.4,29);
+ let tel=0;
+ rijen.forEach(([n,top,hoog],ri)=>{
+  const lijnen=Math.ceil(n/per),lh=m?70:hoog;
+  for(let l=0;l<lijnen;l++){
+   const bodem=m?top+112+l*68:top+132;
+   const plank=mesh(new T.BoxGeometry(w-6,m?7:12,r*2.8),mat,0,Y(bodem)-(m?3.5:6),0);S.add(plank);
+   S.add(mesh(new T.BoxGeometry(w-6,2.5,3),ri?staal:oranje,0,Y(bodem),r*1.4+2));
+   for(let i=0;i<per;i++){
+    const nr=l*per+i,x=X(12+stap*(i+.5));
+    S.add(mesh(new T.CircleGeometry(r*1.08,32),zwartm,x,Y(bodem)+.6,0).rotateX(-Math.PI/2));
+    if(nr>=n)continue;
+    const hh=ri==0?r*2:ri==1?r*1.55:r*1.15;
+    const g=ijk(r,hh,staal,ri==0?oranjeLak:ri==1?staal:donker);
+    if(ri==0)g.add(cyl(r+.6,r+.6,hh*.2,oranjeLak).translateY(hh*.5));
+    g.position.set(x,Y(bodem),0);S.add(g);los.push({g,y:Y(bodem),t:-tel*.014});tel++;
+   }
+  }
+ });
+ let t0=stil?99:0;
+ if(!stil)los.forEach(o=>o.g.visible=false);
+ return {scene:S,stap(dt){if(!this.bezig)return false;let open=false;t0+=dt;los.forEach(o=>{const t=t0+o.t;if(t<0){open=true;return}o.g.visible=true;const val=110-1700*t*t;let y=Math.max(0,val);if(val<=0){const u=t-Math.sqrt(110/1700);y=u<.18?Math.sin(u/.18*Math.PI)*7:0;if(u<.18)open=true}else open=true;o.g.position.y=o.y+y});this.bezig=open;return true},bezig:!stil};
+},13);
+function rekMaat(){
+ const namen=[['Nu doen','9','n'],['Later','12',''],['Niet doen','17','']];
+ rekEl.querySelectorAll('.rektel').forEach(e=>e.remove());
+ if(mob()){
+  rekEl.style.height='572px';
+  namen.forEach(([a,n,k],i)=>{const d=document.createElement('div');d.className='rektel '+k;d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;left:0;right:0;z-index:1;top:'+[0,150,360][i]+'px';d.innerHTML='<span>'+a+'</span><b>'+n+'</b>';rekEl.appendChild(d)});
+ } else rekEl.style.height='';
+}
+
+/* 5 de schaal onder de schuif */
+let uren=20;
+const vSchaal=weergave($('#vschaal'),(w,h,X,Y)=>{
+ const S=new T.Scene(),m=w<500;
+ const pr=Math.min(w*.4,285),bodem=Y(h*.6),r=pr*.215,dik=m?.6:1;
+ const schaal=new T.Group();S.add(schaal);
+ const bord=draai([[0,-30],[pr*.5,-28],[pr*.96,-14],[pr,6],[pr*.97,8],[pr*.93,0],[0,0]],staal);bord.scale.y=dik;schaal.add(bord);
+ schaal.add(mesh(new T.TorusGeometry(pr*.99,3.5*dik,10,120),staal,0,7*dik,0).rotateX(Math.PI/2));
+ const poot=draai([[pr*.09,0],[pr*.09,h*.22],[pr*.3,h*.26],[pr*.32,h*.3],[0,h*.3]],staal);poot.rotation.x=Math.PI;poot.position.y=-28*dik;schaal.add(poot);
+ const plek=[];
+ /* acht plaatsen voor tientallen, negen voor losse uren */
+ [[-2.55,-1],[-.85,-1],[.85,-1],[2.55,-1],[-1.7,.6],[0,.6],[1.7,.6],[0,-2.3]].forEach(([a,z])=>plek.push({x:a*r*.98,z:z*r*1.05,r:r*.84,h:r*1.5,tien:true}));
+ for(let i=0;i<9;i++)plek.push({x:(i-4)*r*.56,z:r*2.1,r:r*.26,h:r*.6,tien:false});
+ const g=plek.map(p=>{const o=ijk(p.r,p.h,staal,p.tien?oranjeLak:staal);if(p.tien){const t=mesh(new T.PlaneGeometry(p.r*1.15,p.r*.62),new T.MeshStandardMaterial({map:gravure('10 uur',p.r*1.15,p.r*.62),metalness:.55,roughness:.3,envMap:ENV}),0,p.h*.5,p.r+1.2);o.add(t)}o.position.set(p.x,0,p.z);o.visible=false;schaal.add(o);return {o,y:0,v:0}});
+ const zak={x:0,v:0,doel:0};
+ function zet(u,direct){
+  const t=Math.floor(u/10),e=u%10;
+  g.forEach((q,i)=>{const aan=i<8?i<t:i-8<e;if(aan&&!q.o.visible){q.y=direct?0:h*.4;q.v=0;q.o.position.y=q.y}q.o.visible=aan});
+  zak.doel=u*.3*dik;if(direct){zak.x=zak.doel;schaal.position.y=bodem-zak.x}
+ }
+ zet(uren,true);
+ return {scene:S,zet,stap(dt){let bz=false;g.forEach(q=>{if(q.o.visible&&q.y>0){bz=true;q.v+=2600*dt;q.y-=q.v*dt;if(q.y<=0){q.y=0;zak.v+=30}q.o.position.y=q.y}});if(!rust(zak)||bz){veer(zak,dt,120,7);bz=true}schaal.position.y=bodem-zak.x;return bz}};
+},17);
+api.schaal=u=>{uren=u;if(vSchaal.st){vSchaal.st.zet(u,stil);vSchaal.vuil=true}};
+
+/* diensten: drie gewichten van oplopende maat */
+$$('.dienst .beeld').forEach(el=>weergave(el,(w,h,X,Y)=>{
+ const S=new T.Scene(),i=+el.dataset.g,r=Math.min(w*.4,h*.4)*[.55,.76,1][i],hh=r*1.25;
+ const g=ijk(r,hh,staal,i===1?oranjeLak:staal);g.position.y=Y(h-22);S.add(g);
+ const s=schaduw(r*1.5,r*.8,.55);s.position.set(r*.45,Y(h-22)-1,0);S.add(s);
+ return {scene:S,stap:()=>false};
+},15));
+
+/* citaat: chatbot tegen planning */
+weergave($('#vcitaat'),(w,h,X,Y,v)=>{
+ const m=w<=700,arm=Math.min(w*.34,430),pr=m?w*.15:145;
+ const b=balans({arm,piv:Y(m?66:96),hang:h*(m?.5:.56),pr,voet:Y(h-24),dik:m?.5:.8,boog:0,wl:m?50:74,val:200,gevoel:.02,midden:true,versterk:2.6});
+ b.leg(0,blok('Chatbot',pr*.8,pr*.34,pr*.4),0,0,0,1,.1);
+ b.leg(1,blok('Planning',pr*1.3,pr*.62,pr*.55),0,0,0,5,.7);
+ return b;
+},9);
+
+/* slot: ijkgewicht op het oranje vlak */
+weergave($('#vslot'),(w,h,X,Y)=>{
+ const S=new T.Scene(),r=Math.min(w*.34,h*.27),hh=r*1.45,bodem=Y(h-(w<500?40:80));
+ const g=ijk(r,hh);
+ const band=new T.Mesh(new T.CylinderGeometry(r+1,r+1,hh*.4,80,1,true,-1,2),new T.MeshStandardMaterial({map:gravure('Een uur',r*2,hh*.4),metalness:.55,roughness:.3,envMap:ENV}));band.position.y=hh*.5;g.add(band);
+ g.position.y=bodem;S.add(g);
+ const k=ijk(r*.32,r*.45);k.position.set(-r*1.05,bodem,r*.8);S.add(k);
+ const s=schaduw(r*1.7,r*1,.6);s.position.set(r*.5,bodem-1,0);S.add(s);
+ let t=0,v0=stil;if(!stil)g.position.y=bodem+h*.7;
+ return {scene:S,stap(dt){if(v0)return false;t+=dt;const y=h*.7-1800*t*t;if(y<=0){g.position.y=bodem;v0=true}else g.position.y=bodem+y;return true}};
+},14);
+
+/* lus: alleen tekenen wat in beeld is en beweegt */
+let vorig=performance.now(),loopt=false;
+function lus(nu){
+ const dt=Math.min(.1,Math.max(0,(nu-vorig)/1000));vorig=nu;
+ weergaven.forEach(v=>{
+  if(!v.zicht||!v.st)return;
+  let bz=false;const n=Math.max(1,Math.ceil(dt/.016));
+  for(let i=0;i<n;i++)bz=v.st.stap(dt/n)||bz;
+  if(bz||v.vuil){teken(v);v.vuil=false}
+ });
+ requestAnimationFrame(lus);
+}
+function start(){
+ if(loopt)return;loopt=true;
+ rekMaat();weergaven.forEach(v=>v.maak());
+ const io=new IntersectionObserver(es=>es.forEach(e=>weergaven.forEach(v=>{if(v.el===e.target){v.zicht=e.isIntersecting;if(e.isIntersecting)v.vuil=true}})),{threshold:.12});
+ weergaven.forEach(v=>io.observe(v.el));
+ requestAnimationFrame(lus);
+ let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{rekMaat();weergaven.forEach(v=>v.maak())},200)});
+}
+if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('800 40px Sora'),new Promise(r=>setTimeout(r,2000))]).then(start,start)}else start();
+})();
+</script>
+</body>
+</html>

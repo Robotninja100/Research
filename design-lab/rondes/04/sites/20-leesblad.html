@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuchter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1446ff;--w:#ffffff;--kol:35.5rem;--kant:16rem;--goot:5.5rem}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--w);color:var(--b)}
+body{font:300 19px/1.72 Spectral,Georgia,"Times New Roman",serif;font-variant-numeric:oldstyle-nums;font-kerning:normal;-webkit-text-size-adjust:100%}
+::selection{background:var(--b);color:var(--w)}
+.blad{width:calc(var(--kol) + var(--goot) + var(--kant));max-width:calc(100% - 3rem);margin:0 auto}
+.r{display:grid;grid-template-columns:var(--kol) var(--kant);column-gap:var(--goot);align-items:start}
+.r>*{min-width:0}
+a{color:inherit;text-decoration:none;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover,button:hover,summary:hover .v{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+em,i{font-style:italic}
+p+p{margin-top:1.1em}
+
+header{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding:1.6rem 0 1.1rem;border-bottom:1px solid var(--b)}
+.merk{font:italic 400 30px/1.2 Spectral,Georgia,serif}
+nav{display:flex;gap:2.1rem;align-items:baseline;font-size:17px}
+.knop{display:inline-block;border:1px solid var(--b);padding:.62rem 1.35rem;line-height:1.3;font-weight:400;font-size:17px;background:var(--b);color:var(--w)}
+.knop.open{background:var(--w);color:var(--b)}
+nav .knop{padding:.36rem 1rem}
+#menuknop{display:none;font-style:italic;font-size:19px;min-height:44px;padding:0 .2rem}
+
+h1{font-weight:300;font-size:64px;line-height:1.12;letter-spacing:-.018em;margin:0 0 1rem;font-feature-settings:"liga"}
+h1 em{font-weight:300}
+h2{font-weight:300;font-style:italic;font-size:36px;line-height:1.25;margin:0 0 1.2rem;letter-spacing:-.005em}
+.top{padding:3.6rem 0 0}
+.lede{font-size:23px;line-height:1.6}
+.knoppen{display:flex;flex-wrap:wrap;gap:.9rem 1rem;margin-top:1.7rem}
+sup{font-size:13px;line-height:0;font-weight:400;font-variant-numeric:lining-nums;padding-left:.12em}
+.noot{font-size:15px;line-height:1.6;font-style:italic;border-top:1px solid var(--b);padding-top:.6rem}
+.noot b{font-weight:400;font-style:normal;font-variant-numeric:lining-nums;margin-right:.45em}
+.noot p+p{margin-top:.6em}
+
+figure.r{margin-top:2.9rem}
+.telling{display:grid;grid-template-columns:9fr 12fr 17fr;column-gap:26px;border-top:1px solid var(--b);padding-top:1.15rem}
+.strepen{display:flex;justify-content:space-between;height:46px}
+.strepen i{display:block;height:100%;width:0;border-left:1px solid var(--b)}
+.nu i{border-left-width:4px}
+.niet i{border-left-style:dotted;border-left-width:2px}
+.telling p{margin:.55rem 0 0;line-height:1.35;font-size:17px;border-top:1px solid var(--b);padding-top:.5rem}
+.telling strong{display:block;font-weight:300;font-size:40px;line-height:1.15;font-variant-numeric:lining-nums}
+
+section{border-top:1px solid var(--b);padding:3.6rem 0 4.2rem;margin:0}
+section.eerste{margin-top:4.5rem}
+.stappen{list-style:none}
+.stappen li+li{margin-top:1.1em}
+.stappen em{font-weight:400}
+
+.keuze{display:flex;flex-wrap:wrap;border-top:1px solid var(--b);border-bottom:1px solid var(--b);margin:1.6rem 0 1.5rem;justify-content:space-between}
+.keuze button{font-style:italic;padding:.7rem 0;min-height:48px;position:relative;text-align:left}
+.keuze button[aria-pressed=true]{font-style:normal;font-weight:400}
+.keuze button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--b)}
+.adviezen{display:grid}
+.advies{grid-area:1/1}
+.js .advies:not(.aan){visibility:hidden}
+html:not(.js) .adviezen{display:block}
+html:not(.js) .advies{margin-bottom:1.6rem}
+.advies .oordeel{font-style:italic;font-size:48px;line-height:1.2;margin:.7rem 0 .5rem}
+.oordeel span{font-size:19px;margin-right:.5rem}
+
+.dienst{border-top:1px solid var(--b);padding:1.5rem 0 1.7rem}
+.dienst h3{font-weight:400;font-size:25px;line-height:1.35}
+.dienst .kies{font-style:italic;font-weight:300;font-size:17px;margin-left:.6em;visibility:hidden;white-space:nowrap}
+.dienst.gekozen .kies{visibility:visible}
+.prijs{border-top:1px solid var(--b);padding-top:1.5rem;font-size:31px;line-height:1.3;font-variant-numeric:lining-nums;height:100%}
+.prijs small{display:block;font-size:16px;font-style:italic;margin-top:.2rem}
+
+blockquote{font-style:italic;font-size:42px;line-height:1.36;text-indent:-.44em;padding-left:.02em}
+.cite{margin-top:1.4rem;font-size:17px}
+
+.schuifzin{margin:.4rem 0 .2rem}
+output.uren{font-size:64px;line-height:1.1;font-weight:300;font-variant-numeric:lining-nums tabular-nums;display:inline-block;min-width:1.25em;margin-right:.15em;vertical-align:baseline}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:linear-gradient(var(--b),var(--b)) center/100% 1px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:40px;background:var(--b);border:5px solid var(--w);border-top:0;border-bottom:0;box-sizing:content-box}
+input[type=range]::-moz-range-thumb{width:3px;height:40px;background:var(--b);border:0;border-radius:0}
+.uiteinden{display:flex;justify-content:space-between;font-size:15px;font-style:italic;font-variant-numeric:lining-nums}
+.uitkomst{margin-top:1.5rem;font-size:23px}
+.uitkomst a{font-style:italic;font-weight:400;text-decoration:underline}
+.uitkomst a:hover{text-decoration-thickness:3px}
+
+details{border-bottom:1px solid var(--b)}
+details:first-of-type{border-top:1px solid var(--b)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;font-size:23px;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:30px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details[open] .v{font-style:italic}
+details p{padding:0 2.5rem 1.4rem 0}
+
+form{margin-top:2rem}
+label{display:block;font-style:italic;font-size:17px}
+.veld{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin-top:.2rem}
+input[type=email]{flex:1 1 16rem;min-width:0;font:300 23px/1.4 Spectral,Georgia,serif;color:var(--b);background:var(--w);border:0;border-bottom:1px solid var(--b);border-radius:0;padding:.45rem 0}
+input[type=email]::placeholder{color:var(--b);font-style:italic;opacity:1}
+input[type=email]:focus{outline:0;border-bottom-width:3px;margin-bottom:-2px}
+#bevestiging{margin-top:.9rem;min-height:1.7em;font-style:italic}
+
+footer{border-top:1px solid var(--b);padding:2.2rem 0 3rem}
+footer nav{flex-wrap:wrap;gap:.6rem 2rem;margin-top:.8rem}
+footer .klein{font-size:14px;font-style:italic;line-height:1.6}
+
+@media (max-width:1000px){
+ :root{--kol:1fr;--kant:12rem;--goot:2.5rem}
+ .blad{width:auto;margin:0 2rem;max-width:none}
+ .r{grid-template-columns:minmax(0,1fr) var(--kant)}
+ nav{gap:1.2rem}
+}
+@media (max-width:700px){
+ body{font-size:18px}
+ .blad{margin:0 1.35rem}
+ .r{grid-template-columns:minmax(0,1fr)}
+ header{flex-wrap:wrap;align-items:center;padding:.9rem 0 .7rem}
+ .js #menuknop{display:block}
+ header nav{width:100%;flex-direction:column;align-items:flex-start;gap:0;border-top:1px solid var(--b);padding-top:.5rem}
+ header nav a{padding:.45rem 0}
+ header nav .knop{margin:.5rem 0;padding:.6rem 1.1rem}
+ .js header nav{display:none}
+ .js header nav.open{display:flex}
+ h1{font-size:50px}
+ .top{padding-top:2.2rem}
+ .lede{font-size:20px}
+ .noot{margin:1.6rem 0 0 2.2rem}
+ .top .noot[data-n]{margin-top:1.8rem!important}
+ footer .klein{margin-top:1.4rem}
+ figure.r{margin-top:2.4rem}
+ .telling{column-gap:12px}
+ .telling strong{font-size:32px}
+ .telling p{font-size:15px}
+ .strepen i{border-left-width:1px}.nu i{border-left-width:3px}.niet i{border-left-width:2px}
+ section{padding:2.6rem 0 3rem}
+ section.eerste{margin-top:3rem}
+ h2{font-size:31px}
+ .keuze{flex-direction:column}
+ .keuze button+button{border-top:1px solid var(--b)}
+ .keuze button[aria-pressed=true]::after{display:none}
+ .keuze button[aria-pressed=true]::before{content:"\2192\00a0\00a0"}
+ .advies .oordeel{font-size:40px}
+ .oordeel span{display:block;font-size:18px}
+ .prijs{border:0;padding:0 0 1.6rem;height:auto;font-size:27px}
+ .prijs small{display:inline;margin-left:.6em}
+ .dienst{padding-bottom:.6rem}
+ blockquote{font-size:30px}
+ summary{font-size:20px}
+ .veld .knop{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="blad">
+<header>
+  <a class="merk" href="#begin">Nuchter</a>
+  <button id="menuknop" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Menu">
+    <a href="#werkwijze">Werkwijze</a><a href="#voorbeeld">Voorbeeld</a><a href="#diensten">Diensten</a><a href="#vragen">Vragen</a><a class="knop open" href="#gesprek">Plan een gesprek</a>
+  </nav>
+</header>
+
+<main id="begin">
+<div class="r top">
+  <div>
+    <h1>Eerst kijken,<br><em>dan pas AI</em></h1>
+    <p class="lede">Nuchter is een adviesbureau voor AI. We lopen een dag mee,<sup>1</sup> kiezen wat de moeite waard is<sup>2</sup> en bouwen het samen met je team.</p>
+    <div class="knoppen"><a class="knop" href="#gesprek">Plan een gesprek</a><a class="knop open" href="#voorbeeld">Bekijk een voorbeeld</a></div>
+  </div>
+  <aside class="noot" style="margin-top:10rem" data-n>
+    <p><b>1</b>We schrijven op waar de tijd blijft.</p>
+    <p><b>2</b>Je krijgt een lijst: nu doen, later of niet doen. Met de reden erbij.</p>
+  </aside>
+</div>
+
+<figure class="r" aria-label="Voorbeeld: wat een audit oplevert. Bekeken: 38 taken. Nu doen: 9. Later: 12. Niet doen: 17.">
+  <div class="telling">
+    <div><span class="strepen nu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p><strong>9</strong>Nu doen</p></div>
+    <div><span class="strepen later" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p><strong>12</strong>Later</p></div>
+    <div><span class="strepen niet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p><strong>17</strong>Niet doen</p></div>
+  </div>
+  <figcaption class="noot"><p><em>Voorbeeld.</em> Wat een audit oplevert.</p><p>Bekeken: 38 taken. Elk streepje is er een.</p></figcaption>
+</figure>
+
+<section class="r eerste" id="werkwijze">
+  <div>
+    <h2>Zo werken we</h2>
+    <ol class="stappen">
+      <li><em>Meekijken.</em> We lopen een dag mee en schrijven op waar de tijd blijft.</li>
+      <li><em>Kiezen.</em> Je krijgt een lijst: nu doen, later of niet doen. Met de reden erbij.</li>
+      <li><em>Bouwen.</em> We maken het samen met je team en blijven tot het vanzelf loopt.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="r" id="voorbeeld">
+  <div>
+    <h2>Zo ziet ons advies eruit</h2>
+    <p>Kies een taak.</p>
+    <div class="keuze" role="group" aria-label="Kies een taak">
+      <button type="button" aria-pressed="true" data-t="0">Offertes maken</button>
+      <button type="button" aria-pressed="false" data-t="1">Facturen controleren</button>
+      <button type="button" aria-pressed="false" data-t="2">Klachten afhandelen</button>
+    </div>
+    <div class="adviezen" aria-live="polite">
+      <div class="advies aan">
+        <p><em>Taak:</em> Offertes maken. <em>Nu:</em> 6 uur per week. <em>Met AI:</em> 2 uur per week.</p>
+        <p class="oordeel"><span>Advies:</span> Nu doen.</p>
+        <p><em>Reden:</em> De gegevens staan al klaar in jullie systeem.</p>
+      </div>
+      <div class="advies">
+        <p><em>Taak:</em> Facturen controleren. <em>Nu:</em> 4 uur per week. <em>Met AI:</em> 1 uur per week.</p>
+        <p class="oordeel"><span>Advies:</span> Later.</p>
+        <p><em>Reden:</em> Eerst moeten alle leveranciers digitaal factureren.</p>
+      </div>
+      <div class="advies">
+        <p><em>Taak:</em> Klachten afhandelen. <em>Nu:</em> 3 uur per week. <em>Met AI:</em> 3 uur per week.</p>
+        <p class="oordeel"><span>Advies:</span> Niet doen.</p>
+        <p><em>Reden:</em> Een boze klant wil een mens spreken.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="noot"><p><em>Voorbeeld.</em> Het advies verandert mee met de taak die je kiest.</p></aside>
+</section>
+
+<section id="diensten">
+  <div class="r"><h2>Diensten</h2></div>
+  <div class="r">
+    <div class="dienst" data-d="Kennismaking">
+      <h3>Kennismaking<span class="kies">past bij jouw uren</span></h3>
+      <p>Een uur aan jouw tafel. <em>Past bij:</em> als je wilt weten of het iets voor je is.</p>
+    </div>
+    <p class="prijs">Gratis</p>
+  </div>
+  <div class="r">
+    <div class="dienst gekozen" data-d="AI-audit">
+      <h3>AI-audit<span class="kies">past bij jouw uren</span></h3>
+      <p>Twee weken. <em>Past bij:</em> als je wilt weten waar je begint.</p>
+    </div>
+    <p class="prijs">€ 3.500</p>
+  </div>
+  <div class="r">
+    <div class="dienst" data-d="Samen bouwen">
+      <h3>Samen bouwen<span class="kies">past bij jouw uren</span></h3>
+      <p>Vanaf zes weken. <em>Past bij:</em> als je weet wat je wilt en het moet gaan werken.</p>
+    </div>
+    <p class="prijs">Vanaf € 9.000</p>
+  </div>
+</section>
+
+<section class="r">
+  <figure>
+    <blockquote><p>“Ik dacht dat we een chatbot nodig hadden. We hadden een betere planning nodig.”</p></blockquote>
+    <figcaption class="cite">Joost Vermeer, bakker in Deventer</figcaption>
+  </figure>
+</section>
+
+<section class="r">
+  <div>
+    <h2>Waar begin je?</h2>
+    <label for="uren" style="font-size:19px;font-style:normal">Hoeveel uur per week kost terugkerend werk jullie nu?</label>
+    <p class="schuifzin"><output class="uren" id="getal" for="uren">20</output> uur per week</p>
+    <input type="range" id="uren" min="1" max="80" step="1" value="20">
+    <div class="uiteinden" aria-hidden="true"><span>1</span><span>80</span></div>
+    <p class="uitkomst" aria-live="polite">Dan begin je met <a id="uit" href="#diensten">AI-audit</a>.</p>
+  </div>
+  <aside class="noot"><p>Onder 8 uur: Kennismaking.</p><p>Van 8 tot en met 40 uur: AI-audit.</p><p>Daarboven: Samen bouwen.</p></aside>
+</section>
+
+<section class="r" id="vragen">
+  <div>
+    <h2>Vragen</h2>
+    <details><summary><span class="v">Is mijn bedrijf te klein voor AI?</span></summary><p>Zelden. Als iets elke week terugkomt, is het de moeite van het bekijken waard.</p></details>
+    <details><summary><span class="v">Wat gebeurt er met onze gegevens?</span></summary><p>Die blijven in jullie eigen systemen. We trainen er geen AI mee.</p></details>
+    <details><summary><span class="v">Kost het banen?</span></summary><p>Meestal kost het vooral vervelend werk. Je team beslist mee over wat er verandert.</p></details>
+  </div>
+</section>
+
+<section class="r" id="gesprek">
+  <div>
+    <h2 style="font-size:52px">Plan een gesprek</h2>
+    <p class="lede">Een uur aan jouw tafel, gratis en zonder verplichting.</p>
+    <form id="form">
+      <label for="mail">E-mailadres</label>
+      <div class="veld"><input type="email" id="mail" required autocomplete="email" placeholder="naam@bedrijf.nl"><button class="knop" type="submit">Kies een moment</button></div>
+      <p id="bevestiging" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="r">
+  <div>
+    <a class="merk" href="#begin">Nuchter</a>
+    <nav aria-label="Menu onderaan"><a href="#werkwijze">Werkwijze</a><a href="#voorbeeld">Voorbeeld</a><a href="#diensten">Diensten</a><a href="#vragen">Vragen</a><a href="#gesprek">Plan een gesprek</a></nav>
+  </div>
+  <p class="klein">Fictief bedrijf, gemaakt als stijlproef.</p>
+</footer>
+</div>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var menu=document.getElementById('menu'),mk=document.getElementById('menuknop');
+function zet(o){menu.classList.toggle('open',o);mk.setAttribute('aria-expanded',o);mk.textContent=o?'Sluiten':'Menu'}
+mk.addEventListener('click',function(){zet(!menu.classList.contains('open'))});
+menu.addEventListener('click',function(e){if(e.target.closest('a'))zet(false)});
+var knoppen=document.querySelectorAll('.keuze button'),adv=document.querySelectorAll('.advies');
+knoppen.forEach(function(k){k.addEventListener('click',function(){
+ knoppen.forEach(function(x,i){x.setAttribute('aria-pressed',x===k);adv[i].classList.toggle('aan',x===k)})})});
+var s=document.getElementById('uren');
+function reken(){var u=+s.value,d=u<8?'Kennismaking':u<=40?'AI-audit':'Samen bouwen';
+ document.getElementById('getal').textContent=u;document.getElementById('uit').textContent=d;
+ document.querySelectorAll('.dienst').forEach(function(e){e.classList.toggle('gekozen',e.dataset.d===d)})}
+s.addEventListener('input',reken);reken();
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();
+ document.getElementById('bevestiging').textContent='Dank je. Dit is een voorbeeld, er is niets verstuurd.'});
+/* In-pagina-links zonder navigatie, zodat het ook in een iframe blijft werken. */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var d=document.getElementById(a.getAttribute('href').slice(1));if(d){e.preventDefault();d.scrollIntoView()}});
+})();
+</script>
+</body>
+</html>

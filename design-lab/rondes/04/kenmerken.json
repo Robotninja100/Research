@@ -1,0 +1,562 @@
+[
+ {
+  "id": "01-mozaiek",
+  "klaar": true,
+  "palet": [
+   "#1a56ff vlak (de baas, hele tegels)",
+   "#ffffff tegels en tekst op blauw en zwart",
+   "#0a0b10 tekst en zwarte tegels",
+   "#e9eefb koele grond en voegen",
+   "#c9d5f7 rustige hulptint",
+   "#ff5340 alleen Nu doen en de knoppen om nu een gesprek te plannen"
+  ],
+  "lettertypen": [
+   "Manrope 800 voor koppen en cijfers, tot 270px (schuifcijfer), hoofdkop tot 170px",
+   "Manrope 500 voor tekst, 16 tot 25px"
+  ],
+  "beweging": [
+   "de zes tegels in het eerste scherm wisselen elke 3,8 seconden van plek",
+   "38 taaktegels klappen om en schuiven naar drie vakken",
+   "tegels schuiven of klappen op hun plek bij elke nieuwe legging",
+   "offerte vult zich en kassabon rolt uit",
+   "bus rijdt zijn route, klok loopt",
+   "planbord verschuift en bakkersplanning legt zich recht",
+   "urenblokjes en adviestegel klappen om bij een keuze",
+   "urenrooster en diensttegels reageren op de schuif"
+  ],
+  "handtekening": "Eén strakke blauw-wit-zwarte tegelwand met een reusachtige kop, waarin stukjes werkdag van plek wisselen en 38 taken zich omklappend verdelen in 9, 12 en 17.",
+  "zwak": "De tegels groeien en krimpen niet doorlopend mee met het scrollen: elke sectie is een eigen legging die bij binnenkomst op haar plek schuift, alleen in het eerste scherm wisselen tegels echt van plek. Tijdens de eerste twee seconden van het sorteren zien de drie vakken er leeg uit. De tekeningen bij Kennismaking en de afsluiter zijn vlakker en eenvoudiger dan het eerste scherm. De knop 'Sorteer de taken opnieuw' en de bevestiging na het formulier zijn tekst die niet in het onderwerpbestand staat. Bestand: /home/user/Research/design-lab/rondes/04/sites/01-mozaiek.html"
+ },
+ {
+  "id": "02-hoogtelijnen",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#b6f3cf lichte platen",
+   "#00c26e smaragd platen",
+   "#00573a diepgroene toppen, donkere vlakken en voet",
+   "#5dffb0 oplichtende plexiglasranden",
+   "#ff6b1a vlaggen, route en knoppen",
+   "#04231a tekst"
+  ],
+  "lettertypen": [
+   "Funnel Display 800 voor koppen en cijfers, grootste maat 200px (uren bij de schuif); hoofdkop tot 150px",
+   "Funnel Display 700 voor menu, knoppen en vlaggen, tot 36px",
+   "Funnel Display 400 voor lopende tekst, 13 tot 21px"
+  ],
+  "beweging": [
+   "Platen stapelen laag voor laag bij binnenkomst",
+   "Scrollen voegt lagen toe, kantelt en draait het landschap",
+   "Oranje route loopt van top naar top",
+   "Voorbeeld- en grafiekplaten vallen op hun plek",
+   "Schuif vult de bergruggen direct",
+   "Knoppen veren op hun plaatdikte"
+  ],
+  "handtekening": "Een berglandschap van dunne groene plexiglasplaten met oranje vlaggen, waarin de hoogste top de taak is die de meeste uren kost.",
+  "zwak": "In het eerste beeld kijk je vrij van boven, dus de bergen lezen pas na scrollen echt als toppen, en het landschap loopt rechts uit beeld. Op de telefoon staat de vlag van Klachten dicht onder die van Offertes, wat even verwarrend kan zijn. De bergrand boven de voet is eenvoudiger dan de rest. De contrastmeldingen van kijk.js komen doordat de achtergronden daar SVG-platen zijn; op de beelden is die tekst leesbaar. Bestand: /home/user/Research/design-lab/rondes/04/sites/02-hoogtelijnen.html"
+ },
+ {
+  "id": "03-sierglas",
+  "klaar": true,
+  "palet": [
+   "#f1e8d2 ivoor, grond",
+   "#2a2118 loodlijnen en tekst",
+   "#7a2436 wijnrood: koppen, gewaad, citaatvlak, Niet doen",
+   "#6d7440 olijfgroen: blad, afsluiter (#565d31), Nu doen",
+   "#c48a2c oker: aureool, weegschaal, sierlijnen, Later",
+   "#3f6b68 blauwgroen: mantel, vragenvlak (#345a58)"
+  ],
+  "lettertypen": [
+   "Elsie Swash Caps 900, koppen tot 108px (schuifgetal tot 150px)",
+   "Elsie 400, tekst 19 tot 23px",
+   "Elsie 900, knoppen en nadruk"
+  ],
+  "beweging": [
+   "niveau 1: een brede lichtbaan schuift in 26 seconden heel langzaam heen en weer door het grote raam",
+   "staat stil bij verminderde beweging"
+  ],
+  "handtekening": "Een gebogen glas-in-loodraam met een vrouwenfiguur die een weegschaal vasthoudt, een zandloper in de ene schaal en een brood in de andere, tussen irissen en ranken, met de kop links en rechts ervan verdeeld.",
+  "zwak": "De figuur en haar handen zijn eenvoudiger getekend dan bij echte Jugendstil-glazeniers. Het licht schuift alleen door het grote raam, niet door de drie bloemramen van de grafiek. De sectielijsten lijken sterk op elkaar, waardoor de onderste helft wat gelijkmatig aanvoelt."
+ },
+ {
+  "id": "04-stadskaart",
+  "klaar": true,
+  "palet": [
+   "#eef1f4 grond",
+   "#ffffff straten, daken en kaartjes",
+   "#cdd6e0 schaduwkant van gebouwen en kaartjes",
+   "#59b7ff water",
+   "#57cf7a parken",
+   "#ff3535 route en hoofdknop",
+   "#10151c tekst, knoppen en 'niet doen'",
+   "#ffb41f 'later', kraan en busjes",
+   "#15994a 'nu doen'"
+  ],
+  "lettertypen": [
+   "Rethink Sans 800, koppen tot 112px",
+   "Rethink Sans 700, knoppen en tussenkoppen (25px)",
+   "Rethink Sans 400 tot 600, lopende tekst 17 tot 20px",
+   "Rethink Sans 700, straatnamen plat op de weg"
+  ],
+  "beweging": [
+   "verkeer rijdt, staat voor stoplichten en komt weer op gang",
+   "scrollen vliegt van wijk naar wijk met even uitzoomen",
+   "witte pijlen lopen over de rode route",
+   "rood busje van Nuchter rijdt de route",
+   "file op het kruispunt groeit met de schuif",
+   "spelden wippen",
+   "kraan zwenkt en boten dobberen",
+   "bij reduced motion staat alles stil"
+  ],
+  "handtekening": "Het hele bedrijf is een schuin bekeken witte stad met een rode route en rijdend verkeer, waarop de audit als 38 spelden in drie kleuren letterlijk op adressen staat.",
+  "zwak": "De stad is eigen canvas-SVG-achtig tekenwerk (geen three.js), dus de huizenblokken herhalen zich en ver uitgezoomd wordt het druk, met straatnamen die klein en soms half achter gebouwen zitten. De rode route is in het eerste scherm minder dominant dan hij kon zijn en de linkerkant valt achter de kop. De soepelheid op een echte telefoon is niet gemeten; daar tekent hij op maximaal ongeveer 30 beelden per seconde."
+ },
+ {
+  "id": "05-uitzending",
+  "klaar": true,
+  "palet": [
+   "#f5142d vuurrood vlak, knop en 'Nu doen'",
+   "#0d1b2e donker staalblauw vlak, scorebord en tekst",
+   "#ffffff wit vlak en glansrand",
+   "#e8ebef lichtgrijs ondergrond en 'Niet doen'",
+   "#6cc5ff lichtblauw accent, 'Later' en looplijn"
+  ],
+  "lettertypen": [
+   "Saira 800 cursief voor koppen en standen, grootste maat 210px (uren in het voorbeeld), kop tot 164px",
+   "Saira 500 voor tekst, 14 tot 23px"
+  ],
+  "beweging": [
+   "niveau 4",
+   "drie schuine banen vegen bij elke nieuwe sectie",
+   "cijfers rollen door",
+   "blokken schuiven strak in",
+   "rugnummers lopen naar hun vak",
+   "tijdbalk en urenbalken klappen open",
+   "antwoorden klappen uit",
+   "knoppen krijgen bij hover een schuine veeg"
+  ],
+  "handtekening": "Een groot uitzendscorebord met de stand 9, 12 en 17 op een vuurrood schuin vlak, boven een werkvloer in perspectief met looplijn en omcirkelde spelers.",
+  "zwak": "De werkvloer in het eerste scherm is eenvoudiger getekend dan het scorebord erboven. Op de telefoon valt het scorebord grotendeels onder de eerste schermhoogte. Onder het formulier in de afsluiter blijft op de telefoon leeg donker vlak over. Bestand: /home/user/Research/design-lab/rondes/04/sites/05-uitzending.html"
+ },
+ {
+  "id": "06-cijferwerk",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#1f4bff geslepen glas, citaatvlak, hoofdaccent",
+   "#ff2f7e lichtbreking op de randen, vraagteken",
+   "#ffc400 lichtbreking op de randen, label Voorbeeld, Later",
+   "#0a0a12 tekst, auditsectie, voet"
+  ],
+  "lettertypen": [
+   "Sora 800, koppen, cijfers en prijzen, tot 178 px (de voet 24.6vw, ongeveer 354 px op 1440 breed)",
+   "Sora 400, broodtekst, 13 tot 28 px"
+  ],
+  "beweging": [
+   "38 valt draaiend op zijn plek bij het laden",
+   "38 wordt in plakken gesneden en klapt om tot 9, 12 en 17",
+   "38 blokjes sorteren mee in nu, later en niet",
+   "cijfers kantelen om bij een andere taak",
+   "lichtranden glijden mee met muis en scrollen",
+   "rijen van diensten vullen blauw bij aanwijzen"
+  ],
+  "handtekening": "Een reusachtige 38 van geslepen blauw glas met gele en magenta randen, die voor de kop staat en in het zwart uiteenvalt in 9, 12 en 17 op de juiste hoogtes.",
+  "zwak": "Het glas leest eerder als gelakt, geslepen materiaal dan als doorzichtig glas, want de breking van de kop is alleen waar ze elkaar raken te zien. Sommige achterste facetten in de 3 en de 6 geven rommelige lijnen. De dienstensectie is soberder dan de rest. De soepelheid van de beweging is niet op een echte telefoon of grafische kaart getest, alleen in de headless browser. Bestand: /home/user/Research/design-lab/rondes/04/sites/06-cijferwerk.html"
+ },
+ {
+  "id": "07-trappen",
+  "klaar": true,
+  "palet": [
+   "#fff6ea bovenvlakken en kaarten",
+   "#ff5a4f linkervlakken",
+   "#c2255c rechtervlakken en slagschaduw van knoppen",
+   "#17c3c9 lucht (opening, grafiek, schuif)",
+   "#2a6bff lucht (werkwijze, diensten, vragen)",
+   "#ffc62b lucht (voorbeeld, citaat, afsluiter) en accent in tas en deuren",
+   "#14122b tekst, deuren, figuurtje en voet"
+  ],
+  "lettertypen": [
+   "Instrument Sans 700, tot 160 px (uurteller bij de schuif); kop tot 136 px",
+   "Instrument Sans 400, 18 tot 22 px voor tekst"
+  ],
+  "beweging": [
+   "draaibrug sluit en opent de weg, mee met scrollen",
+   "torentop draait met scrollen",
+   "figuurtje met tas loopt door alle tafereeltjes",
+   "brug schuift naar nu doen, later of niet doen",
+   "lift volgt de schuif",
+   "poortdeur opent na versturen",
+   "figuurtje loopt over trapbruggen tussen de secties",
+   "knoppen zakken als blokken in"
+  ],
+  "handtekening": "Een onmogelijk gebouw in koraal en framboos op turkoois, waar een mannetje met hoed en gele tas pas kan oversteken als de brug is gedraaid.",
+  "zwak": "De trapbruggen tussen de secties zijn steeds hetzelfde zigzagpatroon en gaan na een paar keer als behang werken. De tafereeltjes bij werkwijze en diensten zijn kleiner en eenvoudiger dan het openingsbeeld en staan los van elkaar in plaats van als één doorlopend bouwwerk. Op de telefoon staat de tweede knop van de opening onder de vouw en zijn de drie trappen van de grafiek klein. De beweging is alleen op stilstaande beelden en na klikken gecontroleerd, niet als vloeiende animatie bekeken. Bestand: /home/user/Research/design-lab/rondes/04/sites/07-trappen.html"
+ },
+ {
+  "id": "08-balans",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#dce1e8 koel zilveren vlak",
+   "#08090b letters en zwarte auditsectie en voet",
+   "#ff4d00 wijzer, knoppen, nu doen en slotvlak"
+  ],
+  "lettertypen": [
+   "Sora 800, koppen tot 166px; bedrijfsnaam in de voet tot 310px",
+   "Sora 700, tussenkoppen en knoppen tot 38px",
+   "Sora 400 en 600, broodtekst 15 tot 21px"
+  ],
+  "beweging": [
+   "gewichten vallen op de schalen",
+   "balans slaat door, trilt na en staat stil",
+   "wijzer zwaait naar de gekozen werkstap",
+   "gekozen taak wordt gewogen, nu tegen met AI",
+   "schuif legt stalen gewichten op de schaal",
+   "38 gewichtjes landen een voor een in het rek",
+   "ijkgewicht valt op het oranje slotvlak"
+  ],
+  "handtekening": "Een grote balans van gepolijst staal met oranje wijzer, die tussen 'Eerst kijken' en 'dan pas AI' door snijdt en taken als gegraveerde blokjes weegt.",
+  "zwak": "Op het witte vlak blijven de dunne kettingen licht, en het staal is zelfgemaakte reflectie in three.js, niet fotorealistisch. In het voorbeeld en bij de schuif lopen kettingen of voorste gewichten deels over de gravures van andere gewichten. Het stilstaande SVG-beeld voor browsers zonder WebGL is veel eenvoudiger en heb ik niet op beeld gecontroleerd. De vloeiendheid op een echte telefoon is niet gemeten."
+ },
+ {
+  "id": "09-commando",
+  "klaar": true,
+  "palet": [
+   "#08090a grond",
+   "#111316 vlakken",
+   "#1a1d21 verhoogd vlak en actieve rij",
+   "#2b3036 haarlijnen",
+   "#f7f8f8 letters en status Later",
+   "#9aa2ad grijze tekst en status Niet doen",
+   "#3d8bff enige accent: knoppen, Nu doen, gekozen onderdelen"
+  ],
+  "lettertypen": [
+   "Geist 600, koppen tot 104px (h1), bordcijfers tot 116px, schuifgetal tot 180px, spatiëring tot -0.075em",
+   "Geist 400, tekst 13 tot 21px",
+   "Geist 500, knoppen en toetslabels 13 tot 15px"
+  ],
+  "beweging": [
+   "Werkscherm staat schuin en komt recht bij het scrollen",
+   "Regels in de takenlijst lichten op",
+   "Zoekvenster opent met / of Ctrl+K",
+   "Pijltjestoetsen wisselen van taak",
+   "Blauwe tijdblokken schuiven uit op de dagtijdlijn",
+   "Tijdwijzer loopt over de meeloopdag",
+   "Urenblokken vullen in het voorbeeld",
+   "38 taken springen naar hun drie kolommen",
+   "Weekplanning van de bakker schuift op zijn plek",
+   "Knoppen tillen bij hover"
+  ],
+  "handtekening": "Eén werkscherm van een doorlichting, met 38 taken links, de meeloopdag in het midden en het advies rechts, dat schuin in het donker staat en recht draait zodra je scrolt. Bestand: /home/user/Research/design-lab/rondes/04/sites/09-commando.html",
+  "zwak": "De namen en korte redenen van de 35 extra taken heb ik zelf verzonnen; uren staan alleen bij de drie taken uit de inhoud, en de blokken op de dagtijdlijn zijn illustratief. Op het eerste scherm (1440x900) valt de onderkant van het werkscherm buiten beeld. Op de telefoon is het werkscherm lang en gestapeld, met weinig van het instrumentgevoel. De kleuren in de bakkersplanning hebben geen legenda."
+ },
+ {
+  "id": "10-klare-lijn",
+  "klaar": true,
+  "palet": [
+   "#101114 gelijke zwarte lijnen",
+   "#ffffff wit tussen de plaatjes",
+   "#2f8cff blauw (gevelbord, broek, bus, uren nu)",
+   "#f0372b warmrood (huis, luifel, schort, niet doen)",
+   "#d92b1f donkerder rood (hoofdknop en afsluiter, voor contrast)",
+   "#ffcf1f geel (logo, jas van de adviseur, later)",
+   "#2fa84f grasgroen (nu doen, deur, fiets)",
+   "#7fbcff / #cde8ff lichtblauw (lucht en vlakken)",
+   "#f7c9a0 en #b97a4f huid",
+   "#d9944d / #e8b06a hout en vloer"
+  ],
+  "lettertypen": [
+   "Bricolage Grotesque 800, koppen tot 86px; schuifgetal tot 150px",
+   "Bricolage Grotesque 700 voor menu, knoppen en bijschriften",
+   "Bricolage Grotesque 400 voor tekst, 14 tot 21px"
+  ],
+  "beweging": [
+   "plaatjes komen een voor een binnen",
+   "rook uit de schoorsteen",
+   "klokwijzer",
+   "stoom uit een kop",
+   "bestelbus rijdt voor het raam",
+   "deur gaat open en dicht",
+   "boze streepjes bij de klant",
+   "een briefje wipt op de muur"
+  ],
+  "handtekening": "De straat voor Bakkerij Vermeer in klare lijn, waar de adviseur in gele jas met notitieboek aankomt en de bakker vanuit de deur zwaait, met de kop in een wit tekstkader in het openingsplaatje.",
+  "zwak": "De figuren zijn stijver en eenvormiger dan in een echte klare-lijnstrip: hetzelfde gezicht, buisvormige armen en weinig houdingen. De decors hebben minder kleine details dan de brief vraagt. In sommige plaatjes (balie, verbouwde uitsnedes op de telefoon) zijn randen van het decor afgesneden. In het adviesvlak van het voorbeeld zit op breed scherm een leeg stuk tussen stempel en tekstballon. Het bestand staat op /home/user/Research/design-lab/rondes/04/sites/10-klare-lijn.html."
+ },
+ {
+  "id": "11-steentjes",
+  "klaar": true,
+  "palet": [
+   "#e6eaef bouwplaat met noppenraster als grond",
+   "#ffffff witte stenen en kaarten",
+   "#0b6bff blauw, de baas: hoofdknoppen, gevels, afsluiter",
+   "#ff2e2e rood: luifel, oven, citaatplaat, Niet doen",
+   "#ffc800 geel: extra verdieping, schuifknop, Later",
+   "#12b34a groen: Nu doen en bomen",
+   "#111318 tekst",
+   "#1b1f29 donkere voetplaat"
+  ],
+  "lettertypen": [
+   "Gabarito 800, koppen tot 180 px (getal bij de schuif), h1 tot 128 px",
+   "Gabarito 400, lopende tekst 19 tot 26 px"
+  ],
+  "beweging": [
+   "Stenen vallen bij het laden op hun plek",
+   "Scrollen haalt de bakkerij uit elkaar",
+   "Stenen sorteren op kleur",
+   "Herbouw laag voor laag met extra verdieping",
+   "Camera draait licht mee met de muis",
+   "Stapels, muurtjes en modellen klikken vast in beeld",
+   "Knoppen veren op en drukken in"
+  ],
+  "handtekening": "Een glanzende bakkerij van klikstenen die bij het scrollen uit elkaar gaat, op kleur wordt gesorteerd en terugkomt met een gele verdieping erbovenop.",
+  "zwak": "De vloeiendheid van de 3D-beweging is alleen in een headless browser zonder videokaart bekeken, niet op een echte telefoon. De gesorteerde stand oogt meer als lage hopen dan als strakke bakjes. De kleine modellen bij de diensten en de tafel zijn eenvoudiger en minder herkenbaar dan de bakkerij. Het bestand staat op /home/user/Research/design-lab/rondes/04/sites/11-steentjes.html."
+ },
+ {
+  "id": "12-wissel",
+  "klaar": true,
+  "palet": [
+   "#0a3cff vlak (kobalt grond) en spoorkleur in de witte sectie",
+   "#ffffff sporen, letters, wagons voor niet doen, voorbeeldsectie",
+   "#ff6a00 nu doen, hoofdknop, wissel, seinen, slotvlak",
+   "#9fc0ff wagons voor later en dwarsliggers",
+   "#0527b0 harde schaduw",
+   "#06134a inkt op oranje en lichtblauw"
+  ],
+  "lettertypen": [
+   "Schibsted Grotesk 800, koppen tot ongeveer 176 px (urengetal tot 220 px)",
+   "Schibsted Grotesk 400, tekst 17 tot 23 px"
+  ],
+  "beweging": [
+   "Wagons rijden binnen, remmen en wachten voor het sein",
+   "Wissel verspringt, wagon krijgt zijn kleur en rijdt naar nu, later of niet",
+   "Vol spoor vertrekt als trein",
+   "Trein slingert langs de drie werkstappen",
+   "Kijkraam telt uren, wissel verdeelt, loc koppelt en rijdt weg",
+   "Gekozen taak rijdt naar zijn spoor, de vorige rijdt terug",
+   "Auditwagons schuiven bij binnenkomst op hun spoor",
+   "Trein rondt het citaat",
+   "Schuifwagon veert naar zijn plek",
+   "Trein rijdt na aanmelden naar het stootblok"
+  ],
+  "handtekening": "Een rangeerterrein op vol kobalt, waar kleurloze taakwagons onder de reusachtige kop door rijden, voor het sein worden bekeken en pas dan hun kleur krijgen en naar Nu doen, Later of Niet doen worden gewisseld.",
+  "zwak": "Het bestand is /home/user/Research/design-lab/rondes/04/sites/12-wissel.html. De beweging zelf is alleen via losse schermbeelden bekeken, niet als doorlopende film. Op telefoon en tablet breekt de kop in vier regels en staan onderkop en knoppen pas onder het rangeerbeeld, dus buiten het eerste scherm. De dienstensectie is rustiger en leger dan de rest, en de wagons hebben weinig materiaaldiepte: plat met alleen een harde schaduw, zoals de brief vraagt. De namen op de wagons in het eerste scherm (zoals rooster en inkoop) zijn zelf toegevoegde bijschriften."
+ },
+ {
+  "id": "13-vouwblad",
+  "klaar": true,
+  "palet": [
+   "#4aa3ff grond van de pagina",
+   "#1267f0 diepe sectie (citaat), blauwe blokken en de stapel Later",
+   "#ffffff papier",
+   "#cfe3ff licht schaduwvlak",
+   "#9cc6fb donker schaduwvlak",
+   "#ff4a1c knoppen, vlaggen en Nu doen",
+   "#071a45 tekst en Niet doen"
+  ],
+  "lettertypen": [
+   "Lexend 700, koppen met strakke spatiëring, grootste maat 290px (urengetal bij de schuif); kop in het eerste scherm tot 188px, stapkoppen tot 210px",
+   "Lexend 400, lopende tekst, 15 tot 28px"
+  ],
+  "beweging": [
+   "Scrollen vouwt 18 vlakken: plattegrond, pandje, lijst, trap (kort en met veer)",
+   "Tafel met twee stoelen vouwt op bij de afsluiter",
+   "Muren, meubels en details klappen omhoog",
+   "38 kaartjes vallen in drie stapels",
+   "Advies klapt open bij een andere taak, urenharmonica schuift in",
+   "Dienst en knop tillen op bij hover",
+   "Vraag en antwoord klappen uit",
+   "Alles staat stil bij reduced motion"
+  ],
+  "handtekening": "Eén vel wit papier dat zich op hemelsblauw van de plattegrond van een bedrijf omvouwt tot pandje, keuzelijst, trap en tenslotte een tafel met twee stoelen.",
+  "zwak": "Halverwege een vouw zweven de vlakken even los van elkaar, dus het leest dan minder als één aaneengesloten vel. De vouwlogica is een eigen tekenmotor op canvas, niet three.js of SVG zoals de brief noemt. De plattegrond is wit op wit en heeft daardoor weinig contrast in de lage muurtjes. Op de telefoon staat er boven en onder de vouwfiguur vrij veel lege blauwe ruimte. Bestand: /home/user/Research/design-lab/rondes/04/sites/13-vouwblad.html"
+ },
+ {
+  "id": "14-vilt",
+  "klaar": true,
+  "palet": [
+   "#efe4d6 havermout, grond",
+   "#e3b4b0 oudroze, hoofdknop, dak en slotlap",
+   "#b9c7ae salie, heuvels, kaarten en voet",
+   "#c9bcdc lila, verre heuvels, winkel en citaat",
+   "#f3cdb0 perzik, bakkerij en kaarten",
+   "#f9f3ea room, voorbeeld- en schuiflap",
+   "#6b5449 zacht bruin, tekst",
+   "#503c33 donkerder bruin, tekst op gekleurd vilt"
+  ],
+  "lettertypen": [
+   "Quicksand 300, koppen, prijzen en cijfers, tot 118px",
+   "Quicksand 500, lopende tekst en knoppen, 14 tot 22px"
+  ],
+  "beweging": [
+   "wolkjes drijven",
+   "huizen en zon ademen",
+   "bomen wiegen",
+   "molenwieken draaien traag",
+   "bus rijdt langzaam heen en weer",
+   "wolbolletjes ademen",
+   "brood wiegt",
+   "knoppen veren bij hover",
+   "stil bij minder beweging"
+  ],
+  "handtekening": "Een vilten dorp met zichtbare vezels en stiksels, waar een genaaide draad, met de naald er nog in, de dag meelopen van deur tot deur tekent.",
+  "zwak": "De pastels liggen dicht bij elkaar, waardoor het dorp op afstand wat flets oogt. De kaarten in de onderste helft herhalen hetzelfde soort lapje. Op de telefoon zijn de huizen klein en zit de molen half achter de bakkerij. De beweging is alleen als stilstaand beeld beoordeeld, niet live bekeken."
+ },
+ {
+  "id": "15-strepen",
+  "klaar": true,
+  "palet": [
+   "#ffffff rustige tekstvlakken en de witte strepen",
+   "#000000 strepen, letters, kaders en het gekozen vlak",
+   "#00e05a accent op knoppen, 'Nu doen', de 9 strepen in de grafiek en de schuifknop"
+  ],
+  "lettertypen": [
+   "Familjen Grotesk 700 voor koppen: hoofdkop 121px op 1440 (maximaal 140px), de naam in de voet paginabreed (ongeveer 400px), met de onderkant in strepen",
+   "Familjen Grotesk 500 en 400 voor lopende tekst, 18 tot 25px"
+  ],
+  "beweging": [
+   "Bestelbus rijdt bij scrollen onder de strepen door",
+   "Werkwijze: vergrootglas vervormt bij scrollen tot koffiekop en dan tot tafel",
+   "Vergrootglas vergroot en bolt de strepen echt",
+   "Voorbeeld: offerte vloeit over in factuur of telefoonhoorn",
+   "Voorwerpen deinen traag en verschuiven mee met scrollen",
+   "Grafiekstrepen schuiven bij scrollen op hun plaats",
+   "Schuif tilt de uurstrepen op rond de knop",
+   "Knoppen vullen met strepen bij hover en focus"
+  ],
+  "handtekening": "Een bestelbus die als onder een laken van strakke zwart-witte strepen opduikt en bij het scrollen wegrijdt.",
+  "zwak": "De tafel (Bouwen en Samen bouwen) en kleine details zoals het euroteken op de factuur lezen minder direct dan de bus, het vergrootglas en het brood. Op de telefoon is de overvloeiende werkwijze vervangen door drie losse beelden. Alleen in Chromium op schermbeelden bekeken: de vloeiendheid op een echte telefoon en de stand zonder beweging zijn niet getest."
+ },
+ {
+  "id": "16-blokjes",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond en blokjes",
+   "#0c0c0f tekst, randen en citaatvlak (blokjes #1b1b21)",
+   "#c9ced6 grijze blokjes en vloer",
+   "#ff2d2d blokjes, hoofdknop, AI in de kop en de rode afsluiter"
+  ],
+  "lettertypen": [
+   "Host Grotesk 800: koppen en cijfers, tot 280px (het getal 38); hoofdkop tot 176px",
+   "Host Grotesk 400: tekst, 17 tot 27px"
+  ],
+  "beweging": [
+   "Blokjes klikken in een golf op hun plek",
+   "Golven lopen af en toe over het bouwwerk",
+   "De muis duwt een paar blokjes opzij",
+   "Bij scrollen valt het pand uiteen in gesorteerde taken",
+   "Vergrootglas bouwt om tot stapels en kraan",
+   "Taakobject bouwt om bij keuze",
+   "Schuif legt per uur een blok neer",
+   "Stoom boven de koppen"
+  ],
+  "handtekening": "Een bedrijfspand met bestelbus van duizenden blokjes, dat bij het scrollen uiteenvalt in nette taakblokjes op kleur.",
+  "zwak": "Het bestand staat in /home/user/Research/design-lab/rondes/04/sites/16-blokjes.html en kijk.js gaf geen meldingen. Op tablet en telefoon valt het pand niet uiteen bij het scrollen. Ik heb de muisduw, het mobiele menu, het formulier, de stand zonder WebGL, reduced motion en de vloeiendheid op een echte telefoon niet getest. Het beeld op 768 pixels heb ik niet zelf bekeken, alleen automatisch laten controleren. Tijdens de golven en het opbouwen zien de torens van de grafiek er heel even onaf uit, en de letters NUCHTER in de voet lopen op de telefoon dicht op elkaar."
+ },
+ {
+  "id": "17-kermis",
+  "klaar": true,
+  "palet": [
+   "#ff2ea6 knalroze: stralen, luifel, borden en niet doen",
+   "#ff8a00 oranje: stippenvlak, kermiskramen en linten",
+   "#7a1fd1 paars: nachtlucht en hoofdondergrond",
+   "#7be000 gifgroen: hoofdknop, diensten en nu doen",
+   "#ffe600 geel: lampenbord, luifel en later",
+   "#130320 bijna zwart: dikke randen, slagschaduw, tekst en voet",
+   "#ffffff wit: koppen met zwarte rand en vakken"
+  ],
+  "lettertypen": [
+   "Bowlby One 400 voor koppen, knoppen en cijfers, met ronde zwarte rand en slagschaduw, tot 120 px (urengetal) en 92 px (sectiekoppen)",
+   "Rubik 400 en 700 voor tekst, tot 22 px"
+  ],
+  "beweging": [
+   "reuzenrad draait, bakjes blijven recht hangen",
+   "lampjes lopen rustig rond",
+   "vlaggetjes wapperen",
+   "draaimolenpaarden, ballonnen en eendjes dobberen",
+   "lichtstralen draaien heel traag",
+   "borden en sticker wiebelen",
+   "linten schuiven voorbij",
+   "rad van fortuin draait",
+   "rozet ploft bij een andere taak",
+   "puk van de kop van jut volgt de schuif"
+  ],
+  "handtekening": "Een volle zaterdagavondkermis met een draaiend reuzenrad naast een lampenbord met 'Eerst kijken, dan pas AI', waar de audit een ballonnenkraam is van 9, 12 en 17 ballonnen.",
+  "zwak": "Op 1440 x 900 valt de onderkant van de kermis (eendjes, voet van de draaimolen en kramen) onder de vouw. Op telefoon en tablet toont het eerste scherm vooral rad en bord; draaimolen en schiettent komen pas na scrollen. De draaimolen is plat: de paarden gaan op en neer maar draaien niet rond. Het bestand is /home/user/Research/design-lab/rondes/04/sites/17-kermis.html. De contrastmeldingen van kijk.js gaan over koppen met een zwarte rand en zijn op beeld leesbaar."
+ },
+ {
+  "id": "18-raamwerk",
+  "klaar": true,
+  "palet": [
+   "#1a56ff vlak (blauw)",
+   "#ffffff vlak en tekst op blauw en zwart",
+   "#0a0b10 vlak en tekst",
+   "#e9eefb achtergrond",
+   "#c9d5f7 lichtblauw vlak",
+   "#ff5340 accent voor knoppen en 'Nu doen'"
+  ],
+  "lettertypen": [
+   "Manrope 200: koppen en grote cijfers, grootst de urenstand tot 270px (hoofdkop tot 170px)",
+   "Manrope 700: alleen 'kijken,' in de hoofdkop, tot 170px",
+   "Manrope 500: lopende tekst, 17px (tot 25px in het adviesvak)",
+   "Manrope 800: knoppen, menu, logo en kleine labels, tot 30px (taakknoppen)"
+  ],
+  "beweging": [
+   "tegels in de openingswand verschuiven",
+   "klok, bon en blokjes in de tegels lopen door",
+   "secties schuiven en kantelen op hun plek",
+   "38 taken sorteren naar drie vakken",
+   "adviesvak klapt om bij een andere taak",
+   "schuif vult het rooster"
+  ],
+  "handtekening": "Een dunne hoofdkop op het blauwe vlak waarin alleen 'kijken,' zwaar staat, tussen de drukke, volle tegels.",
+  "zwak": "Op de telefoon ogen de kleinste dunne koppen (de vragen op ongeveer 23px en 'Nu doen:', 'Later:', 'Niet doen:' op ongeveer 22px) licht en verliezen ze het van de vette labels en knoppen, vooral op zwart. Ik heb dat alleen op schermbeelden beoordeeld, niet op een echt toestel. De twee regelafbrekingen die door het dunne gewicht veranderden ('Zo werken we' en 'voor AI?') zijn hersteld."
+ },
+ {
+  "id": "19-lagen",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#f1f5ff ijswitte grond en beeldvlakken",
+   "#0f4dff platen, knoppen en de hele voorbeeld- en afsluitsectie",
+   "#8db8ff lichtblauwe platen en citaatvlak",
+   "#0b0d14 zwarte platen, tekst, randen en harde schaduwen",
+   "#ffd400 waar de tijd blijft"
+  ],
+  "lettertypen": [
+   "Wix Madefor Display 800, koppen tot 164 px (eerste scherm), 176 px (grafiekcijfers), tot 370 px (naam in de voet)",
+   "Wix Madefor Display 400, tekst 18 tot 28 px"
+  ],
+  "beweging": [
+   "Lagen schuiven uit elkaar bij scrollen",
+   "Werkwijze: vastgezette stapel met drie standen en aanwijslijnen",
+   "Stapel kantelt licht met de muis",
+   "Urenplaatjes vallen op elkaar bij een andere taak",
+   "38 kaartjes vliegen in drie vakken",
+   "Planningblokken vallen op hun plek",
+   "Blokken rijzen op met de schuif",
+   "Lagen klappen samen bij de afsluiter"
+  ],
+  "handtekening": "Een bedrijf als vijf scherp getekende isometrische platen (werkplaats met mensen, planning, mail, administratie, gegevens) die uit elkaar schuiven om te laten zien waar in geel de tijd blijft.",
+  "zwak": "De opbouw links tekst en rechts beeld komt in het eerste scherm, de werkwijze, de schuif en de afsluiter terug. De isometrie is getekend in SVG met vlakke tinten, dus strak maar zonder echt materiaal. Op de telefoon is de werkwijze niet vastgezet: elke stap heeft een eigen stilstaande stapel zonder aanwijslijnen, en de details op de platen zijn daar klein. Muiskantelen, uitklapvragen en formulier zijn niet los op beeld getest. Bestand: /home/user/Research/design-lab/rondes/04/sites/19-lagen.html"
+ },
+ {
+  "id": "20-leesblad",
+  "klaar": true,
+  "palet": [
+   "#ffffff papier",
+   "#1446ff alle tekst, lijnen, streepjes en de gevulde hoofdknop"
+  ],
+  "lettertypen": [
+   "Spectral 300, kop 64 px (mobiel 50 px), lopende tekst 19 px (mobiel 18 px)",
+   "Spectral 300 cursief voor nadruk en tussenkoppen, tot 52 px (slotkop), citaat 42 px",
+   "Spectral 400 voor knoppen, dienstnamen en de gekozen taak, tot 30 px (woordmerk, cursief)"
+  ],
+  "beweging": [
+   "niveau 0: niets beweegt",
+   "alleen onderstreping bij hover"
+  ],
+  "handtekening": "Een strak gezet blauw essay met brede kantlijn en voetnoten, waarin de audit precies 38 fijne streepjes is (9 dik, 12 dun, 17 gestippeld), al zichtbaar in het eerste scherm.",
+  "zwak": "Het is bewust ingetogen: op brede schermen blijft de kantlijn lange stukken leeg, en het onderscheid tussen dunne en gestippelde streepjes is op de telefoon subtiel."
+ }
+]

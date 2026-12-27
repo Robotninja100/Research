@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuchter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--crm:#fff6ea;--kor:#ff5a4f;--fra:#c2255c;--tur:#17c3c9;--bla:#2a6bff;--gee:#ffc62b;--ink:#14122b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--tur);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.vet{font-weight:700;line-height:.98;letter-spacing:-.025em}
+h2{font-size:clamp(44px,6.4vw,96px)}
+h3{font-size:30px}
+a{color:inherit}
+canvas{display:block;width:100%;height:100%}
+.wrap{max-width:1296px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.bla :focus-visible,footer :focus-visible{outline-color:#fff}
+
+/* knoppen als blokken */
+.knop{--d:8px;display:inline-block;font:700 18px/1 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--crm);border:0;padding:19px 26px;text-decoration:none;cursor:pointer;position:relative;margin:0 var(--d) var(--d) 0;box-shadow:1px 1px 0 var(--fra),2px 2px 0 var(--fra),3px 3px 0 var(--fra),4px 4px 0 var(--fra),5px 5px 0 var(--fra),6px 6px 0 var(--fra),7px 7px 0 var(--fra),8px 8px 0 var(--fra);transition:transform .12s,box-shadow .12s}
+.knop:hover{transform:translate(-3px,-3px);box-shadow:1px 1px 0 var(--fra),2px 2px 0 var(--fra),3px 3px 0 var(--fra),4px 4px 0 var(--fra),5px 5px 0 var(--fra),6px 6px 0 var(--fra),7px 7px 0 var(--fra),8px 8px 0 var(--fra),9px 9px 0 var(--fra),10px 10px 0 var(--fra),11px 11px 0 var(--fra)}
+.knop:active{transform:translate(8px,8px);box-shadow:none}
+.knop.hoofd{background:var(--ink);color:#fff}
+
+header{position:absolute;z-index:20;left:0;right:0;top:0}
+.balk{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;padding-bottom:12px}
+.merk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:30px;letter-spacing:-.03em;text-decoration:none}
+.merk svg{width:34px;height:38px}
+nav{display:flex;gap:32px;align-items:center}
+nav a:not(.knop){font-weight:700;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+nav a:not(.knop):hover{border-color:var(--ink)}
+nav .knop{padding:14px 20px;font-size:16px}
+#menuknop{display:none}
+
+.held{position:relative;height:clamp(720px,100svh,940px);overflow:hidden}
+.held .tekst{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px;pointer-events:none}
+.held .tekst>*{pointer-events:auto}
+h1{font-size:clamp(62px,8.9vw,136px);line-height:.92;letter-spacing:-.04em;align-self:flex-start}
+h1 span{display:block;white-space:nowrap}
+.held p{max-width:440px;margin:28px 0 34px;font-size:21px}
+.rij{display:flex;flex-wrap:wrap;gap:14px 18px;align-self:flex-start}
+#c-held{position:absolute;right:0;top:0;width:60%;height:100%}
+
+section{position:relative}
+.bla{background:var(--bla);color:#fff}
+.gee{background:var(--gee)}
+.tur{background:var(--tur)}
+.pad{padding-top:170px;padding-bottom:170px}
+
+/* trapbrug tussen twee secties */
+.brug{position:relative;height:0;z-index:5;pointer-events:none}
+.brug canvas{position:absolute;left:0;top:-105px;height:230px}
+
+.plaat{background:var(--crm);color:var(--ink);position:relative;margin-right:22px;margin-bottom:22px}
+.plaat::before,.plaat::after{content:"";position:absolute}
+.plaat::before{left:0;top:100%;width:100%;height:22px;background:var(--kor);transform-origin:top;transform:skewX(45deg)}
+.plaat::after{left:100%;top:0;width:22px;height:100%;background:var(--fra);transform-origin:left;transform:skewY(45deg)}
+
+.stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;align-items:start;list-style:none}
+.stappen li:nth-child(2){margin-top:90px}
+.stappen li:nth-child(3){margin-top:180px}
+.stappen .beeld{height:270px;margin-right:22px}
+.stappen .plaat{padding:26px 28px 30px;min-height:160px}
+.stappen h3{margin-bottom:12px}
+
+.kopregel{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 26px}
+.merkje{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:8px 14px;margin-bottom:6px}
+.proef{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-top:48px;align-items:center}
+.taken{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-bottom:30px}
+.taken .knop{text-align:left}
+.taken .knop[aria-pressed=true]{background:var(--ink);color:#fff;transform:translate(8px,0)}
+.advies{padding:26px 28px}
+.uren{display:grid;grid-template-columns:70px 1fr;gap:6px 14px;align-items:center}
+.uren b{display:block}
+.blokjes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.blokjes svg{height:30px;width:auto}
+.oordeel{font-size:clamp(40px,4.4vw,62px);margin:18px 0 8px}
+.toneel{position:relative;aspect-ratio:1/.86}
+.bord{position:absolute;transform:translate(-50%,0);background:var(--ink);color:#fff;font-weight:700;padding:8px 13px;white-space:nowrap;font-size:17px;line-height:1.2;transition:transform .25s}
+.bord.aan{background:var(--crm);color:var(--ink);transform:translate(-50%,0) scale(1.18)}
+
+.grafiek{position:relative;height:640px;margin-top:20px}
+.tel{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-weight:700;font-size:20px;line-height:1.1}
+.tel strong{display:block;font-size:clamp(52px,7vw,104px);letter-spacing:-.04em;line-height:1}
+.totaal{font-size:clamp(26px,3vw,40px);margin-top:22px}
+
+.diensten{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px;align-items:end;list-style:none}
+.diensten li{display:flex;flex-direction:column}
+.diensten .beeld{margin-right:22px}
+.diensten li:nth-child(1) .beeld{height:200px}
+.diensten li:nth-child(2) .beeld{height:290px}
+.diensten li:nth-child(3) .beeld{height:380px}
+.diensten .plaat{padding:28px}
+.diensten dl{margin-top:4px}
+.prijs{font-size:46px;margin:22px 0 14px;white-space:nowrap}
+.diensten .klein{min-height:56px}
+
+.citaat{display:grid;grid-template-columns:5fr 7fr;gap:30px;align-items:center}
+.citaat .beeld{height:520px}
+blockquote p{font-size:clamp(38px,4.8vw,70px);font-weight:700;line-height:1.04;letter-spacing:-.03em;text-indent:-.4em}
+blockquote footer{margin-top:28px;font-size:20px;background:none;color:inherit;padding:0}
+
+.schuif{display:grid;grid-template-columns:7fr 5fr;gap:50px;align-items:center}
+.schuif .beeld{height:620px;position:relative}
+.schuif label{display:block;font-size:21px;margin:24px 0 8px;max-width:460px}
+output.groot{display:block;font-weight:700;font-size:clamp(90px,11vw,160px);line-height:1;letter-spacing:-.05em}
+output.groot small{font-size:24px;letter-spacing:0;margin-left:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:52px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:18px;background:var(--crm);box-shadow:0 8px 0 var(--kor)}
+input[type=range]::-moz-range-track{height:18px;background:var(--crm);box-shadow:0 8px 0 var(--kor)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:40px;margin-top:-18px;border:0;border-radius:0;background:var(--ink);box-shadow:7px 7px 0 var(--fra)}
+input[type=range]::-moz-range-thumb{width:36px;height:40px;border:0;border-radius:0;background:var(--ink);box-shadow:7px 7px 0 var(--fra)}
+.uitkomst{margin-top:30px;padding:24px 28px}
+.uitkomst strong{display:block;font-size:44px;line-height:1.05;letter-spacing:-.02em}
+
+.vragen{display:grid;grid-template-columns:7fr 4fr;gap:40px;margin-top:56px}
+.vragen .beeld{min-height:460px;height:100%}
+details{margin-bottom:40px}
+details:nth-child(2){margin-left:36px}
+details:nth-child(3){margin-left:72px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;font-weight:700;font-size:26px;line-height:1.15}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:30px;height:40px;background:var(--ink);border-radius:15px 15px 0 0;position:relative;overflow:hidden}
+summary i::after{content:"";position:absolute;inset:4px 4px 0;background:var(--gee);border-radius:11px 11px 0 0;transform-origin:left;transition:transform .25s}
+summary:hover i::after{transform:scaleX(.6)}
+details[open] summary i::after{transform:scaleX(.12)}
+details p{padding:0 28px 28px;font-size:20px;max-width:580px}
+
+.slot{display:grid;grid-template-columns:6fr 5fr;gap:40px;align-items:center}
+.slot p{font-size:22px;max-width:460px;margin:20px 0 34px}
+.slot .beeld{height:580px}
+form{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+form label{width:100%;font-weight:700;margin-bottom:-8px}
+input[type=email]{flex:1 1 260px;min-width:0;font:400 18px "Instrument Sans",system-ui,sans-serif;padding:17px 18px;border:0;border-radius:0;background:var(--crm);color:var(--ink);box-shadow:inset 6px 6px 0 var(--kor)}
+#dank{width:100%;font-weight:700;min-height:1.5em}
+
+body>footer{background:var(--ink);color:#fff;padding:130px 0 46px}
+body>footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+body>footer nav{flex-wrap:wrap;gap:12px 28px;display:flex}
+body>footer nav a:hover{border-color:var(--gee)}
+body>footer small{width:100%;font-size:14px;opacity:.85}
+
+@media (max-width:1180px){h1{font-size:clamp(62px,8.4vw,100px)}}
+@media (max-width:900px){
+ #menuknop{display:block;font:700 16px "Instrument Sans",sans-serif;background:var(--ink);color:#fff;border:0;padding:12px 18px;cursor:pointer}
+ header nav{display:none;position:absolute;left:16px;right:16px;top:84px;background:var(--crm);color:var(--ink);flex-direction:column;align-items:flex-start;gap:14px;padding:24px;box-shadow:12px 12px 0 var(--fra)}
+ header nav.open{display:flex}
+ .held{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:104px}
+ .held .tekst{display:contents}
+ h1{font-size:clamp(62px,17vw,124px);order:1;padding:0 20px}
+ #c-held{position:static;order:2;width:100%;height:clamp(300px,80vw,640px);margin-top:-6px}
+ .held p{order:3;margin:22px 20px 24px}
+ .held .rij{order:4;padding:0 20px;margin-bottom:96px}
+ .pad{padding-top:130px;padding-bottom:130px}
+ .stappen,.diensten,.proef,.citaat,.schuif,.vragen,.slot{grid-template-columns:minmax(0,1fr)}
+ .stappen li:nth-child(n){margin-top:0}
+ .stappen,.diensten{max-width:520px}
+ .diensten .klein{min-height:0}
+ .diensten li:nth-child(n) .beeld{height:260px}
+ .citaat .beeld{height:390px}
+ .schuif .beeld{height:460px;order:2}
+ .vragen .beeld{height:420px;min-height:0}
+ details:nth-child(2){margin-left:14px}
+ details:nth-child(3){margin-left:28px}
+ summary{font-size:21px;padding:22px 20px}
+ details p{padding:0 20px 22px;font-size:18px}
+ .slot .beeld{height:430px}
+ .grafiek{height:300px}
+ .prijs{font-size:40px}
+ .tel{font-size:15px}
+ .brug canvas{top:-70px;height:150px}
+ .bord{font-size:14px;padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap balk">
+  <a class="merk" href="#top"><svg viewBox="0 0 34 38" aria-hidden="true"><path fill="#fff6ea" d="M17 0l17 9.5-17 9.5L0 9.5z"/><path fill="#ff5a4f" d="M0 9.5L17 19v19L0 28.500z"/><path fill="#c2255c" d="M34 9.5L17 19v19l17-9.5z"/><path fill="#14122b" d="M5 31V22q3.500-3 7 4v9z"/></svg>Nuchter</a>
+  <button id="menuknop" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu"><a href="#werkwijze">Werkwijze</a><a href="#voorbeeld">Voorbeeld</a><a href="#diensten">Diensten</a><a href="#vragen">Vragen</a><a class="knop hoofd" href="#gesprek">Plan een gesprek</a></nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="held tur">
+ <div class="wrap tekst">
+  <h1><span>Eerst</span><span>kijken,</span><span>dan pas AI</span></h1>
+  <p>Nuchter is een adviesbureau voor AI. We lopen een dag mee, kiezen wat de moeite waard is en bouwen het samen met je team.</p>
+  <div class="rij"><a class="knop hoofd" href="#gesprek">Plan een gesprek</a><a class="knop" href="#voorbeeld">Bekijk een voorbeeld</a></div>
+ </div>
+ <canvas id="c-held" role="img" aria-label="Een onmogelijk gebouw met torens en trappen. Een draaiende brug sluit de weg en een figuurtje met een tas loopt eroverheen."></canvas>
+</section>
+
+<div class="brug"><canvas data-brug="0" aria-hidden="true"></canvas></div>
+<section class="bla pad" id="werkwijze">
+ <div class="wrap">
+  <h2>Zo werken we</h2>
+  <ol class="stappen">
+   <li><div class="beeld"><canvas data-s="kijk" aria-hidden="true"></canvas></div><div class="plaat"><h3>Meekijken</h3><p>We lopen een dag mee en schrijven op waar de tijd blijft.</p></div></li>
+   <li><div class="beeld"><canvas data-s="kies" aria-hidden="true"></canvas></div><div class="plaat"><h3>Kiezen</h3><p>Je krijgt een lijst: nu doen, later of niet doen. Met de reden erbij.</p></div></li>
+   <li><div class="beeld"><canvas data-s="bouw" aria-hidden="true"></canvas></div><div class="plaat"><h3>Bouwen</h3><p>We maken het samen met je team en blijven tot het vanzelf loopt.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<div class="brug"><canvas data-brug="1" aria-hidden="true"></canvas></div>
+<section class="gee pad" id="voorbeeld">
+ <div class="wrap">
+  <div class="kopregel"><h2>Zo ziet ons advies eruit</h2><span class="merkje">Voorbeeld</span></div>
+  <div class="proef">
+   <div>
+    <div class="taken" role="group" aria-label="Kies een taak">
+     <button class="knop" aria-pressed="true">Offertes maken</button>
+     <button class="knop" aria-pressed="false">Facturen controleren</button>
+     <button class="knop" aria-pressed="false">Klachten afhandelen</button>
+    </div>
+    <div class="plaat advies" aria-live="polite">
+     <div class="uren"><b>Nu</b><div class="blokjes" id="u-nu"></div><b>Met AI</b><div class="blokjes" id="u-ai"></div></div>
+     <p class="oordeel vet" id="oordeel">Nu doen</p>
+     <p id="reden">De gegevens staan al klaar in jullie systeem.</p>
+    </div>
+   </div>
+   <div class="toneel" id="toneel">
+    <canvas data-s="keuze" role="img" aria-label="Een schuivende brug die naar de deur Nu doen, Later of Niet doen leidt."></canvas>
+    <span class="bord aan">Nu doen</span><span class="bord">Later</span><span class="bord">Niet doen</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="brug"><canvas data-brug="0" aria-hidden="true"></canvas></div>
+<section class="tur pad">
+ <div class="wrap">
+  <div class="kopregel"><h2>Wat een audit oplevert</h2><span class="merkje">Voorbeeld</span></div>
+  <p class="totaal vet">Bekeken: 38 taken</p>
+  <div class="grafiek" id="grafiek">
+   <canvas data-s="graf" role="img" aria-label="Drie trappen: nu doen 9 treden, later 12 treden, niet doen 17 treden."></canvas>
+   <p class="tel"><strong>9</strong>Nu doen</p><p class="tel"><strong>12</strong>Later</p><p class="tel"><strong>17</strong>Niet doen</p>
+  </div>
+ </div>
+</section>
+
+<div class="brug"><canvas data-brug="1" aria-hidden="true"></canvas></div>
+<section class="bla pad" id="diensten">
+ <div class="wrap">
+  <h2>Diensten</h2>
+  <ul class="diensten">
+   <li><div class="beeld"><canvas data-s="d1" aria-hidden="true"></canvas></div><div class="plaat"><h3>Kennismaking</h3><p>Een uur aan jouw tafel</p><p class="prijs vet">Gratis</p><p class="klein">Als je wilt weten of het iets voor je is</p></div></li>
+   <li><div class="beeld"><canvas data-s="d2" aria-hidden="true"></canvas></div><div class="plaat"><h3>AI-audit</h3><p>Twee weken</p><p class="prijs vet">€ 3.500</p><p class="klein">Als je wilt weten waar je begint</p></div></li>
+   <li><div class="beeld"><canvas data-s="d3" aria-hidden="true"></canvas></div><div class="plaat"><h3>Samen bouwen</h3><p>Vanaf zes weken</p><p class="prijs vet">Vanaf € 9.000</p><p class="klein">Als je weet wat je wilt en het moet gaan werken</p></div></li>
+  </ul>
+ </div>
+</section>
+
+<div class="brug"><canvas data-brug="0" aria-hidden="true"></canvas></div>
+<section class="gee pad">
+ <div class="wrap citaat">
+  <div class="beeld"><canvas data-s="pen" role="img" aria-label="Een onmogelijke driehoek van trappenblokken waar het figuurtje overheen loopt."></canvas></div>
+  <blockquote><p>“Ik dacht dat we een chatbot nodig hadden. We hadden een betere planning nodig.”</p><footer>Joost Vermeer, bakker in Deventer</footer></blockquote>
+ </div>
+</section>
+
+<div class="brug"><canvas data-brug="1" aria-hidden="true"></canvas></div>
+<section class="tur pad">
+ <div class="wrap schuif">
+  <div class="beeld"><canvas data-s="lift" aria-hidden="true"></canvas></div>
+  <div>
+   <h2>Waar begin je?</h2>
+   <label for="uur">Hoeveel uur per week kost terugkerend werk jullie nu?</label>
+   <output class="groot" for="uur"><span id="getal">20</span><small>uur per week</small></output>
+   <input type="range" id="uur" min="1" max="80" step="1" value="20">
+   <div class="plaat uitkomst" aria-live="polite"><strong id="past">AI-audit</strong><span id="pastuitleg">Twee weken, € 3.500</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="brug"><canvas data-brug="0" aria-hidden="true"></canvas></div>
+<section class="bla pad" id="vragen">
+ <div class="wrap">
+  <h2>Vragen</h2>
+  <div class="vragen">
+   <div>
+    <details class="plaat"><summary>Is mijn bedrijf te klein voor AI?<i></i></summary><p>Zelden. Als iets elke week terugkomt, is het de moeite van het bekijken waard.</p></details>
+    <details class="plaat"><summary>Wat gebeurt er met onze gegevens?<i></i></summary><p>Die blijven in jullie eigen systemen. We trainen er geen AI mee.</p></details>
+    <details class="plaat"><summary>Kost het banen?<i></i></summary><p>Meestal kost het vooral vervelend werk. Je team beslist mee over wat er verandert.</p></details>
+   </div>
+   <div class="beeld"><canvas data-s="klim" aria-hidden="true"></canvas></div>
+  </div>
+ </div>
+</section>
+
+<div class="brug"><canvas data-brug="1" aria-hidden="true"></canvas></div>
+<section class="gee pad" id="gesprek">
+ <div class="wrap slot">
+  <div>
+   <h2>Plan een gesprek</h2>
+   <p>Een uur aan jouw tafel, gratis en zonder verplichting.</p>
+   <form id="form">
+    <label for="mail">E-mailadres</label>
+    <input type="email" id="mail" required placeholder="naam@bedrijf.nl" autocomplete="email">
+    <button class="knop hoofd" type="submit">Kies een moment</button>
+    <p id="dank" role="status"></p>
+   </form>
+  </div>
+  <div class="beeld"><canvas data-s="poort" aria-hidden="true"></canvas></div>
+ </div>
+</section>
+</main>
+
+<div class="brug"><canvas data-brug="0" aria-hidden="true"></canvas></div>
+<footer>
+ <div class="wrap">
+  <a class="merk" href="#top">Nuchter</a>
+  <nav aria-label="Menu onderaan"><a href="#werkwijze">Werkwijze</a><a href="#voorbeeld">Voorbeeld</a><a href="#diensten">Diensten</a><a href="#vragen">Vragen</a><a href="#gesprek">Plan een gesprek</a></nav>
+  <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+ </div>
+</footer>
+
+<script>
+(()=>{
+const CRM='#fff6ea',KOR='#ff5a4f',FRA='#c2255c',INK='#14122b',GEE='#ffc62b',TUR='#17c3c9',BLA='#2a6bff';
+const C=Math.cos(Math.PI/6);
+const stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let g,u=1,ox=0,oy=0;
+
+/* ---- tekenen zonder perspectief: x naar rechtsonder, y naar linksonder, z omhoog ---- */
+const P=(x,y,z)=>[ox+(x-y)*C*u, oy+((x+y)*.5-z)*u];
+function vlak(pts,kleur){
+  g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(...q):g.moveTo(...q)});
+  g.closePath();g.fillStyle=g.strokeStyle=kleur;g.lineWidth=.7;g.lineJoin='round';g.fill();g.stroke();
+}
+function blok(x,y,z,dx,dy,dz,top=CRM,l=KOR,r=FRA){
+  const X=x+dx,Y=y+dy,Z=z+dz;
+  vlak([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],l);
+  vlak([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],r);
+  vlak([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],top);
+}
+const meng=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=h(a),B=h(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t))})`};
+/* gedraaid blok: kleur volgt de richting van het vlak */
+function draai(cx,cy,z,len,br,h,a){
+  const c=Math.cos(a),s=Math.sin(a),p=(i,j)=>[cx+i*c-j*s,cy+i*s+j*c];
+  const h4=[p(-len/2,-br/2),p(len/2,-br/2),p(len/2,br/2),p(-len/2,br/2)];
+  const n=[[s,-c],[c,s],[-s,c],[-c,-s]];
+  for(let i=0;i<4;i++){const[nx,ny]=n[i];if(nx+ny<=.001)continue;
+    const A=h4[i],B=h4[(i+1)%4],t=Math.max(0,Math.min(1,Math.atan2(nx,ny)/(Math.PI/2)));
+    vlak([[...A,z],[...B,z],[...B,z+h],[...A,z+h]],meng(KOR,FRA,t));}
+  vlak(h4.map(q=>[...q,z+h]),CRM);
+}
+/* boogdeur of raam op een linker- (f='l', vlak y=k) of rechtervlak (f='r', vlak x=k) */
+function deur(f,a,k,z,b,h,kleur=INK){
+  const pt=(t,zz)=>f==='l'?[a+t,k,zz]:[k,a+b-t,zz],r=b/2,pts=[pt(0,z),pt(b,z)];
+  for(let i=0;i<=10;i++){const w=Math.PI*i/10;pts.push(pt(r+r*Math.cos(w),z+h-r+r*Math.sin(w)))}
+  vlak(pts,kleur);
+}
+function dak(x,y,z,d,h){const t=[x+d/2,y+d/2,z+h];
+  vlak([[x,y+d,z],[x+d,y+d,z],t],KOR);vlak([[x+d,y,z],[x+d,y+d,z],t],FRA)}
+/* trap: n treden, as 'x' of 'y', vanaf a in stappen van d; hoogte loopt van z0 met dz */
+function trap(as,a,b,breed,z0,dz,n,d,bodem){
+  const volg=[...Array(n).keys()];if(d<0)volg.reverse();
+  for(const i of volg){const s=d>0?a+i*d:a+(i+1)*d,top=z0+(i+1)*dz,bo=bodem??Math.min(z0,z0+n*dz)-.4;
+    as==='x'?blok(s,b,bo,Math.abs(d),breed,top-bo):blok(b,s,bo,breed,Math.abs(d),top-bo)}
+}
+/* het figuurtje met de tas */
+function man(x,y,z,t,loopt=true,alpha=1,maat=1){
+  if(alpha<=0)return;
+  const[px,py]=P(x,y,z),s=u*maat,w=loopt&&!stil?Math.sin(t*11):0,hop=Math.abs(w)*.05*s;
+  g.save();g.globalAlpha=alpha;g.translate(px,py);
+  g.strokeStyle=INK;g.lineCap='round';g.lineWidth=s*.11;
+  g.beginPath();g.moveTo(-.08*s,-.4*s);g.lineTo(-.08*s+w*.17*s,-.02*s);g.moveTo(.08*s,-.4*s);g.lineTo(.08*s-w*.17*s,-.02*s);g.stroke();
+  g.translate(0,-hop);
+  g.fillStyle=INK;g.beginPath();g.moveTo(-.3*s,-.3*s);g.lineTo(-.15*s,-.86*s);g.quadraticCurveTo(0,-1*s,.15*s,-.86*s);g.lineTo(.3*s,-.3*s);g.closePath();g.fill();
+  g.fillStyle=CRM;g.strokeStyle=INK;g.lineWidth=s*.05;g.beginPath();g.arc(0,-1.1*s,.19*s,0,7);g.fill();g.stroke();
+  g.fillStyle=INK;g.beginPath();g.ellipse(0,-1.22*s,.31*s,.08*s,0,0,7);g.fill();g.fillRect(-.14*s,-1.42*s,.28*s,.2*s);
+  g.translate(.34*s+w*.07*s,-.42*s);
+  g.strokeStyle=INK;g.lineWidth=s*.055;g.strokeRect(-.07*s,-.21*s,.14*s,.1*s);
+  g.fillStyle=GEE;g.fillRect(-.18*s,-.13*s,.36*s,.27*s);g.strokeRect(-.18*s,-.13*s,.36*s,.27*s);
+  g.restore();
+}
+const lerp=(a,b,t)=>a+(b-a)*t, klem=t=>Math.max(0,Math.min(1,t)), zacht=t=>{t=klem(t);return t*t*(3-2*t)};
+function langs(pad,t){
+  const L=pad.slice(1).map((p,i)=>Math.hypot(p[0]-pad[i][0],p[1]-pad[i][1],p[2]-pad[i][2]));
+  let d=klem(t)*L.reduce((a,b)=>a+b,0),i=0;while(i<L.length-1&&d>L[i])d-=L[i++];
+  const f=L[i]?d/L[i]:0;return pad[i].map((v,k)=>lerp(v,pad[i+1][k],f));
+}
+const heenweer=(t,per)=>{const f=(t/per)%2;return f<1?f:2-f};
+
+/* ---- de tafereeltjes: kader = [links, boven, rechts, onder] in bouweenheden ---- */
+let taak=0,brugY=0,uren=20,liftZ=null,open=0,verzonden=0;
+const S={};
+
+S.held={kader:[-7.6,-8.4,8.2,10.6],anker:'mid',teken(t){
+  const scroll=stil?0:scrollY;
+  const f=stil?.42:(t/15+scroll/1100+.36)%1;
+  const a=(Math.PI/2)*(f<.5?1-zacht((f-.14)/.12):zacht((f-.76)/.14));
+  const D=-16;
+  /* achtertoren */
+  blok(0,0,D,2,2.5,21);
+  for(const z of[2.4,-4.2,-7.4]){deur('l',.65,2.5,z,.7,1.3);deur('r',.9,2,z-.4,.6,1.1)}
+  deur('l',.5,2.5,0,1,1.7);
+  blok(-.2,-.2,5,2.4,2.9,.35);
+  draai(1,1.25,5.35,1.5,1.5,1.3,scroll*.006);
+  draai(1,1.25,6.65,1.9,1.9,.25,scroll*.006);
+  dak(.25,.5,6.9,1.5,1.8);
+  /* loopbrugje achter */
+  blok(.5,2.5,-.45,1,1.5,.45);
+  /* rechter poorthuis */
+  blok(8,0,D,2,2.5,D*-1+2.5);
+  blok(8,0,2.5,2,.9,2.6);deur('l',8.5,.9,2.5,1,1.7);dak(8,-.55,5.1,2,1.3);
+  deur('r',.8,10,-1.4,.8,1.5);deur('r',.8,10,-6,.8,1.5);deur('l',8.6,2.5,-3,.7,1.2);
+  trap('y',4,8,2,0,.5,5,-.3,D);
+  /* linkertoren en afdaling */
+  blok(0,4,D,2,2,D*-1);
+  deur('l',.55,6,-3.4,.9,1.8);deur('r',4.6,2,-2.6,.8,1.4);deur('r',4.6,2,-6.6,.8,1.4);
+  trap('y',6,0,2,0,-.45,8,.5,D);
+  /* spil en draaibrug */
+  blok(4.35,4.35,D,1.3,1.3,D*-1-1.15);
+  deur('l',4.65,5.65,-3.6,.7,1.2);deur('r',4.65,5.65,-6,.7,1.2);
+  blok(4.1,4.1,-1.15,1.8,1.8,.45);
+  draai(5,5,-.7,6,1,.7,a);
+  /* rechtertoren */
+  blok(8,4,D,2,2,D*-1);
+  deur('r',4.55,10,-3,.9,1.8);deur('l',8.7,6,-2.4,.6,1.1);deur('r',4.6,10,-7,.8,1.4);
+  let p,al=1,loop=true;
+  if(f<.24){p=langs([[1,2.6,0],[1,5,0],[1.7,5,0]],f/.17);al=klem(f/.03);loop=f<.17}
+  else if(f<.56)p=langs([[1.7,5,0],[9,5,0]],(f-.24)/.32);
+  else{p=langs([[9,5,0],[9,4,0],[9,2.5,2.5],[9,1,2.5]],(f-.56)/.3);al=1-klem((f-.84)/.03)}
+  man(...p,t,loop,al,1.25);
+}};
+
+/* drie stappen */
+function sokkel(){blok(0,0,-9,5,5,9);deur('l',1,5,-2.4,.8,1.5);deur('l',3.2,5,-2.4,.8,1.5);deur('r',2,5,-2.2,1,1.7)}
+S.kijk={kader:[-4.6,-4.2,4.6,6.6],anker:'onder',teken(t){
+  sokkel();
+  blok(.2,.2,0,1.8,1.8,2.6);deur('l',.7,2,0,.8,1.4);deur('r',.6,2,1,.6,1);dak(.2,.2,2.6,1.8,1.3);
+  /* uitkijk met klok */
+  const[cx,cy]=P(1.1,2,2.15);g.fillStyle=CRM;g.beginPath();g.arc(cx,cy,.3*u,0,7);g.fill();
+  g.strokeStyle=INK;g.lineWidth=.08*u;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(t)*.2*u,cy-Math.cos(t)*.2*u);g.moveTo(cx,cy);g.lineTo(cx+.13*u,cy+.04*u);g.stroke();
+  const f=heenweer(t,5);man(...langs([[.8,3.9,0],[3.8,3.9,0],[3.8,1,0]],f),t,true,1,1.2);
+}};
+S.kies={kader:[-4.6,-4.2,4.6,6.6],anker:'onder',teken(t){
+  sokkel();const k=stil?0:Math.floor(t/2.4)%3;
+  for(let i=0;i<3;i++){const x=.15+i*1.65;blok(x,.3,0,1.35,.7,2.9-i*.55);deur('l',x+.25,1,0,.85,1.7-i*.1,i===k?GEE:INK)}
+  const doel=i=>.82+i*1.65,v=(k+2)%3,p=stil?0:zacht((t%2.4)/1.3);
+  man(lerp(doel(v),doel(k),stil?1:p),2.6,0,t,p<1,1,1.2);
+}};
+S.bouw={kader:[-4.6,-4.2,4.6,6.6],anker:'onder',teken(t){
+  sokkel();
+  blok(.3,.3,0,1.3,1.3,3);deur('l',.6,1.6,1.4,.6,1);
+  blok(1.6,.3,0,1.3,1.3,1.9);deur('l',1.95,1.6,0,.6,1.1);blok(2.9,.3,0,1.3,1.3,.8);
+  const f=stil?1:(t/3.2)%1,z=lerp(4.4,.8,zacht(f/.7));
+  g.strokeStyle=INK;g.lineWidth=2;const a=P(3.55,.95,z+1.1),b=P(3.55,.95,6);if(f<.75){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+  blok(2.9,.3,z,1.3,1.3,1.1,GEE);
+  man(...langs([[.8,3.6,0],[3.4,3.6,0]],heenweer(t,3.5)),t,true,1,1.2);
+}};
+
+/* de schuivende brug tussen zwevende platforms */
+const DOEL=[0,3.9,7.8];
+function zweef(x,y,dx,dy){blok(x+dx/2-.35,y+dy/2-.35,-2.5,.7,.7,.6);blok(x+.35,y+.35,-1.9,dx-.7,dy-.7,.6);blok(x,y,-1.3,dx,dy,1.3)}
+S.keuze={kader:[-9.6,-2.6,8.9,12.9],anker:'mid',teken(t,dt){
+  brugY=stil?DOEL[taak]:brugY+(DOEL[taak]-brugY)*Math.min(1,dt*5);
+  zweef(0,-.2,2,10.4);
+  for(let y=.8;y<9;y+=2.6)deur('r',y,2,-1.15,.6,.95);
+  blok(0,-.2,0,.9,.9,1.9);dak(0,-.2,1.9,.9,1);
+  DOEL.forEach((y,i)=>{
+    const open=i===taak;
+    zweef(7,y,2.4,2.4);
+    deur('l',7.9,y+2.4,-1.15,.6,.95);
+    if(i===0){blok(8.7,y+.1,0,.6,.5,2.2);blok(8.7,y+1.8,0,.6,.5,2.2);blok(8.7,y+.1,2.2,.6,2.2,.5,GEE)}
+    if(i===1){blok(8.6,y+.25,0,.7,1.9,2.3);deur('r',y+.7,9.3,0,1,1.7,open?GEE:INK);blok(8.6,y+.75,2.3,.7,.9,.6,GEE)}
+    if(i===2){blok(8.6,y+.15,0,.7,2.1,2.1);deur('r',y+.65,9.3,0,1.1,1.6);
+      g.strokeStyle=CRM;g.lineWidth=.14*u;g.beginPath();g.moveTo(...P(9.3,y+1.7,.25));g.lineTo(...P(9.3,y+.7,1.2));g.moveTo(...P(9.3,y+.7,.25));g.lineTo(...P(9.3,y+1.7,1.2));g.stroke()}
+  });
+  blok(2,brugY+.5,-.55,5,1.3,.55,open?GEE:CRM);
+  for(const x of[2.5,3.5,4.5,5.5,6.3])vlak([[x,brugY+.7,0],[x+.18,brugY+.7,0],[x+.18,brugY+1.6,0],[x,brugY+1.6,0]],FRA);
+  if(wissel!==taak){wissel=taak;start=t}
+  const aan=Math.abs(brugY-DOEL[taak])<.08;
+  const f=stil?.6:aan?((t-start)/4)%1.25:0;
+  man(...langs([[1.2,brugY+1.15,0],[8,brugY+1.15,0]],f),t,f>0&&f<1,1,1.35);
+}};
+let wissel=0,start=0;
+
+/* grafiek: drie trappen van 9, 12 en 17 treden */
+const TREDEN=[9,12,17],TD=.62,TH=.48,TB=2.6,TUS=5.4;
+S.graf={kader:[-.6,-13.9,30.8,1.6],anker:'mid',teken(t){
+  TREDEN.forEach((n,k)=>{
+    const x=k*TUS,y0=-k*TUS;
+    for(let i=n-1;i>=0;i--){const y=y0-(i+1)*TD;blok(x,y,0,TB,TD,(i+1)*TH)}
+    deur('r',y0-n*TD+.7,x+TB,0,.9,1.5);
+    if(n>10)deur('r',y0-n*TD+2.6,x+TB,0,.7,1.1);
+    const f=stil?.7:heenweer(t+k*2.3,n*.55),s=Math.min(n-1,Math.floor(f*n));
+    if(k===2)man(x+1.3,y0-(s+.5)*TD,(s+1)*TH,t,true,1,1.15);
+  });
+}};
+
+/* diensten */
+function voet(){blok(0,0,-12,4,4,12);deur('l',1.5,4,-2.5,1,1.8);deur('r',1.5,4,-4.8,1,1.6)}
+S.d1={kader:[-3.6,-3.6,3.6,5],anker:'onder',teken(t){
+  voet();
+  blok(1.75,1.75,0,.4,.4,.8);blok(1,1,.8,1.9,1.9,.2,GEE);
+  man(.7,2.4,0,t,false,1,1.25);man(3.2,1.6,0,t,false,1,1.1);
+}};
+S.d2={kader:[-3.6,-6.6,3.6,5],anker:'onder',teken(t){
+  voet();
+  blok(.3,.3,0,2,2,4.2);for(const z of[.9,2.5]){deur('l',.6,2.3,z,.5,.9);deur('l',1.5,2.3,z,.5,.9);deur('r',.9,2.3,z,.7,1)}
+  blok(.1,.1,4.2,2.4,2.4,.3);draai(1.3,1.3,4.5,1.3,1.3,.9,stil?0:t*.5);
+  man(...langs([[.6,3.2,0],[3.3,3.2,0],[3.3,.8,0]],heenweer(t,4)),t,true,1,1.2);
+}};
+S.d3={kader:[-3.6,-8.6,3.6,5],anker:'onder',teken(t){
+  voet();
+  blok(.2,.2,0,1.5,1.5,6.2);for(const z of[1,2.8,4.6])deur('l',.6,1.7,z,.7,1.1);dak(.2,.2,6.2,1.5,1.5);
+  blok(1.7,.2,0,2,1.5,3.2);deur('l',2.1,1.7,0,.6,1.2);deur('l',3,1.7,1.5,.5,.9);
+  trap('x',.2,2.2,.9,0,.4,7,.45,0);
+  const s=Math.min(6,Math.floor((stil?.6:heenweer(t,4))*7));
+  man(.2+(s+.5)*.45,2.65,(s+1)*.4,t,true,1,1.1);
+}};
+
+/* onmogelijke driehoek */
+S.pen={kader:[-1.6,-1.9,7.6,9],anker:'mid',teken(t){
+  const n=7,c=[];
+  for(let i=0;i<n;i++)c.push([i,0,0]);
+  for(let i=0;i<n;i++)c.push([n,i,0]);
+  for(let i=0;i<n;i++)c.push([n,n,i]);
+  const kub=p=>blok(...p,1.004,1.004,1.004);
+  /* hoekpunt z=n valt op het beginblok */
+  c.forEach(kub);
+  g.save();g.beginPath();[[0,0,1],[1,0,1],[1,0,0],[1,1,0],[0,1,0],[0,1,1]].forEach((q,k)=>{const w=P(...q);k?g.lineTo(...w):g.moveTo(...w)});g.closePath();g.clip();kub(c[0]);kub(c[1]);g.restore();
+  const m=c.length,f=stil?5:(t*2.2)%(2*n-1),i=Math.floor(f),r=f-i;
+  const a=c[1+i],b=c[2+i]||a;
+  man(lerp(a[0],b[0],r)+.5,lerp(a[1],b[1],r)+.5,1,t,true,klem(f*2)*klem((2*n-1-f)*2),1.3);
+}};
+
+/* de lift bij de schuif */
+const niveau=h=>h<8?0:h<=40?1:2;
+S.lift={kader:[-6.6,-12.4,5.4,6],anker:'mid',teken(t,dt){
+  const doel=.4+(uren-1)/79*8.6;
+  liftZ=liftZ===null||stil?doel:liftZ+(doel-liftZ)*Math.min(1,dt*7);
+  const D=-14,n=niveau(uren);
+  blok(0,0,D,3,3,11-D);
+  [0,3.2,7.2].forEach((z,i)=>{blok(-.15,3,z-.25,3.3,.45,.25);deur('l',.9,3,z,1.2,2.2,i===n?GEE:INK)});
+  for(const z of[-3,0,3,6,9])deur('r',1.1,3,z-.2,.8,1.4);
+  blok(-.25,-.25,11,3.5,3.5,.4);blok(.7,.7,11.4,1.6,1.6,1);dak(.7,.7,12.4,1.6,1.4);
+  /* rail en platform */
+  blok(.1,5.6,D,.35,.35,D*-1+10);
+  blok(.45,3.6,liftZ-.5,2.6,2.4,.5);
+  man(1.8,4.6,liftZ,t,Math.abs(doel-liftZ)>.05,1,1.5);
+}};
+
+/* klimtoren bij de vragen */
+S.klim={kader:[-5,-10,5,5.6],anker:'mid',teken(t){
+  const D=-14,H=.42;
+  blok(0,0,D,3,3,8.6-D);
+  blok(.5,.5,8.6,2,2,1.4);dak(.5,.5,10,2,1.8);deur('l',1,2.5,8.6,.8,1.1);
+  for(const z of[-2.5,1,4.5]){deur('l',1,3,z-1.6,1,1.7)}
+  /* de buitentrap */
+  for(let i=17;i>=0;i--)blok(3,5.7-(i+1)*.3,1.04+(i+1)*H-1,1.2,.3,1);
+  const f=stil?.5:heenweer(t,9),k=Math.min(17,Math.floor(f*18));
+  man(3.6,5.7-(k+.5)*.3,1.04+(k+1)*H,t,true,1,1.2);
+}};
+
+/* de poort aan het slot */
+S.poort={kader:[-6,-9.6,6,6.6],anker:'mid',teken(t,dt){
+  open=stil?verzonden:open+(verzonden-open)*Math.min(1,dt*3);
+  const D=-14;
+  blok(-1.2,0,D,1.6,1.6,D*-1+7);dak(-1.2,0,7,1.6,1.8);deur('l',-.75,1.6,3.6,.7,1.3);
+  blok(.4,0,D,3.2,1,D*-1+5.4);
+  blok(3.6,0,D,1.6,1.6,D*-1+7);dak(3.6,0,7,1.6,1.8);deur('l',4.05,1.6,3.6,.7,1.3);deur('r',.45,5.2,3.6,.7,1.3);
+  deur('l',.9,1,0,2.2,4,INK);
+  const b=2.2*(1-.82*open);if(open>.02)deur('l',.9,1,0,2.2,4,GEE);
+  deur('l',.9,1,0,b,4,FRA);
+  blok(.4,1,D,3.2,3.6,-D);
+  deur('l',1.5,4.6,-3,1,1.8);
+  trap('y',4.6,1,2,0,-.45,8,.5,D);
+  const z=verzonden?1:(stil?0:heenweer(t,4)*.25);
+  const doel=verzonden?zacht(open):z;
+  man(...langs([[2,4.4,0],[2,1.1,0]],doel),t,!verzonden||open<.98,1,1.5);
+}};
+
+/* ---- trapbruggen tussen de secties ---- */
+function brug(cv,W,H,t,soort){
+  const smal=W<700,v=smal?11:17;u=v;
+  const per=13*C*v,schuif=soort?per*.45:0;
+  const basis=H*.42;
+  const delen=[];
+  for(let k=-2;k*per<W+per*2;k++){
+    ox=k*per+schuif;oy=basis;
+    /* pijler onder het bordes */
+    blok(5,-1,-4.6,1.2,1.2,3);deur('l',5.3,.2,-3.9,.6,1);
+    trap('x',0,0,2,0,-.5,5,1,-3.2);
+    blok(5,-8,-3.2,2,10,.7);
+    delen.push(ox);
+  }
+  const f=((t*.045+scrollY/2600+soort*.37)%1+1)%1,tot=W+160,X=(soort?1-f:f)*tot-80;
+  const k=Math.floor((X-schuif)/per),loc=(X-schuif-k*per)/per;
+  ox=k*per+schuif;oy=basis;
+  let p;const s=loc*13;
+  if(s<5){const i=Math.floor(s);p=[s,1,-(i+1)*.5]}
+  else{const d=s-5;p=[6,1-(d/8*7),-2.5];if(d>7){const q=d-7;p=[lerp(6,5,q),lerp(-6,1,q)*1,lerp(-2.5,0,q)];p=[lerp(6,5,q),-6,lerp(-2.5,0,q)]}}
+  /* loop op het zicht: positie in beeld blijft doorlopen */
+  const[px,py]=P(...p);ox+=X-px;oy+=0;
+  man(...p,t,true,1,smal?2:1.9);
+}
+
+/* ---- motor ---- */
+const lijst=[...document.querySelectorAll('canvas')].map(cv=>({cv,g:cv.getContext('2d'),naam:cv.dataset.s||(cv.id==='c-held'?'held':null),brug:cv.dataset.brug,zicht:false,W:0,H:0}));
+function maat(o){
+  const r=o.cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+  o.W=r.width;o.H=r.height;o.cv.width=Math.round(r.width*d);o.cv.height=Math.round(r.height*d);o.d=d;
+}
+function teken(o,t,dt){
+  g=o.g;g.setTransform(o.d,0,0,o.d,0,0);g.clearRect(0,0,o.W,o.H);
+  if(!o.naam){brug(o.cv,o.W,o.H,t,+o.brug);return}
+  const s=S[o.naam],[l,b,r,on]=s.kader;
+  u=Math.min(o.W/(r-l),o.H/(on-b));
+  if(o.naam==='held'&&innerWidth<=900)u=o.H/16.5;
+  ox=(o.W-(r-l)*u)/2-l*u;
+  oy=s.anker==='onder'?o.H-on*u:(o.H-(on-b)*u)/2-b*u;
+  if(o.naam==='held'&&innerWidth<=900){ox=o.W/2;oy=8.8*u}
+  else if(o.naam==='held'&&o.W>=o.H*.7)oy=o.H*.49-((b+on)/2-1)*u;
+  s.teken(t,dt);
+  if(o.naam==='keuze')document.querySelectorAll('.bord').forEach((e,i)=>{
+    const[x,y]=P(9.4,DOEL[i]+1.6,-2);e.style.left=x+'px';e.style.top=y+'px'});
+  if(o.naam==='graf')document.querySelectorAll('.tel').forEach((e,k)=>{
+    const[x,y]=P(k*TUS+TB,-k*TUS,0);e.style.left=P(k*TUS+TB/2,-k*TUS,0)[0]+'px';e.style.top=(P(k*TUS+TB,-k*TUS,0)[1]+8)+'px'});
+}
+let vorig=0;
+function ronde(ms){
+  const t=Math.max(0,ms/1000),dt=Math.min(.05,Math.max(0,t-vorig));vorig=t;
+  for(const o of lijst)if(o.zicht)teken(o,t,dt||.016);
+  if(!stil)requestAnimationFrame(ronde);
+}
+const alles=()=>{for(const o of lijst){maat(o);teken(o,stil?2:vorig,1)}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const o=lijst.find(o=>o.cv===e.target);o.zicht=e.isIntersecting;if(stil&&o.zicht)teken(o,2,1)}),{rootMargin:'120px'});
+alles();lijst.forEach(o=>io.observe(o.cv));
+let breed=innerWidth;addEventListener('resize',alles);addEventListener('load',alles);
+if(!stil)requestAnimationFrame(ronde);
+const opnieuw=()=>{if(stil)lijst.forEach(o=>teken(o,2,1))};
+
+/* ---- bediening ---- */
+const TAKEN=[[6,2,'Nu doen','De gegevens staan al klaar in jullie systeem.'],[4,1,'Later','Eerst moeten alle leveranciers digitaal factureren.'],[3,3,'Niet doen','Een boze klant wil een mens spreken.']];
+const kubus=vol=>`<svg viewBox="-1 -1 20 23" aria-hidden="true">${vol?'<path fill="#14122b" stroke="#14122b" stroke-width="1.6" stroke-linejoin="round" d="M9 0l9 5v11l-9 5-9-5V5z"/><path fill="#ffc62b" d="M9 0l9 5-9 5-9-5z"/><path fill="#ff5a4f" d="M0 5l9 5v11l-9-5z"/><path fill="#c2255c" d="M18 5l-9 5v11l9-5z"/>':'<path fill="none" stroke="#14122b" stroke-width="1.4" stroke-dasharray="3 2" d="M9 0l9 5v11l-9 5-9-5V5z"/>'}</svg>`;
+function kies(i){
+  taak=i;const[nu,ai,adv,red]=TAKEN[i];
+  const rij=(n)=>Array.from({length:nu},(_,k)=>kubus(k<n)).join('').replace(/^/,'<span style="display:flex;gap:4px">')+`</span><span>${n} uur per week</span>`;
+  document.getElementById('u-nu').innerHTML=rij(nu);document.getElementById('u-ai').innerHTML=rij(ai);
+  document.getElementById('oordeel').textContent=adv;document.getElementById('reden').textContent=red;
+  document.querySelectorAll('.taken button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  document.querySelectorAll('.bord').forEach((b,k)=>b.classList.toggle('aan',k===i));
+  opnieuw();
+}
+document.querySelectorAll('.taken button').forEach((b,i)=>b.onclick=()=>kies(i));kies(0);
+const PAST=[['Kennismaking','Een uur aan jouw tafel, gratis'],['AI-audit','Twee weken, € 3.500'],['Samen bouwen','Vanaf zes weken, vanaf € 9.000']];
+document.getElementById('uur').oninput=e=>{uren=+e.target.value;const[n,d]=PAST[niveau(uren)];
+  document.getElementById('getal').textContent=uren;document.getElementById('past').textContent=n;document.getElementById('pastuitleg').textContent=d;opnieuw()};
+document.getElementById('form').onsubmit=e=>{e.preventDefault();verzonden=1;document.getElementById('dank').textContent='Dank je. De deur staat open: we mailen je om een moment te kiezen.';opnieuw()};
+const mk=document.getElementById('menuknop'),nav=document.getElementById('menu');
+mk.onclick=()=>{const o=nav.classList.toggle('open');mk.setAttribute('aria-expanded',o)};
+nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mk.setAttribute('aria-expanded',false)}};
+})();
+</script>
+</body>
+</html>

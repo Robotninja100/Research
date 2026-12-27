@@ -82,7 +82,7 @@ async function test(b, id) {
   await p.waitForTimeout(900);
   if (voor === await zicht()) r.push('vraag klapt niet ' + (voor ? 'dicht' : 'open'));
 
-  await p.locator('input:not([type=range]):not([type=checkbox]):not([type=radio])').last().fill(T.veld).catch(() => r.push('veld niet in te vullen'));
+  await p.locator('input:not([type=range]):not([type=checkbox]):not([type=radio]):visible').last().fill(T.veld).catch(() => r.push('veld niet in te vullen'));
   const t0 = await tekst(p);
   await p.getByRole('button', { name: T.knop }).first().click().catch(() => r.push('formulierknop niet klikbaar'));
   await p.waitForTimeout(900);
