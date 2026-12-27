@@ -16,7 +16,7 @@ Kijkwijzer: https://claude.ai/artifact/WbfVzE1wf269E4hG72a9TV (slug `efb00920-12
 
 ## 2. Voorspelling nakijken
 - Draai `python3 design-lab/score.py NN`. Die vergelijkt `voorspelling.json` met `oordelen.json`, voor het geheel en per onderdeel.
-- Kijk vooral naar de volgorde: hoe vaak wees de voorspelling van twee sites de mooiste aan? Gokken geeft 50 procent. Precies goede cijfers zeggen weinig als bijna alles een 4 krijgt. Zet de uitkomst in de tabel van `smaakprofiel.md`.
+- Kijk vooral naar de volgorde: hoe vaak wees de voorspelling van twee sites de mooiste aan? Gokken geeft 50 procent. Let op de regel zonder tegenproeven: die laat zien of je ook weet wat mooi van prachtig scheidt. Precies goede cijfers zeggen weinig als bijna alles een 4 krijgt. Zet de uitkomst in de tabel van `smaakprofiel.md`.
 - Een misser is het nuttigste van de ronde. Zoek uit welke aanname fout was en pas die aan.
 
 ## 3. Smaakprofiel bijwerken
@@ -37,7 +37,8 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 | 8 | nieuw | Een stijl die in geen enkele eerdere ronde zat, ook als hij niet uit het smaakprofiel volgt. De opdrachtgever wil blijven ontdekken |
 | 4 | tegenproef | Gaat bewust tegen het smaakprofiel in, om te testen of we hetzelfde denken |
 
-- De inhoud staat in `design-lab/onderwerpen/`. Alle twintig sites in een ronde hebben hetzelfde onderwerp. Vraagt de opdrachtgever een ander onderwerp, maak dan een nieuw bestand.
+- Kijk ook naar de onderdelen die nog nooit een 5 kregen en geef daar in de briefs extra aandacht aan.
+- De inhoud staat in `design-lab/onderwerpen/`. Alle twintig sites in een ronde hebben hetzelfde onderwerp. Vraagt de opdrachtgever een ander onderwerp, maak dan een nieuw bestand en voeg het toe aan `T` in `bedien.js`.
 - Een tegenproef is net zo goed gemaakt als de rest. Alleen de stijl gaat tegen de smaak in, anders test je de kwaliteit en niet de smaak. De agent weet niet dat het een tegenproef is.
 - Zet de tegenproeven op willekeurige plekken en geef elke site een neutrale naam.
 - Schrijf vóór het bouwen `rondes/MM/voorspelling.json`: per site `soort`, `cijfer`, `kleur`, `letter`, `beweging`, `indeling`, `beeld` en `waarom`. Commit dit bestand voordat de opdrachtgever de ronde ziet, zodat het niet achteraf is aangepast.
@@ -54,4 +55,4 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 - Publiceer met `publish_files` naar dezelfde kijkwijzer: `kijkwijzer/rondes.json` als `rondes.json`, sites als `rMM/<id>.html`, beelden als `rMM/<id>.jpg`.
 
 ## 8. Klaar?
-Stel voor om te stoppen als twee ronden achter elkaar de volgorde in minstens 85 procent van de paren goed is, alle tegenproeven bij de laagste cijfers horen en meerdere sites in dezelfde richting een 5 kregen, ook op kleur. Maak dan van de winnende richting een designsysteem: kleuren, letters, maten, vormen, beweging en onderdelen.
+Stel voor om te stoppen als twee ronden achter elkaar de volgorde in minstens 85 procent van de paren goed is, ook zonder tegenproeven duidelijk beter is dan gokken, alle tegenproeven bij de laagste cijfers horen en meerdere sites in dezelfde richting een 5 kregen, ook op kleur. Maak dan van de winnende richting een designsysteem: kleuren, letters, maten, vormen, beweging en onderdelen.
