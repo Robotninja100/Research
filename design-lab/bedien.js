@@ -50,11 +50,11 @@ async function test(b, id) {
 
   if (T.voorbeeld) {
     const open = () => p.evaluate(() => [...document.querySelectorAll('textarea,[contenteditable=true],[contenteditable=""],[contenteditable=plaintext-only],input[type=text]')].some(e => !e.readOnly && !e.disabled && e.checkVisibility() && /Karin/.test(e.value || e.textContent)));
-    await p.getByRole('button', { name: /^\s*aanpassen/i }).first().click().catch(() => r.push('Aanpassen niet klikbaar'));
+    await p.getByRole('button', { name: /^[^a-z]*aanpassen/i }).first().click().catch(() => r.push('Aanpassen niet klikbaar'));
     await p.waitForTimeout(600);
     if (!await open()) r.push('Aanpassen: tekst is niet te veranderen');
     const voor = (await tekst(p)).match(/verstuurd/gi)?.length || 0;
-    await p.getByRole('button', { name: /^\s*(versturen|verstuur)/i }).first().click().catch(() => r.push('Versturen niet klikbaar'));
+    await p.getByRole('button', { name: /^[^a-z]*verstuur|^[^a-z]*versturen/i }).first().click().catch(() => r.push('Versturen niet klikbaar'));
     await p.waitForTimeout(2500);
     if (((await tekst(p)).match(/verstuurd/gi)?.length || 0) <= voor) r.push('Versturen: geen zichtbaar Verstuurd');
   }

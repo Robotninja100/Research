@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wit:#fff;--zilver:#dfe4ea;--grafiet:#2a2d33;--zwart:#08090b;--blauw:#9db8d6;--pad:clamp(20px,5vw,80px);
+--chroom:linear-gradient(178deg,#fff 0%,#e8edf3 30%,#9aa3ae 47%,#1b1e24 52%,#4a515c 68%,#b9c9dc 88%,#fff 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,system-ui,sans-serif;font-weight:300;background:var(--wit);color:var(--zwart);font-size:17px;line-height:1.65;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2{font-weight:200;letter-spacing:-.045em;line-height:1.02}
+h2{font-size:clamp(42px,7vw,104px)}
+h3{font-weight:200;font-size:clamp(38px,4.4vw,64px);letter-spacing:-.035em;line-height:1.1}
+b,strong{font-weight:600}
+:focus-visible{outline:2px solid #5a86bb;outline-offset:4px}
+header{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);gap:20px}
+.merk{font-weight:600;font-size:26px;letter-spacing:-.05em}
+nav{display:flex;gap:34px;font-size:15px}
+nav a{padding:4px 0;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .5s}
+nav a:hover{background-size:100% 1px}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;border:0;font:400 15px Sora,sans-serif;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s,box-shadow .35s}
+.knop::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;width:45%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-140%) skewX(-18deg);transition:transform .8s}
+.knop:hover::after{transform:translateX(340%) skewX(-18deg)}
+.knop:hover{transform:translateY(-2px)}
+.zw{background:linear-gradient(180deg,#4b515b 0%,#1d2026 46%,#08090b 54%,#23272f 100%);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 28px -14px rgba(8,9,11,.6)}
+.zi{background:linear-gradient(180deg,#fff 0%,#f3f5f8 46%,#d5dbe3 55%,#eef2f6 100%);color:var(--zwart);box-shadow:0 0 0 1px #c5ccd5 inset,0 12px 24px -16px rgba(8,9,11,.5)}
+.kop-knop{min-height:44px;padding:0 22px}
+#menu{display:none}
+
+.held{position:relative;min-height:max(100svh,720px);display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 56px;isolation:isolate}
+.held canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#achter{z-index:0}#voor{z-index:3}
+h1{position:relative;z-index:2;font-size:clamp(54px,10.2vw,168px);margin-bottom:auto;margin-top:auto}
+h1 span{display:block;white-space:nowrap}
+.onder{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:24px 60px;align-items:flex-end;justify-content:space-between}
+.onder p{max-width:25em;font-size:18px}
+.knoppen{display:flex;gap:12px;flex-wrap:wrap}
+
+.werk{display:grid;grid-template-columns:1.15fr 1fr;padding:80px var(--pad) 40px;column-gap:5vw}
+.werk>h2{grid-column:1/-1;margin-bottom:20px}
+.toneel{position:sticky;top:0;height:100vh;height:100svh;align-self:start}
+.toneel canvas{width:100%;height:100%;display:block}
+.stap{min-height:78vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--zilver)}
+.stap:last-child{border:0}
+.stap p{max-width:24em;margin-top:22px;font-size:20px;color:var(--grafiet)}
+
+.vb{background:linear-gradient(180deg,#fff,var(--zilver) 22%,var(--zilver));padding:130px var(--pad) 150px}
+.vb h2{margin-bottom:12px}
+.merkje{display:inline-block;font-size:14px;border:1px solid var(--grafiet);border-radius:99px;padding:3px 16px;margin-bottom:56px}
+.stapel{position:relative;max-width:980px;margin:0 auto}
+.blad{background:#fff;border-radius:4px;box-shadow:0 1px 1px rgba(8,9,11,.08),0 30px 60px -30px rgba(8,9,11,.35),0 70px 100px -60px rgba(8,9,11,.4);padding:clamp(24px,4vw,52px)}
+.in{width:80%;transform:rotate(-1.4deg);padding-bottom:70px}
+.uit{position:relative;width:84%;margin:-34px 0 0 auto;transform:rotate(.6deg)}
+.van{font-size:14px;color:#4d535c;margin-bottom:14px}
+.tekst{font-size:clamp(20px,2.3vw,30px);font-weight:200;line-height:1.45;letter-spacing:-.015em}
+.uit .tekst{font-weight:300}
+#antwoord[contenteditable=true]{background:#f1f4f8;box-shadow:0 0 0 1px #8fa5c2;border-radius:3px;outline:0;padding:8px 12px;margin:0 -12px;cursor:text}
+.uit .knoppen{margin-top:30px}
+#klem{position:absolute;width:68px;right:10%;top:-58px;z-index:3;transform:rotate(14deg);filter:drop-shadow(6px 10px 6px rgba(8,9,11,.28))}
+#status{display:flex;align-items:center;gap:12px;font-weight:600;font-size:22px;margin-top:28px}
+#status[hidden]{display:none}
+#status svg{width:44px;height:44px}
+.uit.weg{animation:weg 1s cubic-bezier(.5,0,.2,1)}
+@keyframes weg{35%{transform:translate(26px,-30px) rotate(3deg)}100%{transform:rotate(.6deg)}}
+.uit.weg .tekst{color:#4d535c}
+
+.ochtend{background:var(--zwart);color:#fff;padding:130px var(--pad) 110px}
+.ochtend h2{margin-bottom:28px}
+.totaal{display:flex;align-items:baseline;gap:18px;font-size:19px;flex-wrap:wrap}
+.totaal b{font-weight:200;font-size:clamp(80px,12vw,180px);line-height:1;letter-spacing:-.06em}
+#plassen{display:block;width:100%;height:clamp(400px,42vw,600px)}
+.legenda{display:grid;grid-template-columns:41fr 27fr 22fr;text-align:center}
+.legenda div{font-size:16px;line-height:1.4;padding:0 4px;color:var(--zilver)}
+.legenda b{display:block;font-weight:200;color:#fff;font-size:clamp(48px,7vw,104px);letter-spacing:-.05em;line-height:1.15}
+
+.abo{padding:140px var(--pad) 70px}
+.abo h2{margin-bottom:60px}
+.rij{display:grid;grid-template-columns:1.5fr 1fr 1.2fr auto;gap:20px;align-items:center;padding:36px 28px;border-top:1px solid #c9d0d9;border-radius:6px;position:relative;transition:background .4s,color .4s}
+.rij h3{font-size:clamp(30px,3.6vw,52px)}
+.rij h3 b{display:inline}
+.rij .prijs{font-weight:200;font-size:clamp(40px,4.6vw,68px);letter-spacing:-.05em;line-height:1.1;white-space:nowrap}
+.rij small{display:block;font-size:14px;letter-spacing:0;line-height:1.5;opacity:.82}
+.rij:hover,.rij.past{background:linear-gradient(180deg,#262a31,#08090b 55%,#15181d);color:#fff;border-color:transparent}
+.rij:hover .knop,.rij.past .knop{background:linear-gradient(180deg,#fff,#eef1f5 46%,#cdd5df 55%,#f4f7fa);color:var(--zwart)}
+
+.past-blok{padding:90px var(--pad) 140px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px 6vw;align-items:end}
+.past-blok h2{grid-column:1/-1}
+.getal{font-weight:200;font-size:clamp(110px,16vw,240px);line-height:.9;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.getal+span{display:block;margin-top:14px}
+label{font-size:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent;cursor:pointer;margin:14px 0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#08090b var(--v),#dfe4ea var(--v));box-shadow:0 1px 3px rgba(8,9,11,.3) inset}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#dfe4ea}
+input[type=range]::-moz-range-progress{height:8px;background:#08090b;border-radius:9px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-22px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 26%,#fff 0 7%,transparent 16%),var(--chroom);box-shadow:0 14px 18px -8px rgba(8,9,11,.55),0 0 0 1px rgba(8,9,11,.25)}
+input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;border:0;background:var(--chroom)}
+.uitkomst{font-weight:200;font-size:clamp(34px,4vw,58px);letter-spacing:-.04em;margin-top:26px;line-height:1.2}
+.uitkomst b{display:block}
+
+.citaat{background:var(--zilver);padding:150px var(--pad);position:relative}
+.citaat blockquote{font-weight:200;font-size:clamp(34px,5.6vw,86px);line-height:1.18;letter-spacing:-.04em;max-width:15em}
+.citaat p{margin-top:40px;font-size:16px}
+
+.vragen{padding:140px var(--pad);display:grid;grid-template-columns:1fr 1.6fr;gap:40px 6vw;align-items:start}
+details{border-top:1px solid #c9d0d9}
+details:last-child{border-bottom:1px solid #c9d0d9}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0;font-size:clamp(20px,2.2vw,30px);font-weight:200;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 36% 26%,#fff 0 6%,transparent 18%),var(--chroom);position:relative;box-shadow:0 10px 14px -9px rgba(8,9,11,.6);transition:transform .6s}
+summary i::before,summary i::after{content:"";position:absolute;left:15px;top:22px;width:16px;height:2px;background:#fff;box-shadow:0 0 4px #000}
+summary i::after{transform:rotate(90deg)}
+summary:hover i{transform:rotate(90deg)}
+details[open] summary i{transform:rotate(135deg)}
+details p{padding:0 66px 32px 0;font-size:19px;color:var(--grafiet)}
+
+.slot{text-align:center;padding:0 var(--pad) 130px}
+.slot canvas{display:block;width:100%;height:clamp(300px,42vw,520px)}
+.slot h2{margin:0 0 22px}
+.slot form{display:flex;gap:8px;max-width:560px;margin:42px auto 0;padding:8px;border-radius:99px;background:linear-gradient(180deg,#d5dbe3,#f7f9fb);box-shadow:0 2px 5px rgba(8,9,11,.14) inset,0 1px 0 #fff}
+.slot input{flex:1;min-width:0;border:0;background:transparent;font:300 16px Sora,sans-serif;padding:0 22px;color:var(--zwart)}
+.slot input::placeholder{color:#4d535c}
+#dank{min-height:28px;margin-top:16px;font-weight:400}
+footer{background:var(--zwart);color:#fff;padding:80px var(--pad) 36px}
+footer .rijtje{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center}
+footer .reus{font-weight:600;font-size:clamp(110px,31vw,460px);line-height:.95;letter-spacing:-.07em;margin:40px 0 20px;background:linear-gradient(180deg,#fff 10%,#cfd8e3 42%,#3b424d 55%,#8fa3bd 78%,#f2f5f9);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+footer small{font-size:13px;color:var(--zilver)}
+.korrel{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+@media(max-width:900px){
+ header nav{display:none;position:absolute;left:16px;right:16px;top:76px;flex-direction:column;gap:0;background:#fff;border-radius:18px;padding:10px 24px;box-shadow:0 24px 50px -20px rgba(8,9,11,.45)}
+ header nav.open{display:flex}
+ header nav a{padding:13px 0;font-size:18px}
+ #menu{display:inline-flex}
+ header .kop-knop{margin-left:auto}
+ .held{min-height:max(100svh,700px);padding-bottom:36px}
+ h1{font-size:clamp(50px,14.4vw,118px);margin:auto 0 40px}
+ h1 .breed{display:none}
+ .werk{display:block;padding-top:60px}
+ .toneel{height:44svh;top:0;background:#fff;z-index:2;box-shadow:0 24px 24px -6px #fff}
+ .stap{min-height:54svh;justify-content:flex-start;padding-top:6svh}
+ .in,.uit{width:100%}
+ #klem{right:24px}
+ .rij{margin-bottom:6px;grid-template-columns:1fr auto;padding:30px 18px;gap:10px 16px}
+ .rij h3{grid-column:1/-1}
+ .rij .knop{grid-column:1/-1;margin-top:8px}
+ .past-blok,.vragen{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ header{padding:16px 18px;gap:8px}
+ header .kop-knop{padding:0 16px;font-size:14px}
+ #menu{padding:0 16px}
+ .slot form{flex-direction:column;border-radius:28px}
+ .slot input{min-height:52px;text-align:center}
+ details p{padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cg" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#3a4049"/><stop offset=".22" stop-color="#fff"/><stop offset=".45" stop-color="#8d97a5"/><stop offset=".56" stop-color="#14171c"/><stop offset=".78" stop-color="#b4c8e0"/><stop offset="1" stop-color="#454b55"/></linearGradient></defs></svg>
+
+<header>
+ <a class="merk" href="#top">Bode</a>
+ <nav id="nav"><a href="#werk">Zo werkt het</a><a href="#ochtend">Een ochtend</a><a href="#abonnementen">Abonnementen</a><a href="#vragen">Vragen</a></nav>
+ <a class="knop zw kop-knop" href="#begin">Probeer Bode</a>
+ <button class="knop zi kop-knop" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main id="top">
+<section class="held">
+ <canvas id="achter" aria-hidden="true"></canvas>
+ <h1><span>Begin de dag</span><span>met een <b>leeg</b></span><span>bureau</span></h1>
+ <canvas id="voor" aria-hidden="true"></canvas>
+ <div class="onder">
+  <p>Bode is een AI-collega. Hij leest je mail, zet de antwoorden klaar en plant je afspraken. Jij keurt alleen nog goed.</p>
+  <div class="knoppen"><a class="knop zw" href="#begin">Probeer Bode</a><a class="knop zi" href="#werk">Zo werkt het</a></div>
+ </div>
+</section>
+
+<section class="werk" id="werk">
+ <h2>Zo werkt het</h2>
+ <div class="toneel"><canvas id="vorm" role="img" aria-label="Een vorm van vloeibaar chroom: een envelop, een ring en een vinkje"></canvas></div>
+ <div>
+  <div class="stap" data-vorm="1"><h3>Lezen</h3><p>Bode leest 's nachts wat er binnenkomt en zoekt erbij wat hij nodig heeft: je agenda, je prijzen, je vorige mails.</p></div>
+  <div class="stap" data-vorm="2"><h3>Klaarzetten</h3><p>'s Ochtends ligt er bij elke vraag een antwoord klaar, in jouw woorden.</p></div>
+  <div class="stap" data-vorm="3"><h3>Goedkeuren</h3><p>Jij leest mee en drukt op versturen. Zonder jouw akkoord gaat er niets de deur uit.</p></div>
+ </div>
+</section>
+
+<section class="vb">
+ <div class="stapel">
+  <h2>Zo ziet dat eruit</h2>
+  <span class="merkje">Voorbeeld</span>
+  <article class="blad in">
+   <p class="van">Binnengekomen om 22:14, van Karin Smit</p>
+   <p class="tekst">Onze ketel lekt een beetje. Kunnen jullie dinsdag langskomen?</p>
+  </article>
+  <article class="blad uit" id="uit">
+   <svg id="klem" viewBox="-40 -75 80 150" aria-hidden="true"><path d="M9 -20V40a9 9 0 0 1-18 0V-48a15 15 0 0 1 30 0V46a21 21 0 0 1-42 0V-24" fill="none" stroke="url(#cg)" stroke-width="7" stroke-linecap="round"/></svg>
+   <p class="van">Klaargezet door Bode</p>
+   <p class="tekst" id="antwoord" aria-label="Antwoord">Dag Karin, dinsdag om half elf kan. Mark komt langs en neemt een nieuwe pakking mee. Tot dan!</p>
+   <div class="knoppen" id="acties"><button class="knop zw" id="stuur">Versturen</button><button class="knop zi" id="pas">Aanpassen</button></div>
+   <p id="status" role="status" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 23l10 11L37 10" fill="none" stroke="url(#cg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Verstuurd</p>
+  </article>
+ </div>
+</section>
+
+<section class="ochtend" id="ochtend">
+ <h2>Een ochtend met Bode</h2>
+ <p class="totaal"><b>64</b> berichten binnengekomen</p>
+ <canvas id="plassen" role="img" aria-label="64 druppels chroom vloeien samen in drie plassen van 41, 17 en 6"></canvas>
+ <div class="legenda">
+  <div><b>41</b>Antwoord klaargezet</div>
+  <div><b>17</b>Opgeruimd</div>
+  <div><b>6</b>Voor jou bewaard</div>
+ </div>
+</section>
+
+<section class="abo" id="abonnementen">
+ <h2>Abonnementen</h2>
+ <div class="rij" data-plan="Bode Solo"><h3>Bode <b>Solo</b></h3><div class="prijs">€ 29<small>per maand</small></div><div>300 berichten per maand<small>Een zzp'er</small></div><a class="knop zi" href="#begin">Probeer Bode</a></div>
+ <div class="rij" data-plan="Bode Team"><h3>Bode <b>Team</b></h3><div class="prijs">€ 89<small>per maand</small></div><div>1.500 berichten per maand<small>Een kantoor tot tien mensen</small></div><a class="knop zi" href="#begin">Probeer Bode</a></div>
+ <div class="rij" data-plan="Bode Bedrijf"><h3>Bode <b>Bedrijf</b></h3><div class="prijs">€ 240<small>per maand</small></div><div>5.000 berichten per maand<small>Een bedrijf met meer vestigingen</small></div><a class="knop zi" href="#begin">Probeer Bode</a></div>
+</section>
+
+<section class="past-blok">
+ <h2>Wat past bij jou?</h2>
+ <div><output class="getal" id="getal" for="schuif">40</output><span>berichten per dag</span></div>
+ <div>
+  <label for="schuif">Aantal berichten per dag</label>
+  <input type="range" id="schuif" min="5" max="250" step="1" value="40">
+  <p class="uitkomst" aria-live="polite">Dan past <b id="plan">Bode Team</b></p>
+ </div>
+</section>
+
+<section class="citaat">
+ <blockquote>Om half negen drink ik koffie. Vroeger zat ik dan al een uur te mailen.</blockquote>
+ <p><b>Sanne de Wit</b>, installateur in Zwolle</p>
+</section>
+
+<section class="vragen" id="vragen">
+ <h2>Vragen</h2>
+ <div>
+  <details><summary>Verstuurt Bode zelf mail?<i></i></summary><p>Nee. Jij keurt elk bericht goed voordat het weggaat.</p></details>
+  <details><summary>Waar blijven mijn gegevens?<i></i></summary><p>Op servers in Nederland. We trainen geen AI met jouw mail.</p></details>
+  <details><summary>Hoe lang duurt het instellen?<i></i></summary><p>Tien minuten. Je koppelt je mailbox en Bode leest mee vanaf de volgende nacht.</p></details>
+ </div>
+</section>
+
+<section class="slot" id="begin">
+ <canvas id="ring" aria-hidden="true"></canvas>
+ <h2>Probeer Bode <b>dertig</b> dagen</h2>
+ <p>Koppel je mailbox en kijk morgenochtend wat er klaarligt.</p>
+ <form id="form"><input type="email" required placeholder="Je e-mailadres" aria-label="Je e-mailadres"><button class="knop zw">Begin vandaag</button></form>
+ <p id="dank" role="status"></p>
+</section>
+</main>
+
+<footer>
+ <div class="rijtje"><nav><a href="#werk">Zo werkt het</a><a href="#ochtend">Een ochtend</a><a href="#abonnementen">Abonnementen</a><a href="#vragen">Vragen</a></nav><a class="knop zi" href="#begin">Probeer Bode</a></div>
+ <div class="reus" aria-hidden="true">Bode</div>
+ <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+</footer>
+<div class="korrel" aria-hidden="true"></div>
+<style>footer nav{display:flex;flex-wrap:wrap;gap:12px 30px}</style>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), rustig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const klem01=v=>Math.max(0,Math.min(1,v)), zacht=v=>{v=klem01(v);return v*v*(3-2*v)};
+
+/* ---------- onderdelen ---------- */
+const menu=$('#menu'),nav=$('#nav');
+const zet=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>zet(!nav.classList.contains('open'));
+nav.onclick=()=>zet(false);
+const antw=$('#antwoord'),pas=$('#pas');
+pas.onclick=()=>{const aan=antw.contentEditable!=='true';antw.contentEditable=aan;pas.textContent=aan?'Klaar':'Aanpassen';
+ antw.setAttribute('role',aan?'textbox':'paragraph');if(aan){antw.focus();getSelection().selectAllChildren(antw);getSelection().collapseToEnd()}};
+$('#stuur').onclick=()=>{antw.contentEditable=false;$('#acties').style.display='none';$('#status').hidden=false;$('#uit').classList.add('weg')};
+const schuif=$('#schuif');
+function kies(){const n=+schuif.value,p=n<15?'Bode Solo':n<=75?'Bode Team':'Bode Bedrijf';
+ $('#getal').textContent=n;$('#plan').textContent=p;schuif.style.setProperty('--v',(n-5)/245*100+'%');
+ document.querySelectorAll('.rij').forEach(r=>r.classList.toggle('past',r.dataset.plan===p))}
+schuif.oninput=kies;kies();
+$('#form').onsubmit=e=>{e.preventDefault();$('#dank').textContent='Gelukt. Kijk in je mailbox om hem te koppelen.';e.target.reset()};
+
+/* ---------- vormen ---------- */
+const N=360;
+function boog(a,cx,cy,r,van,tot){for(let i=0;i<=24;i++){const h=van+(tot-van)*i/24;a.push([cx+r*Math.cos(h),cy+r*Math.sin(h)])}}
+function monster(pts,zf){
+ const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ let out=[],j=1;for(let i=0;i<N;i++){const s=L[L.length-1]*i/(N-1);while(j<pts.length-1&&L[j]<s)j++;
+  const f=(s-L[j-1])/((L[j]-L[j-1])||1);out.push([pts[j-1][0]+(pts[j][0]-pts[j-1][0])*f,pts[j-1][1]+(pts[j][1]-pts[j-1][1])*f,0])}
+ for(let k=0;k<4;k++)out=out.map((p,i)=>{const w=Math.min(3,i,N-1-i);let x=0,y=0;for(let d=-w;d<=w;d++){x+=out[i+d][0];y+=out[i+d][1]}return[x/(2*w+1),y/(2*w+1),0]});
+ out.forEach((p,i)=>p[2]=zf(i/(N-1),p));return out}
+const P=Math.PI;
+let a=[[.22,.42]];a.push([.22,-.74]);boog(a,0,-.74,.22,0,-P);a.push([-.22,.9]);boog(a,.14,.9,.36,P,0);a.push([.5,-.9]);boog(a,0,-.9,.5,0,-P);a.push([-.5,.58]);
+const CLIP=monster(a,(u,p)=>.07*Math.sin(p[1]*1.9));
+const W=1.18,H=.78;
+const ENV=monster([[-W,H],[0,-.08],[W,H],[W,-H],[-W,-H],[-W,H],[W,H]],(u,p)=>u>.84?.07:0);
+a=[];boog(a,0,0,1.02,P*.62,P*.62-P*2.04);
+const RING=monster(a,u=>(u-.5)*.16);
+const VINK=monster([[-1.12,.08],[-.36,-.72],[1.14,.82]],()=>0);
+const VORMEN=[CLIP,ENV,RING,VINK], DIK=[.082,.085,.15,.2];
+
+/* morph tussen twee vormen: het metaal loopt in druppels van begin naar eind */
+function mengsel(v){
+ const i=Math.min(2,Math.floor(v)),f=v-i,A=VORMEN[i],B=VORMEN[i+1],pts=[],rad=[];
+ for(let k=0;k<N;k++){const u=k/(N-1),t=zacht(f*1.7-u*.7),s=Math.sin(P*t);
+  pts.push([A[k][0]+(B[k][0]-A[k][0])*t,A[k][1]+(B[k][1]-A[k][1])*t,A[k][2]+(B[k][2]-A[k][2])*t+s*.25*Math.sin(u*9)]);
+  rad.push((DIK[i]+(DIK[i+1]-DIK[i])*t)*(1+s*(.35+.75*Math.pow(Math.sin(u*23+f*4),4))))}
+ return{pts,rad}}
+
+/* ---------- WebGL: een eigen studio ---------- */
+const glc=document.createElement('canvas');
+const gl=glc.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
+const STUDIO=`
+float band(float x,float m,float b,float z){return smoothstep(m-b-z,m-b+z,x)-smoothstep(m+b-z,m+b+z,x);}
+vec3 studio(vec3 r,float z){
+ float y=r.y+.10*sin(r.x*2.2);
+ vec3 c=mix(vec3(.62,.66,.72),vec3(1.),smoothstep(.02,.75,y));
+ vec3 vloer=mix(vec3(.031,.035,.043),vec3(.80,.83,.87),smoothstep(-.2,-.95,y));
+ c=mix(vloer,c,smoothstep(-.06-z,-.02+z,y));
+ float a=atan(r.x,r.z);
+ c=mix(c,vec3(.035,.04,.05),band(a,1.35,.20,z)*.96);
+ c=mix(c,vec3(.165,.176,.2),band(a,-1.0,.09,z)*.9);
+ c=mix(c,vec3(.035,.04,.05),band(a,-2.1,.3,z));
+ c=mix(c,vec3(1.),band(a,-.55,.16,z)*band(y,.22,.55,z*2.));
+ c=mix(c,vec3(1.),band(a,.62,.07,z)*step(-.6,y));
+ c=mix(c,vec3(.55,.70,.90),band(y,-.34,.055,z*2.)*.85);
+ c=mix(c,vec3(.04,.045,.055),band(y,.56,.035,z)*band(a,.1,.9,z*4.));
+ return c;}
+float ruis(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453)-.5;}`;
+let buis,plas,vb,nb,ib,aantal=0;
+const R=28,KAP=7,RINGEN=N+2*KAP;
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);return p}
+let kan=!!gl;
+if(kan)try{
+ buis=prog(`attribute vec3 p;attribute vec3 n;uniform mat3 M;uniform vec2 sch,mid;varying vec3 vn;
+  void main(){vec3 q=M*p;vn=M*n;float w=1.-q.z*.16;gl_Position=vec4(q.xy*sch+mid*w,-q.z*.3,w);}`,
+  `precision highp float;varying vec3 vn;uniform float draai,kant;${STUDIO}
+  void main(){ 
+   vec3 n=normalize(vn);vec3 r=reflect(vec3(0.,0.,-1.),n);
+   float c=cos(draai),s=sin(draai);r.xz=mat2(c,-s,s,c)*r.xz;
+   float k=cos(kant),l=sin(kant);r.xy=mat2(k,-l,l,k)*r.xy;
+   vec3 col=studio(r,.018);
+   col*=mix(vec3(1.),vec3(.93,.96,1.),.5);
+   col=mix(col,vec3(.08,.09,.11),pow(1.-abs(n.z),5.)*.55);
+   gl_FragColor=vec4(col+ruis(gl_FragCoord.xy)/160.,1.);}`);
+ plas=prog(`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`,
+  `precision highp float;uniform vec3 d[64];uniform vec3 pl[3];uniform vec2 maat;uniform float tijd,glad,eenheid,samen;${STUDIO}
+  float veld(vec2 p){float s=0.;for(int i=0;i<64;i++){float v=length(p-d[i].xy)-d[i].z;s+=exp(-v/glad);}float los=-glad*log(max(s,1e-30));
+   float m=1e5;for(int i=0;i<3;i++){vec2 q=(p-pl[i].xy)/vec2(1.14,.84);float a=atan(q.y,q.x),k=float(i)*2.1;
+    float rr=pl[i].z*(1.+.055*sin(a*3.+k+tijd*.5)+.03*sin(a*5.-k*2.-tijd*.7));m=min(m,(length(q)-rr)*.92);}
+   return mix(los,m,samen);}
+  float hoog(float v){float x=clamp(-v/(eenheid*2.6),0.,1.);return sqrt(x*(2.-x))*eenheid*1.5;}
+  void main(){vec2 p=vec2(gl_FragCoord.x,maat.y-gl_FragCoord.y);
+   float v=veld(p);
+   vec3 zwart=vec3(8.,9.,11.)/255.;
+   if(v>1.){float sch=veld(p-vec2(0.,eenheid*1.1));vec3 g=zwart+vec3(.06,.075,.1)*exp(-max(v,0.)/(eenheid*1.6))*smoothstep(eenheid,-eenheid,sch);gl_FragColor=vec4(g+ruis(p)/200.,1.);return;}
+   float e=1.5;
+   vec2 g=vec2(hoog(veld(p+vec2(e,0.)))-hoog(veld(p-vec2(e,0.))),hoog(veld(p+vec2(0.,e)))-hoog(veld(p-vec2(0.,e))))/(2.*e);
+   vec2 q=p/eenheid;
+   for(int i=0;i<3;i++){vec2 w=p-pl[i].xy;float a=length(w/vec2(1.14,.84))/max(pl[i].z,1.);
+     if(a<1.1)g+=samen*(1.-smoothstep(.75,1.,a))*.16*normalize(w+.001)*sin(a*9.-tijd*1.1)*smoothstep(0.,.25,a);}
+   g+=.07*vec2(cos(q.x*.3+q.y*.18+tijd*.6),cos(q.y*.34-q.x*.14-tijd*.45));
+   vec3 n=normalize(vec3(-g.x,g.y,1.));
+   vec3 r=reflect(vec3(0.,0.,-1.),n);r.y+=.2-(p.y/maat.y-.55)*.35;r.x+=(p.x/maat.x-.5)*.5;
+   vec3 col=studio(normalize(r),.03);
+   col=mix(zwart,col,smoothstep(1.,-.8,v));
+   gl_FragColor=vec4(col+ruis(p)/200.,1.);}`);
+ vb=gl.createBuffer();nb=gl.createBuffer();ib=gl.createBuffer();
+ const idx=[];for(let i=0;i<RINGEN-1;i++)for(let j=0;j<R;j++){const a=i*R+j,b=i*R+(j+1)%R,c=a+R,d=b+R;idx.push(a,c,b,b,c,d)}
+ aantal=idx.length;gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+}catch(e){kan=false}
+
+const VP=new Float32Array(RINGEN*R*3),NP=new Float32Array(RINGEN*R*3);
+function bouw({pts,rad}){
+ let o=0;
+ for(let i=0;i<RINGEN;i++){
+  const k=Math.max(0,Math.min(N-1,i-KAP)),p=pts[k],q=pts[Math.min(N-1,k+1)],s=pts[Math.max(0,k-1)];
+  let tx=q[0]-s[0],ty=q[1]-s[1],tz=q[2]-s[2];const tl=Math.hypot(tx,ty,tz)||1;tx/=tl;ty/=tl;tz/=tl;
+  let nx=ty,ny=-tx;const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;
+  const bx=-tz*ny,by=tz*nx,bz=tx*ny-ty*nx;
+  const kap=i<KAP?-(KAP-i)/KAP:i>=N+KAP?(i-N-KAP+1)/KAP:0, h=kap*P/2, cr=Math.cos(h), sr=Math.sin(h), r=rad[k];
+  for(let j=0;j<R;j++){const g=j/R*P*2,c=Math.cos(g),d=Math.sin(g);
+   const ex=(nx*c+bx*d)*cr+tx*sr,ey=(ny*c+by*d)*cr+ty*sr,ez=bz*d*cr+tz*sr;
+   VP[o]=p[0]+ex*r;VP[o+1]=p[1]+ey*r;VP[o+2]=p[2]+ez*r;NP[o]=ex;NP[o+1]=ey;NP[o+2]=ez;o+=3}}
+}
+function mat(rx,ry,rz){const a=Math.cos(rx),b=Math.sin(rx),c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz);
+ /* Rx * Ry * Rz, kolom voor kolom */
+ return[c*e, a*f+b*d*e, b*f-a*d*e,  -c*f, a*e-b*d*f, b*e+a*d*f,  d, -b*c, a*c]}
+function maat(c,dpr){const w=Math.round(c.clientWidth*dpr),h=Math.round(c.clientHeight*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[w,h]}
+function glmaat(w,h){if(glc.width<w)glc.width=w;if(glc.height<h)glc.height=h;gl.viewport(0,0,w,h);gl.scissor(0,0,w,h);gl.enable(gl.SCISSOR_TEST)}
+const over=(c,w,h)=>{const x=c.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(glc,0,glc.height-h,w,h,0,0,w,h)};
+const U=(p,n)=>gl.getUniformLocation(p,n);
+
+/* o: mid (0..1), s = hoogte van 1 eenheid in css-px */
+function vorm(doelen,m,o){
+ const dpr=Math.min(1.5,devicePixelRatio||1),c=doelen[0];if(!c.clientWidth)return;
+ const sizes=doelen.map(d=>maat(d,dpr)),[w,h]=sizes[0];
+ const M=mat(o.rx,o.ry,o.rz);
+ if(!kan){plat(doelen,m,M,o,dpr);return}
+ bouw(m);glmaat(w,h);gl.useProgram(buis);gl.enable(gl.DEPTH_TEST);
+ for(const[naam,buf,data]of[['p',vb,VP],['n',nb,NP]]){const l=gl.getAttribLocation(buis,naam);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0)}
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ gl.uniformMatrix3fv(U(buis,'M'),false,M);
+ gl.uniform2f(U(buis,'sch'),o.s*dpr*2/w,o.s*dpr*2/h);gl.uniform2f(U(buis,'mid'),o.x*2-1,1-o.y*2);
+ gl.uniform1f(U(buis,'draai'),o.draai);gl.uniform1f(U(buis,'kant'),o.kant);
+ doelen.forEach((d,i)=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,aantal,gl.UNSIGNED_SHORT,0);over(d,w,h)});
+}
+/* stilstaand chroom zonder WebGL: lagen over elkaar */
+function plat(doelen,m,M,o,dpr){
+ const lagen=[[1,'#1b1e24',0],[.82,'#7d8794',-.06],[.6,'#dfe4ea',-.16],[.34,'#2a2d33',.12],[.2,'#9db8d6',.34],[.18,'#fff',-.42]];
+ const punt=p=>{const x=M[0]*p[0]+M[3]*p[1]+M[6]*p[2],y=M[1]*p[0]+M[4]*p[1]+M[7]*p[2],z=M[2]*p[0]+M[5]*p[1]+M[8]*p[2],w=1-z*.16;return[o.x*doelen[0].width+x/w*o.s*dpr,o.y*doelen[0].height-y/w*o.s*dpr,z]};
+ const q=m.pts.map(punt);
+ doelen.forEach((d,i)=>{const x=d.getContext('2d');x.clearRect(0,0,d.width,d.height);x.lineCap=x.lineJoin='round';
+  for(const[b,kl,v]of lagen){x.strokeStyle=kl;for(let k=1;k<N;k++){const r=m.rad[k]*o.s*dpr;x.lineWidth=2*r*b;x.beginPath();x.moveTo(q[k-1][0]+v*r,q[k-1][1]+v*r);x.lineTo(q[k][0]+v*r,q[k][1]+v*r);x.stroke()}}});
+}
+
+/* ---------- druppels ---------- */
+const pc=$('#plassen');
+function druppels(p,t){
+ const dpr=Math.min(1.25,devicePixelRatio||1),[w,h]=maat(pc,dpr);if(!w)return;
+ const groep=[41,17,6],hart=[41/2/90,(41+27/2)/90,(68+22/2)/90];
+ const e=Math.min(w*.41/17.5,h/17),d=[],eind=[];
+ /* zonnebloemschikking per plas, dus het oppervlak volgt het aantal */
+ groep.forEach((n,g)=>{for(let i=0;i<n;i++){const r=Math.sqrt(i+.4)*e*.98,a=i*2.39996+g;eind.push([hart[g]*w+r*Math.cos(a)*1.12,h*.6+r*Math.sin(a)*.86,e*1.05])}});
+ const kol=w/h>1.3?16:8,rij=64/kol;
+ for(let i=0;i<64;i++){const j=(i*27)%64,x=(j%kol+.5+.28*Math.sin(j*7.1))/kol*w,y=(Math.floor(j/kol)+.5+.25*Math.cos(j*5.3))/rij*h*.9+h*.04;
+  const f=zacht(p*1.5-(i%13)/13*.5),E=eind[i],gr=Math.min(e*.8,w/kol*.3)*(.75+.35*Math.abs(Math.sin(j*3.7)));
+  d.push(x+(E[0]-x)*f,y+(E[1]-y)*f*f,gr+(E[2]-gr)*f)}
+ if(!kan){const x=pc.getContext('2d');x.clearRect(0,0,w,h);for(let i=0;i<64;i++){const[a,b,r]=d.slice(i*3,i*3+3),g=x.createLinearGradient(0,b-r,0,b+r);g.addColorStop(0,'#fff');g.addColorStop(.48,'#8d97a5');g.addColorStop(.54,'#2a2d33');g.addColorStop(1,'#c5d4e6');x.fillStyle=g;x.beginPath();x.arc(a,b,r,0,7);x.fill()}return}
+ glmaat(w,h);gl.useProgram(plas);gl.disable(gl.DEPTH_TEST);
+ const l=gl.getAttribLocation(plas,'p');gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STREAM_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ const n=gl.getAttribLocation(buis,'n');if(n!==l&&n>=0)gl.disableVertexAttribArray(n);
+ /* de viewport begint onderaan, gl_FragCoord dus ook */
+ gl.uniform3fv(U(plas,'d'),d);gl.uniform1f(U(plas,'samen'),zacht((p-.5)/.5));
+ gl.uniform3fv(U(plas,'pl'),[].concat(...groep.map((n,g)=>[hart[g]*w,h*.6,(Math.sqrt(n)*.98+.55)*e])));gl.uniform2f(U(plas,'maat'),w,h);gl.uniform1f(U(plas,'tijd'),t);gl.uniform1f(U(plas,'glad'),e*(.16+.34*zacht(p)));gl.uniform1f(U(plas,'eenheid'),e);
+ gl.drawArrays(gl.TRIANGLES,0,3);over(pc,w,h);
+}
+
+/* ---------- regie ---------- */
+const held=[$('#achter'),$('#voor')],toneel=$('#vorm'),ring=$('#ring'),stappen=[...document.querySelectorAll('.stap')];
+let mx=0,my=0,sx=0,sy=0,v=1,vorige=0,pp=-1;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(rustig)return},{passive:true});
+const inzicht=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+function teken(ms){
+ const t=rustig?0:ms/1000,dt=Math.min(.1,(ms-vorige)/1000||.016);vorige=ms;
+ const k=rustig?1:1-Math.exp(-dt*2.2);
+ if(!rustig){sx+=(mx-sx)*k;sy+=(my-sy)*k}
+ const rol=rustig?0:scrollY/innerHeight, mob=innerWidth<=900;
+ if(inzicht(held[0])){const c=held[0],W=c.clientWidth,H=c.clientHeight;
+  /* tot de basislijn van de eerste regel voor de letters langs, daaronder erachter */
+  const h1=document.querySelector('h1'),regel=h1.firstElementChild;
+  held[1].style.clipPath='inset(0 0 '+Math.max(0,H-(h1.offsetTop+regel.offsetTop+regel.offsetHeight*(mob?.2:.8)))+'px 0)';
+  vorm(held,mengsel(0),{x:mob?.64:.736,y:mob?.335:.49,s:mob?Math.min(H*.15,W*.36):Math.min(H*.335,W*.23),
+   rx:-.12+sy*.25,ry:-.42+Math.sin(t*.22)*.55+sx*.35,rz:-.62+Math.sin(t*.13)*.09,
+   draai:t*.09+sx*1.6+rol*1.8,kant:sy*.6+rol*.35})}
+ if(inzicht(toneel)){
+  let doel=1;const grens=innerHeight*(mob?.86:.55);stappen.forEach(s=>{if(s.firstElementChild.getBoundingClientRect().top<grens)doel=+s.dataset.vorm});
+  v=rustig?doel:v+Math.sign(doel-v)*Math.min(Math.abs(doel-v),dt*1.3);
+  const c=toneel;
+  vorm([c],mengsel(Math.min(3,v)),{x:.5,y:.5,s:Math.min(c.clientWidth*.34,c.clientHeight*.32),
+   rx:-.2+sy*.2,ry:Math.sin(t*.35)*.42+sx*.35-.18,rz:Math.sin(t*.21)*.05,draai:t*.12+sx*1.6+rol*1.4,kant:sy*.5})}
+ if(inzicht(ring)){const c=ring;
+  vorm([c],mengsel(2),{x:.5,y:.5,s:Math.min(c.clientWidth*.36,c.clientHeight*.37),
+   rx:-.75+sy*.2,ry:Math.sin(t*.25)*.5+sx*.4,rz:.5+t*.05,draai:t*.1+sx*1.5+rol,kant:sy*.4})}
+ if(inzicht(pc)){const r=pc.getBoundingClientRect(),p=rustig?1:klem01((innerHeight*.95-r.top)/(innerHeight*.75));
+  if(!rustig||Math.abs(p-pp)>.001){druppels(p,t);pp=p}}
+}
+if(rustig){let w=false;const een=()=>{if(w)return;w=true;requestAnimationFrame(ms=>{w=false;pp=-1;teken(ms)})};
+ addEventListener('scroll',een,{passive:true});addEventListener('resize',een);een();document.fonts.ready.then(een)}
+else{const lus=ms=>{teken(ms);requestAnimationFrame(lus)};requestAnimationFrame(lus)}
+})();
+</script>
+</body>
+</html>

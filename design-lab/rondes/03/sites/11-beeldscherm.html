@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bode</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#040a06;--g:#3dff7a;--g2:#2fbf5d;--g3:#1b6b36;--a:#ffb000;--r:24px;--glow:0 0 6px rgba(61,255,122,.55);--aglow:0 0 7px rgba(255,176,0,.55);
+--mono:'IBM Plex Mono',monospace;--crt:'VT323','IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:64px}
+body{font:400 16px/var(--r) var(--mono);color:var(--g);background:var(--bg);text-shadow:var(--glow);padding-bottom:48px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--g);color:var(--bg);text-shadow:none}
+h1,h2,h3{font-family:var(--crt);font-weight:400;text-transform:uppercase}
+h2{font-size:clamp(44px,5.6vw,80px);line-height:.95;margin-bottom:var(--r);text-shadow:0 0 12px rgba(61,255,122,.6)}
+h3{font-size:36px;line-height:var(--r);margin-bottom:12px}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:32px}
+section{padding-top:112px}
+
+/* kopbalk */
+header{position:sticky;top:0;z-index:20;background:var(--g);color:var(--bg);text-shadow:none;box-shadow:0 0 18px rgba(61,255,122,.35)}
+header .wrap{display:flex;align-items:center;gap:8px;min-height:48px}
+.merk{font:400 36px/1 var(--crt);margin-right:auto;letter-spacing:.04em}
+header nav{display:flex;gap:4px}
+header nav a,.probeer{padding:6px 10px;font-weight:500;font-size:15px;white-space:nowrap}
+header nav a b{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+header nav a:hover,header nav a:focus-visible,#menuknop:hover{background:var(--bg);color:var(--g);outline-color:var(--bg)}
+.probeer{background:var(--bg);color:var(--a);margin-left:12px}
+.probeer:hover{background:var(--a);color:var(--bg)}
+#menuknop{display:none;font:700 15px var(--mono);background:none;border:2px solid var(--bg);color:var(--bg);padding:6px 10px;cursor:pointer}
+
+/* knoppen */
+.knop{display:inline-block;font:400 28px/1 var(--crt);text-transform:uppercase;letter-spacing:.04em;padding:12px 18px 10px;border:2px solid var(--g);background:transparent;color:var(--g);cursor:pointer;text-shadow:var(--glow);box-shadow:6px 6px 0 var(--g3)}
+.knop::before{content:"<\00a0"}.knop::after{content:"\00a0>"}
+.knop:hover,.knop:focus-visible{background:var(--g);color:var(--bg);text-shadow:none}
+.knop:active{transform:translate(6px,6px);box-shadow:none}
+.knop.hoofd{background:var(--a);border-color:var(--a);color:var(--bg);text-shadow:none;box-shadow:6px 6px 0 #6b4a00}
+.knop.hoofd:hover,.knop.hoofd:focus-visible{background:var(--bg);color:var(--a);text-shadow:var(--aglow)}
+
+/* venster met streepjesrand */
+.win{position:relative;padding:36px 24px 24px;--l:var(--g2);
+background:
+repeating-linear-gradient(90deg,var(--l) 0 7px,transparent 7px 11px) 0 11px/100% 2px no-repeat,
+repeating-linear-gradient(90deg,var(--l) 0 7px,transparent 7px 11px) 0 100%/100% 2px no-repeat,
+repeating-linear-gradient(0deg,var(--l) 0 7px,transparent 7px 11px) 0 11px/2px calc(100% - 11px) no-repeat,
+repeating-linear-gradient(0deg,var(--l) 0 7px,transparent 7px 11px) 100% 11px/2px calc(100% - 11px) no-repeat}
+.win>.t{position:absolute;top:0;left:16px;background:var(--bg);padding:0 8px;font-weight:700;font-size:15px;line-height:24px;white-space:nowrap}
+.win>.t::before{content:"[ "}.win>.t::after{content:" ]"}
+.win.amber{--l:var(--a);color:var(--a);text-shadow:var(--aglow)}
+
+/* opening */
+.opening{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;min-height:calc(100svh - 96px);padding-top:16px;padding-bottom:16px}
+h1{font-size:clamp(64px,8.4vw,128px);line-height:.84;text-shadow:0 0 18px rgba(61,255,122,.65)}
+h1 .cur{display:inline-block;width:.42em;height:.68em;background:var(--a);box-shadow:0 0 16px var(--a);margin-left:.08em;animation:knip 1.06s steps(1) infinite}
+@keyframes knip{50%{opacity:0}}
+.sub{max-width:44ch;margin:var(--r) 0 32px;font-size:17px;line-height:28px}
+.knoppen{display:flex;flex-wrap:wrap;gap:20px}
+.buis{position:relative;aspect-ratio:var(--vorm,1.14);width:100%;max-height:calc(100svh - 104px);border-radius:7%/8%;background:radial-gradient(ellipse at 50% 45%,#0d2a17 0,#071a0e 55%,#030905 100%);box-shadow:0 0 0 3px #0c2114,0 0 0 12px #020503,0 0 0 14px var(--g3),0 0 60px rgba(61,255,122,.18),inset 0 0 70px #000}
+.buis canvas{position:absolute;inset:0;width:100%;height:100%}
+.buis::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 60% 35% at 32% 8%,rgba(200,255,220,.09),transparent 70%),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55) 100%)}
+
+/* zo werkt het */
+.log{list-style:none}
+.log li{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;padding:var(--r) 0;border-bottom:2px dashed var(--g3)}
+.log li:last-child{border:0}
+.log pre{font:500 16px/19px 'DejaVu Sans Mono','Courier New',monospace;color:var(--g2);white-space:pre}
+.log h3{font-size:clamp(52px,6vw,88px);line-height:1;margin:0}
+.log p{max-width:46ch}
+.log li:last-child pre,.log li:last-child h3{color:var(--a);text-shadow:var(--aglow)}
+
+/* voorbeeld */
+.kopje{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.merkje{background:var(--a);color:var(--bg);text-shadow:none;font:400 28px/1 var(--crt);text-transform:uppercase;padding:4px 10px 2px;margin-bottom:var(--r)}
+.post{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:start}
+.meta{color:var(--g2);border-bottom:2px dashed var(--g3);padding-bottom:12px;margin-bottom:12px}
+.mail{font:400 30px/34px var(--crt)}
+#antwoord{display:block;width:100%;background:transparent;border:0;color:var(--g);font:400 30px/34px var(--crt);text-shadow:var(--glow);resize:none;overflow:hidden;caret-color:var(--a);outline:0}
+#antwoord:not([readonly]){background:#0b2615;box-shadow:0 0 0 2px var(--a)}
+.acties{display:flex;gap:20px;flex-wrap:wrap;margin-top:var(--r);align-items:center}
+.stand{margin-top:16px;min-height:var(--r);color:var(--a);text-shadow:var(--aglow)}
+.verstuurd #antwoord{color:var(--g2)}
+#zegel{display:none;font:400 clamp(44px,6vw,64px)/1 var(--crt);text-transform:uppercase;border:6px double var(--a);color:var(--a);padding:8px 20px 4px;transform:rotate(-3deg)}
+.verstuurd #zegel{display:inline-block}
+.verstuurd .acties .knop{display:none}
+
+/* ochtend */
+.ochtend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+#stapel{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+#stapel i{aspect-ratio:3/2;display:block;background:var(--c);box-shadow:0 0 8px var(--c);position:relative}
+#stapel i::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--bg) 50%,transparent calc(50% + 1.5px)) 0 0/50% 65% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 1.5px),var(--bg) 50%,transparent calc(50% + 1.5px)) 100% 0/50% 65% no-repeat}
+#stapel i.k{--c:var(--g)}#stapel i.o{--c:var(--g3)}#stapel i.v{--c:var(--a)}
+#stapel i.ruis{opacity:.25}
+.totaal{display:flex;align-items:flex-end;gap:16px;margin-bottom:var(--r)}
+.totaal b{font:400 clamp(120px,15vw,208px)/.72 var(--crt)}
+.totaal span{font:400 32px/1 var(--crt);text-transform:uppercase}
+.balk{display:grid;grid-template-columns:72px 1fr;column-gap:20px;align-items:end;margin-top:var(--r)}
+.balk b{grid-row:span 2;font:400 72px/.8 var(--crt);text-align:right}
+.balk span{font-weight:500}
+.balk u{display:block;height:20px;width:var(--w);margin-top:6px;background:repeating-linear-gradient(90deg,currentColor 0 calc(var(--stap) - 3px),transparent 0 var(--stap));filter:drop-shadow(0 0 4px currentColor)}
+.balk.o{color:var(--g2)}.balk.v{color:var(--a);text-shadow:var(--aglow)}
+
+/* abonnementen */
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-weight:700;background:var(--g);color:var(--bg);text-shadow:none;padding:6px 16px}
+td{padding:18px 16px;border-bottom:2px dashed var(--g3);vertical-align:baseline}
+td.naam{font:400 40px/1 var(--crt);text-transform:uppercase;white-space:nowrap}
+td.naam::before{content:"\00a0\00a0"}
+td.prijs{font:400 48px/1 var(--crt);white-space:nowrap}
+td.num,th.num{text-align:right}
+tr.kies td{background:var(--a);color:var(--bg);text-shadow:none;border-bottom-color:var(--a)}
+tr.kies td.naam::before{content:"> "}
+tbody tr:not(.kies):hover td{background:#0b2615}
+
+/* schuif */
+.schuif{margin-top:64px}
+.schuifkop{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 40px}
+.schuifkop h3{font-size:clamp(44px,5vw,64px);line-height:1;margin:0}
+.aantal{display:flex;align-items:flex-end;gap:12px}
+.aantal output{font:400 112px/.72 var(--crt);min-width:3ch;text-align:right;color:var(--a);text-shadow:var(--aglow)}
+.baan{position:relative;height:64px;margin:32px 0 4px}
+#cellen{display:flex;gap:3px;height:100%;align-items:flex-end}
+#cellen i{flex:1;height:44px;background:var(--g3);opacity:.45}
+#cellen i.aan{background:var(--g);opacity:1;box-shadow:0 0 6px var(--g)}
+#cellen i.kop{height:64px;background:var(--a);box-shadow:0 0 12px var(--a);opacity:1}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.baan:focus-within{outline:2px solid var(--a);outline-offset:6px}
+.schaal{display:flex;justify-content:space-between;color:var(--g2)}
+.uitslag{font:400 clamp(34px,4vw,52px)/1.05 var(--crt);text-transform:uppercase;margin-top:var(--r)}
+.uitslag em{font-style:normal;background:var(--a);color:var(--bg);text-shadow:none;padding:0 10px;white-space:nowrap}
+
+/* citaat */
+.citaat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center}
+#mok{font:700 clamp(15px,1.8vw,24px)/1.15 'DejaVu Sans Mono','Courier New',monospace;color:var(--a);text-shadow:var(--aglow);white-space:pre}
+blockquote p{font:400 clamp(40px,5vw,72px)/1 var(--crt);text-transform:uppercase;margin-bottom:var(--r)}
+cite{font-style:normal;color:var(--g2)}
+
+/* vragen */
+.vragen{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px}
+details{border-bottom:2px dashed var(--g3)}
+summary{list-style:none;cursor:pointer;display:flex;gap:16px;padding:20px 8px;font:400 34px/1.05 var(--crt);text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"[+]";color:var(--a);text-shadow:var(--aglow);flex:none}
+details[open] summary::before{content:"[-]"}
+summary:hover,summary:focus-visible{background:var(--g);color:var(--bg);text-shadow:none}
+summary:hover::before,summary:focus-visible::before{color:var(--bg);text-shadow:none}
+details p{padding:12px 8px 24px 72px;max-width:56ch}
+
+/* afsluiter */
+.slot{padding:64px 40px 48px}
+.slot h2{font-size:clamp(52px,8.6vw,128px);line-height:.86}
+.slot p{max-width:52ch}
+form{display:flex;flex-wrap:wrap;gap:20px;margin-top:32px}
+.veld{display:flex;align-items:center;gap:12px;flex:1;min-width:min(100%,320px);border-bottom:3px solid var(--g);padding:0 4px}
+.veld:focus-within{border-color:var(--a);background:#0b2615}
+.veld label{font:400 28px/1 var(--crt);text-transform:uppercase;white-space:nowrap}
+.veld input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--g);font:400 30px/48px var(--crt);text-shadow:var(--glow);caret-color:var(--a)}
+.veld input::placeholder{color:var(--g2);opacity:1}
+#melding{margin-top:var(--r);min-height:var(--r);color:var(--a);text-shadow:var(--aglow)}
+
+footer{margin-top:96px;border-top:6px double var(--g2);padding:32px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 8px;margin-right:auto}
+footer nav a{padding:4px 8px}
+footer nav a:hover,footer nav a:focus-visible{background:var(--g);color:var(--bg);text-shadow:none}
+footer small{font-size:13px;color:var(--g2);width:100%}
+
+/* statusregel en beeldbuis */
+.status{position:fixed;left:0;right:0;bottom:0;z-index:20;height:32px;display:flex;gap:24px;align-items:center;padding:0 16px;background:#0b2615;border-top:2px solid var(--g2);font-size:13px;white-space:nowrap;overflow:hidden}
+.status .r{margin-left:auto}
+.status b{background:var(--g);color:var(--bg);text-shadow:none;padding:0 5px;margin-right:6px;font-weight:700}
+.lijnen{position:fixed;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.lijnen::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.45))}
+.straal{position:fixed;left:0;right:0;top:0;height:140px;z-index:29;pointer-events:none;background:linear-gradient(transparent,rgba(61,255,122,.07) 80%,transparent);animation:straal 7s linear infinite}
+@keyframes straal{from{transform:translateY(-160px)}to{transform:translateY(100vh)}}
+
+@media(max-width:1000px){
+ header .wrap{flex-wrap:wrap}
+ #menuknop{display:block}
+ header nav{display:none;order:3;width:100%;flex-direction:column;padding-bottom:8px}
+ header nav.open{display:flex}
+ header nav a{padding:10px}
+ .opening,.post,.ochtend,.vragen{grid-template-columns:minmax(0,1fr)}
+ .opening{min-height:0;padding-top:32px}
+ .buis{max-height:none}
+ .log li{grid-template-columns:200px minmax(0,1fr);gap:8px 24px}
+ .log li pre{grid-row:span 2}
+ .vragen{gap:0}
+ .status .r{display:none}
+}
+@media(max-width:640px){
+ .wrap{padding-inline:20px}
+ section{padding-top:80px}
+ .merk{font-size:32px}
+ header .wrap{gap:0}.probeer{margin:0 8px 0 0;padding:6px 8px;font-size:14px}
+ h1{font-size:clamp(56px,17vw,96px)}
+ .opening{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:20px}
+ .tekst{display:contents}
+ .buis{order:1;margin:24px 6px 0}
+ .sub{order:2;margin:32px 0 24px}
+ .knoppen{order:3}
+ .buis{--vorm:1.05;width:auto}
+ .log li{grid-template-columns:minmax(0,1fr)}
+ .log li pre{grid-row:auto}
+ .win{padding:36px 16px 20px}
+ .mail,#antwoord{font-size:26px;line-height:30px}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table,tbody,tr,td{display:block}
+ tr{display:grid;grid-template-columns:1fr auto;padding:16px 12px;border-bottom:2px dashed var(--g3)}
+ td{padding:0;border:0}
+ td.naam{font-size:32px}td.naam::before{content:""}
+ td.prijs{grid-area:1/2;font-size:40px}
+ td.prijs::after{content:" p/m";font-size:22px}
+ td.num:not(.prijs){grid-column:1/-1;text-align:left;margin-top:8px}
+ td.num:not(.prijs)::after{content:" berichten per maand"}
+ td.past{grid-column:1/-1}
+ td.prijs{text-align:right}
+ tr.kies{background:var(--a)}
+ #cellen{gap:2px}
+ #stapel{gap:6px}
+ .citaat{grid-template-columns:minmax(0,1fr);gap:32px}
+ details p{padding-left:8px}
+ .slot{padding:48px 16px 32px}
+ form .knop{width:100%}
+ .veld{flex-direction:column;align-items:stretch;gap:0;flex-basis:100%}
+ .veld label{padding-top:8px}
+ .status{gap:12px;padding:0 10px}.status .toets,.status .r{display:none}
+ .status::after{content:"Niets zonder akkoord";margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.straal{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="merk" href="#top">BODE</a>
+  <nav id="menu" aria-label="Menu">
+   <a href="#werkt"><b>Z</b>o werkt het</a>
+   <a href="#ochtend"><b>E</b>en ochtend</a>
+   <a href="#abonnementen"><b>A</b>bonnementen</a>
+   <a href="#vragen"><b>V</b>ragen</a>
+  </nav>
+  <a class="probeer" href="#probeer">Probeer Bode</a>
+  <button id="menuknop" aria-expanded="false" aria-controls="menu">Menu</button>
+ </div>
+</header>
+
+<main id="top">
+<div class="wrap opening">
+ <div class="tekst">
+  <h1>Begin de dag met een leeg <span style="white-space:nowrap">bureau<span class="cur" aria-hidden="true"></span></span></h1>
+  <p class="sub">Bode is een AI-collega. Hij leest je mail, zet de antwoorden klaar en plant je afspraken. Jij keurt alleen nog goed.</p>
+  <div class="knoppen"><a class="knop hoofd" href="#probeer">Probeer Bode</a><a class="knop" href="#werkt">Zo werkt het</a></div>
+ </div>
+ <div class="buis"><canvas id="kantoor" role="img" aria-label="Een postkantoor bij nacht, getekend met lettertekens. Brieven vliegen naar binnen en achter de verlichte ramen wordt gesorteerd."></canvas></div>
+</div>
+
+<section id="werkt" class="wrap">
+ <h2>Zo werkt het</h2>
+ <ol class="log">
+  <li>
+<pre aria-hidden="true">  .-----------.
+  |\         /|
+  | \       / |
+  |  '.___.'  |
+  |  /     \  |
+  '-----------'</pre>
+   <h3>Lezen</h3><p>Bode leest 's nachts wat er binnenkomt en zoekt erbij wat hij nodig heeft: je agenda, je prijzen, je vorige mails.</p></li>
+  <li>
+<pre aria-hidden="true">      .---------.
+    .-'-------. |
+  .-'-------. | |
+  | ~~~~~   | |-'
+  | ~~~~~~~ |-'
+  '---------'</pre>
+   <h3>Klaarzetten</h3><p>'s Ochtends ligt er bij elke vraag een antwoord klaar, in jouw woorden.</p></li>
+  <li>
+<pre aria-hidden="true">   ___________
+  |       |   |
+  |    &lt;--'   |
+  |   ENTER   |
+  |___________|
+  \___________\</pre>
+   <h3>Goedkeuren</h3><p>Jij leest mee en drukt op versturen. Zonder jouw akkoord gaat er niets de deur uit.</p></li>
+ </ol>
+</section>
+
+<section class="wrap">
+ <div class="kopje"><h2>Zo ziet dat eruit</h2><span class="merkje">Voorbeeld</span></div>
+ <div class="post" id="voorbeeld">
+  <div class="win">
+   <span class="t">Binnengekomen</span>
+   <p class="meta">Om 22:14<br>Van: Karin Smit</p>
+   <p class="mail">Onze ketel lekt een beetje. Kunnen jullie dinsdag langskomen?</p>
+  </div>
+  <div class="win amber">
+   <span class="t">Klaargezet door Bode</span>
+   <label for="antwoord" class="meta" style="display:block">Aan: Karin Smit</label>
+   <textarea id="antwoord" rows="3" readonly spellcheck="false">Dag Karin, dinsdag om half elf kan. Mark komt langs en neemt een nieuwe pakking mee. Tot dan!</textarea>
+   <div class="acties">
+    <button class="knop hoofd" id="versturen">Versturen</button>
+    <button class="knop" id="aanpassen">Aanpassen</button>
+    <span id="zegel">Verstuurd</span>
+   </div>
+   <p class="stand" id="stand" role="status"></p>
+  </div>
+ </div>
+</section>
+
+<section id="ochtend" class="wrap">
+ <h2>Een ochtend met Bode</h2>
+ <div class="win">
+  <span class="t">Ochtendoverzicht</span>
+  <div class="ochtend">
+   <div id="stapel" role="img" aria-label="64 enveloppen: 41 met een antwoord klaar, 17 opgeruimd, 6 voor jou bewaard"></div>
+   <div>
+    <div class="totaal"><b>64</b><span>berichten<br>binnengekomen</span></div>
+    <div class="balk"><b>41</b><span>Antwoord klaargezet</span><u style="--w:100%;--stap:calc(100%/41)"></u></div>
+    <div class="balk o"><b>17</b><span>Opgeruimd</span><u style="--w:41.46%;--stap:calc(100%/17)"></u></div>
+    <div class="balk v"><b>6</b><span>Voor jou bewaard</span><u style="--w:14.63%;--stap:calc(100%/6)"></u></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="abonnementen" class="wrap">
+ <h2>Abonnementen</h2>
+ <table>
+  <thead><tr><th>Naam</th><th class="num">Berichten per maand</th><th class="num">Prijs per maand</th><th>Past bij</th></tr></thead>
+  <tbody>
+   <tr id="p0"><td class="naam">Bode Solo</td><td class="num">300</td><td class="num prijs">€ 29</td><td class="past">Een zzp'er</td></tr>
+   <tr id="p1" class="kies"><td class="naam">Bode Team</td><td class="num">1.500</td><td class="num prijs">€ 89</td><td class="past">Een kantoor tot tien mensen</td></tr>
+   <tr id="p2"><td class="naam">Bode Bedrijf</td><td class="num">5.000</td><td class="num prijs">€ 240</td><td class="past">Een bedrijf met meer vestigingen</td></tr>
+  </tbody>
+ </table>
+ <div class="win schuif">
+  <span class="t">Rekenhulp</span>
+  <div class="schuifkop">
+   <h3>Wat past bij jou?</h3>
+   <div class="aantal"><output id="uit" for="bereik">40</output><span>berichten<br>per dag</span></div>
+  </div>
+  <div class="baan"><div id="cellen" aria-hidden="true"></div><input type="range" id="bereik" min="5" max="250" step="1" value="40" aria-label="Aantal berichten per dag"></div>
+  <div class="schaal"><span>5</span><span>250</span></div>
+  <p class="uitslag" role="status">Bij jou hoort <em id="plan">Bode Team</em></p>
+ </div>
+</section>
+
+<section class="wrap citaat">
+ <pre id="mok" aria-hidden="true"></pre>
+ <blockquote>
+  <p>Om half negen drink ik koffie. Vroeger zat ik dan al een uur te mailen.</p>
+  <cite>Sanne de Wit, installateur in Zwolle</cite>
+ </blockquote>
+</section>
+
+<section id="vragen" class="wrap vragen">
+ <h2>Vragen</h2>
+ <div>
+  <details open><summary>Verstuurt Bode zelf mail?</summary><p>Nee. Jij keurt elk bericht goed voordat het weggaat.</p></details>
+  <details><summary>Waar blijven mijn gegevens?</summary><p>Op servers in Nederland. We trainen geen AI met jouw mail.</p></details>
+  <details><summary>Hoe lang duurt het instellen?</summary><p>Tien minuten. Je koppelt je mailbox en Bode leest mee vanaf de volgende nacht.</p></details>
+ </div>
+</section>
+
+<section id="probeer" class="wrap">
+ <div class="win amber slot">
+  <span class="t">Nieuwe mailbox</span>
+  <h2>Probeer Bode dertig dagen</h2>
+  <p>Koppel je mailbox en kijk morgenochtend wat er klaarligt.</p>
+  <form id="form">
+   <div class="veld"><label for="mail">E-mail &gt;</label><input id="mail" type="email" required autocomplete="email" placeholder="naam@bedrijf.nl"></div>
+   <button class="knop hoofd">Begin vandaag</button>
+  </form>
+  <p id="melding" role="status"></p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="merk" href="#top">BODE</a>
+  <nav aria-label="Menu onderaan"><a href="#werkt">Zo werkt het</a><a href="#ochtend">Een ochtend</a><a href="#abonnementen">Abonnementen</a><a href="#vragen">Vragen</a><a href="#probeer">Probeer Bode</a></nav>
+  <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+ </div>
+</footer>
+
+<div class="status" aria-hidden="true">
+ <span id="waar"><b>BODE</b>Gereed</span>
+ <span class="toets"><b>Z</b>Werking</span><span class="toets"><b>E</b>Ochtend</span><span class="toets"><b>A</b>Abonnement</span><span class="toets"><b>V</b>Vragen</span><span class="toets"><b>P</b>Probeer</span>
+ <span class="r">Niets verstuurd zonder akkoord</span>
+</div>
+<div class="straal" aria-hidden="true"></div>
+<div class="lijnen" aria-hidden="true"></div>
+
+<script>
+const $=s=>document.querySelector(s), stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* menu en sneltoetsen */
+const menu=$('#menu'),mk=$('#menuknop');
+mk.onclick=()=>mk.setAttribute('aria-expanded',menu.classList.toggle('open'));
+menu.onclick=()=>{menu.classList.remove('open');mk.setAttribute('aria-expanded',false)};
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ const d={z:'werkt',e:'ochtend',a:'abonnementen',v:'vragen',p:'probeer'}[e.key.toLowerCase()];
+ if(d)document.getElementById(d).scrollIntoView();
+});
+const namen={werkt:'Zo werkt het',ochtend:'Een ochtend',abonnementen:'Abonnementen',vragen:'Vragen',probeer:'Probeer Bode'};
+addEventListener('scroll',()=>{let n='Gereed';for(const id in namen)if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.5)n=namen[id];$('#waar').innerHTML='<b>BODE</b>'+n},{passive:true});
+
+/* voorbeeld */
+const ta=$('#antwoord'),vb=ta.closest('.win'),stand=$('#stand'),aan=$('#aanpassen');
+const pas=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};
+ta.oninput=pas;addEventListener('resize',pas);document.fonts.ready.then(pas);pas();
+aan.onclick=()=>{
+ const open=ta.readOnly;ta.readOnly=!open;aan.textContent=open?'Klaar':'Aanpassen';
+ if(open){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);stand.textContent='Typ je wijziging in het antwoord.'}else stand.textContent='Wijziging bewaard. Nog niet verstuurd.';
+};
+$('#versturen').onclick=()=>{ta.readOnly=true;vb.classList.add('verstuurd');vb.querySelector('.t').textContent='Verstuurd';stand.textContent='Het antwoord aan Karin Smit is verstuurd.';pas()};
+
+/* 64 enveloppen, om en om verdeeld */
+const soorten=[...'k'.repeat(41)+'o'.repeat(17)+'v'.repeat(6)];
+$('#stapel').innerHTML=soorten.map(s=>`<i class="${s}"></i>`).join('');
+const env=[...$('#stapel').children];
+let v=0;
+if(!stil)setInterval(()=>{env.forEach((e,i)=>e.classList.toggle('ruis',i>=v&&i<v+4));v=(v+1)%90},90);
+
+/* schuif */
+const br=$('#bereik'),cel=$('#cellen'),N=49;
+cel.innerHTML='<i></i>'.repeat(N);
+function schuif(){
+ const x=+br.value,k=x<15?0:x<=75?1:2,p=Math.round((x-5)/245*(N-1));
+ $('#uit').textContent=x;$('#plan').textContent=['Bode Solo','Bode Team','Bode Bedrijf'][k];
+ [...cel.children].forEach((c,i)=>c.className=i<p?'aan':i===p?'kop':'');
+ [0,1,2].forEach(i=>$('#p'+i).classList.toggle('kies',i===k));
+}
+br.oninput=schuif;schuif();
+
+/* koffie */
+const stoom=[['   )  )  ','  (  (   ','   )  )  '],['  (  (   ','   )  )  ','  (  (   ']];
+let s=0;
+function mok(){$('#mok').textContent=[...stoom[s],
+' .---------.   ',' |         |--.',' |  08:30  |  |',' |         |--\'',' \\         /   ','  \'-------\'    ','===============',].join('\n')}
+mok();if(!stil)setInterval(()=>{s^=1;mok()},700);
+
+$('#form').onsubmit=e=>{e.preventDefault();$('#melding').textContent='Genoteerd: '+$('#mail').value+'. Dit is een voorbeeld, er is niets verstuurd.';e.target.reset()};
+
+/* het postkantoor: een tekenraster in een bolle buis */
+const cv=$('#kantoor'),cx=cv.getContext('2d');
+const G='#3dff7a',M='#2fbf5d',D='#1b6b36',A='#ffb000';
+let W,H,basis,B,Ht,cw,ch,dpr;
+function raster(){return Array.from({length:H},()=>Array(W).fill(null))}
+function zet(g,x,y,t,k){[...t].forEach((c,i)=>{if(y>=0&&y<H&&x+i>=0&&x+i<W&&c!=='~')g[y][x+i]=[c,k]})}
+const FONT={P:['███','█ █','███','█  ','█  '],O:['███','█ █','█ █','█ █','███'],S:['███','█  ','███','  █','███'],T:['███',' █ ',' █ ',' █ ',' █ ']};
+function bouw(){
+ const g=raster(),m=W>>1,smal=W<70;
+ /* lucht */
+ for(let i=0;i<W*.9;i++){const x=(i*37+11)%W,y=(i*i*7+i*3)%13;zet(g,x,y,i%7?'.':'+',D)}
+ [' ▄██▄','███▀ ','███  ','███▄ ',' ▀██▀'].forEach((r,i)=>[...r].forEach((c,j)=>c!==' '&&zet(g,3+j,1+i,c,A)));
+ const half=smal?23:31, l=m-half, r=m+half;
+ /* vlag */
+ zet(g,m,0,'|▓▓▓▓',G);zet(g,m,1,'|▓▓▓▓',G);
+ /* fronton: halve blokken geven een doorlopende daklijn */
+ const dak=2, h=8;
+ for(let x=-half-1;x<=half+1;x++){
+  const t=Math.round((dak+.5+(h-1)*Math.abs(x)/(half+1))*2), rij=t>>1;
+  for(let j=rij;j<dak+h;j++)if(g[j])g[j][m+x]=null;
+  zet(g,m+x,rij,t%2?'▄':'▀',G);
+  if(rij+2<dak+h&&Math.abs(x)>6)zet(g,m+x,rij+2,'.',D);
+ }
+ /* klok */
+ ['.-----.','|  |  |','|  o--|',"'-----'"].forEach((t,i)=>zet(g,m-3,dak+3+i,t,A));
+ /* kroonlijst met grote letters */
+ let y=dak+h;
+ zet(g,l-1,y,'█'.repeat(r-l+3),G);
+ const lb=15, sx=m-(lb>>1);
+ [...'POST'].forEach((c,i)=>FONT[c].forEach((rij,j)=>[...rij].forEach((q,k)=>q!==' '&&zet(g,sx+i*4+k,y+2+j,'█',G))));
+ const za=smal?'▒'.repeat(2):'▒'.repeat(6);
+ for(const j of [2,4,6]){zet(g,l+2,y+j,za+(smal?'':'░░'),D);zet(g,r-1-(smal?2:8),y+j,(smal?'':'░░')+za,D)}
+ y+=8;zet(g,l,y,'═'.repeat(r-l+1),G);
+ /* zuilen en ramen */
+ const top=y+1, voet=top+10;
+ const zuil=x=>{zet(g,x-1,top,'▀▀▀▀▀',G);for(let j=top+1;j<voet;j++)zet(g,x,j,'║║║',M);zet(g,x-1,voet,'▄▄▄▄▄',G)};
+ const inner=half-7, raamb=smal?10:14;
+ zuil(l+1);zuil(r-3);zuil(m-9);zuil(m+7);
+ const ramen=[Math.round((l+4+m-10)/2-raamb/2)+1, Math.round((m+11+r-4)/2-raamb/2)];
+ for(const x of ramen){
+  zet(g,x,top+1,'┌'+'─'.repeat(raamb-2)+'┐',A);
+  for(let j=top+2;j<voet-1;j++)zet(g,x,j,'│'+' '.repeat(raamb-2)+'│',A);
+  zet(g,x,voet-1,'└'+'─'.repeat(raamb-2)+'┘',A);
+  zet(g,x+1,top+4,'═'.repeat(raamb-2),A);zet(g,x+1,top+7,'═'.repeat(raamb-2),A);
+ }
+ /* deur met brievenbus */
+ zet(g,m-5,top,'▄'.repeat(11),G);
+ for(let j=top+1;j<=voet;j++)zet(g,m-5,j,'█    │    █',G);
+ zet(g,m-3,top+3,'▒▒ │ ▒▒',A);zet(g,m-3,top+4,'▒▒ │ ▒▒',A);
+ zet(g,m-3,top+7,'[=====]',A);
+ /* trap */
+ for(let i=0;i<3;i++){const e=i*2;zet(g,l-2-e,voet+1+i,'▀'.repeat(r-l+5+2*e),i?M:G)}
+ /* straat */
+ zet(g,0,voet+4,'─'.repeat(W),D);
+ if(!smal){
+  ['.----.','|POST|','|_==_|','  ||  ','  ||  '].forEach((t,i)=>zet(g,2,voet-1+i,t,A));
+  ['   _O ','  /\\<,',' (*)/(*)'].forEach((t,i)=>zet(g,W-11,voet+1+i,t,M));
+ }
+ return {g,ramen,raamb,top,voet,m,ramenY:top};
+}
+/* bolling: elk teken krijgt zijn eigen plek op het gebogen glas */
+function plek(x,y){
+ let u=((x+.5)*cw/B*2-1+ (1-W*cw/B)), v=((y+.5)*ch/Ht*2-1+(1-H*ch/Ht));
+ const k=.055, uu=u*(1-k*v*v)*1.025, vv=v*(1-k*1.3*u*u)*1.025;
+ return [(uu+1)/2*B,(vv+1)/2*Ht,uu,vv];
+}
+function teken(c,x,y,t,kl){
+ const [px,py,u,v]=plek(x,y), w=cw*(1-.055*v*v), h=ch*(1-.07*u*u), L=px-w/2, T=py-h/2;
+ const rot=Math.atan(.11*u*v*(Ht/B));
+ c.save();c.translate(px,py);c.rotate(rot);c.translate(-px,-py);
+ c.fillStyle=c.strokeStyle=kl;
+ const lw=Math.max(1,w*.17);
+ const R=(a,b,d,e)=>c.fillRect(L+a*w,T+b*h,d*w,e*h);
+ if(t==='█')R(0,0,1.06,.94);
+ else if(t==='▀')R(0,0,1.04,.55);
+ else if(t==='▄')R(0,.45,1.04,.55);
+ else if(t==='▓')R(0,.06,.86,.84);
+ else if(t==='▒'){for(let i=0;i<4;i++)for(let j=0;j<6;j++)if((i+j)%2)R(i/4,j/6.4,.25,.15)}
+ else if(t==='░'){for(let i=0;i<3;i++)for(let j=0;j<4;j++)R(i/3+.05,j/4+.05,.14,.1)}
+ else if(t==='═'){R(0,.32,1.05,.1);R(0,.58,1.05,.1)}
+ else if(t==='─')c.fillRect(L,py-lw/2,w*1.05,lw);
+ else if(t==='│')c.fillRect(px-lw/2,T,lw,h*1.02);
+ else if(t==='║'){R(.15,0,.2,1.02);R(.65,0,.2,1.02)}
+ else if('┌┐└┘'.includes(t)){const re=t==='┌'||t==='└',on=t==='┌'||t==='┐';
+  c.fillRect(re?px-lw/2:L,py-lw/2,w/2+lw/2,lw);c.fillRect(px-lw/2,on?py:T,lw,h/2)}
+ else c.fillText(t,px,py+h*.04);
+ c.restore();
+}
+function stijl(c){c.font=`${ch*1.12}px VT323, monospace`;c.textAlign='center';c.textBaseline='middle'}
+let K;
+function maat(){
+ const r=cv.getBoundingClientRect();if(!r.width)return;
+ dpr=Math.min(devicePixelRatio||1,2);B=r.width;Ht=r.height;
+ cv.width=B*dpr;cv.height=Ht*dpr;
+ const smal=B<520;W=smal?52:72;H=smal?36:37;
+ cw=B*.93/W;ch=Ht*.9/H;
+ K=bouw();
+ basis=document.createElement('canvas');basis.width=cv.width;basis.height=cv.height;
+ const c=basis.getContext('2d');c.scale(dpr,dpr);stijl(c);
+ c.shadowBlur=7*dpr;
+ K.g.forEach((rij,y)=>rij.forEach((z,x)=>{if(z){c.shadowColor=z[1]===D?'transparent':z[1];teken(c,x,y,z[0],z[1])}}));
+ beeld(tik);
+}
+const TEKST=['64 BINNENGEKOMEN','41 KLAARGEZET','17 OPGERUIMD','6 VOOR JOU BEWAARD'];
+let tik=46;
+function beeld(t){
+ if(!basis)return;
+ cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(basis,0,0);
+ cx.setTransform(dpr,0,0,dpr,0,0);stijl(cx);cx.shadowBlur=6*dpr;
+ const t1=(x,y,s,k)=>{cx.shadowColor=k;[...s].forEach((c,i)=>c!==' '&&teken(cx,x+i,y,c,k))};
+ /* sorteervakken achter de ramen */
+ K.ramen.forEach((rx,n)=>{
+  [2,3,5,6,8].forEach((dy,r)=>{
+   for(let i=0;i<Math.floor((K.raamb-2)/3);i++){
+    const f=(i*5+r*3+n*7+Math.floor(t/3))%17;
+    const s=f<9?'▓▓':f<11?'▒▒':f<13?'░░':'';
+    if(s&&(dy!==3&&dy!==6||f<5))t1(rx+1+i*3+(K.raamb>10?0:0),K.top+dy,s,A);
+   }});
+ });
+ /* brieven komen aanwaaien */
+ const sleuf=[K.m-2,K.top+7];
+ for(let i=0;i<4;i++){
+  const p=((t+i*17)%68)/68, links=i%2===0;
+  const x0=links?-7:W+2, y0=i<2?5:11;
+  const x=Math.round(x0+(sleuf[0]-x0)*p), y=Math.round(y0+(sleuf[1]-y0)*p*p-Math.sin(p*Math.PI)*4);
+  if(p<.93){
+   ['┌─────┐','│ \\_/ │','└─────┘'].forEach((s,j)=>{[...s].forEach((c,k)=>{cx.shadowBlur=0;const [a,b]=plek(x+k,y+j);cx.fillStyle='#06140b';cx.fillRect(a-cw/2,b-ch/2,cw*1.1,ch*1.05)});cx.shadowBlur=6*dpr;t1(x,y+j,s,G)});
+   t1(x-(links?3:-8),y+1,'- -',D);
+  }
+ }
+ /* regel onder het gebouw, per teken ververst */
+ const fase=Math.floor(t/36)%4, s=TEKST[fase], n=t%36;
+ const uit=[...s].map((c,i)=>i<n*2||c===' '?c:'░▒▓#*'[(i+t)%5]).join('');
+ const regel='> '+uit+(t%8<4?' █':'');
+ if(B<520){cx.font='18px VT323, monospace';cx.fillStyle=cx.shadowColor=fase===3?A:G;cx.fillText(regel,B/2,plek(K.m,H-2)[1])}
+ else t1(Math.round(K.m-(s.length+4)/2),H-2,regel,fase===3?A:G);
+ cx.shadowBlur=0;
+}
+document.fonts.load('20px VT323').finally(()=>{
+ new ResizeObserver(maat).observe(cv);maat();
+ let zicht=true;new IntersectionObserver(e=>zicht=e[0].isIntersecting).observe(cv);
+ if(!stil)setInterval(()=>{if(zicht&&!document.hidden)beeld(++tik)},125);
+});
+</script>
+</body>
+</html>

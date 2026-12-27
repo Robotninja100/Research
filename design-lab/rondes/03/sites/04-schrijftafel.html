@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--noot:#4a2e1c;--perk:#ead9b5;--fles:#1f3d2e;--lak:#8e2418;--mes:#b08a45;--inkt:#2a180d;--licht:#f4e8cb;
+--fell:'IM Fell English','Hoefler Text',Garamond,serif;--gar:'EB Garamond',Garamond,'Times New Roman',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:10px}
+body{background:var(--perk);color:var(--inkt);font:400 20px/1.5 var(--gar);font-variant-numeric:oldstyle-nums;overflow-x:clip}
+svg{display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fell);font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,76px);text-align:center}
+:focus-visible{outline:2px dashed var(--mes);outline-offset:4px}
+.vel{background:var(--perk) radial-gradient(ellipse 70% 60% at 50% 30%,#f5e9ca 0,#ead9b5 60%,#dcc597 100%);position:relative}
+.sier{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;color:var(--mes)}
+.sier::before,.sier::after{content:"";width:min(150px,22vw);height:5px;border-top:1px solid;border-bottom:1px solid}
+.sier i{width:9px;height:9px;background:var(--lak);transform:rotate(45deg);outline:1px solid var(--mes);outline-offset:3px}
+
+/* briefhoofd */
+header{max-width:1260px;margin:0 auto;padding:12px 28px 0}
+.hoofd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;border-bottom:4px double var(--noot);padding-bottom:9px}
+.merk{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 40px/1 var(--fell);color:var(--noot);grid-column:2}
+.mono{color:var(--noot);flex:none}
+nav{display:contents}
+nav ul{list-style:none;display:flex;gap:30px;grid-row:1;grid-column:1;font:italic 400 20px var(--fell)}
+nav ul a{text-decoration:none;padding:4px 0;background:linear-gradient(var(--lak),var(--lak)) 50% 100%/0 1px no-repeat;transition:background-size .3s,color .3s;white-space:nowrap}
+nav ul a:hover{background-size:100% 1px;color:var(--lak)}
+.rechts{grid-column:3;grid-row:1;justify-self:end}
+.menuknop{display:none}
+
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:500 20px/1 var(--gar);padding:15px 30px;border:1px solid var(--lak);background:var(--lak);color:#fbf1d9;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 3px var(--lak),inset 0 0 0 4px #d9a86a,0 3px 0 #4d100a;transition:transform .15s,box-shadow .15s,background-color .25s}
+.knop:hover{background:#a22c1e;transform:translateY(-2px);box-shadow:inset 0 0 0 3px #a22c1e,inset 0 0 0 4px #f0cd8c,0 5px 0 #4d100a}
+.knop:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--lak),inset 0 0 0 4px #d9a86a,0 1px 0 #4d100a}
+.knop.twee{background:transparent;color:var(--noot);border-color:var(--noot);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px var(--mes);font-style:italic}
+.knop.twee:hover{background:var(--noot);color:var(--perk);box-shadow:inset 0 0 0 3px var(--noot),inset 0 0 0 4px var(--mes)}
+.knop.klein{padding:11px 20px;font-size:18px}
+
+.kop{text-align:center;padding:20px 20px 24px}
+h1{font-size:clamp(46px,5.5vw,82px);color:var(--inkt);letter-spacing:-.005em}
+h1 em{color:var(--lak)}
+.onder{font-size:22px;max-width:40em;margin:8px auto 18px;text-wrap:balance}
+.rij{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+.schilderij{position:relative;height:clamp(440px,calc(100vh - 350px),640px);border-top:8px solid var(--noot);box-shadow:inset 0 0 0 1px var(--mes);background:var(--fles);overflow:hidden}
+.schilderij::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--mes);z-index:2}
+.schilderij svg{position:absolute;inset:0;width:100%;height:100%}
+#licht{mix-blend-mode:screen;pointer-events:none;animation:vlam 7s linear infinite}
+@keyframes vlam{0%,100%{opacity:.96}9%{opacity:.91}11%{opacity:.97}27%{opacity:1}43%{opacity:.93}45%{opacity:.98}62%{opacity:.95}78%{opacity:1}80%{opacity:.9}83%{opacity:.97}}
+
+section{padding:96px 24px}
+.breed{max-width:1140px;margin:0 auto}
+
+/* werkwijze */
+.stappen{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:4px double var(--noot);border-bottom:4px double var(--noot)}
+.stap{padding:38px 34px 40px}
+.stap+.stap{border-left:4px double var(--noot)}
+.initiaal{float:left;width:88px;height:96px;margin:4px 16px 4px 0;display:grid;place-items:center;font:400 82px/1 var(--fell);color:#f3e2b8;background:var(--fles);border:1px solid var(--mes);box-shadow:inset 0 0 0 4px var(--fles),inset 0 0 0 5px var(--mes),0 0 0 3px var(--perk),0 0 0 4px var(--fles);position:relative;overflow:hidden}
+.initiaal::before,.initiaal::after{content:"";position:absolute;width:44px;height:44px;border:1px solid var(--mes);border-radius:50%;left:-18px;top:-18px;box-shadow:0 0 0 4px var(--fles),0 0 0 5px var(--mes)}
+.initiaal::after{left:auto;top:auto;right:-18px;bottom:-18px}
+.stap:nth-child(2) .initiaal{background:var(--lak);box-shadow:inset 0 0 0 4px var(--lak),inset 0 0 0 5px var(--mes),0 0 0 3px var(--perk),0 0 0 4px var(--lak)}
+.stap:nth-child(2) .initiaal::before,.stap:nth-child(2) .initiaal::after{box-shadow:0 0 0 4px var(--lak),0 0 0 5px var(--mes)}
+.stap h3{font-size:36px;font-style:italic;margin-bottom:6px;color:var(--lak)}
+.stap p{font-size:20px}
+
+/* voorbeeld op het leer */
+.hout{background-color:var(--noot);background-image:repeating-linear-gradient(91deg,#0000 0 37px,#2e1a0e55 38px 41px,#0000 42px 97px,#7a4c2e44 99px 100px),repeating-linear-gradient(89deg,#0000 0 13px,#2e1a0e33 14px,#0000 15px 61px);color:var(--licht)}
+.leer{background:radial-gradient(ellipse at 40% 20%,#2c5540,#1f3d2e 55%,#152b20);padding:56px 48px 60px;border:1px solid #0c1a13;box-shadow:0 20px 50px #0008;position:relative;color:var(--licht)}
+.leer::before{content:"";position:absolute;inset:14px;border:1px solid var(--mes);outline:2px dotted var(--mes);outline-offset:-8px;pointer-events:none}
+.stempel{display:table;margin:14px auto 0;font:italic 400 24px var(--fell);padding:0 18px;border:1px solid var(--mes);box-shadow:0 0 0 3px var(--fles),0 0 0 4px var(--mes);color:#e6c887;transform:rotate(-2deg)}
+.brieven{display:grid;grid-template-columns:5fr 6fr;gap:44px;margin-top:48px;align-items:start;position:relative}
+.brief{background:var(--perk) linear-gradient(168deg,#f7edd2,#ead9b5 60%,#e0c99b);color:var(--inkt);padding:30px 34px 34px;box-shadow:0 12px 24px #0007,0 2px 3px #0006;position:relative}
+.brief.in{transform:rotate(-1.4deg);margin-top:20px}
+.brief .kopje{font-size:18px;font-style:italic;border-bottom:3px double var(--noot);padding-bottom:12px;margin-bottom:20px;padding-right:92px;min-height:70px}
+.brief .kopje strong{display:block;font:400 30px/1.15 var(--fell)}
+.postmerk{position:absolute;right:22px;top:20px;width:86px;height:86px;color:var(--lak);opacity:.85;transform:rotate(12deg)}
+.brief blockquote{font:italic 400 27px/1.45 var(--fell)}
+.antwoord{font:400 27px/1.45 var(--fell);white-space:pre-wrap;min-height:3em;outline:0;padding:2px 6px;margin:0 -6px}
+.antwoord[contenteditable="true"]{background:#fff8e3;box-shadow:0 0 0 1px var(--mes);border-bottom:2px solid var(--lak);cursor:text}
+.acties{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.status{font:italic 400 36px var(--fell);color:var(--lak);display:none}
+.verzegeld .status{display:block}
+.verzegeld .acties .knop{display:none}
+.zegel{position:absolute;right:22px;bottom:-26px;width:104px;height:104px;border-radius:48% 52% 45% 55%/52% 46% 54% 48%;background:radial-gradient(circle at 38% 32%,#c24a36,#8e2418 55%,#57130c);display:grid;place-items:center;font:italic 400 52px var(--fell);color:#efa08a;box-shadow:0 5px 9px #0007;opacity:0;transform:scale(1.8);pointer-events:none}
+.zegel::before{content:"";position:absolute;inset:13px;border-radius:50%;border:2px solid #d2614b;box-shadow:inset 0 2px 4px #0006}
+.verzegeld .zegel{opacity:1;transform:scale(1) rotate(-8deg);transition:transform .28s cubic-bezier(.5,0,.6,1.4),opacity .2s}
+
+/* ochtend */
+.ochtend h2{margin-bottom:0}
+.plank{display:grid;grid-template-columns:1.15fr repeat(3,1fr);margin-top:36px;position:relative}
+.stapel{display:flex;flex-direction:column;text-align:center;margin:0}
+.stapel svg{width:100%;height:410px}
+.stapel:first-child{border-right:4px double var(--noot)}
+.stapel .lat{height:20px;background:linear-gradient(#8a5a38,#4a2e1c 40%,#2a180d);border-top:1px solid var(--mes)}
+.stapel b{font:400 clamp(54px,7vw,100px)/1 var(--fell);margin-top:14px;color:var(--noot)}
+.stapel:nth-child(2) b{color:var(--lak)}
+.stapel figcaption{display:flex;flex-direction:column}
+.stapel span{font:italic 400 22px/1.2 var(--fell);padding:0 4px}
+
+/* tarieven */
+.tarief{background:var(--fles);color:var(--licht)}
+.sier.op{color:var(--mes)}
+.schuif{max-width:760px;margin:40px auto 56px;text-align:center}
+.schuif label{display:block;font:italic 400 26px var(--fell)}
+.aantal{display:block;font:400 110px/1 var(--fell);color:#e6c887;margin:8px 0 2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-top:1px solid var(--mes);border-bottom:1px solid var(--mes);background:repeating-linear-gradient(90deg,var(--mes) 0 1px,transparent 1px 4.08%)}
+input[type=range]::-moz-range-track{height:14px;border-top:1px solid var(--mes);border-bottom:1px solid var(--mes);background:repeating-linear-gradient(90deg,var(--mes) 0 1px,transparent 1px 4.08%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-13px;border-radius:50%;border:2px solid #5e4520;background:radial-gradient(circle at 35% 30%,#fbe5ac,#b08a45 55%,#6a4e22);box-shadow:0 4px 8px #0008,inset 0 0 0 6px #b08a45,inset 0 0 0 7px #5e4520}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:2px solid #5e4520;background:radial-gradient(circle at 35% 30%,#fbe5ac,#b08a45 55%,#6a4e22)}
+.uiteind{display:flex;justify-content:space-between;font-size:18px;color:#d9bd84}
+.uitkomst{font:italic 400 32px var(--fell);margin-top:6px}
+.tabel{width:100%;border-collapse:collapse;background:var(--perk);color:var(--inkt);box-shadow:0 0 0 8px var(--perk),0 0 0 9px var(--noot),0 0 0 14px var(--perk),0 24px 50px 12px #0006}
+.tabel th{font:italic 400 19px var(--fell);text-align:left;padding:14px 22px;border-bottom:4px double var(--noot)}
+.tabel td{padding:24px 22px;border-bottom:1px solid var(--noot);vertical-align:middle;transition:background-color .25s}
+.tabel tr:last-child td{border-bottom:0}
+.tabel tbody tr:hover td{background:#f6ebcd}
+.tabel .naam{font:400 34px/1.1 var(--fell);white-space:nowrap}
+.tabel .prijs{font:400 46px/1 var(--fell);white-space:nowrap}
+.tabel tr.kies td{background:#fbf3da}
+.tabel tr.kies .naam{color:var(--lak)}
+.merkje{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-right:14px;vertical-align:2px;font:italic 400 24px var(--fell);color:#f3b09c;background:radial-gradient(circle at 38% 32%,#c24a36,#8e2418 60%,#57130c);box-shadow:0 2px 4px #0006;opacity:0;transform:scale(1.6);transition:transform .25s,opacity .2s}
+.kies .merkje{opacity:1;transform:rotate(-10deg)}
+
+/* citaat */
+.citaat{text-align:center;padding:110px 24px}
+.citaat figure{max-width:980px;margin:0 auto}
+.citaat blockquote{font:italic 400 clamp(36px,5.2vw,68px)/1.18 var(--fell);text-wrap:balance}
+.citaat blockquote::first-letter{font-size:1.5em;color:var(--lak)}
+.citaat figcaption{margin-top:26px;font-size:21px}
+.ring{width:150px;height:96px;margin:0 auto 18px;color:var(--noot)}
+
+/* vragen */
+.vragen{background:#f1e2c0;border-top:4px double var(--noot)}
+.lijst{max-width:820px;margin:44px auto 0;border-top:4px double var(--noot)}
+details{border-bottom:4px double var(--noot)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 8px;font:400 clamp(25px,3vw,33px)/1.2 var(--fell);transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--lak)}
+summary::after{content:"+";flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--noot);box-shadow:inset 0 0 0 3px #f1e2c0,inset 0 0 0 4px var(--mes);display:grid;place-items:center;font:400 30px/1 var(--gar);transition:transform .3s,background-color .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--lak);color:#fbf1d9}
+details p{padding:0 70px 28px 8px;font-size:23px}
+
+/* afsluiter */
+.slot .brief{max-width:780px;margin:0 auto;padding:60px 56px 66px;text-align:center}
+.slot .brief::before{content:"";position:absolute;inset:14px;border:4px double var(--noot);pointer-events:none}
+.slot h2{font-size:clamp(40px,5vw,62px);position:relative}
+.slot p{margin:16px auto 30px;font-size:23px;max-width:26em;position:relative}
+form{display:flex;gap:18px;align-items:flex-end;justify-content:center;flex-wrap:wrap;position:relative}
+.veld{flex:1;max-width:340px;min-width:220px;text-align:left}
+.veld label{font:italic 400 18px var(--fell)}
+.veld input{display:block;width:100%;font:italic 400 24px var(--fell);color:var(--inkt);background:transparent;border:0;border-bottom:1px solid var(--noot);border-radius:0;padding:8px 2px;transition:background-color .2s,box-shadow .2s}
+.veld input:focus{background:#fbf3da;box-shadow:0 3px 0 var(--lak);outline:0}
+.veld input::placeholder{color:#6d533a}
+.bevestig{min-height:1.5em;margin:18px 0 0!important;font:italic 400 24px var(--fell)!important;color:var(--lak)}
+
+footer{padding:64px 24px 48px;text-align:center;border-top:6px solid var(--mes)}
+footer .mono{color:#d9b56d;margin:0 auto 6px}
+footer .naamv{font:400 46px var(--fell);color:var(--licht)}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:18px auto 26px;padding:18px 0;max-width:700px;border-top:3px double var(--mes);border-bottom:3px double var(--mes);font:italic 400 21px var(--fell)}
+footer a{text-decoration:none}
+footer ul a:hover{color:#e6c887;text-decoration:underline;text-underline-offset:5px}
+footer small{font-size:16px;color:#dcc597}
+
+@media(max-width:1100px){
+ .hoofd{grid-template-columns:auto 1fr auto}
+ .merk{grid-column:1;grid-row:1}
+ .rechts{grid-column:3}
+ nav ul{grid-column:1/-1;grid-row:2;justify-content:center;border-top:1px solid var(--noot);padding-top:6px}
+}
+@media(max-width:1000px){
+ .schilderij{height:64vw}
+ .schilderij .bundel{transform:translate(-200px,22px)}
+ .schilderij .weg{display:none}
+}
+@media(max-width:860px){
+ .stappen{grid-template-columns:1fr}
+ .stap+.stap{border-left:0;border-top:4px double var(--noot)}
+ .brieven{grid-template-columns:1fr}
+ section{padding:70px 18px}
+}
+@media(max-width:680px){
+ body{font-size:19px}
+ header{padding:10px 16px 0}
+ .hoofd{grid-template-columns:1fr auto}
+ .merk{font-size:34px}.merk .mono{width:44px;height:44px}
+ .rechts{display:none}
+ .menuknop{display:block;grid-column:2;grid-row:1;justify-self:end;font:italic 400 20px var(--fell);background:none;border:1px solid var(--noot);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px var(--mes);padding:9px 20px;color:var(--inkt);cursor:pointer}
+ nav ul{display:none;flex-direction:column;align-items:center;gap:12px;font-size:24px;padding:14px 0 4px}
+ nav ul.open{display:flex}
+ .kop{padding:18px 16px 22px}
+ h1{font-size:48px}
+ .onder{font-size:20px}
+ .kop .knop{padding:14px 22px}
+ .leer{padding:40px 24px 50px;margin:0 -8px}
+ .brief{padding:24px 22px 30px}
+ .brief blockquote,.antwoord{font-size:23px}
+ .postmerk{width:72px;height:72px;right:14px}
+ .stapel svg{height:300px}
+ .stapel b{font-size:46px}
+ .stapel span{font-size:15px;padding:0 2px}
+ .plank{grid-template-columns:1.25fr 1fr 1fr 1fr}
+ .aantal{font-size:88px}
+ .tabel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tabel,.tabel tbody{display:block}
+ .tabel tr{display:grid;grid-template-columns:1fr auto;padding:18px 16px;border-bottom:3px double var(--noot);gap:4px 10px}
+ .tabel tr:last-child{border:0}
+ .tabel tr.kies{background:#fbf3da}
+ .tabel td,.tabel tr:hover td{display:block;padding:0;border:0;background:none!important}
+ .tabel .naam{grid-column:1;grid-row:1;font-size:28px}
+ .tabel .prijs{grid-column:2;grid-row:1;font-size:36px;text-align:right}
+ .tabel .prijs::after{content:"per maand";display:block;font:italic 400 15px var(--gar)}
+ .tabel .ber{grid-column:1/-1}
+ .tabel .ber::after{content:" berichten per maand"}
+ .tabel .past{grid-column:1/-1;font-style:italic}
+ .merkje{width:30px;height:30px;font-size:18px;margin-right:8px}
+ .tabel tr:not(.kies) .merkje{display:none}
+ .slot .brief{padding:46px 28px 52px}
+ details p{padding-right:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="vel" id="top">
+<header>
+ <div class="hoofd">
+  <a class="merk" href="#top"><svg class="mono" viewBox="0 0 80 80" width="58" height="58" aria-hidden="true" fill="none" stroke="currentColor">
+<circle cx="40" cy="40" r="38" stroke-width="1.4"/><circle cx="40" cy="40" r="34" stroke-width=".6"/>
+<circle cx="40" cy="40" r="30" stroke-width="2.6" stroke-dasharray=".1 5.2" stroke-linecap="round"/>
+<text x="40" y="55" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="46" fill="currentColor" stroke="none">B</text></svg><span>Bode</span></a>
+  <button class="menuknop" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav aria-label="Menu"><ul id="menu"><li><a href="#werkt">Zo werkt het</a></li><li><a href="#ochtend">Een ochtend</a></li><li><a href="#abonnementen">Abonnementen</a></li><li><a href="#vragen">Vragen</a></li></ul></nav>
+  <a class="knop klein rechts" href="#proef">Probeer Bode</a>
+ </div>
+</header>
+<div class="kop">
+ <h1>Begin de dag met een <em>leeg bureau</em></h1>
+ <p class="onder">Bode is een AI-collega. Hij leest je mail, zet de antwoorden klaar en plant je afspraken. Jij keurt alleen nog goed.</p>
+ <div class="rij"><a class="knop" href="#proef">Probeer Bode</a><a class="knop twee" href="#werkt">Zo werkt het</a></div>
+</div>
+</div>
+<div class="schilderij"><svg id="tafel" viewBox="0 0 1440 580" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Een opgeruimd notenhouten bureau met een groene bankierslamp, een inktpot, een klaargelegde brief met lakzegel en een bundel post met een lint erom">
+<defs>
+<linearGradient id="muur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14281f"/><stop offset=".7" stop-color="#22432f"/><stop offset="1" stop-color="#1a3326"/></linearGradient>
+<linearGradient id="blad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c2416"/><stop offset="1" stop-color="#6b4228"/></linearGradient>
+<linearGradient id="voor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#553320"/><stop offset="1" stop-color="#2a180d"/></linearGradient>
+<linearGradient id="leer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301f"/><stop offset="1" stop-color="#27503a"/></linearGradient>
+<linearGradient id="messing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e4520"/><stop offset=".32" stop-color="#e6c887"/><stop offset=".5" stop-color="#b08a45"/><stop offset=".8" stop-color="#8a692f"/><stop offset="1" stop-color="#4d3818"/></linearGradient>
+<linearGradient id="glas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b1d"/><stop offset=".35" stop-color="#2f7a52"/><stop offset=".75" stop-color="#1f5a3c"/><stop offset="1" stop-color="#6fb47c"/></linearGradient>
+<linearGradient id="papier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2cda2"/><stop offset="1" stop-color="#f6ead0"/></linearGradient>
+<radialGradient id="schaduw"><stop offset="0" stop-color="#0a0502" stop-opacity=".65"/><stop offset="1" stop-color="#0a0502" stop-opacity="0"/></radialGradient>
+<radialGradient id="lak" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#c0453300"/><stop offset="0" stop-color="#c24a36"/><stop offset=".55" stop-color="#8e2418"/><stop offset="1" stop-color="#55120b"/></radialGradient>
+<linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a3d"/><stop offset=".6" stop-color="#6a6470"/><stop offset=".85" stop-color="#d49a62"/><stop offset="1" stop-color="#f0c987"/></linearGradient>
+<filter id="nerf" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".0045 .11" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .10  0 0 0 0 .05  0 0 0 0 .02  3.4 0 0 0 -1.45"/><feComposite operator="in" in2="SourceAlpha"/></filter>
+<filter id="nerf2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .16" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .72  0 0 0 0 .45  0 0 0 0 .22  2.6 0 0 0 -1.3"/><feComposite operator="in" in2="SourceAlpha"/></filter>
+<filter id="korrel" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 -.45"/><feComposite operator="in" in2="SourceAlpha"/></filter>
+<pattern id="behang" width="46" height="70" patternUnits="userSpaceOnUse"><g fill="none" stroke="#b08a45" stroke-opacity=".17" stroke-width="1"><path d="M23 8C34 20 34 30 23 38C12 30 12 20 23 8ZM23 38v20M23 50c6-2 10-7 10-12M23 50c-6-2-10-7-10-12"/><circle cx="23" cy="64" r="2"/><circle cx="0" cy="30" r="1.5"/><circle cx="46" cy="30" r="1.5"/></g></pattern>
+</defs>
+<rect width="1440" height="580" fill="url(#muur)"/><rect width="1440" height="400" fill="url(#behang)"/>
+<rect y="306" width="1440" height="90" fill="#3a2314"/><rect y="306" width="1440" height="90" filter="url(#nerf)"/><rect y="300" width="1440" height="10" fill="#5a3822"/><rect y="300" width="1440" height="2" fill="#b08a45" opacity=".6"/>
+<rect x="-4" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="-1" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<rect x="181" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="184" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<rect x="366" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="369" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<rect x="551" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="554" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<rect x="736" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="739" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<rect x="921" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="924" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<rect x="1106" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="1109" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<rect x="1291" y="324" width="153" height="70" fill="none" stroke="#1d1008" stroke-width="3"/><rect x="1294" y="327" width="147" height="70" fill="none" stroke="#7a5030" stroke-opacity=".6"/>
+<g><rect x="52" y="30" width="232" height="262" fill="#2a180d"/><path d="M68 280V104Q68 44 168 44T268 104V280Z" fill="url(#lucht)"/>
+<path d="M68 250l30-22 14 10v-30l16-14 16 14v26l24-4v-38l8-26 8 26v44l30-6 16-18 22 20 16-6v60H68Z" fill="#1d1713"/>
+<circle cx="162" cy="81" r="1" fill="#f4e6c6" opacity=".7"/>
+<circle cx="246" cy="68" r="0.8" fill="#f4e6c6" opacity=".7"/>
+<circle cx="217" cy="74" r="1" fill="#f4e6c6" opacity=".7"/>
+<circle cx="229" cy="69" r="1.4" fill="#f4e6c6" opacity=".7"/>
+<circle cx="134" cy="66" r="0.8" fill="#f4e6c6" opacity=".7"/>
+<circle cx="191" cy="115" r="0.8" fill="#f4e6c6" opacity=".7"/>
+<circle cx="141" cy="73" r="1.4" fill="#f4e6c6" opacity=".7"/>
+<circle cx="188" cy="69" r="1.4" fill="#f4e6c6" opacity=".7"/>
+<circle cx="111" cy="90" r="1.4" fill="#f4e6c6" opacity=".7"/>
+<circle cx="240" cy="136" r="0.8" fill="#f4e6c6" opacity=".7"/>
+<circle cx="227" cy="136" r="1" fill="#f4e6c6" opacity=".7"/>
+<circle cx="92" cy="90" r="0.8" fill="#f4e6c6" opacity=".7"/>
+<circle cx="222" cy="79" r="1" fill="#f4e6c6" opacity=".7"/>
+<circle cx="187" cy="80" r="1.4" fill="#f4e6c6" opacity=".7"/>
+<path d="M222 82a15 15 0 1 0 12 24a12 12 0 1 1-12-24Z" fill="#f4e6c6"/>
+<path d="M168 44V280M68 118H268M68 200H268" stroke="#2a180d" stroke-width="7"/><path d="M68 280V104Q68 44 168 44T268 104V280" fill="none" stroke="#b08a45" stroke-width="2"/><rect x="42" y="280" width="252" height="14" fill="#5a3822"/></g>
+<g transform="translate(1262 140)"><path d="M-44 62h88l-12 70-32 22-32-22Z" fill="#3a2314"/><rect x="-2" y="70" width="4" height="50" fill="url(#messing)"/><circle cy="122" r="15" fill="url(#messing)"/><circle r="82" fill="#4a2e1c"/><circle r="82" fill="none" stroke="#1d1008" stroke-width="4"/><circle r="68" fill="url(#messing)"/><circle r="60" fill="#f1e2bf"/><circle r="48" fill="none" stroke="#4a2e1c" stroke-width=".8"/>
+<text x="0.0" y="-50.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">XII</text>
+<text x="27.0" y="-42.8" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">I</text>
+<text x="46.8" y="-23.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">II</text>
+<text x="54.0" y="4.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">III</text>
+<text x="46.8" y="31.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">IV</text>
+<text x="27.0" y="50.8" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">V</text>
+<text x="0.0" y="58.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">VI</text>
+<text x="-27.0" y="50.8" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">VII</text>
+<text x="-46.8" y="31.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">VIII</text>
+<text x="-54.0" y="4.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">IX</text>
+<text x="-46.8" y="-23.0" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">X</text>
+<text x="-27.0" y="-42.8" text-anchor="middle" font-family="'IM Fell English',serif" font-size="11" fill="#2a180d">XI</text>
+<path d="M0 0L-31 8" stroke="#1d1008" stroke-width="4.5" stroke-linecap="round"/><path d="M0-6V44" stroke="#1d1008" stroke-width="2.5" stroke-linecap="round"/><circle r="4" fill="#8e2418"/></g>
+<rect x="1346" y="182" width="22" height="118" fill="#8e2418"/><path d="M1346 196h22M1346 202h22M1346 280h22" stroke="#b08a45" stroke-width="1.6"/><rect x="1346" y="182" width="3" height="118" fill="#fff" opacity=".1"/>
+<rect x="1369" y="168" width="17" height="132" fill="#1f3d2e"/><path d="M1369 182h17M1369 188h17M1369 280h17" stroke="#b08a45" stroke-width="1.6"/><rect x="1369" y="168" width="3" height="132" fill="#fff" opacity=".1"/>
+<rect x="1387" y="196" width="27" height="104" fill="#4a2e1c"/><path d="M1387 210h27M1387 216h27M1387 280h27" stroke="#b08a45" stroke-width="1.6"/><rect x="1387" y="196" width="3" height="104" fill="#fff" opacity=".1"/>
+<rect x="1415" y="176" width="20" height="124" fill="#6d1c13"/><path d="M1415 190h20M1415 196h20M1415 280h20" stroke="#b08a45" stroke-width="1.6"/><rect x="1415" y="176" width="3" height="124" fill="#fff" opacity=".1"/>
+<rect x="1436" y="188" width="30" height="112" fill="#27503a"/><path d="M1436 202h30M1436 208h30M1436 280h30" stroke="#b08a45" stroke-width="1.6"/><rect x="1436" y="188" width="3" height="112" fill="#fff" opacity=".1"/>
+<path d="M112 372H1328L1420 512H20Z" fill="url(#blad)"/><path d="M112 372H1328L1420 512H20Z" filter="url(#nerf)"/><path d="M112 372H1328L1420 512H20Z" filter="url(#nerf2)" opacity=".5"/><path d="M112 372H1328" stroke="#a77248" stroke-width="2"/>
+<path d="M20 512H1420V534H20Z" fill="#7a4c2e"/><path d="M20 512H1420V534H20Z" filter="url(#nerf)"/><path d="M20 513H1420" stroke="#e0b27a" stroke-opacity=".6" stroke-width="2"/><rect x="44" y="534" width="1352" height="46" fill="url(#voor)"/><rect x="44" y="534" width="1352" height="46" filter="url(#nerf)"/><rect x="44" y="534" width="1352" height="7" fill="#000" opacity=".35"/>
+<rect x="70" y="544" width="330" height="50" fill="none" stroke="#190d06" stroke-width="3"/><path d="M74 580V548H396" fill="none" stroke="#a77248" stroke-opacity=".5"/>
+<ellipse cx="235.0" cy="560" rx="30" ry="9" fill="url(#messing)"/><path d="M217.0 560q18 17 36 0" fill="none" stroke="url(#messing)" stroke-width="4"/><circle cx="217.0" cy="560" r="3.5" fill="#3a2a10"/><circle cx="253.0" cy="560" r="3.5" fill="#3a2a10"/>
+<rect x="418" y="544" width="604" height="50" fill="none" stroke="#190d06" stroke-width="3"/><path d="M422 580V548H1018" fill="none" stroke="#a77248" stroke-opacity=".5"/>
+<ellipse cx="720.0" cy="560" rx="30" ry="9" fill="url(#messing)"/><path d="M702.0 560q18 17 36 0" fill="none" stroke="url(#messing)" stroke-width="4"/><circle cx="702.0" cy="560" r="3.5" fill="#3a2a10"/><circle cx="738.0" cy="560" r="3.5" fill="#3a2a10"/>
+<rect x="1040" y="544" width="330" height="50" fill="none" stroke="#190d06" stroke-width="3"/><path d="M1044 580V548H1366" fill="none" stroke="#a77248" stroke-opacity=".5"/>
+<ellipse cx="1205.0" cy="560" rx="30" ry="9" fill="url(#messing)"/><path d="M1187.0 560q18 17 36 0" fill="none" stroke="url(#messing)" stroke-width="4"/><circle cx="1187.0" cy="560" r="3.5" fill="#3a2a10"/><circle cx="1223.0" cy="560" r="3.5" fill="#3a2a10"/>
+<path d="M478 390H968L1022 500H424Z" fill="#000" opacity=".3" transform="translate(5 4)"/><path d="M478 390H968L1022 500H424Z" fill="url(#leer)"/><path d="M478 390H968L1022 500H424Z" filter="url(#korrel)" opacity=".55"/>
+<path d="M487 397H960L1008 493H438Z" fill="none" stroke="#c9a45c" stroke-width="1.6"/><path d="M494 403H954L996 487H450Z" fill="none" stroke="#c9a45c" stroke-width="2.6" stroke-dasharray=".1 7" stroke-linecap="round"/>
+<path d="M478 390l34 0-48 30Z" fill="#4a2e1c"/>
+<path d="M968 390l-34 0 48 30Z" fill="#4a2e1c"/>
+<path d="M424 500l40 0-24-32Z" fill="#4a2e1c"/>
+<path d="M1022 500l-40 0 24-32Z" fill="#4a2e1c"/>
+<ellipse cx="722" cy="470" rx="170" ry="36" fill="url(#schaduw)"/><g><path d="M625 401L803 397L852 485L600 490Z" fill="url(#papier)"/><path d="M625 401L803 397L852 485L600 490Z" filter="url(#korrel)" opacity=".15"/><path d="M642 408H790" stroke="#4a2e1c" stroke-width=".8"/>
+<text x="646" y="428" font-family="'IM Fell English',serif" font-style="italic" font-size="19" fill="#22140b">Dag Karin,</text>
+<path d="M640 440q1.6 -4.2 3.3 0t2.2 0.6q2.2 -5.6 4.4 0t2.9 -0.3q1.6 -3.2 3.2 0t2.1 -0.6q2.0 -4.3 4.0 0t2.7 0.2q1.9 -6.2 3.7 0t2.5 0.4q2.2 -5.1 4.4 0t2.9 0.8q1.8 -6.9 3.7 0t2.5 -0.8q2.4 -3.6 4.8 0t3.2 -0.0m6 0q2.3 -6.1 4.6 0t3.1 0.1q1.9 -5.8 3.8 0t2.5 0.2q2.0 -6.4 4.1 0t2.7 0.9q2.3 -3.2 4.6 0t3.1 0.4q2.7 -6.3 5.4 0t3.6 -0.4q2.3 -3.1 4.6 0t3.1 -0.1m6 0q1.6 -3.2 3.3 0t2.2 0.5m6 0q1.8 -4.6 3.6 0t2.4 0.7m6 0q2.0 -5.2 4.1 0t2.7 0.8q2.5 -4.1 5.1 0t3.4 -0.2q2.6 -6.8 5.1 0t3.4 -0.7m6 0" fill="none" stroke="#2b1a10" stroke-width="1.1" opacity=".8"/>
+<path d="M634 451q1.8 -3.9 3.6 0t2.4 -0.0q1.8 -3.0 3.6 0t2.4 -0.2q2.2 -6.8 4.4 0t2.9 0.4q2.2 -5.7 4.5 0t3.0 -0.9q2.4 -6.5 4.9 0t3.2 0.6q2.0 -3.4 4.0 0t2.6 0.3m6 0q1.6 -3.8 3.2 0t2.1 -0.7q1.6 -3.0 3.1 0t2.1 -0.7m6 0q1.9 -3.1 3.9 0t2.6 0.7q1.7 -4.0 3.4 0t2.2 -0.3q1.6 -6.4 3.3 0t2.2 1.0q2.1 -3.3 4.2 0t2.8 -0.8q1.8 -6.3 3.6 0t2.4 -0.7m6 0q2.6 -5.1 5.3 0t3.5 -0.7q1.5 -5.1 3.1 0t2.0 1.0q2.3 -4.0 4.7 0t3.1 -0.3m6 0q2.4 -5.1 4.9 0t3.2 0.6q1.8 -6.2 3.5 0t2.4 1.0q2.5 -6.3 4.9 0t3.3 0.5q2.1 -4.4 4.2 0t2.8 -0.9m6 0q1.8 -4.0 3.7 0t2.4 0.4q2.0 -6.7 4.1 0t2.7 1.0q1.9 -3.9 3.9 0t2.6 -0.5" fill="none" stroke="#2b1a10" stroke-width="1.1" opacity=".8"/>
+<path d="M628 462q1.7 -5.5 3.5 0t2.3 0.8q2.1 -5.6 4.2 0t2.8 0.6m6 0q2.3 -6.6 4.6 0t3.1 0.6q2.1 -3.7 4.1 0t2.8 0.6q2.5 -6.9 4.9 0t3.3 -0.2q2.6 -5.9 5.3 0t3.5 -0.7m6 0q1.7 -6.6 3.4 0t2.2 0.6m6 0q2.5 -6.9 5.0 0t3.3 0.3q2.2 -3.5 4.3 0t2.9 -1.0q2.3 -5.1 4.6 0t3.0 0.9q2.5 -6.3 5.1 0t3.4 -0.6q1.9 -4.0 3.7 0t2.5 0.2q2.0 -3.5 4.0 0t2.7 0.8q2.0 -5.3 4.1 0t2.7 0.8q2.6 -5.0 5.2 0t3.5 0.1q1.5 -4.8 3.0 0t2.0 -0.6m6 0q2.5 -3.7 4.9 0t3.3 -0.1q2.2 -4.3 4.3 0t2.9 0.0q2.4 -3.4 4.9 0t3.3 0.1q1.8 -6.1 3.7 0t2.4 0.0q2.4 -6.6 4.8 0t3.2 -0.1" fill="none" stroke="#2b1a10" stroke-width="1.1" opacity=".8"/>
+<path d="M622 473q2.1 -5.0 4.2 0t2.8 0.4q2.1 -4.9 4.3 0t2.9 0.9q2.6 -6.8 5.1 0t3.4 -0.5q2.6 -6.4 5.3 0t3.5 -0.7m6 0q2.0 -3.3 4.1 0t2.7 -0.5m6 0q2.3 -6.1 4.6 0t3.1 0.8m6 0q2.4 -5.6 4.7 0t3.1 -0.7q2.7 -3.9 5.3 0t3.5 0.9q2.1 -7.0 4.2 0t2.8 0.7m6 0q2.0 -5.1 4.0 0t2.7 -0.3q1.9 -5.9 3.8 0t2.5 -1.0" fill="none" stroke="#2b1a10" stroke-width="1.1" opacity=".8"/>
+</g>
+<path d="M817.4 468.9Q817.2 472.0 815.2 474.6Q813.2 477.2 811.8 479.9Q810.3 482.6 807.2 484.9Q804.1 487.2 799.5 488.0Q794.8 488.9 790.2 488.0Q785.7 487.2 780.2 487.8Q774.8 488.3 771.2 486.0Q767.6 483.7 764.5 481.0Q761.5 478.4 763.1 475.2Q764.8 472.0 765.1 469.2Q765.4 466.5 768.2 464.3Q771.0 462.1 773.2 459.2Q775.4 456.3 780.4 456.2Q785.5 456.0 789.9 456.3Q794.4 456.5 799.0 457.0Q803.5 457.5 808.3 458.8Q813.0 460.0 815.3 462.9Q817.7 465.8 817.4 468.9" fill="#000" opacity=".35" transform="translate(3 3)"/><path d="M817.4 468.9Q817.2 472.0 815.2 474.6Q813.2 477.2 811.8 479.9Q810.3 482.6 807.2 484.9Q804.1 487.2 799.5 488.0Q794.8 488.9 790.2 488.0Q785.7 487.2 780.2 487.8Q774.8 488.3 771.2 486.0Q767.6 483.7 764.5 481.0Q761.5 478.4 763.1 475.2Q764.8 472.0 765.1 469.2Q765.4 466.5 768.2 464.3Q771.0 462.1 773.2 459.2Q775.4 456.3 780.4 456.2Q785.5 456.0 789.9 456.3Q794.4 456.5 799.0 457.0Q803.5 457.5 808.3 458.8Q813.0 460.0 815.3 462.9Q817.7 465.8 817.4 468.9" fill="url(#lak)"/><ellipse cx="790" cy="472" rx="17.82" ry="11.0484" fill="none" stroke="#d2614b" stroke-width="1.5" opacity=".8"/><text transform="translate(790 472) scale(1 0.74)" y="8.91" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="28.35" fill="#f0a18c" opacity=".85">B</text>
+<g class="weg" transform="translate(872 468) rotate(-14)"><rect x="0" y="0" width="86" height="11" rx="3" fill="#8e2418"/><rect x="0" y="1" width="86" height="3" fill="#d2614b" opacity=".6"/><rect x="0" width="12" height="11" fill="#33110b"/><rect x="48" width="14" height="11" fill="#b08a45"/></g>
+<ellipse cx="1008" cy="432" rx="70" ry="17" fill="url(#schaduw)"/>
+<g><path d="M968 430v-30q0-14 18-18h30q18 4 18 18v30q-33 12-66 0Z" fill="#0e1418"/><path d="M968 430v-30q0-14 18-18h30q18 4 18 18v30q-33 12-66 0Z" fill="none" stroke="#9fb3a8" stroke-opacity=".5"/><path d="M976 398v30M983 390v40" stroke="#d8e6dd" stroke-opacity=".35" stroke-width="3"/><rect x="983" y="370" width="36" height="14" fill="url(#messing)"/><ellipse cx="1001" cy="370" rx="21" ry="5" fill="#e6c887"/><ellipse cx="1001" cy="370" rx="12" ry="3" fill="#0a0806"/></g>
+<g><path d="M1002 370C1012 318 1038 262 1096 214C1092 262 1070 306 1028 330C1018 340 1010 352 1004 370Z" fill="#f4ead2"/><path d="M1002 370C1018 322 1050 266 1096 214" fill="none" stroke="#8a6a44" stroke-width="1.8"/>
+<path d="M1014 340l15 -2M1014 340l-6 -17" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1019 331l15 -2M1019 331l-6 -17" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1025 323l14 -3M1025 323l-6 -16" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1030 314l14 -3M1030 314l-6 -16" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1036 306l13 -3M1036 306l-5 -16" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1041 297l13 -4M1041 297l-5 -15" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1046 288l12 -4M1046 288l-5 -15" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1052 280l12 -4M1052 280l-5 -15" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1057 271l11 -4M1057 271l-5 -15" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1062 262l11 -5M1062 262l-5 -14" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1068 254l10 -5M1068 254l-4 -14" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1073 245l10 -5M1073 245l-4 -14" stroke="#b7a27c" stroke-width=".8"/>
+<path d="M1079 237l9 -6M1079 237l-4 -13" stroke="#b7a27c" stroke-width=".8"/>
+</g>
+<g class="bundel">
+<ellipse cx="1164" cy="476" rx="150" ry="34" fill="url(#schaduw)"/>
+<path d="M1062 478h182v10h-182Z" fill="#f0e1bd"/><path d="M1062 488h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1244 478l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1067 468h182v10h-182Z" fill="#e9d9b5"/><path d="M1067 478h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1249 468l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1070 458h182v10h-182Z" fill="#e6d3aa"/><path d="M1070 468h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1252 458l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1062 448h182v10h-182Z" fill="#f0e1bd"/><path d="M1062 458h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1244 448l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1065 438h182v10h-182Z" fill="#e6d3aa"/><path d="M1065 448h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1247 438l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1062 428h182v10h-182Z" fill="#e6d3aa"/><path d="M1062 438h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1244 428l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1068 418h182v10h-182Z" fill="#d9c193"/><path d="M1068 428h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1250 418l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1059 408h182v10h-182Z" fill="#f0e1bd"/><path d="M1059 418h182" stroke="#6b4a28" stroke-width="1.2"/><path d="M1241 408l-24-9v-1l24 0Z" fill="#b99a66"/>
+<path d="M1072 408L1224 405L1253 418L1063 420Z" fill="#f4e7c8" stroke="#a8895a"/><path d="M1072 408L1155 417L1224 405" fill="none" stroke="#a8895a"/>
+<path d="M1140 406L1164 406L1168 419V488H1144V419Z" fill="#8e2418"/><path d="M1148 419v69" stroke="#c4503c" stroke-width="3"/><path d="M1063 437H1253V448H1063Z" fill="#8e2418" opacity=".95"/>
+<path d="M1155 412C1128 384 1096 396 1112 412C1124 422 1143 418 1155 412C1182 386 1216 396 1198 412C1186 422 1167 418 1155 412Z" fill="#a22c1e" stroke="#55120b"/><path d="M1151 414l-26 34 14-3 4 13 16-42M1160 414l30 29-15 0-2 13-20-40" fill="#8e2418"/><circle cx="1155" cy="412" r="8" fill="#6d1b11"/>
+</g>
+<g class="weg"><ellipse cx="322" cy="482" rx="76" ry="17" fill="url(#schaduw)"/><ellipse cx="312" cy="474" rx="58" ry="14" fill="#e9dcbc"/><ellipse cx="312" cy="472" rx="40" ry="9" fill="#cdb98e"/><path d="M280 432h64q-3 40-32 40t-32-40Z" fill="#f2e7ca"/><path d="M342 440q24-2 17 14-6 11-22 8" fill="none" stroke="#f2e7ca" stroke-width="7"/><ellipse cx="312" cy="432" rx="32" ry="8" fill="#f8efd8"/><ellipse cx="312" cy="433" rx="27" ry="5.5" fill="#3b1f0e"/><path d="M283 446q29 9 58 0" fill="none" stroke="#1f3d2e" stroke-width="3"/>
+<path d="M304 420c-10-16 10-22 0-40M320 418c-8-13 9-20 1-34" fill="none" stroke="#f4e6c6" stroke-width="2" stroke-linecap="round" opacity=".35"/></g>
+<ellipse cx="478" cy="428" rx="125" ry="24" fill="url(#schaduw)"/>
+<g><path d="M410 414q0-20 62-22t62 22v8q-62 18-124 0Z" fill="url(#messing)"/><ellipse cx="472" cy="413" rx="62" ry="13" fill="url(#messing)"/><ellipse cx="472" cy="406" rx="34" ry="8" fill="#e6c887"/><path d="M464 405V236q0-12 8-12t8 12v169Z" fill="url(#messing)"/><ellipse cx="472" cy="330" rx="13" ry="7" fill="url(#messing)"/><ellipse cx="472" cy="398" rx="18" ry="7" fill="url(#messing)"/>
+<path d="M352 252C352 184 404 160 508 160S664 184 664 252Q508 282 352 252Z" fill="url(#glas)"/>
+<path d="M372 232C382 190 430 172 508 172C560 172 600 180 626 196" fill="none" stroke="#cdeccb" stroke-width="7" stroke-linecap="round" opacity=".35"/><path d="M386 240c6-20 20-34 40-42" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<path d="M352 252Q508 282 664 252Q508 300 352 252Z" fill="#ffe9a8"/><path d="M352 252Q508 282 664 252" fill="none" stroke="url(#messing)" stroke-width="7"/><path d="M352 251v-6M664 251v-6" stroke="#e6c887" stroke-width="8" stroke-linecap="round"/><path d="M448 163q60-10 120 0l-6 8h-108Z" fill="url(#messing)"/><circle cx="508" cy="154" r="8" fill="url(#messing)"/>
+<path d="M598 268v58" stroke="#e6c887" stroke-width="2.5" stroke-dasharray=".1 5" stroke-linecap="round"/><ellipse cx="598" cy="332" rx="4" ry="7" fill="url(#messing)"/></g>
+</svg><svg id="licht" viewBox="0 0 1440 580" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+<radialGradient id="gl1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".62"/><stop offset=".45" stop-color="#f0a843" stop-opacity=".25"/><stop offset="1" stop-color="#f0a843" stop-opacity="0"/></radialGradient>
+<linearGradient id="gl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".34"/><stop offset="1" stop-color="#ffc766" stop-opacity=".04"/></linearGradient></defs>
+<path d="M356 256Q508 292 660 256L850 496Q560 540 290 496Z" fill="url(#gl2)"/><ellipse cx="560" cy="450" rx="380" ry="105" fill="url(#gl1)"/><ellipse cx="508" cy="268" rx="290" ry="200" fill="url(#gl1)" opacity=".6"/></svg></div>
+
+<main>
+<section class="vel" id="werkt">
+ <div class="breed">
+  <h2>Zo werkt het</h2><div class="sier" aria-hidden="true"><i></i></div>
+  <div class="stappen">
+   <div class="stap"><span class="initiaal" aria-hidden="true">L</span><h3>Lezen</h3><p>Bode leest ’s nachts wat er binnenkomt en zoekt erbij wat hij nodig heeft: je agenda, je prijzen, je vorige mails.</p></div>
+   <div class="stap"><span class="initiaal" aria-hidden="true">K</span><h3>Klaarzetten</h3><p>’s Ochtends ligt er bij elke vraag een antwoord klaar, in jouw woorden.</p></div>
+   <div class="stap"><span class="initiaal" aria-hidden="true">G</span><h3>Goedkeuren</h3><p>Jij leest mee en drukt op versturen. Zonder jouw akkoord gaat er niets de deur uit.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="hout">
+ <div class="breed leer">
+  <h2>Zo ziet dat eruit</h2>
+  <div class="stempel">Voorbeeld</div>
+  <div class="brieven">
+   <article class="brief in">
+    <svg class="postmerk" viewBox="0 0 90 90" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="45" cy="45" r="40" stroke-width="2.5"/><circle cx="45" cy="45" r="31"/><path d="M8 34h74M8 56h74" /><text x="45" y="52" text-anchor="middle" fill="currentColor" stroke="none" font-family="'IM Fell English',serif" font-size="21">22:14</text></svg>
+    <p class="kopje">Binnengekomen om 22:14, van<strong>Karin Smit</strong></p>
+    <blockquote>Onze ketel lekt een beetje. Kunnen jullie dinsdag langskomen?</blockquote>
+   </article>
+   <article class="brief uit" id="uit">
+    <p class="kopje">Klaargezet door<strong>Bode</strong></p>
+    <div class="antwoord" id="antwoord" role="textbox" aria-multiline="true" aria-label="Antwoord aan Karin" aria-readonly="true">Dag Karin, dinsdag om half elf kan. Mark komt langs en neemt een nieuwe pakking mee. Tot dan!</div>
+    <div class="acties"><button class="knop" type="button" id="stuur">Versturen</button><button class="knop twee" type="button" id="pas" aria-pressed="false">Aanpassen</button><span class="status" id="status" role="status"></span></div>
+    <div class="zegel" aria-hidden="true">B</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="vel ochtend" id="ochtend">
+ <div class="breed">
+  <h2>Een ochtend met Bode</h2><div class="sier" aria-hidden="true"><i></i></div>
+  <div class="plank">
+   <figure class="stapel"><svg viewBox="0 0 120 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="60" cy="396" rx="58" ry="4" fill="#000" opacity=".25"/><rect x="11.8" y="392" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.3" y="386.1" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.6" y="380.20000000000005" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.6" y="374.30000000000007" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.6" y="368.4000000000001" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.6" y="362.5000000000001" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.5" y="356.60000000000014" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.7" y="350.70000000000016" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.4" y="344.8000000000002" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.8" y="338.9000000000002" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.6" y="333.0000000000002" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.8" y="327.10000000000025" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.7" y="321.2000000000003" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.2" y="315.3000000000003" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.1" y="309.4000000000003" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.9" y="303.50000000000034" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.9" y="297.60000000000036" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.0" y="291.7000000000004" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.2" y="285.8000000000004" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.0" y="279.90000000000043" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.3" y="274.00000000000045" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.4" y="268.1000000000005" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.7" y="262.2000000000005" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.6" y="256.3000000000005" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.8" y="250.40000000000052" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.0" y="244.5000000000005" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.1" y="238.6000000000005" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.8" y="232.7000000000005" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.3" y="226.8000000000005" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.6" y="220.9000000000005" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.9" y="215.00000000000048" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.4" y="209.10000000000048" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.7" y="203.20000000000047" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.2" y="197.30000000000047" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.4" y="191.40000000000046" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.4" y="185.50000000000045" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.4" y="179.60000000000045" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.7" y="173.70000000000044" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.7" y="167.80000000000044" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.7" y="161.90000000000043" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.4" y="156.00000000000043" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.5" y="150.10000000000042" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.4" y="144.20000000000041" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.4" y="138.3000000000004" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.6" y="132.4000000000004" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.0" y="126.5000000000004" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.0" y="120.60000000000039" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.0" y="114.70000000000039" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.0" y="108.80000000000038" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.3" y="102.90000000000038" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.4" y="97.00000000000037" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.1" y="91.10000000000036" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.1" y="85.20000000000036" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.8" y="79.30000000000035" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.7" y="73.40000000000035" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.0" y="67.50000000000034" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.9" y="61.60000000000034" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.0" y="55.700000000000344" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.0" y="49.800000000000345" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.2" y="43.90000000000035" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.8" y="38.00000000000035" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.8" y="32.10000000000035" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.2" y="26.20000000000035" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.3" y="20.300000000000352" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><path d="M14 20.300000000000352L26 7.300000000000352H94L106 20.300000000000352Z" fill="#f6ead0" stroke="#4a2e1c" stroke-width=".8"/><path d="M26 7.300000000000352L60 16.300000000000352L94 7.300000000000352" fill="none" stroke="#4a2e1c" stroke-width=".7"/></svg><div class="lat"></div><figcaption><b>64</b><span>Binnengekomen:<br>64 berichten</span></figcaption></figure>
+   <figure class="stapel"><svg viewBox="0 0 120 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="60" cy="396" rx="58" ry="4" fill="#000" opacity=".25"/><rect x="11.0" y="392" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.9" y="386.1" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.6" y="380.20000000000005" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.4" y="374.30000000000007" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.8" y="368.4000000000001" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.2" y="362.5000000000001" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.5" y="356.60000000000014" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.9" y="350.70000000000016" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.3" y="344.8000000000002" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.0" y="338.9000000000002" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.5" y="333.0000000000002" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.7" y="327.10000000000025" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.6" y="321.2000000000003" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.9" y="315.3000000000003" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.4" y="309.4000000000003" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.0" y="303.50000000000034" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.5" y="297.60000000000036" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.4" y="291.7000000000004" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.8" y="285.8000000000004" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.9" y="279.90000000000043" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.5" y="274.00000000000045" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.4" y="268.1000000000005" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.9" y="262.2000000000005" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.3" y="256.3000000000005" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.9" y="250.40000000000052" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.2" y="244.5000000000005" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.6" y="238.6000000000005" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.4" y="232.7000000000005" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.3" y="226.8000000000005" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.2" y="220.9000000000005" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.4" y="215.00000000000048" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.7" y="209.10000000000048" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.9" y="203.20000000000047" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.2" y="197.30000000000047" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.2" y="191.40000000000046" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.9" y="185.50000000000045" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.8" y="179.60000000000045" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.7" y="173.70000000000044" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.8" y="167.80000000000044" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.9" y="161.90000000000043" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.3" y="156.00000000000043" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><path d="M14 156.00000000000043L26 143.00000000000043H94L106 156.00000000000043Z" fill="#f6ead0" stroke="#4a2e1c" stroke-width=".8"/><path d="M26 143.00000000000043L60 152.00000000000043L94 143.00000000000043" fill="none" stroke="#4a2e1c" stroke-width=".7"/><ellipse cx="60" cy="151.00000000000043" rx="11" ry="6" fill="#8e2418"/><ellipse cx="60" cy="151.00000000000043" rx="6" ry="3" fill="none" stroke="#e08a74"/></svg><div class="lat"></div><figcaption><b>41</b><span>Antwoord klaargezet</span></figcaption></figure>
+   <figure class="stapel"><svg viewBox="0 0 120 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="60" cy="396" rx="58" ry="4" fill="#000" opacity=".25"/><rect x="12.2" y="392" width="96" height="5.4" fill="#a68a5c" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.7" y="386.1" width="96" height="5.4" fill="#a68a5c" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.4" y="380.20000000000005" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.6" y="374.30000000000007" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.2" y="368.4000000000001" width="96" height="5.4" fill="#b89c6c" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.0" y="362.5000000000001" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.4" y="356.60000000000014" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.4" y="350.70000000000016" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="14.8" y="344.8000000000002" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.2" y="338.9000000000002" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.5" y="333.0000000000002" width="96" height="5.4" fill="#b89c6c" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.2" y="327.10000000000025" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="12.3" y="321.2000000000003" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.7" y="315.3000000000003" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="9.0" y="309.4000000000003" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.1" y="303.50000000000034" width="96" height="5.4" fill="#a68a5c" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.3" y="297.60000000000036" width="96" height="5.4" fill="#c4a877" stroke="#4a2e1c" stroke-width=".7"/><path d="M14 297.60000000000036L26 284.60000000000036H94L106 297.60000000000036Z" fill="#f6ead0" stroke="#4a2e1c" stroke-width=".8"/><path d="M26 284.60000000000036L60 293.60000000000036L94 284.60000000000036" fill="none" stroke="#4a2e1c" stroke-width=".7"/></svg><div class="lat"></div><figcaption><b>17</b><span>Opgeruimd</span></figcaption></figure>
+   <figure class="stapel"><svg viewBox="0 0 120 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="60" cy="396" rx="58" ry="4" fill="#000" opacity=".25"/><rect x="14.3" y="392" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><rect x="11.9" y="386.1" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="8.3" y="380.20000000000005" width="96" height="5.4" fill="#e4cf9f" stroke="#4a2e1c" stroke-width=".7"/><rect x="13.3" y="374.30000000000007" width="96" height="5.4" fill="#d9c08e" stroke="#4a2e1c" stroke-width=".7"/><rect x="15.7" y="368.4000000000001" width="96" height="5.4" fill="#ead9b5" stroke="#4a2e1c" stroke-width=".7"/><rect x="10.6" y="362.5000000000001" width="96" height="5.4" fill="#f1e3c0" stroke="#4a2e1c" stroke-width=".7"/><path d="M14 362.5000000000001L26 349.5000000000001H94L106 362.5000000000001Z" fill="#f6ead0" stroke="#4a2e1c" stroke-width=".8"/><path d="M26 349.5000000000001L60 358.5000000000001L94 349.5000000000001" fill="none" stroke="#4a2e1c" stroke-width=".7"/><rect x="52" y="362.5000000000001" width="12" height="34.499999999999886" fill="#8e2418"/><path d="M58 356.5000000000001c-20-20-36 0-16 6zm0 0c20-20 36 0 16 6z" fill="#a22c1e"/><circle cx="58" cy="358.5000000000001" r="4.5" fill="#6d1b11"/></svg><div class="lat"></div><figcaption><b>6</b><span>Voor jou bewaard</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="tarief" id="abonnementen">
+ <div class="breed">
+  <h2>Abonnementen</h2><div class="sier" aria-hidden="true"><i></i></div>
+  <div class="schuif">
+   <h3 style="font-size:38px;margin-bottom:6px">Wat past bij jou?</h3>
+   <label for="bereik">Aantal berichten per dag</label>
+   <output class="aantal" id="aantal" for="bereik">40</output>
+   <input type="range" id="bereik" min="5" max="250" step="1" value="40">
+   <div class="uiteind"><span>5</span><span>250</span></div>
+   <p class="uitkomst" aria-live="polite">Dan past <span id="naam">Bode Team</span> bij je.</p>
+  </div>
+  <table class="tabel">
+   <thead><tr><th>Naam</th><th>Berichten per maand</th><th>Prijs per maand</th><th>Past bij</th></tr></thead>
+   <tbody>
+    <tr><td class="naam"><span class="merkje" aria-hidden="true">B</span>Bode Solo</td><td class="ber">300</td><td class="prijs">€ 29</td><td class="past">Een zzp’er</td></tr>
+    <tr class="kies"><td class="naam"><span class="merkje" aria-hidden="true">B</span>Bode Team</td><td class="ber">1.500</td><td class="prijs">€ 89</td><td class="past">Een kantoor tot tien mensen</td></tr>
+    <tr><td class="naam"><span class="merkje" aria-hidden="true">B</span>Bode Bedrijf</td><td class="ber">5.000</td><td class="prijs">€ 240</td><td class="past">Een bedrijf met meer vestigingen</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="vel citaat">
+ <figure>
+  <svg class="ring" viewBox="0 0 150 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><ellipse cx="68" cy="78" rx="52" ry="11" stroke-width="1.5"/><path d="M36 32h64q-2 46-32 46T36 32ZM100 40q24-3 19 15-5 13-23 9" stroke-width="2"/><ellipse cx="68" cy="32" rx="32" ry="7" stroke-width="2"/><path d="M58 22c-9-9 8-11 0-21M76 22c-9-9 8-11 0-21M44 50q24 8 48 0M48 60l6 6M56 63l5 7M66 66l3 7"/></svg>
+  <blockquote>Om half negen drink ik koffie. Vroeger zat ik dan al een uur te mailen.</blockquote>
+  <div class="sier" aria-hidden="true"><i></i></div>
+  <figcaption>Sanne de Wit, installateur in Zwolle</figcaption>
+ </figure>
+</section>
+
+<section class="vragen" id="vragen">
+ <h2>Vragen</h2><div class="sier" aria-hidden="true"><i></i></div>
+ <div class="lijst">
+  <details open><summary>Verstuurt Bode zelf mail?</summary><p>Nee. Jij keurt elk bericht goed voordat het weggaat.</p></details>
+  <details><summary>Waar blijven mijn gegevens?</summary><p>Op servers in Nederland. We trainen geen AI met jouw mail.</p></details>
+  <details><summary>Hoe lang duurt het instellen?</summary><p>Tien minuten. Je koppelt je mailbox en Bode leest mee vanaf de volgende nacht.</p></details>
+ </div>
+</section>
+
+<section class="hout slot" id="proef">
+ <div class="brief">
+  <h2>Probeer Bode dertig dagen</h2>
+  <p>Koppel je mailbox en kijk morgenochtend wat er klaarligt.</p>
+  <form id="form">
+   <div class="veld"><label for="mail">E-mailadres</label><input type="email" id="mail" required autocomplete="email" placeholder="jij@bedrijf.nl"></div>
+   <button class="knop" type="submit">Begin vandaag</button>
+  </form>
+  <p class="bevestig" id="bevestig" role="status"></p>
+ </div>
+</section>
+</main>
+
+<footer class="hout">
+ <svg class="mono" viewBox="0 0 80 80" width="84" height="84" aria-hidden="true" fill="none" stroke="currentColor">
+<circle cx="40" cy="40" r="38" stroke-width="1.4"/><circle cx="40" cy="40" r="34" stroke-width=".6"/>
+<circle cx="40" cy="40" r="30" stroke-width="2.6" stroke-dasharray=".1 5.2" stroke-linecap="round"/>
+<text x="40" y="55" text-anchor="middle" font-family="'IM Fell English',serif" font-style="italic" font-size="46" fill="currentColor" stroke="none">B</text></svg>
+ <div class="naamv">Bode</div>
+ <ul><li><a href="#werkt">Zo werkt het</a></li><li><a href="#ochtend">Een ochtend</a></li><li><a href="#abonnementen">Abonnementen</a></li><li><a href="#vragen">Vragen</a></li></ul>
+ <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+</footer>
+
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var mk=document.querySelector('.menuknop'),menu=$('menu');
+ function zet(o){menu.classList.toggle('open',o);mk.setAttribute('aria-expanded',o)}
+ mk.addEventListener('click',function(){zet(!menu.classList.contains('open'))});
+ menu.addEventListener('click',function(e){if(e.target.tagName==='A')zet(false)});
+
+ var tekst=$('antwoord'),pas=$('pas');
+ function bewerk(aan){tekst.contentEditable=aan?'true':'false';tekst.setAttribute('aria-readonly',!aan);pas.setAttribute('aria-pressed',aan);pas.textContent=aan?'Klaar':'Aanpassen';
+  if(aan){tekst.focus();var r=document.createRange();r.selectNodeContents(tekst);r.collapse(false);var s=getSelection();s.removeAllRanges();s.addRange(r)}}
+ pas.addEventListener('click',function(){bewerk(tekst.contentEditable!=='true')});
+ $('stuur').addEventListener('click',function(){bewerk(false);$('uit').classList.add('verzegeld');$('status').textContent='Verstuurd'});
+
+ var b=$('bereik'),rijen=document.querySelectorAll('.tabel tbody tr');
+ function reken(){var v=+b.value,i=v<15?0:v<=75?1:2;$('aantal').textContent=v;$('naam').textContent=['Bode Solo','Bode Team','Bode Bedrijf'][i];
+  rijen.forEach(function(r,j){r.classList.toggle('kies',i===j)})}
+ b.addEventListener('input',reken);reken();
+
+ $('form').addEventListener('submit',function(e){e.preventDefault();$('bevestig').textContent='Dank je. Je aanvraag voor '+$('mail').value+' is genoteerd (voorbeeld, er is niets verstuurd).'});
+
+ var svgs=document.querySelectorAll('.schilderij svg'),mid=matchMedia('(max-width:1000px)');
+ function uitsnede(){var v=mid.matches?'340 90 770 490':'0 0 1440 580';svgs.forEach(function(s){s.setAttribute('viewBox',v)})}
+ mid.addEventListener('change',uitsnede);uitsnede();
+})();
+</script>
+</body>
+</html>
