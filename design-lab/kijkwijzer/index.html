@@ -209,7 +209,7 @@ function overzicht() {
 }
 
 // ---- bediening
-$('cijfers').onclick = e => { const b = e.target.closest('[data-c]'); if (b) wijzig({ cijfer: +b.dataset.c }); };
+$('cijfers').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { wijzig({ cijfer: +b.dataset.c }); klap(true); } };
 $('assen').onclick = e => { const b = e.target.closest('[data-as]'); if (!b) return; const { as, v } = b.dataset; wijzig({ [as]: oordeel(sites[nu])[as] === +v ? 0 : +v }); };
 $('tekst').oninput = () => wijzig({ tekst: $('tekst').value });
 $('paneel').onsubmit = e => e.preventDefault();

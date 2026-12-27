@@ -15,7 +15,7 @@ Kijkwijzer: https://claude.ai/artifact/WbfVzE1wf269E4hG72a9TV (slug `efb00920-12
 - Zijn er sites zonder oordeel, ga dan door met wat er is. Leid niets af uit een ontbrekend oordeel.
 
 ## 2. Voorspelling nakijken
-- Vergelijk met `rondes/NN/voorspelling.json`, als die er is. Tel hoeveel cijfers binnen één punt zitten en of de tegenproeven goed waren voorspeld. Zet dit in de tabel van `smaakprofiel.md`.
+- Vergelijk met `rondes/NN/voorspelling.json`, als die er is. Tel hoeveel cijfers precies goed zijn en of de tegenproeven goed waren voorspeld. Zet ernaast wat je haalt door altijd het gemiddelde te gokken. Binnen één punt telt niet als bewijs: met altijd een 3 haal je dat bijna steeds. Zet dit in de tabel van `smaakprofiel.md`.
 - Een misser is het nuttigste van de ronde. Zoek uit welke aanname fout was en pas die aan.
 
 ## 3. Smaakprofiel bijwerken
@@ -33,7 +33,7 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 | Aantal | Soort | Wat |
 |---|---|---|
 | 12 | bouwen | Nieuwe combinaties van wat mooi was. Geen kopieën: elke site heeft een eigen idee |
-| 5 | verkennen | Beantwoordt een open vraag uit het smaakprofiel. Het liefst paren die in één ding verschillen |
+| 5 | verkennen | Beantwoordt een open vraag uit het smaakprofiel. Hiervan twee tweelingen: een kopie van een andere site uit de ronde met precies één verschil |
 | 3 | tegenproef | Gaat bewust tegen het smaakprofiel in, om te testen of we de smaak begrijpen |
 
 - Naarmate er meer zeker is, schuift het van verkennen naar bouwen en komen de sites dichter bij elkaar te liggen.
@@ -43,7 +43,8 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 - Zeg wel dat er tegenproeven in zitten, maar niet welke. Dat vertel je pas na het beoordelen.
 
 ## 6. Bouwen en controleren
-- Start de workflow `stijlronde` met `{ ronde: 'MM', ids: [...], beelden: '<scratchmap>' }`.
+- Schrijf wat de opdrachtgever mooi vindt in `rondes/MM/richting.md` en verwijs ernaar in de briefs, behalve in die van de tegenproeven.
+- Start de workflow `stijlronde` met `{ ronde: 'MM', ids: [...], beelden: '<scratchmap>', tweelingen: [{ id, bron }] }`. Een tweeling staat niet in `ids`. Zijn brief beschrijft het ene verschil.
 - Bekijk zelf van elke site de beelden. Laat alleen echte fouten herstellen (overlap, afgesneden tekst, leeg beeld), niet de stijl.
 - Zet per site een schermbeeld van 960 pixels breed in `rondes/MM/beelden/<id>.jpg`.
 
@@ -52,4 +53,4 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 - Publiceer met `publish_files` naar dezelfde kijkwijzer: `kijkwijzer/rondes.json` als `rondes.json`, sites als `rMM/<id>.html`, beelden als `rMM/<id>.jpg`.
 
 ## 8. Klaar?
-Stel voor om te stoppen als twee ronden achter elkaar minstens 17 van de 20 cijfers binnen één punt zijn voorspeld, alle tegenproeven kloppen en meerdere sites in dezelfde richting een 5 kregen. Maak dan van de winnende richting een designsysteem: kleuren, letters, maten, vormen, beweging en onderdelen.
+Stel voor om te stoppen als twee ronden achter elkaar minstens 12 van de 20 cijfers precies goed zijn voorspeld en duidelijk meer dan met altijd het gemiddelde, alle tegenproeven kloppen en meerdere sites in dezelfde richting een 5 kregen. Maak dan van de winnende richting een designsysteem: kleuren, letters, maten, vormen, beweging en onderdelen.

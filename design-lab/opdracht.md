@@ -68,7 +68,7 @@ Je mag de volgorde veranderen, onderdelen samenvoegen en korte bijschriften bij 
 
 ## Werkwijze
 
-1. Lees je brief. Begin daarna direct met schrijven.
+1. Lees je brief en wat daarin verder genoemd wordt. Begin daarna direct met schrijven.
 2. Draai `node design-lab/kijk.js <jouw bestand> <map voor beelden>` vanuit `/home/user/Research`. Je krijgt meldingen en drie beelden: `bureau.png`, `verloop.png` en `telefoon.png`.
 3. Bekijk alle drie de beelden met Read en kijk streng, als een kunstdirecteur. Overlapt er iets? Staat er iets scheef, leeg of afgesneden? Is het beeld herkenbaar? Is dit onmiskenbaar jouw stijl?
 4. Verbeter en kijk opnieuw. Doe dit hooguit drie keer.

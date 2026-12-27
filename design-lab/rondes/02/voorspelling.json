@@ -1,0 +1,128 @@
+{
+ "ronde": 2,
+ "vastgelegd": "voor het bouwen en voor het beoordelen",
+ "sites": [
+  {
+   "id": "01-lichtkamer",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "waarom": "Verloop en gloed van Lichtglas in de ruimte van Eén kleur. De meest directe kruising van twee favorieten."
+  },
+  {
+   "id": "02-kas",
+   "soort": "bouwen",
+   "cijfer": 3,
+   "waarom": "Zelfde opzet, maar groen. Tuin kreeg een 2, dus groen is een risico."
+  },
+  {
+   "id": "03-marktplein",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "waarom": "Bont, plat, patronen en dikke koppen. Alles wat in ronde 1 een 2 kreeg, maar dan modern uitgevoerd."
+  },
+  {
+   "id": "04-duinen",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Eén kleurfamilie, licht en schaduw, zachte vormen."
+  },
+  {
+   "id": "05-muur-en-blad",
+   "soort": "verkennen",
+   "cijfer": 3,
+   "waarom": "Tweeling van Schaduwspel met een schreefletter. Schreef scoorde lager in ronde 1.",
+   "tweeling_van": "13-schaduwspel"
+  },
+  {
+   "id": "06-waterlicht",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Zacht licht met koele, verwante kleuren. Onbekend is of aqua even goed valt als koraal."
+  },
+  {
+   "id": "07-prikbord",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "waarom": "Vol, hard en luid, met botsende kleuren. Zelfde familie als Rauw en Bewegende letters."
+  },
+  {
+   "id": "08-avondsteen",
+   "soort": "verkennen",
+   "cijfer": 3,
+   "waarom": "Donkere tweeling van Zachte vorm. Donker kreeg een 1, maar dat kan ook aan de schreef hebben gelegen.",
+   "tweeling_van": "18-zachte-vorm"
+  },
+  {
+   "id": "09-vlakken",
+   "soort": "verkennen",
+   "cijfer": 3,
+   "waarom": "Verwante kleuren zonder verloop of schaduw. Als dit een 4 krijgt, ligt het aan kleur en niet aan diepte."
+  },
+  {
+   "id": "10-glazen-huis",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Verhaal van Eén dag met het glas van Lichtglas."
+  },
+  {
+   "id": "11-nevel",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Lucht en diepte van Eén dag, koeler en abstracter. Test meteen of warm nodig is."
+  },
+  {
+   "id": "12-twee-zonnen",
+   "soort": "verkennen",
+   "cijfer": 3,
+   "waarom": "Zacht licht, maar met twee tegengestelde kleuren. Test of verwante kleuren nodig zijn."
+  },
+  {
+   "id": "13-schaduwspel",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Licht en schaduw van Eén kleur, rustiger en fotografischer."
+  },
+  {
+   "id": "14-zijde",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Vloeiend licht van Lichtglas, abstracter en rijker van materiaal."
+  },
+  {
+   "id": "15-binnenplaats",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "waarom": "Eén kleur met echte diepte en zonlicht. Bouwt voort op een 4 en herstelt wat daar vlak was."
+  },
+  {
+   "id": "16-grand-theatre",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "waarom": "Donker met een sierlijke schreef en ornament. Zelfde familie als Avondsalon, dat een 1 kreeg."
+  },
+  {
+   "id": "17-open-lucht",
+   "soort": "verkennen",
+   "cijfer": 3,
+   "waarom": "Alleen kleur en kop, zonder beeld. Test of een beeld nodig is."
+  },
+  {
+   "id": "18-zachte-vorm",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Eén kleurfamilie en zachte diepte, met de ordening van Productkaarten."
+  },
+  {
+   "id": "19-zonneschijf",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Eén sterk lichtbeeld met verwante kleuren en veel rust."
+  },
+  {
+   "id": "20-kustlijn",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "waarom": "Lucht en zonsondergang van Eén dag, zonder de platte huisjes."
+  }
+ ]
+}

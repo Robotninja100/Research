@@ -4,7 +4,7 @@ export const meta = {
   whenToUse: 'Als de briefs van een nieuwe ronde in design-lab/rondes/<ronde>/briefs klaarstaan',
   phases: [{ title: 'Bouwen', detail: 'één agent per stijlbrief', model: 'sonnet' }],
 }
-// args: { ronde: '01', ids: ['01-zwitsers', ...], beelden: '/pad/naar/scratchmap' }
+// args: { ronde: '01', ids: ['01-zwitsers', ...], beelden: '/pad/naar/scratchmap', tweelingen: [{ id, bron }] }
 const DNA = {
   type: 'object',
   required: ['klaar', 'palet', 'lettertypen', 'beweging', 'handtekening', 'zwak'],
@@ -18,17 +18,37 @@ const DNA = {
   },
 }
 phase('Bouwen')
-const uit = await parallel(args.ids.map(id => () => agent(
-  `Bouw één stijlproef. Werk vanuit /home/user/Research.
+const map = `design-lab/rondes/${args.ronde}`
+const controle = id => `Controleer met: node design-lab/kijk.js ${map}/sites/${id}.html ${args.beelden}/${id}`
+const maak = (id, prompt) => agent(prompt, { label: id, phase: 'Bouwen', model: 'sonnet', schema: DNA })
+  .then(r => r && { id, ...r })
+
+const bouw = id => maak(id, `Bouw één stijlproef. Werk vanuit /home/user/Research.
 
 1. Lees design-lab/opdracht.md: de vaste inhoud, eisen en werkwijze.
-2. Lees design-lab/rondes/${args.ronde}/briefs/${id}.md: jouw stijl.
-3. Schrijf de site naar design-lab/rondes/${args.ronde}/sites/${id}.html en verander geen enkel ander bestand in de repo.
-4. Controleer met: node design-lab/kijk.js design-lab/rondes/${args.ronde}/sites/${id}.html ${args.beelden}/${id}
+2. Lees ${map}/briefs/${id}.md: jouw stijl.
+3. Schrijf de site naar ${map}/sites/${id}.html en verander geen enkel ander bestand in de repo.
+4. ${controle(id)}
 
-Bekijk de beelden zelf en verbeter tot het af is. Geef daarna de kenmerken van je ontwerp terug.`,
-  { label: id, phase: 'Bouwen', model: 'sonnet', schema: DNA },
-).then(r => r && { id, ...r })))
+Bekijk de beelden zelf en verbeter tot het af is. Geef daarna de kenmerken van je ontwerp terug.`)
+
+// Een tweeling is een kopie met precies één verschil, zodat een ander oordeel maar één oorzaak kan hebben.
+const verander = ({ id, bron }) => maak(id, `Maak een tweeling van een bestaande site voor een vergelijking. Werk vanuit /home/user/Research.
+
+1. Kopieer ${map}/sites/${bron}.html naar ${map}/sites/${id}.html. Verander alleen die kopie.
+2. Lees ${map}/briefs/${id}.md. Daar staat het ene verschil. Voer dat zorgvuldig door in de hele pagina, zodat het af is en niet als een omgezette kopie oogt.
+3. Al het andere blijft precies gelijk: beeld, indeling, tekst, maten en beweging.
+4. ${controle(id)}
+
+Bekijk de beelden van beide sites en herstel wat door het verschil is misgegaan, zoals afbreking of leesbaarheid. Geef daarna de kenmerken terug.`)
+
+const tweelingen = args.tweelingen || []
+const uit = (await parallel(args.ids.map(id => async () => {
+  const eerste = await bouw(id)
+  if (!eerste) return [null]
+  return [eerste, ...await parallel(tweelingen.filter(t => t.bron === id).map(t => () => verander(t)))]
+}))).filter(Boolean).flat()
+const alle = [...args.ids, ...tweelingen.map(t => t.id)]
 const goed = uit.filter(Boolean)
-log(`${goed.length} van ${args.ids.length} sites klaar`)
-return { klaar: goed, mislukt: args.ids.filter(id => !goed.some(g => g.id === id)) }
+log(`${goed.length} van ${alle.length} sites klaar`)
+return { klaar: goed, mislukt: alle.filter(id => !goed.some(g => g.id === id)) }
