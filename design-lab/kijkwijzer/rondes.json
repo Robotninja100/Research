@@ -1,0 +1,87 @@
+[
+ {
+  "ronde": "01",
+  "sites": [
+   {
+    "id": "01-zwitsers",
+    "naam": "Zwitsers raster"
+   },
+   {
+    "id": "02-avondsalon",
+    "naam": "Avondsalon"
+   },
+   {
+    "id": "03-ochtendkrant",
+    "naam": "Ochtendkrant"
+   },
+   {
+    "id": "04-rauw",
+    "naam": "Rauw"
+   },
+   {
+    "id": "05-productkaarten",
+    "naam": "Productkaarten"
+   },
+   {
+    "id": "06-papierknipsel",
+    "naam": "Papierknipsel"
+   },
+   {
+    "id": "07-apparaat",
+    "naam": "Apparaat"
+   },
+   {
+    "id": "08-stille-kamer",
+    "naam": "Stille kamer"
+   },
+   {
+    "id": "09-bewegende-letters",
+    "naam": "Bewegende letters"
+   },
+   {
+    "id": "10-zeventig",
+    "naam": "Zeventig"
+   },
+   {
+    "id": "11-tuin",
+    "naam": "Tuin"
+   },
+   {
+    "id": "12-blauwdruk",
+    "naam": "Blauwdruk"
+   },
+   {
+    "id": "13-speelgoed",
+    "naam": "Speelgoed"
+   },
+   {
+    "id": "14-lichtglas",
+    "naam": "Lichtglas"
+   },
+   {
+    "id": "15-modeblad",
+    "naam": "Modeblad"
+   },
+   {
+    "id": "16-bauhaus",
+    "naam": "Bauhaus"
+   },
+   {
+    "id": "17-een-dag",
+    "naam": "Eén dag"
+   },
+   {
+    "id": "18-risodruk",
+    "naam": "Risodruk"
+   },
+   {
+    "id": "19-pixelbureau",
+    "naam": "Pixelbureau"
+   },
+   {
+    "id": "20-een-kleur",
+    "naam": "Eén kleur"
+   }
+  ]
+ }
+]

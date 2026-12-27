@@ -1,0 +1,105 @@
+// Controle en schermbeelden van een stijlproef.
+// Gebruik: node design-lab/kijk.js <bestand.html> <map voor beelden>
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+
+const [bestand, uit] = process.argv.slice(2);
+if (!bestand || !uit) { console.error('Gebruik: node kijk.js <bestand.html> <map>'); process.exit(1); }
+fs.mkdirSync(uit, { recursive: true });
+const url = 'file://' + path.resolve(bestand);
+const TOEGESTAAN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
+const meldingen = new Set();
+
+async function open(browser, width, height) {
+  const p = await browser.newPage({ viewport: { width, height } });
+  p.on('pageerror', e => meldingen.add('Scriptfout: ' + e.message));
+  p.on('console', m => m.type() === 'error' && meldingen.add('Console: ' + m.text().slice(0, 200)));
+  p.on('request', r => {
+    const u = new URL(r.url());
+    if (u.protocol.startsWith('http') && !TOEGESTAAN.includes(u.hostname)) meldingen.add('Niet toegestane bron: ' + u.hostname);
+  });
+  await p.goto(url, { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(1500);
+  const over = await p.evaluate(() => {
+    const w = document.documentElement.clientWidth;
+    scrollTo(9999, 0); const x = scrollX; scrollTo(0, 0);
+    return x > 1 ? { x, wie: [...document.body.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > w + 2)
+      .slice(0, 4).map(e => e.tagName.toLowerCase() + '.' + (e.getAttribute('class') || '')) } : null;
+  });
+  if (over) meldingen.add(`Schuift ${over.x}px zijwaarts op ${width}px: ${over.wie.join(', ')}`);
+  return p;
+}
+
+async function reeks(p, aantal) {
+  const beelden = [];
+  const max = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  for (let i = 0; i < aantal; i++) {
+    await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), max * i / (aantal - 1));
+    await p.waitForTimeout(800);
+    beelden.push(await p.screenshot({ type: 'jpeg', quality: 82 }));
+  }
+  return beelden;
+}
+
+async function plak(browser, beelden, kolommen, breed, naar) {
+  const p = await browser.newPage({ viewport: { width: kolommen * (breed + 12) + 12, height: 400 } });
+  await p.setContent(`<body style="margin:12px;display:grid;gap:12px;background:#777;grid-template-columns:repeat(${kolommen},${breed}px)">` +
+    beelden.map(b => `<img style="width:100%;display:block" src="data:image/jpeg;base64,${b.toString('base64')}">`).join(''));
+  await p.waitForTimeout(200);
+  await p.screenshot({ path: naar, fullPage: true });
+  await p.close();
+}
+
+// Draait in de pagina: letters, kleine tekst, verborgen tekst en contrast.
+function keur() {
+  const uit = [], rgb = s => { const m = s.match(/[\d.]+/g).map(Number); return { c: m.slice(0, 3), a: m[3] ?? 1 }; };
+  const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const geladen = new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')));
+  const letters = new Set(), klein = new Set(), zwak = new Set(), weg = new Set();
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const t = w.currentNode.data.trim(), e = w.currentNode.parentElement;
+    if (!t || /^(SCRIPT|STYLE|NOSCRIPT|TITLE|DESC|OPTION)$/i.test(e.tagName) || e.closest('details:not([open]),[hidden],[aria-hidden=true]')) continue;
+    const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (s.display === 'none' || s.visibility === 'hidden' || !r.width) continue;
+    letters.add(s.fontFamily.split(',')[0].replace(/["']/g, ''));
+    const px = parseFloat(s.fontSize), kort = `"${t.slice(0, 28)}"`;
+    if (px < 12.5 && !e.closest('svg')) klein.add(`${kort} ${px}px`);
+    let o = 1, bg = null, onbekend = !!e.closest('svg');
+    for (let n = e; n; n = n.parentElement) {
+      const q = getComputedStyle(n); o *= q.opacity;
+      if (!bg && !onbekend) { if (q.backgroundImage !== 'none') onbekend = true; else { const k = rgb(q.backgroundColor); if (k.a > .95) bg = k.c; else if (k.a > .05) onbekend = true; } }
+    }
+    if (o < .15) weg.add(kort);
+    if (bg && !onbekend) {
+      const a = lum(rgb(s.color).c), b = lum(bg), c = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+      if (c < (px >= 24 ? 3 : 4.5)) zwak.add(`${kort} ${c.toFixed(1)}:1`);
+    }
+  }
+  const mist = [...letters].filter(f => !geladen.has(f));
+  if (mist.length) uit.push('Lettertype niet geladen: ' + mist.join(', '));
+  if (klein.size) uit.push('Kleine tekst: ' + [...klein].slice(0, 6).join('; '));
+  if (weg.size) uit.push('Onzichtbare tekst na scrollen: ' + [...weg].slice(0, 6).join('; '));
+  if (zwak.size) uit.push('Mogelijk te weinig contrast (kijk zelf na): ' + [...zwak].slice(0, 8).join('; '));
+  return { uit, letters: [...letters] };
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  // De drie schermmaten lopen tegelijk, dat scheelt de helft van de tijd.
+  const bureau = async () => {
+    const d = await open(browser, 1440, 900);
+    await d.screenshot({ path: path.join(uit, 'bureau.png') });
+    await plak(browser, await reeks(d, 8), 2, 720, path.join(uit, 'verloop.png'));
+    return d.evaluate(keur);
+  };
+  const telefoon = async () => plak(browser, await reeks(await open(browser, 390, 844), 8), 4, 390, path.join(uit, 'telefoon.png'));
+  const [k] = await Promise.all([bureau(), telefoon(), open(browser, 768, 1000)]);
+  k.uit.forEach(m => meldingen.add(m));
+  await browser.close();
+  console.log('Lettertypen: ' + k.letters.join(', '));
+  console.log(`Grootte: ${Math.round(fs.statSync(bestand).size / 1024)} kB`);
+  console.log(meldingen.size ? [...meldingen].map(x => '- ' + x).join('\n') : 'Geen meldingen.');
+  console.log('Beelden: ' + ['bureau.png', 'verloop.png', 'telefoon.png'].map(f => path.join(uit, f)).join(' '));
+})();
