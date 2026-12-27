@@ -1,5 +1,6 @@
 // Controle en schermbeelden van een stijlproef.
 // Gebruik: node design-lab/kijk.js <bestand.html> <map voor beelden>
+// Bij een ronde met dashboards klikt hij door de schermen in plaats van alleen te scrollen.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
@@ -9,6 +10,8 @@ fs.mkdirSync(uit, { recursive: true });
 const url = 'file://' + path.resolve(bestand);
 const TOEGESTAAN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 const meldingen = new Set();
+const plan = path.join(path.dirname(path.resolve(bestand)), '../plan.json');
+const dashboard = fs.existsSync(plan) && JSON.parse(fs.readFileSync(plan)).onderwerp === 'dashboard';
 
 async function open(browser, width, height) {
   const p = await browser.newPage({ viewport: { width, height } });
@@ -53,6 +56,24 @@ async function reeks(p, aantal) {
     await p.waitForTimeout(800);
     beelden.push(await p.screenshot({ type: 'jpeg', quality: 82 }));
   }
+  return beelden;
+}
+
+// Acht momenten van een dashboard, zoals iemand er doorheen klikt.
+async function stappen(p, waar) {
+  const { klik, naar } = require('./klik.js'), beelden = [];
+  const foto = async () => { await p.waitForTimeout(1100); beelden.push(await p.screenshot({ type: 'jpeg', quality: 82 })); };
+  const doe = async (wat, f) => { if (!await f().then(x => x !== false, () => false)) meldingen.add(`Lukt niet op ${waar}: ${wat}`); await foto(); };
+  await foto();
+  await p.evaluate(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('main,main *,section,div')]) if (e.scrollHeight > e.clientHeight + 40 && (e === document.scrollingElement || (e.clientHeight > innerHeight * .5 && /auto|scroll/.test(getComputedStyle(e).overflowY)))) { e.scrollTo({ top: e === document.scrollingElement ? innerHeight * .85 : e.clientHeight * .85, behavior: 'instant' }); break; } });
+  await foto();
+  await doe('knop 4 weken', async () => await naar(p, 'Overzicht') && await klik(p, '4 weken'));
+  await doe('menu Taken', () => naar(p, 'Taken'));
+  await doe('knop Niet doen', () => klik(p, 'Niet doen'));
+  await doe('details van Offertes opstellen', async () => await klik(p, 'Alles') && await klik(p, 'Offertes opstellen'));
+  await p.keyboard.press('Escape');
+  await doe('menu Wacht op jou', () => naar(p, 'Wacht op jou'));
+  await doe('knop Goedkeuren', () => klik(p, 'Goedkeuren'));
   return beelden;
 }
 
@@ -105,15 +126,17 @@ function keur() {
   const bureau = async () => {
     const d = await open(browser, 1440, 900);
     await d.screenshot({ path: path.join(uit, 'bureau.png') });
-    await plak(browser, await reeks(d, 8), 2, 720, path.join(uit, 'verloop.png'));
+    const beelden = dashboard ? await (async () => { await d.setViewportSize({ width: 1280, height: 1000 }); await d.waitForTimeout(500); return stappen(d, 'computer'); })() : await reeks(d, 8);
+    await plak(browser, beelden, 2, dashboard ? 900 : 720, path.join(uit, 'verloop.png'));
     return d.evaluate(keur);
   };
-  const telefoon = async () => plak(browser, await reeks(await open(browser, 390, 844), 8), 4, 390, path.join(uit, 'telefoon.png'));
-  const [k] = await Promise.all([bureau(), telefoon(), open(browser, 768, 1000)]);
+  const telefoon = async () => { const t = await open(browser, 390, 844); await plak(browser, dashboard ? await stappen(t, 'telefoon') : await reeks(t, 8), 4, 390, path.join(uit, 'telefoon.png')); };
+  const breed = async () => { if (dashboard) await (await open(browser, 1920, 1080)).screenshot({ path: path.join(uit, 'breed.png') }); };
+  const [k] = await Promise.all([bureau(), telefoon(), open(browser, 768, 1000), breed()]);
   k.uit.forEach(m => meldingen.add(m));
   await browser.close();
   console.log('Lettertypen: ' + k.letters.join(', '));
   console.log(`Grootte: ${Math.round(fs.statSync(bestand).size / 1024)} kB`);
   console.log(meldingen.size ? [...meldingen].map(x => '- ' + x).join('\n') : 'Geen meldingen.');
-  console.log('Beelden: ' + ['bureau.png', 'verloop.png', 'telefoon.png'].map(f => path.join(uit, f)).join(' '));
+  console.log('Beelden: ' + ['bureau.png', 'verloop.png', 'telefoon.png', ...(dashboard ? ['breed.png'] : [])].map(f => path.join(uit, f)).join(' '));
 })();

@@ -4,7 +4,7 @@ export const meta = {
   whenToUse: 'Als de briefs van een nieuwe ronde in design-lab/rondes/<ronde>/briefs klaarstaan',
   phases: [{ title: 'Bouwen', detail: 'één agent per stijlbrief', model: 'sonnet' }],
 }
-// args: { ronde: '03', onderwerp: 'bode', ids: ['01-vuurtoren', ...], beelden: '/pad/naar/scratchmap', tweelingen: [{ id, bron }] }
+// args: { ronde: '03', onderwerp: 'bode', opdracht: 'opdracht.md', ids: ['01-vuurtoren', ...], beelden: '/pad/naar/scratchmap', tweelingen: [{ id, bron }] }
 const DNA = {
   type: 'object',
   required: ['klaar', 'palet', 'lettertypen', 'beweging', 'handtekening', 'zwak'],
@@ -25,7 +25,7 @@ const maak = (id, prompt) => agent(prompt, { label: id, phase: 'Bouwen', model: 
 
 const bouw = id => maak(id, `Bouw één stijlproef. Werk vanuit /home/user/Research.
 
-1. Lees design-lab/opdracht.md: de eisen en de werkwijze.
+1. Lees design-lab/${args.opdracht || 'opdracht.md'}: de eisen en de werkwijze.
 2. Lees design-lab/onderwerpen/${args.onderwerp}.md: de vaste inhoud.
 3. Lees ${map}/briefs/${id}.md: jouw stijl.
 4. Schrijf de site naar ${map}/sites/${id}.html en verander geen enkel ander bestand in de repo. Hulpbestanden zet je in ${args.beelden}/${id}.

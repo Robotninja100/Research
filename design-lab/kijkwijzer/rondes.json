@@ -409,5 +409,114 @@
     "tegenproef": true
    }
   ]
+ },
+ {
+  "ronde": "05",
+  "sites": [
+   {
+    "id": "01-etages",
+    "naam": "Etages",
+    "voorspeld": 4
+   },
+   {
+    "id": "02-plattegrond",
+    "naam": "Plattegrond",
+    "voorspeld": 5
+   },
+   {
+    "id": "03-wand",
+    "naam": "Wand",
+    "voorspeld": 5
+   },
+   {
+    "id": "04-grootboek",
+    "naam": "Grootboek",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "05-cockpit",
+    "naam": "Cockpit",
+    "voorspeld": 4
+   },
+   {
+    "id": "06-koers",
+    "naam": "Koers",
+    "voorspeld": 3
+   },
+   {
+    "id": "07-moestuin",
+    "naam": "Moestuin",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "08-vraagbaak",
+    "naam": "Vraagbaak",
+    "voorspeld": 3
+   },
+   {
+    "id": "09-rekenblad",
+    "naam": "Rekenblad",
+    "voorspeld": 3
+   },
+   {
+    "id": "10-nachtwand",
+    "naam": "Nachtwand",
+    "voorspeld": 4
+   },
+   {
+    "id": "11-stroom",
+    "naam": "Stroom",
+    "voorspeld": 4
+   },
+   {
+    "id": "12-oppervlak",
+    "naam": "Oppervlak",
+    "voorspeld": 3
+   },
+   {
+    "id": "13-montage",
+    "naam": "Montage",
+    "voorspeld": 4
+   },
+   {
+    "id": "14-wolk",
+    "naam": "Wolk",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "15-ringen",
+    "naam": "Ringen",
+    "voorspeld": 3
+   },
+   {
+    "id": "16-kristal",
+    "naam": "Kristal",
+    "voorspeld": 4
+   },
+   {
+    "id": "17-vensters",
+    "naam": "Vensters",
+    "voorspeld": 4
+   },
+   {
+    "id": "18-beheer",
+    "naam": "Beheer",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "19-weekrooster",
+    "naam": "Weekrooster",
+    "voorspeld": 3
+   },
+   {
+    "id": "20-punten",
+    "naam": "Punten",
+    "voorspeld": 4
+   }
+  ]
  }
 ]
