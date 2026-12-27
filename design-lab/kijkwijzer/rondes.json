@@ -300,5 +300,114 @@
     "voorspeld": 4
    }
   ]
+ },
+ {
+  "ronde": "04",
+  "sites": [
+   {
+    "id": "01-mozaiek",
+    "naam": "Mozaïek",
+    "voorspeld": 5
+   },
+   {
+    "id": "02-hoogtelijnen",
+    "naam": "Hoogtelijnen",
+    "voorspeld": 4
+   },
+   {
+    "id": "03-sierglas",
+    "naam": "Sierglas",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "04-stadskaart",
+    "naam": "Stadskaart",
+    "voorspeld": 4
+   },
+   {
+    "id": "05-uitzending",
+    "naam": "Uitzending",
+    "voorspeld": 3
+   },
+   {
+    "id": "06-cijferwerk",
+    "naam": "Cijferwerk",
+    "voorspeld": 5
+   },
+   {
+    "id": "07-trappen",
+    "naam": "Trappen",
+    "voorspeld": 4
+   },
+   {
+    "id": "08-balans",
+    "naam": "Balans",
+    "voorspeld": 5
+   },
+   {
+    "id": "09-commando",
+    "naam": "Commando",
+    "voorspeld": 4
+   },
+   {
+    "id": "10-klare-lijn",
+    "naam": "Klare lijn",
+    "voorspeld": 4
+   },
+   {
+    "id": "11-steentjes",
+    "naam": "Steentjes",
+    "voorspeld": 4
+   },
+   {
+    "id": "12-wissel",
+    "naam": "Wissel",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-vouwblad",
+    "naam": "Vouwblad",
+    "voorspeld": 5
+   },
+   {
+    "id": "14-vilt",
+    "naam": "Vilt",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "15-strepen",
+    "naam": "Strepen",
+    "voorspeld": 4
+   },
+   {
+    "id": "16-blokjes",
+    "naam": "Blokjes",
+    "voorspeld": 5
+   },
+   {
+    "id": "17-kermis",
+    "naam": "Kermis",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "18-raamwerk",
+    "naam": "Raamwerk",
+    "voorspeld": 4
+   },
+   {
+    "id": "19-lagen",
+    "naam": "Lagen",
+    "voorspeld": 5
+   },
+   {
+    "id": "20-leesblad",
+    "naam": "Leesblad",
+    "voorspeld": 2,
+    "tegenproef": true
+   }
+  ]
  }
 ]

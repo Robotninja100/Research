@@ -1,0 +1,227 @@
+{
+ "ronde": 4,
+ "onderwerp": "advies",
+ "doel": "Uitzoeken wat mooi van prachtig scheidt: strak in plaats van zacht, vette in plaats van dunne letters, en beweging die werk verzet. Ook zien of er naast blauw een andere hoofdkleur werkt.",
+ "sites": [
+  {
+   "id": "01-mozaiek",
+   "naam": "Mozaïek",
+   "assen": {
+    "kleur": "helder blauw, wit, zwart, koraal",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "wand van werkende tegels",
+    "vorm": "strak raster"
+   }
+  },
+  {
+   "id": "02-hoogtelijnen",
+   "naam": "Hoogtelijnen",
+   "assen": {
+    "kleur": "wit, smaragdgroen, diepgroen, oranje",
+    "letter": "vet schreefloos",
+    "beweging": 3,
+    "beeld": "landschap van gestapelde platen",
+    "vorm": "uitgesneden lagen"
+   }
+  },
+  {
+   "id": "03-sierglas",
+   "naam": "Sierglas",
+   "assen": {
+    "kleur": "olijf, oker, wijnrood, ivoor",
+    "letter": "sierlijke schreef",
+    "beweging": 1,
+    "beeld": "glas-in-lood met ranken",
+    "vorm": "zwierig, symmetrisch"
+   }
+  },
+  {
+   "id": "04-stadskaart",
+   "naam": "Stadskaart",
+   "assen": {
+    "kleur": "wit, waterblauw, parkgroen, rood",
+    "letter": "stevig schreefloos",
+    "beweging": 4,
+    "beeld": "kaart van een stad in 3D",
+    "vorm": "blokken en straten"
+   }
+  },
+  {
+   "id": "05-uitzending",
+   "naam": "Uitzending",
+   "assen": {
+    "kleur": "wit, vuurrood, donker staalblauw",
+    "letter": "vet en schuin",
+    "beweging": 4,
+    "beeld": "schermgrafiek van live sport",
+    "vorm": "schuine vlakken"
+   }
+  },
+  {
+   "id": "06-cijferwerk",
+   "naam": "Cijferwerk",
+   "assen": {
+    "kleur": "wit, elektrisch blauw, magenta, zwart",
+    "letter": "vet schreefloos als voorwerp",
+    "beweging": 3,
+    "beeld": "cijfers van geslepen glas en metaal",
+    "vorm": "scherp geslepen"
+   }
+  },
+  {
+   "id": "07-trappen",
+   "naam": "Trappen",
+   "assen": {
+    "kleur": "turkoois, koraalrood, wit, geel",
+    "letter": "stevig schreefloos",
+    "beweging": 4,
+    "beeld": "onmogelijke architectuur",
+    "vorm": "scherpe isometrische vlakken"
+   }
+  },
+  {
+   "id": "08-balans",
+   "naam": "Balans",
+   "assen": {
+    "kleur": "wit, staal, zwart, signaaloranje",
+    "letter": "vet schreefloos",
+    "beweging": 3,
+    "beeld": "precisieweegschaal van metaal in 3D",
+    "vorm": "scherp, technisch"
+   }
+  },
+  {
+   "id": "09-commando",
+   "naam": "Commando",
+   "assen": {
+    "kleur": "bijna zwart, wit, helder blauw",
+    "letter": "strak schreefloos",
+    "beweging": 3,
+    "beeld": "donker werkscherm",
+    "vorm": "haarlijnen en vlakken"
+   }
+  },
+  {
+   "id": "10-klare-lijn",
+   "naam": "Klare lijn",
+   "assen": {
+    "kleur": "helderblauw, warmrood, geel, wit",
+    "letter": "stevig schreefloos",
+    "beweging": 2,
+    "beeld": "stripverhaal in klare lijn",
+    "vorm": "gelijke zwarte lijnen, vlakke kleur"
+   }
+  },
+  {
+   "id": "11-steentjes",
+   "naam": "Steentjes",
+   "assen": {
+    "kleur": "wit, blauw, rood, geel, groen",
+    "letter": "vet rond schreefloos",
+    "beweging": 4,
+    "beeld": "gebouwd van klikstenen",
+    "vorm": "glanzend plastic met noppen"
+   }
+  },
+  {
+   "id": "12-wissel",
+   "naam": "Wissel",
+   "assen": {
+    "kleur": "kobalt, wit, oranje",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "rangeerterrein van boven",
+    "vorm": "lijnen en vlakken"
+   }
+  },
+  {
+   "id": "13-vouwblad",
+   "naam": "Vouwblad",
+   "assen": {
+    "kleur": "hemelsblauw, wit, oranjerood",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "gevouwen papier in 3D",
+    "vorm": "scherpe vouwen"
+   }
+  },
+  {
+   "id": "14-vilt",
+   "naam": "Vilt",
+   "assen": {
+    "kleur": "oudroze, havermout, salie, lila",
+    "letter": "rond en dun",
+    "beweging": 2,
+    "beeld": "genaald vilt",
+    "vorm": "wollig, rond"
+   }
+  },
+  {
+   "id": "15-strepen",
+   "naam": "Strepen",
+   "assen": {
+    "kleur": "zwart, wit, elektrisch groen",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "strepen die vormen maken",
+    "vorm": "gezichtsbedrog"
+   }
+  },
+  {
+   "id": "16-blokjes",
+   "naam": "Blokjes",
+   "assen": {
+    "kleur": "wit, zwart, helder rood",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "duizenden kubussen in 3D",
+    "vorm": "scherpe kubussen"
+   }
+  },
+  {
+   "id": "17-kermis",
+   "naam": "Kermis",
+   "assen": {
+    "kleur": "knalroze, oranje, paars, gifgroen",
+    "letter": "dik en bol",
+    "beweging": 4,
+    "beeld": "kermis vol lampjes",
+    "vorm": "bol, overvol"
+   }
+  },
+  {
+   "id": "18-raamwerk",
+   "naam": "Raamwerk",
+   "assen": {
+    "kleur": "helder blauw, wit, zwart, koraal",
+    "letter": "dun schreefloos",
+    "beweging": 4,
+    "beeld": "wand van werkende tegels",
+    "vorm": "strak raster"
+   }
+  },
+  {
+   "id": "19-lagen",
+   "naam": "Lagen",
+   "assen": {
+    "kleur": "wit, elektrisch blauw, zwart, geel",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "bedrijf uit elkaar getrokken in lagen",
+    "vorm": "scherpe platen"
+   }
+  },
+  {
+   "id": "20-leesblad",
+   "naam": "Leesblad",
+   "assen": {
+    "kleur": "wit en helder blauw",
+    "letter": "fijne schreef",
+    "beweging": 0,
+    "beeld": "alleen tekst",
+    "vorm": "tekstkolommen"
+   }
+  }
+ ]
+}

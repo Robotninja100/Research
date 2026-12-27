@@ -1,0 +1,228 @@
+{
+ "ronde": 4,
+ "vastgelegd": "voor het bouwen en voor het beoordelen",
+ "schaal": "0 lelijk tot 5 prachtig, per onderdeel en voor het geheel",
+ "sites": [
+  {
+   "id": "01-mozaiek",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Tegels en Bureaublad kregen een 5: scherp, vette letters en onderdelen die echt iets doen. Dit is die lijn, met helder blauw als baas."
+  },
+  {
+   "id": "02-hoogtelijnen",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Nieuw: een landschap van gestapelde platen. Tastbaar en scherp, en de eerste test met groen als hoofdkleur."
+  },
+  {
+   "id": "03-sierglas",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 1,
+   "letter": 1,
+   "beweging": 2,
+   "indeling": 3,
+   "beeld": 2,
+   "waarom": "Sierlijke jugendstil met zwierige letters en gedempte kleuren. Zelfde familie als Avondsalon, Grand théâtre en Schrijftafel."
+  },
+  {
+   "id": "04-stadskaart",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Nieuw: een bedrijf als levende stadskaart. Fris, met scherpe vormen en echt verkeer dat ergens heen gaat."
+  },
+  {
+   "id": "05-uitzending",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 3,
+   "beeld": 3,
+   "waarom": "Nieuw: het grafische geweld van een sportuitzending. Vet en vol beweging, maar misschien te druk."
+  },
+  {
+   "id": "06-cijferwerk",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 5,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Glas van Prisma en metaal van Chroom, maar nu zijn de letters en cijfers zelf het voorwerp. Zo wordt de letter misschien eindelijk een 5."
+  },
+  {
+   "id": "07-trappen",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Nieuw: onmogelijke gebouwen in heldere kleuren, zoals in een puzzelspel. Scherp, tastbaar en met een beetje verwondering."
+  },
+  {
+   "id": "08-balans",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Het gepolijste metaal van Chroom, dat onverwacht een 5 kreeg, met een duidelijke rol: wegen wat de moeite waard is."
+  },
+  {
+   "id": "09-commando",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Nieuw: donker en messcherp, zoals het gereedschap van ontwikkelaars. Test of donker werkt als het strak is in plaats van sfeervol."
+  },
+  {
+   "id": "10-klare-lijn",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Nieuw: een stripverhaal met strakke lijnen en volle kleuren. Inktlijn kreeg een 5 voor het beeld, dus getekend mag."
+  },
+  {
+   "id": "11-steentjes",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Nieuw: alles gebouwd van klikstenen. Tastbaar en scherp van vorm, met vrolijke volle kleuren zoals Kleurdoos."
+  },
+  {
+   "id": "12-wissel",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Beweging die sorteert kreeg steeds een 5. Nu plat en grafisch in plaats van 3D, om te zien of het beeld ook zonder diepte werkt."
+  },
+  {
+   "id": "13-vouwblad",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 5,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Papiervlucht kreeg de enige 5 voor kleur, en een 5 voor beeld. Nu scherper, met vette letters en een vel dat steeds iets anders wordt."
+  },
+  {
+   "id": "14-vilt",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 1,
+   "letter": 2,
+   "beweging": 2,
+   "indeling": 3,
+   "beeld": 3,
+   "waarom": "Zacht op zacht: wol, pasteltinten en ronde dunne letters. Gaat recht in tegen 'te zacht'."
+  },
+  {
+   "id": "15-strepen",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 3,
+   "beeld": 3,
+   "waarom": "Nieuw: gezichtsbedrog met zwarte en witte strepen. Hard en grafisch zoals Chroom en Tegels, maar misschien te streng."
+  },
+  {
+   "id": "16-blokjes",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Zwerm kreeg een 5 en een 5 voor beweging. Nu met scherpe kubussen in plaats van losse korrels, en rood als test naast al dat blauw."
+  },
+  {
+   "id": "17-kermis",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 1,
+   "letter": 2,
+   "beweging": 3,
+   "indeling": 2,
+   "beeld": 2,
+   "waarom": "Bont, druk en luidruchtig. Zelfde familie als Marktplein, Prikbord en Zeventig."
+  },
+  {
+   "id": "18-raamwerk",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Tweeling van Mozaïek met dunne koppen. Test of vette letters echt beter zijn, want dunne koppen kregen vaker een 3.",
+   "tweeling_van": "01-mozaiek"
+  },
+  {
+   "id": "19-lagen",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Vensters en diepte van Bureaublad, de ordening van Tegels. Een scherp beeld dat zichzelf uitlegt."
+  },
+  {
+   "id": "20-leesblad",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 3,
+   "letter": 2,
+   "beweging": 0,
+   "indeling": 3,
+   "beeld": 1,
+   "waarom": "Helder blauw op wit en messcherp, maar zonder beeld, zonder beweging en met een schreefletter. Test of kleur en strakheid alleen genoeg zijn."
+  }
+ ]
+}

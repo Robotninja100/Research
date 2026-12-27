@@ -3,7 +3,8 @@
 
 Precies goed zegt weinig als bijna alles hetzelfde cijfer krijgt. Daarom telt vooral de volgorde:
 van elk paar sites met een verschillend cijfer, hoe vaak wees de voorspelling de mooiste aan?
-Gokken geeft 50 procent."""
+Gokken geeft 50 procent. De tweede regel van elk deel telt de tegenproeven niet mee: die zijn makkelijk te
+voorspellen en maken de score mooier dan hij is."""
 import json, sys
 from itertools import combinations
 from pathlib import Path
@@ -28,6 +29,14 @@ for deel in DELEN:
     vaakst = max(set(cijfers), key=cijfers.count)
     print(f'{deel}: gemiddeld {sum(cijfers) / len(cijfers):.2f}, precies goed {sum(g == e for g, e in rijen)} van {len(rijen)}, '
           f'altijd {vaakst} gokken {cijfers.count(vaakst)}, volgorde goed {paren(rijen)}')
+    rest = [(gok[i][deel], echt[i][deel]) for i in gok if gok[i].get('soort') != 'tegenproef'
+            and gok[i].get(deel) is not None and echt.get(i, {}).get(deel) is not None]
+    print(f'  zonder tegenproeven: gemiddeld {sum(e for _, e in rest) / len(rest):.2f}, volgorde goed {paren(rest)}')
+soorten = {}
+for i, s in gok.items():
+    if i in echt:
+        soorten.setdefault(s.get('soort'), []).append(echt[i]['cijfer'])
+print('gemiddelde per soort:', ', '.join(f'{k} {sum(v) / len(v):.2f}' for k, v in soorten.items()))
 for i, s in gok.items():
     if s.get('soort') == 'tegenproef' or abs(s['cijfer'] - echt[i]['cijfer']) > 1:
         print(f"  {i} ({s['soort']}): voorspeld {s['cijfer']}, gekregen {echt[i]['cijfer']}")

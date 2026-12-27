@@ -9,6 +9,11 @@ const D = path.join(__dirname, 'rondes', ronde, 'sites');
 // Wat er per onderwerp te bedienen valt.
 const NAAM = JSON.parse(fs.readFileSync(path.join(D, '../plan.json'))).onderwerp || 'nocht';
 const T = {
+  advies: {
+    schuif: [[1, 'Kennismaking'], [7, 'Kennismaking'], [8, 'AI-audit'], [40, 'AI-audit'], [41, 'Samen bouwen'], [80, 'Samen bouwen']], uitkomst: /(Kennismaking|AI-audit|Samen bouwen)/gi,
+    vraag: 'Wat gebeurt er met onze gegevens?', antwoord: 'Die blijven in jullie eigen systemen', veld: 'naam@voorbeeld.nl', knop: /kies een moment/i, menu: /^\s*Diensten\s*$/i,
+    keuzes: [['Klachten afhandelen', 'Een boze klant wil een mens spreken'], ['Facturen controleren', 'Eerst moeten alle leveranciers'], ['Offertes maken', 'De gegevens staan al klaar']],
+  },
   bode: {
     schuif: [[5, 'Solo'], [14, 'Solo'], [15, 'Team'], [75, 'Team'], [76, 'Bedrijf'], [250, 'Bedrijf']], uitkomst: /Bode\s*(Solo|Team|Bedrijf)/gi,
     vraag: 'Waar blijven mijn gegevens?', antwoord: 'Op servers in Nederland', veld: 'naam@voorbeeld.nl', knop: /begin vandaag/i, menu: /^\s*Abonnementen\s*$/i,
@@ -57,6 +62,13 @@ async function test(b, id) {
     await p.getByRole('button', { name: /^[^a-z]*verstuur|^[^a-z]*versturen/i }).first().click().catch(() => r.push('Versturen niet klikbaar'));
     await p.waitForTimeout(2500);
     if (((await tekst(p)).match(/verstuurd/gi)?.length || 0) <= voor) r.push('Versturen: geen zichtbaar Verstuurd');
+  }
+
+  for (const [naam, reden] of T.keuzes || []) {
+    const re = new RegExp('^[^a-z]*' + naam, 'i');
+    await p.getByRole('button', { name: re }).or(p.getByRole('tab', { name: re })).or(p.getByRole('radio', { name: re })).first().click().catch(() => r.push(`keuze "${naam}" niet klikbaar`));
+    await p.waitForTimeout(700);
+    if (!(await tekst(p)).toLowerCase().includes(reden.toLowerCase())) r.push(`keuze "${naam}": reden niet te zien`);
   }
 
   const antwoord = p.getByText(T.antwoord).first();
