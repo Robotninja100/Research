@@ -21,13 +21,27 @@ async function open(browser, width, height) {
   await p.goto(url, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(1500);
+  // Een echte veegbeweging: een script kan ook schuiven waar een bezoeker dat niet kan.
+  await p.mouse.move(width / 2, height / 2);
+  await p.mouse.wheel(600, 0);
+  await p.waitForTimeout(250);
   const over = await p.evaluate(() => {
-    const w = document.documentElement.clientWidth;
-    scrollTo(9999, 0); const x = scrollX; scrollTo(0, 0);
-    return x > 1 ? { x, wie: [...document.body.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > w + 2)
-      .slice(0, 4).map(e => e.tagName.toLowerCase() + '.' + (e.getAttribute('class') || '')) } : null;
+    const x = scrollX, w = document.documentElement.clientWidth, weg = [];
+    scrollTo({ left: 0, behavior: 'instant' });
+    const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (t.nextNode()) {
+      const e = t.currentNode.parentElement;
+      if (!t.currentNode.data.trim() || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) || e.closest('[aria-hidden=true],[hidden],svg')) continue;
+      const r = document.createRange(); r.selectNodeContents(t.currentNode);
+      const q = r.getBoundingClientRect();
+      let n = e, schuift = false; // binnen een eigen schuifvak mag het uitsteken
+      while (n && n !== document.body) { if (/auto|scroll/.test(getComputedStyle(n).overflowX) || n.clientWidth === 1) schuift = true; n = n.parentElement; } // 1px breed: alleen voor schermlezers
+      if (q.width > 1 && !schuift && q.left < w && q.right > w + 2 && getComputedStyle(e).visibility !== 'hidden') weg.push(`"${t.currentNode.data.trim().slice(0, 24)}" ${Math.round(q.right - w)}px`);
+    }
+    return { x, weg: weg.slice(0, 5) };
   });
-  if (over) meldingen.add(`Schuift ${over.x}px zijwaarts op ${width}px: ${over.wie.join(', ')}`);
+  if (over.x > 1) meldingen.add(`Schuift ${over.x}px zijwaarts op ${width}px`);
+  if (over.weg.length) meldingen.add(`Tekst afgekapt op ${width}px: ${over.weg.join('; ')}`);
   return p;
 }
 

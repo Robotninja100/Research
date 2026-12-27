@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:300;font-size:19px;line-height:1.55;color:#14305a;
+  background:linear-gradient(180deg,#cfe6fb 0%,#fdf4ec 18%,#ffcfae 40%,#f59fae 62%,#e495b0 80%,#6f5594 90%,#4f3f80 100%);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+canvas#lucht{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;display:block}
+a{color:inherit;text-decoration:none}
+.w{width:min(1312px,100% - 2 * clamp(22px,5vw,72px));margin-inline:auto}
+h1,h2,h3,.dun{font-weight:200}
+h2{font-size:clamp(52px,7.4vw,112px);line-height:1;letter-spacing:-.035em;margin-left:-.04em}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* kop van de pagina */
+header{position:absolute;left:0;right:0;top:0;z-index:5}
+.balk{display:flex;align-items:center;justify-content:space-between;height:104px;border-bottom:1px solid rgba(20,48,90,.16)}
+.merk{font-size:34px;font-weight:300;letter-spacing:-.04em;line-height:1}
+nav{display:flex;align-items:center;gap:38px;font-size:17px;font-weight:400}
+nav a:not(.pil){padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
+nav a:not(.pil):hover{background-size:100% 1px}
+#mknop{display:none}
+
+/* pillen */
+.pil{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:99px;border:1px solid transparent;
+  font:400 17px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,background-color .4s}
+.pil:hover{transform:translateY(-2px)}
+.pil.vol{background:#14305a;color:#fdf4ec;box-shadow:0 14px 34px -16px rgba(20,48,90,.7)}
+.pil.vol:hover{background:#21457a;box-shadow:0 22px 40px -18px rgba(20,48,90,.75)}
+.pil.open{border-color:rgba(20,48,90,.34);color:#14305a;background:rgba(255,255,255,.22)}
+.pil.open:hover{background:rgba(255,255,255,.6)}
+nav .pil{min-height:46px;padding:0 24px;font-size:16px}
+
+/* eerste scherm */
+.held{min-height:max(100vh,700px);min-height:max(100svh,700px);display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 clamp(44px,8vh,92px)}
+h1{font-size:clamp(58px,min(11vw,19vh),166px);line-height:.98;letter-spacing:-.048em;margin:auto 0;padding:20px 0 28px;margin-left:-.05em}
+h1 span{display:block;white-space:nowrap;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .06em 0}
+h1 span:first-child{background-image:linear-gradient(96deg,#0f2f5c 20%,#2b3766)}
+h1 span+span{background-image:linear-gradient(96deg,#2c3565,#53295f 45%,#7b2f55);margin-top:-.06em}
+.onder{display:grid;grid-template-columns:1fr auto;gap:28px 60px;align-items:end;border-top:1px solid rgba(20,48,90,.2);padding-top:34px}
+.onder p{font-size:clamp(20px,1.8vw,25px);line-height:1.45;max-width:30em;text-wrap:pretty}
+.knoppen{display:flex;gap:14px;flex-wrap:wrap}
+
+section{scroll-margin-top:20px}
+
+/* zo werkt het */
+#werkt{color:#232c55;padding:clamp(110px,17vh,190px) 0 0}
+#werkt h2{margin-bottom:clamp(48px,7vw,96px)}
+.stap{display:grid;grid-template-columns:7fr 5fr;gap:20px 40px;align-items:baseline;padding:clamp(36px,4.6vw,62px) 0;border-top:1px solid rgba(35,44,85,.18)}
+.stap:last-child{border-bottom:1px solid rgba(35,44,85,.18)}
+.stap h3{font-size:clamp(48px,7vw,104px);line-height:1;letter-spacing:-.035em}
+.stap:nth-of-type(2) h3{padding-left:.9em}
+.stap:nth-of-type(3) h3{padding-left:1.8em}
+.stap p{font-size:clamp(19px,1.7vw,23px);max-width:22em;text-wrap:pretty}
+
+/* een dag */
+#dag{color:#4a2344;padding:clamp(150px,22vh,240px) 0 0}
+.dagkop{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,80px)}
+.totaal{text-align:right;margin-left:auto}
+.totaal b{display:block;font-weight:200;font-size:clamp(108px,17vw,250px);line-height:.82;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.totaal small,.cijfer small{font-size:.17em;letter-spacing:0;margin-left:.6em;font-weight:300}
+.totaal span{display:block;font-size:21px;margin-top:20px}
+.baan{height:26px;border-radius:99px;position:relative}
+.hele{height:clamp(54px,7vw,100px);background:linear-gradient(90deg,#fffaf2 0%,#fff0da 27.6%,#fff 28.8%,#ffd2ab 29.2%,#ffb098 58%,#e9809c 88.8%,#fff 89.3%,#b4cdf1 89.8%,#9dbbe8 100%);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.85),0 30px 60px -30px rgba(122,48,86,.55)}
+.delen{display:grid;grid-template-columns:4.1fr 8.6fr 1.5fr;margin-top:14px}
+.deel{position:relative;min-width:0;padding-top:30px}
+.deel::before{content:"";position:absolute;left:3px;right:3px;top:0;height:12px;border:1px solid rgba(74,35,68,.45);border-top:0;border-radius:0 0 12px 12px}
+.cijfer{font-weight:200;font-size:clamp(54px,7.6vw,112px);line-height:1;letter-spacing:-.05em;white-space:nowrap;display:block;padding-top:6px}
+.cijfer small{font-size:max(.2em,16px);margin-left:.4em}
+.deel p{margin-top:8px;font-size:19px;line-height:1.35}
+.deel:nth-child(1){padding-left:4px}
+.deel:nth-child(2){text-align:center}
+.deel:nth-child(3){text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.deel:nth-child(3) .cijfer{font-size:clamp(34px,4.2vw,62px);padding-top:calc(clamp(54px,7.6vw,112px) - clamp(34px,4.2vw,62px) + 2px)}
+.deel:nth-child(3) p{max-width:8.5em;min-width:max-content}
+.deel:nth-child(3) p br{display:block}
+
+/* modellen */
+#modellen{color:#4f1c38;padding:clamp(170px,26vh,280px) 0 0}
+#modellen h2{margin-bottom:clamp(44px,6vw,80px)}
+.model{display:grid;grid-template-columns:4fr 1.6fr 3.4fr 2.4fr;gap:8px 30px;align-items:baseline;padding:44px 0 30px;border-top:1px solid rgba(79,28,56,.22);position:relative;isolation:isolate}
+.model::after{content:"";position:absolute;inset:8px -24px;border-radius:30px;background:linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.12));opacity:0;transition:opacity .5s;z-index:-1}
+.model.jij::after{opacity:1}
+@media(hover:hover){.model:hover::after{opacity:1}}
+.model h3{font-size:clamp(46px,6.2vw,92px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.model .inh{font-size:clamp(22px,2.2vw,30px)}
+.model .bij{font-size:20px}
+.model .prijs{font-size:clamp(34px,3.8vw,56px);font-weight:200;text-align:right;letter-spacing:-.025em;white-space:nowrap;line-height:1}
+.model .baan{grid-column:1/-1;height:8px;margin-top:22px;width:var(--l);background:linear-gradient(90deg,rgba(255,255,255,.95),#f28f9c 60%,#a35c8d);background-size:calc(100% * var(--s)) 100%}
+.jouw{position:absolute;right:0;top:12px;font-size:15px;font-weight:400;visibility:hidden}
+.model.jij .jouw{visibility:visible}
+.tabeleind{border-top:1px solid rgba(79,28,56,.22)}
+
+/* citaat */
+.citaat{color:#4a1535;padding:clamp(190px,30vh,320px) 0}
+blockquote p{font-weight:200;font-size:clamp(44px,7.2vw,108px);line-height:1.06;letter-spacing:-.038em;max-width:12.2em;text-wrap:balance;text-indent:-.42em;padding-left:.42em}
+blockquote footer{margin-top:40px;font-size:21px}
+
+/* wat past */
+#past{color:#46122f}
+.schuifkop{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-top:clamp(50px,7vw,90px)}
+.getal{display:block;font-weight:200;font-size:clamp(84px,11.5vw,170px);line-height:.9;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.getal small{font-size:max(.15em,18px);letter-spacing:0;margin-left:.6em}
+.uit{text-align:right}
+.uit b{display:block;font-weight:300;font-size:clamp(52px,6.4vw,94px);line-height:1;letter-spacing:-.04em}
+.uit span{display:block;font-size:21px;margin-top:12px}
+label{display:block;font-size:19px;margin-bottom:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:64px;background:transparent;margin-top:40px;cursor:pointer;--p:30.77%;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#46122f,#8d3560) 0 0/var(--p) 100% no-repeat,rgba(255,255,255,.62)}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:rgba(255,255,255,.62)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:9px;background:#6d2349}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:54px;height:54px;margin-top:-22px;border-radius:50%;border:0;
+  background:radial-gradient(circle at 34% 28%,#fff 0 30%,#ffe9dc 62%,#ffc9bd);box-shadow:0 12px 26px -8px rgba(70,18,47,.6),0 0 0 9px rgba(255,255,255,.28);transition:box-shadow .3s}
+input[type=range]::-moz-range-thumb{width:54px;height:54px;border-radius:50%;border:0;background:#fff3ea;box-shadow:0 12px 26px -8px rgba(70,18,47,.6)}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 14px 30px -8px rgba(70,18,47,.65),0 0 0 15px rgba(255,255,255,.36)}
+.uiteinden{display:flex;justify-content:space-between;font-size:16px}
+
+/* vragen */
+#vragen{color:#3b1038;padding:clamp(180px,26vh,270px) 0 0;display:grid;grid-template-columns:4fr 7fr;gap:50px;align-items:start}
+#vragen h2{font-size:clamp(52px,6.4vw,96px)}
+details{border-top:1px solid rgba(59,16,56,.28)}
+details:last-child{border-bottom:1px solid rgba(59,16,56,.28)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:32px 0;font-size:clamp(23px,2.5vw,34px);line-height:1.25;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(59,16,56,.34);position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .4s}
+summary i::before,summary i::after{content:"";position:absolute;left:13px;right:13px;top:21px;height:1px;background:currentColor}
+summary i::after{transform:rotate(90deg)}
+summary:hover i{background:rgba(255,255,255,.45)}
+details[open] summary i{transform:rotate(45deg)}
+details p{padding:0 70px 36px 0;font-size:20px;max-width:30em;margin-top:-8px}
+
+/* slot */
+#plan{color:#fff7f2;padding:clamp(340px,56vh,540px) 0 0;text-align:left}
+#plan h2{font-size:clamp(58px,10.6vw,160px);letter-spacing:-.048em;line-height:.98}
+.slotrij{display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;align-items:start;margin-top:54px}
+.slotrij>p{padding-top:40px}
+.slotrij>p{font-size:clamp(21px,2vw,27px);max-width:19em;line-height:1.45}
+form label{margin-bottom:12px;font-size:16px}
+.veld{display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);box-shadow:0 30px 60px -30px rgba(20,8,50,.6);transition:background-color .4s,border-color .4s}
+.veld:focus-within{background:rgba(255,255,255,.2);border-color:#fff}
+.veld input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:300 24px 'Hanken Grotesk',system-ui,sans-serif;padding:0 24px}
+.veld input::placeholder{color:rgba(255,247,242,.72)}
+.veld .pil{background:#fff5ee;color:#3c2a68}
+.veld .pil:hover{background:#ffd9c6}
+#dank{min-height:56px;padding:14px 8px 0;font-size:18px}
+.voet{color:#fff7f2;margin-top:clamp(110px,18vh,190px);border-top:1px solid rgba(255,255,255,.28);padding:44px 0 40px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:24px}
+.voet nav{gap:12px 34px;flex-wrap:wrap}
+.voet .klein{width:100%;font-size:14px;margin-top:30px;color:rgba(255,247,242,.85)}
+
+@media(max-width:900px){
+  .balk{height:84px}
+  #mknop{display:inline-flex;min-height:46px;padding:0 22px;font-size:16px;background:rgba(255,255,255,.3);border-color:rgba(20,48,90,.3);color:#14305a}
+  header nav{display:none;position:absolute;left:14px;right:14px;top:76px;flex-direction:column;align-items:stretch;gap:0;padding:14px 26px 24px;border-radius:30px;background:#fdf5f1;box-shadow:0 30px 60px -20px rgba(20,48,90,.35);color:#14305a}
+  header nav.aan{display:flex}
+  header nav a:not(.pil){padding:16px 0;font-size:24px;font-weight:300;border-bottom:1px solid rgba(20,48,90,.14)}
+  header nav .pil{margin-top:20px;min-height:56px}
+  .onder{grid-template-columns:1fr}
+  .stap{grid-template-columns:1fr}
+  .stap:nth-of-type(n) h3{padding-left:0}
+  .model{grid-template-columns:1fr auto}
+  .model h3{grid-area:1/1}
+  .model .prijs{grid-area:1/2;align-self:end}
+  .model .inh{grid-area:2/1}
+  .model .bij{grid-area:3/1/auto/-1}
+  #vragen{grid-template-columns:1fr}
+  .schuifkop,.slotrij{grid-template-columns:1fr}
+  .slotrij>p{padding-top:0}
+  .uit{text-align:left}
+}
+@media(max-width:640px){
+  body{font-size:18px}
+  h1{font-size:clamp(54px,18.4vw,112px);line-height:1}
+  h1 span{white-space:normal}
+  h1 span+span{margin-top:0}
+  .knoppen .pil{flex:1 1 100%}
+  .totaal{margin-left:0;text-align:left;width:100%}
+  .totaal small{font-size:20px}
+  /* banen onder elkaar, elk op zijn plek in de 14,2 */
+  .hele{height:54px}
+  .delen{display:block;margin-top:34px}
+  .deel,.deel:nth-child(n){text-align:left;display:block;padding:0;margin-bottom:38px}
+  .deel::before{position:static;display:block;border:0;height:22px;border-radius:99px;width:var(--w);margin:0 0 6px var(--x);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 12px 22px -12px rgba(122,48,86,.6);background:var(--k)}
+  .deel .cijfer,.deel:nth-child(3) .cijfer{font-size:64px;padding-top:4px}
+  .deel:nth-child(3) p{max-width:none}
+  .deel p br{display:none!important}
+  details p{padding-right:0}
+  .veld{flex-direction:column;background:none;border:0;padding:0;box-shadow:none;gap:12px}
+  .veld input{height:62px;flex:none;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="lucht" aria-hidden="true"></canvas>
+
+<header><div class="w balk">
+  <a class="merk" href="#top">Nocht</a>
+  <button class="pil" id="mknop" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Hoofdmenu">
+    <a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a>
+    <a class="pil vol" href="#plan">Plan een huisbezoek</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="held w">
+  <h1><span>Bewaar de middag </span><span>voor vanavond</span></h1>
+  <div class="onder">
+    <p>Nocht is een thuisbatterij. Hij slaat overdag je zonnestroom op en geeft hem terug als de zon onder is.</p>
+    <div class="knoppen"><a class="pil vol" href="#plan">Plan een huisbezoek</a><a class="pil open" href="#werkt">Zo werkt het</a></div>
+  </div>
+</div>
+
+<section id="werkt" class="w" data-lucht>
+  <h2>Zo werkt het</h2>
+  <div class="stap"><h3>Opslaan.</h3><p>Tussen tien en vier maken je panelen meer dan je gebruikt. Nocht vangt dat op.</p></div>
+  <div class="stap"><h3>Bewaren.</h3><p>De stroom staat klaar in een kast van 60 bij 90 centimeter, in de garage of de bijkeuken.</p></div>
+  <div class="stap"><h3>Teruggeven.</h3><p>Vanaf een uur of zes draait je huis op je eigen middag.</p></div>
+</section>
+
+<section id="dag" class="w">
+  <div class="dagkop">
+    <h2>Een dag<br>met Nocht</h2>
+    <div class="totaal"><b>14,2<small>kWh</small></b><span>Opgewekt</span></div>
+  </div>
+  <div class="baan hele" role="img" aria-label="Van 14,2 kWh opgewekt: 4,1 direct gebruikt, 8,6 opgeslagen voor de avond, 1,5 teruggeleverd aan het net"></div>
+  <div class="delen">
+    <div class="deel" style="--x:0%;--w:28.9%;--k:linear-gradient(90deg,#fffaf2,#ffe0bd)"><span class="cijfer">4,1<small>kWh</small></span><p>Direct gebruikt</p></div>
+    <div class="deel" style="--x:28.9%;--w:60.5%;--k:linear-gradient(90deg,#ffd9b4,#e9859f)"><span class="cijfer">8,6<small>kWh</small></span><p>Opgeslagen voor de avond</p></div>
+    <div class="deel" style="--x:89.4%;--w:10.6%;--k:#a9c4ea"><span class="cijfer">1,5<small>kWh</small></span><p>Teruggeleverd <br>aan het net</p></div>
+  </div>
+</section>
+
+<section id="modellen" class="w">
+  <h2>Modellen</h2>
+  <div class="model" data-m="5"><span class="jouw">Past bij jou</span><h3>Nocht 5</h3><span class="inh">5 kWh</span><span class="bij">Een of twee personen</span><span class="prijs">€ 3.490</span><span class="baan" style="--l:33.33%;--s:3" aria-hidden="true"></span></div>
+  <div class="model jij" data-m="10"><span class="jouw">Past bij jou</span><h3>Nocht 10</h3><span class="inh">10 kWh</span><span class="bij">Een gezin</span><span class="prijs">€ 5.890</span><span class="baan" style="--l:66.66%;--s:1.5" aria-hidden="true"></span></div>
+  <div class="model" data-m="15"><span class="jouw">Past bij jou</span><h3>Nocht 15</h3><span class="inh">15 kWh</span><span class="bij">Een warmtepomp of elektrische auto</span><span class="prijs">€ 7.990</span><span class="baan" style="--l:100%;--s:1" aria-hidden="true"></span></div>
+  <div class="tabeleind"></div>
+</section>
+
+<section class="citaat w">
+  <blockquote><p>“Om tien uur ’s&nbsp;avonds draait de vaatwasser nog op de middagzon.”</p><footer>Familie De Wit, Zwolle</footer></blockquote>
+</section>
+
+<section id="past" class="w">
+  <h2>Wat past bij jou?</h2>
+  <div class="schuifkop">
+    <div><label for="verbruik">Jaarverbruik</label><output class="getal" for="verbruik"><span id="kwh">3.500</span><small>kWh</small></output></div>
+    <div class="uit" aria-live="polite"><b id="naam">Nocht 10</b><span id="detail">10 kWh, € 5.890</span></div>
+  </div>
+  <input type="range" id="verbruik" min="1500" max="8000" step="100" value="3500">
+  <div class="uiteinden"><span>1.500 kWh</span><span>8.000 kWh</span></div>
+</section>
+
+<section id="vragen" class="w">
+  <h2>Vragen</h2>
+  <div>
+    <details><summary>Heb ik zonnepanelen nodig?<i aria-hidden="true"></i></summary><p>Ja. Zonder panelen valt er overdag weinig te bewaren.</p></details>
+    <details><summary>Hoe lang duurt het plaatsen?<i aria-hidden="true"></i></summary><p>Eén dag. Een monteur sluit de kast aan op je meterkast.</p></details>
+    <details><summary>Wat doet hij bij stroomuitval?<i aria-hidden="true"></i></summary><p>Nocht houdt de koelkast, het licht en de wifi aan.</p></details>
+  </div>
+</section>
+
+<section id="plan" class="w">
+  <h2>Plan een<br>huisbezoek</h2>
+  <div class="slotrij">
+    <p>We kijken naar je dak, je meterkast en je verbruik.</p>
+    <form id="form">
+      <label for="pc">Postcode</label>
+      <div class="veld"><input id="pc" name="pc" autocomplete="postal-code" placeholder="1234 AB" maxlength="7" required><button class="pil" type="submit">Kies een dag</button></div>
+      <p id="dank" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="w voet">
+  <a class="merk" href="#top">Nocht</a>
+  <nav aria-label="Voetmenu"><a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a></nav>
+  <p class="klein">Fictief bedrijf, gemaakt als stijlproef.</p>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* menu */
+const knop=$('#mknop'),menu=$('#menu');
+const zet=a=>{menu.classList.toggle('aan',a);knop.setAttribute('aria-expanded',a);knop.textContent=a?'Sluit':'Menu'};
+knop.onclick=()=>zet(!menu.classList.contains('aan'));
+menu.onclick=e=>{if(e.target.tagName==='A')zet(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')zet(false)});
+/* schuif */
+const r=$('#verbruik'),prijs={5:'€ 3.490',10:'€ 5.890',15:'€ 7.990'};
+function reken(){
+  const v=+r.value,m=v<3000?5:v<=5000?10:15;
+  $('#kwh').textContent=v.toLocaleString('nl-NL');
+  $('#naam').textContent='Nocht '+m;
+  $('#detail').textContent=m+' kWh, '+prijs[m];
+  r.style.setProperty('--p',((v-1500)/65)+'%');
+  r.setAttribute('aria-valuetext',v+' kWh, Nocht '+m);
+  document.querySelectorAll('.model').forEach(e=>e.classList.toggle('jij',+e.dataset.m===m));
+}
+r.addEventListener('input',reken);reken();
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  $('#dank').textContent='Dank je. We nemen '+$('#pc').value.trim().toUpperCase()+' mee en stellen je een dag voor.';});
+
+/* de lucht: een verloop over de hele pagina, met elk onderdeel op zijn eigen uur */
+const kleuren=['#c3dffa','#d8eafb','#fdf4ec','#fdf4ec','#ffe6d5','#ffcfae','#f9b0ad','#f59fae','#e797b4','#a877a9','#6a5596','#5d4b8f','#48387a'];
+let punten=[],H=1;
+function meet(){
+  const y=s=>$(s).getBoundingClientRect().top+scrollY, h=s=>$(s).offsetHeight, V=innerHeight;
+  H=document.documentElement.scrollHeight;
+  const slot=y('#plan h2'), eind=y('#vragen')+h('#vragen');
+  punten=[0, V*.52, y('#werkt')+60, y('#dag')+40, y('#dag')+h('#dag')*.75, y('#modellen')+h('#modellen')*.55,
+    y('.citaat')+h('.citaat')*.45, y('#past')+h('#past')*.6, eind,
+    eind+(slot-eind)*.42, slot-50, slot+h('#plan')*.3, H];
+  for(let i=1;i<punten.length;i++)punten[i]=Math.max(punten[i],punten[i-1]+1);
+  document.body.style.background='linear-gradient(180deg,'+kleuren.map((k,i)=>k+' '+Math.round(punten[i])+'px').join(',')+')';
+}
+
+const c=$('#lucht'),gl=c.getContext('webgl',{antialias:false,alpha:false});
+const stil=matchMedia('(prefers-reduced-motion: reduce)');
+let teken=()=>{};
+if(gl){
+  const N=kleuren.length;
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision highp float;
+uniform vec2 res;uniform float sc,vh,t,H;uniform float P[${N}];uniform vec3 K[${N}];
+float ruis(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float gloed(vec2 q,vec2 m,vec2 s){vec2 d=(q-m)/s;return exp(-dot(d,d));}
+void main(){
+  float x=gl_FragCoord.x/res.x;
+  float y=sc+(1.-gl_FragCoord.y/res.y)*vh;
+  /* de lagen liggen nooit helemaal vlak */
+  float g=y+vh*.035*sin(x*2.4+y/vh*1.3+t*.045)+vh*.02*sin(x*5.1-t*.031)+(x-.5)*vh*.12*smoothstep(0.,vh,y);
+  vec3 k=K[0];
+  for(int i=1;i<${N};i++){
+    float f=clamp((g-P[i-1])/(P[i]-P[i-1]),0.,1.);
+    k=mix(k,K[i],mix(f,f*f*(3.-2.*f),.55));
+  }
+  vec2 q=vec2(x,y/vh);
+  float a=.5+.5*sin(t*.09), b=.5+.5*sin(t*.063+2.1);
+  /* ochtendlicht van rechts, onder de horizon */
+  k=mix(k,mix(vec3(1.,.78,.62),vec3(.99,.69,.70),a),.95*gloed(q,vec2(.90-.08*b,.90+.04*a),vec2(.58,.34)));
+  k=mix(k,vec3(1.,.975,.93),.85*gloed(q,vec2(.70+.07*a,.66),vec2(.46,.24)));
+  k=mix(k,mix(vec3(.87,.82,.97),vec3(.76,.86,.99),b),.55*gloed(q,vec2(.08+.1*a,.80),vec2(.45,.36)));
+  k=mix(k,vec3(.66,.81,.98),.45*gloed(q,vec2(.1+.12*b,.02),vec2(.6,.34)));
+  /* verder omlaag: brede, trage velden licht */
+  float diep=smoothstep(1.2,2.2,q.y)*(1.-smoothstep(P[8]/vh-.6,P[9]/vh,q.y));
+  float w=sin(q.y*1.9+t*.05)*.5+.5;
+  k=mix(k,vec3(1.,.93,.86),diep*.34*gloed(vec2(x,0.),vec2(.85-.3*w,0.),vec2(.42,1.))*(.5+.5*sin(q.y*2.7-t*.07)));
+  k=mix(k,vec3(.95,.72,.86),diep*.30*gloed(vec2(x,0.),vec2(.1+.2*b,0.),vec2(.4,1.))*(.5+.5*sin(q.y*2.1+t*.05+1.7)));
+  /* laatste roze licht in de schemering */
+  k=mix(k,mix(vec3(.93,.56,.64),vec3(.76,.50,.74),a),.34*gloed(q,vec2(.86-.1*b,H/vh-.42),vec2(.6,.30)));
+  k+=(ruis(gl_FragCoord.xy)+ruis(gl_FragCoord.yx+7.3)-1.)*(2.4/255.);
+  gl_FragColor=vec4(k,1.);
+}`;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const p=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
+    const U=n=>gl.getUniformLocation(pr,n);
+    const u={res:U('res'),sc:U('sc'),vh:U('vh'),t:U('t'),H:U('H'),P:U('P[0]'),K:U('K[0]')};
+    gl.uniform3fv(u.K,kleuren.flatMap(k=>[1,3,5].map(i=>parseInt(k.slice(i,i+2),16)/255)));
+    const begin=performance.now();
+    teken=()=>{
+      const d=Math.min(devicePixelRatio||1,1.25),B=Math.round(c.clientWidth*d),Ho=Math.round(c.clientHeight*d);
+      if(c.width!==B||c.height!==Ho){c.width=B;c.height=Ho;gl.viewport(0,0,B,Ho)}
+      gl.uniform2f(u.res,B,Ho);gl.uniform1f(u.sc,scrollY);gl.uniform1f(u.vh,c.clientHeight);gl.uniform1f(u.H,H);
+      gl.uniform1f(u.t,stil.matches?12:12+(performance.now()-begin)/1000);
+      gl.uniform1fv(u.P,punten);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    };
+    let vorige=0;
+    const lus=n=>{if(!stil.matches&&!document.hidden&&n-vorige>60){vorige=n;teken()}requestAnimationFrame(lus)};
+    requestAnimationFrame(lus);
+    addEventListener('scroll',teken,{passive:true});
+  }else c.style.display='none';
+  c.addEventListener('webglcontextlost',()=>{c.style.display='none'});
+}else c.style.display='none';
+const alles=()=>{meet();teken()};
+addEventListener('resize',alles);
+new ResizeObserver(alles).observe(document.body);
+document.fonts&&document.fonts.ready.then(alles);
+alles();
+})();
+</script>
+</body>
+</html>

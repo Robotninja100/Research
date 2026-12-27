@@ -83,5 +83,90 @@
     "naam": "Eén kleur"
    }
   ]
+ },
+ {
+  "ronde": "02",
+  "sites": [
+   {
+    "id": "01-lichtkamer",
+    "naam": "Lichtkamer"
+   },
+   {
+    "id": "02-kas",
+    "naam": "Kas"
+   },
+   {
+    "id": "03-marktplein",
+    "naam": "Marktplein"
+   },
+   {
+    "id": "04-duinen",
+    "naam": "Duinen"
+   },
+   {
+    "id": "05-muur-en-blad",
+    "naam": "Muur en blad"
+   },
+   {
+    "id": "06-waterlicht",
+    "naam": "Waterlicht"
+   },
+   {
+    "id": "07-prikbord",
+    "naam": "Prikbord"
+   },
+   {
+    "id": "08-avondsteen",
+    "naam": "Avondsteen"
+   },
+   {
+    "id": "09-vlakken",
+    "naam": "Vlakken"
+   },
+   {
+    "id": "10-glazen-huis",
+    "naam": "Glazen huis"
+   },
+   {
+    "id": "11-nevel",
+    "naam": "Nevel"
+   },
+   {
+    "id": "12-twee-zonnen",
+    "naam": "Twee zonnen"
+   },
+   {
+    "id": "13-schaduwspel",
+    "naam": "Schaduwspel"
+   },
+   {
+    "id": "14-zijde",
+    "naam": "Zijde"
+   },
+   {
+    "id": "15-binnenplaats",
+    "naam": "Binnenplaats"
+   },
+   {
+    "id": "16-grand-theatre",
+    "naam": "Grand théâtre"
+   },
+   {
+    "id": "17-open-lucht",
+    "naam": "Open lucht"
+   },
+   {
+    "id": "18-zachte-vorm",
+    "naam": "Zachte vorm"
+   },
+   {
+    "id": "19-zonneschijf",
+    "naam": "Zonneschijf"
+   },
+   {
+    "id": "20-kustlijn",
+    "naam": "Kustlijn"
+   }
+  ]
  }
 ]
