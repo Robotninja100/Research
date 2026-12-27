@@ -10,12 +10,13 @@ Doel: leren wat de opdrachtgever mooi vindt, tot één stijl zo goed is dat we e
 Kijkwijzer: https://claude.ai/artifact/WbfVzE1wf269E4hG72a9TV (slug `efb00920-122c-44c6-9a97-b2f51d51cbd8`)
 
 ## 1. Oordelen ophalen
-- Lees de collectie `oordelen` van de kijkwijzer met `db_list`. Per site: `cijfer` 1 (lelijk) tot 5 (prachtig), `kleur`, `letter`, `beweging`, `indeling` en `beeld` met -1, 0 of 1, en `tekst`.
-- Neem ook mee wat in de chat is gezegd. Bewaar alles in `design-lab/rondes/NN/oordelen.json`.
+- Lees de collectie `oordelen` van de kijkwijzer met `db_list`. Per site: `cijfer` voor het geheel en `kleurCijfer`, `letterCijfer`, `bewegingCijfer`, `indelingCijfer` en `beeldCijfer`, elk van 0 (lelijk) tot 5 (prachtig), en `tekst`. Ronde 1 en 2 hadden nog duimen: `kleur`, `letter` enzovoort met -1 of 1.
+- Neem ook mee wat in de chat is gezegd. Bewaar alles in `design-lab/rondes/NN/oordelen.json`, met per site `site`, `cijfer`, `kleur`, `letter`, `beweging`, `indeling`, `beeld` en `tekst`.
 - Zijn er sites zonder oordeel, ga dan door met wat er is. Leid niets af uit een ontbrekend oordeel.
 
 ## 2. Voorspelling nakijken
-- Vergelijk met `rondes/NN/voorspelling.json`, als die er is. Tel hoeveel cijfers precies goed zijn en of de tegenproeven goed waren voorspeld. Zet ernaast wat je haalt door altijd het gemiddelde te gokken. Binnen één punt telt niet als bewijs: met altijd een 3 haal je dat bijna steeds. Zet dit in de tabel van `smaakprofiel.md`.
+- Draai `python3 design-lab/score.py NN`. Die vergelijkt `voorspelling.json` met `oordelen.json`, voor het geheel en per onderdeel.
+- Kijk vooral naar de volgorde: hoe vaak wees de voorspelling van twee sites de mooiste aan? Gokken geeft 50 procent. Precies goede cijfers zeggen weinig als bijna alles een 4 krijgt. Zet de uitkomst in de tabel van `smaakprofiel.md`.
 - Een misser is het nuttigste van de ronde. Zoek uit welke aanname fout was en pas die aan.
 
 ## 3. Smaakprofiel bijwerken
@@ -32,19 +33,19 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 
 | Aantal | Soort | Wat |
 |---|---|---|
-| 12 | bouwen | Nieuwe combinaties van wat mooi was. Geen kopieën: elke site heeft een eigen idee |
-| 5 | verkennen | Beantwoordt een open vraag uit het smaakprofiel. Hiervan twee tweelingen: een kopie van een andere site uit de ronde met precies één verschil |
-| 3 | tegenproef | Gaat bewust tegen het smaakprofiel in, om te testen of we de smaak begrijpen |
+| 8 | bouwen | In de richting die volgens het smaakprofiel klopt. Geen kopieën: elke site heeft een eigen idee. Eén ervan mag een tweeling zijn: een kopie van een andere site uit de ronde met precies één verschil |
+| 8 | nieuw | Een stijl die in geen enkele eerdere ronde zat, ook als hij niet uit het smaakprofiel volgt. De opdrachtgever wil blijven ontdekken |
+| 4 | tegenproef | Gaat bewust tegen het smaakprofiel in, om te testen of we hetzelfde denken |
 
-- Naarmate er meer zeker is, schuift het van verkennen naar bouwen en komen de sites dichter bij elkaar te liggen.
+- De inhoud staat in `design-lab/onderwerpen/`. Alle twintig sites in een ronde hebben hetzelfde onderwerp. Vraagt de opdrachtgever een ander onderwerp, maak dan een nieuw bestand.
 - Een tegenproef is net zo goed gemaakt als de rest. Alleen de stijl gaat tegen de smaak in, anders test je de kwaliteit en niet de smaak. De agent weet niet dat het een tegenproef is.
 - Zet de tegenproeven op willekeurige plekken en geef elke site een neutrale naam.
-- Schrijf vóór het bouwen `rondes/MM/voorspelling.json`: per site `soort`, `cijfer` en `waarom`. Commit dit bestand voordat de opdrachtgever de ronde ziet, zodat het niet achteraf is aangepast.
+- Schrijf vóór het bouwen `rondes/MM/voorspelling.json`: per site `soort`, `cijfer`, `kleur`, `letter`, `beweging`, `indeling`, `beeld` en `waarom`. Commit dit bestand voordat de opdrachtgever de ronde ziet, zodat het niet achteraf is aangepast.
 - Zeg wel dat er tegenproeven in zitten, maar niet welke. Dat vertel je pas na het beoordelen.
 
 ## 6. Bouwen en controleren
 - Schrijf wat de opdrachtgever mooi vindt in `rondes/MM/richting.md` en verwijs ernaar in de briefs, behalve in die van de tegenproeven.
-- Start de workflow `stijlronde` met `{ ronde: 'MM', ids: [...], beelden: '<scratchmap>', tweelingen: [{ id, bron }] }`. Een tweeling staat niet in `ids`. Zijn brief beschrijft het ene verschil.
+- Start de workflow `stijlronde` met `{ ronde: 'MM', onderwerp: '...', ids: [...], beelden: '<scratchmap>', tweelingen: [{ id, bron }] }`. Een tweeling staat niet in `ids`. Zijn brief beschrijft het ene verschil.
 - Bekijk zelf van elke site de beelden. Laat alleen echte fouten herstellen (overlap, afgesneden tekst, leeg beeld), niet de stijl.
 - Zet per site een schermbeeld van 960 pixels breed in `rondes/MM/beelden/<id>.jpg`.
 

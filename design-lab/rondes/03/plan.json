@@ -1,0 +1,227 @@
+{
+ "ronde": 3,
+ "onderwerp": "bode",
+ "doel": "Kijken of de richting klopt (tastbaar 3D, brede letters, frisse kleuren), acht nieuwe stijlen laten zien en testen of we hetzelfde denken. De kleur is de belangrijkste vraag.",
+ "sites": [
+  {
+   "id": "01-vuurtoren",
+   "naam": "Vuurtoren",
+   "assen": {
+    "kleur": "nachtblauw naar ochtendblauw, warm licht",
+    "letter": "breed schreefloos",
+    "beweging": 4,
+    "beeld": "3D-landschap",
+    "vorm": "zacht, realistisch"
+   }
+  },
+  {
+   "id": "02-luchtkussen",
+   "naam": "Luchtkussen",
+   "assen": {
+    "kleur": "wit met roze, hemelsblauw, lila, abrikoos",
+    "letter": "breed schreefloos",
+    "beweging": 3,
+    "beeld": "opgeblazen 3D",
+    "vorm": "bol, glanzend"
+   }
+  },
+  {
+   "id": "03-tegels",
+   "naam": "Tegels",
+   "assen": {
+    "kleur": "ijsgrijs, zwart, limoen",
+    "letter": "breed schreefloos",
+    "beweging": 3,
+    "beeld": "kleine werkende schermdelen",
+    "vorm": "afgeronde tegels"
+   }
+  },
+  {
+   "id": "04-schrijftafel",
+   "naam": "Schrijftafel",
+   "assen": {
+    "kleur": "notenbruin, perkament, flessengroen",
+    "letter": "klassieke schreef",
+    "beweging": 1,
+    "beeld": "antiek bureau",
+    "vorm": "hout, leer, papier"
+   }
+  },
+  {
+   "id": "05-prisma",
+   "naam": "Prisma",
+   "assen": {
+    "kleur": "wit met gebroken licht",
+    "letter": "breed schreefloos",
+    "beweging": 4,
+    "beeld": "glazen voorwerp in 3D",
+    "vorm": "helder glas"
+   }
+  },
+  {
+   "id": "06-kleurdoos",
+   "naam": "Kleurdoos",
+   "assen": {
+    "kleur": "wit met blauw, koraal, zonnegeel, mint",
+    "letter": "breed schreefloos",
+    "beweging": 3,
+    "beeld": "kleivormen in 3D",
+    "vorm": "zacht, rond"
+   }
+  },
+  {
+   "id": "07-postkantoor",
+   "naam": "Postkantoor",
+   "assen": {
+    "kleur": "ijswit, glasblauw, koraal accent",
+    "letter": "breed schreefloos",
+    "beweging": 4,
+    "beeld": "glazen maquette in 3D",
+    "vorm": "helder glas, ronde hoeken"
+   }
+  },
+  {
+   "id": "08-vertrekhal",
+   "naam": "Vertrekhal",
+   "assen": {
+    "kleur": "signaalgeel, zwart, wit",
+    "letter": "extra breed schreefloos",
+    "beweging": 3,
+    "beeld": "klapbord en bewegwijzering",
+    "vorm": "strak, grafisch"
+   }
+  },
+  {
+   "id": "09-zwerm",
+   "naam": "Zwerm",
+   "assen": {
+    "kleur": "wit, blauw naar koraal",
+    "letter": "extra breed schreefloos",
+    "beweging": 4,
+    "beeld": "deeltjes die voorwerpen vormen",
+    "vorm": "fijn, korrelig"
+   }
+  },
+  {
+   "id": "10-papiervlucht",
+   "naam": "Papiervlucht",
+   "assen": {
+    "kleur": "hemelsblauw, wit, oranjerood accent",
+    "letter": "breed schreefloos",
+    "beweging": 4,
+    "beeld": "gevouwen papier in 3D",
+    "vorm": "vouwen, scherpe schaduw"
+   }
+  },
+  {
+   "id": "11-beeldscherm",
+   "naam": "Beeldscherm",
+   "assen": {
+    "kleur": "fosforgroen op zwart",
+    "letter": "monospace",
+    "beweging": 2,
+    "beeld": "tekens op een beeldbuis",
+    "vorm": "tekenraster"
+   }
+  },
+  {
+   "id": "12-geschilderd",
+   "naam": "Geschilderd",
+   "assen": {
+    "kleur": "helder luchtblauw, wolkenwit, fris grasgroen",
+    "letter": "breed schreefloos",
+    "beweging": 3,
+    "beeld": "geschilderd landschap",
+    "vorm": "penseelstreken"
+   }
+  },
+  {
+   "id": "13-bureaublad",
+   "naam": "Bureaublad",
+   "assen": {
+    "kleur": "helder blauw, wit glas",
+    "letter": "breed schreefloos",
+    "beweging": 3,
+    "beeld": "vensters en voorwerpen",
+    "vorm": "vensters, helder glas"
+   }
+  },
+  {
+   "id": "14-kobalt",
+   "naam": "Kobalt",
+   "assen": {
+    "kleur": "wit met één kobaltblauw",
+    "letter": "breed schreefloos",
+    "beweging": 3,
+    "beeld": "kleivormen in 3D",
+    "vorm": "zacht, rond"
+   }
+  },
+  {
+   "id": "15-chroom",
+   "naam": "Chroom",
+   "assen": {
+    "kleur": "wit, zilver, grafiet",
+    "letter": "breed schreefloos",
+    "beweging": 3,
+    "beeld": "chromen voorwerp in 3D",
+    "vorm": "vloeibaar metaal"
+   }
+  },
+  {
+   "id": "16-knikkerbaan",
+   "naam": "Knikkerbaan",
+   "assen": {
+    "kleur": "wit, lichtblauw, kobalt, koraal, zonnegeel",
+    "letter": "breed schreefloos",
+    "beweging": 4,
+    "beeld": "knikkerbaan in 3D",
+    "vorm": "zacht, rond"
+   }
+  },
+  {
+   "id": "17-formulier",
+   "naam": "Formulier",
+   "assen": {
+    "kleur": "fletsroze, mintgroen, doordrukblauw",
+    "letter": "smal schreefloos en schrijfmachine",
+    "beweging": 1,
+    "beeld": "formulier en stempels",
+    "vorm": "lijnen en vakjes"
+   }
+  },
+  {
+   "id": "18-linnen",
+   "naam": "Linnen",
+   "assen": {
+    "kleur": "linnen, zand, klei",
+    "letter": "dun neutraal schreefloos",
+    "beweging": 2,
+    "beeld": "abstract licht op stof",
+    "vorm": "weefsel, zachte plooi"
+   }
+  },
+  {
+   "id": "19-inktlijn",
+   "naam": "Inktlijn",
+   "assen": {
+    "kleur": "wit, inktblauw, oranje accent",
+    "letter": "breed schreefloos",
+    "beweging": 4,
+    "beeld": "lijntekening",
+    "vorm": "één doorlopende lijn"
+   }
+  },
+  {
+   "id": "20-nachtploeg",
+   "naam": "Nachtploeg",
+   "assen": {
+    "kleur": "nachtblauw, elektrisch blauw, lamplicht",
+    "letter": "breed schreefloos",
+    "beweging": 4,
+    "beeld": "kantoor in 3D bij nacht",
+    "vorm": "zacht, gedetailleerd"
+   }
+  }
+ ]
+}
