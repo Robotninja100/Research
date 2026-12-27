@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Stijlproeven</title>
-<meta name="claude:search" content="Een kijkwijzer om stijlproeven van websites één voor één te bekijken en te beoordelen. Je geeft per site een oordeel, zegt per onderdeel (kleur, lettertype, beweging, indeling, beeld) of het mooi is en schrijft of dicteert waarom. Neutrale grijze werkbalk met de site groot in beeld en een overzicht met miniaturen. Ook wel: design review, moodboard, smaaktest.">
+<meta name="claude:search" content="Een kijkwijzer om stijlproeven van websites één voor één te bekijken en te beoordelen. Je geeft per site een cijfer van 0 tot 5 voor het geheel, de kleur, het lettertype, de beweging, de indeling en het beeld, en schrijft of dicteert waarom. Neutrale grijze werkbalk met de site groot in beeld en een overzicht met miniaturen. Ook wel: design review, moodboard, smaaktest.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e4e4e4,#1b1b1b);--vlak:light-dark(#ffffff,#272727);--ink:light-dark(#171717,#f2f2f2);--zacht:light-dark(#5a5a5a,#ababab);--lijn:light-dark(#cbcbcb,#454545);--claude-color:var(--ink);--claude-background:var(--vlak)}
@@ -32,19 +32,21 @@ claude-header button[aria-pressed=true]:hover{background:var(--ink)}
 #laadt{align-self:center;color:var(--zacht)}
 
 #paneel{background:var(--vlak);border-top:1px solid var(--lijn);padding:10px 12px;display:grid;gap:10px;max-height:68vh;overflow:auto}
-#cijfers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-#cijfers button{padding:4px 2px;font-size:14px;line-height:1.2;min-height:48px}
 #meer{display:none;gap:12px}
 .open #meer{display:grid}
-.as{display:grid;grid-template-columns:minmax(0,1fr) 56px 56px;gap:6px;align-items:center}
-.as button{padding:0}
+#assen{display:grid;gap:6px}
+.as{display:grid;grid-template-columns:minmax(78px,1fr) repeat(6,minmax(0,44px));gap:4px;align-items:center}
+.as button{padding:0;font-variant-numeric:tabular-nums}
+.as.geheel{font-weight:600}
+#uitlegcijfers{margin:0;font-size:13px;color:var(--zacht)}
+#uitlegcijfers i{display:none;font-style:normal}
 label{display:block;margin-bottom:6px}
 .veld{position:relative}
-textarea{width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--lijn);border-radius:8px;padding:10px 12px}
+textarea{width:100%;min-height:72px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--lijn);border-radius:8px;padding:10px 12px}
 #mic{margin-top:6px;display:inline-flex;gap:8px;align-items:center}
 #mic svg{margin:0}
 #mic[aria-pressed=true]{background:#c5221f;border-color:#c5221f;color:#fff}
-.voet{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.2fr);gap:6px}
+.voet{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.2fr);gap:6px;position:sticky;bottom:0;background:var(--vlak);padding-block:8px;margin-block:-8px}
 .voet #vorige{padding:0}
 #volgende{background:var(--ink);color:var(--vlak);border-color:var(--ink);font-weight:600}
 #status{margin:0;font-size:13px;color:var(--zacht);min-height:19px}
@@ -64,23 +66,22 @@ textarea{width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;
 
 @media(max-width:600px){.tegels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tegel div{display:block;font-size:14px;padding:8px 10px}.apparaat{display:none}claude-header{gap:4px;padding-inline:8px}}
 @media(min-width:1000px){
-  body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px}
+  body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 372px}
   claude-header{grid-column:1/3}
   #paneel{border-top:0;border-left:1px solid var(--lijn);max-height:none;padding:18px 18px 8px;align-content:start;gap:16px}
   #meer{display:grid;gap:16px}
-  #cijfers{grid-template-columns:minmax(0,1fr)}
-  #cijfers button{min-height:44px;text-align:left;padding:0 14px;font-size:16px}
   #uitleg{display:none}
-  .voet{grid-template-columns:52px minmax(0,1fr);position:sticky;bottom:0;background:var(--vlak);padding-block:8px;margin-block:-8px}
+  .voet{grid-template-columns:52px minmax(0,1fr)}
+  textarea{min-height:120px}
   #overzicht{grid-row:2;grid-column:1/3}
 }
 @media(min-width:1000px) and (max-height:860px){
   #paneel{padding:12px 14px;gap:10px}
   #meer{gap:10px}
-  #cijfers{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-  #cijfers button{text-align:center;padding:0 2px;font-size:13px}
-  textarea{min-height:76px}
+  .as button{min-height:38px}
+  textarea{min-height:64px}
 }
+@media(min-width:1000px) and (hover:hover){#uitlegcijfers i{display:inline}}
 </style>
 </head>
 <body>
@@ -94,9 +95,10 @@ textarea{width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;
 <main id="toneel"><p id="laadt">Site laden</p></main>
 
 <form id="paneel" aria-label="Jouw oordeel">
-  <div id="cijfers" role="group" aria-label="Oordeel over het geheel"></div>
+  <p id="uitlegcijfers">0 is lelijk, 5 is prachtig.<i> Je kunt de cijfers ook achter elkaar typen.</i></p>
+  <div id="geheel"></div>
   <div id="meer">
-    <div id="assen" style="display:grid;gap:6px"></div>
+    <div id="assen"></div>
     <div>
       <label for="tekst">Wat vind je mooi, en wat niet?</label>
       <textarea id="tekst"></textarea>
@@ -105,7 +107,7 @@ textarea{width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;
   </div>
   <div class="voet">
     <button id="vorige" type="button" aria-label="Vorige site"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button id="uitleg" type="button" aria-expanded="false">Toelichting</button>
+    <button id="uitleg" type="button" aria-expanded="false">Per onderdeel</button>
     <button id="volgende" type="button">Volgende</button>
   </div>
   <p id="status" role="status"></p>
@@ -118,21 +120,25 @@ textarea{width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;
 <script>
 {
 const $ = id => document.getElementById(id);
-const OORDEEL = ['Lelijk', 'Niet echt', 'Gaat wel', 'Mooi', 'Prachtig'];
-const ASSEN = [['kleur', 'Kleur'], ['letter', 'Lettertype'], ['beweging', 'Beweging'], ['indeling', 'Indeling'], ['beeld', 'Beeld']];
-const DUIM = '<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c1.700 0 2.500 1 2.500 2.500L13 9h5.500a2 2 0 0 1 2 2.400l-1.300 7a2 2 0 0 1-2 1.600H7"/></svg>';
-const NEER = DUIM.replace('<svg', '<svg style="transform:rotate(180deg)"');
+const DELEN = [['cijfer', 'Geheel'], ['kleurCijfer', 'Kleur'], ['letterCijfer', 'Lettertype'], ['bewegingCijfer', 'Beweging'], ['indelingCijfer', 'Indeling'], ['beeldCijfer', 'Beeld']];
 
 let rondes = [], sites = [], nu = 0, db = null, dbKlaar = false, breed = innerWidth >= 600;
 const oordelen = {}, wacht = {}, bezig = {};
 
-$('cijfers').innerHTML = OORDEEL.map((t, i) => `<button type="button" data-c="${i + 1}" aria-pressed="false">${t}</button>`).join('');
-$('assen').innerHTML = ASSEN.map(([k, t]) => `<div class="as" role="group" aria-label="${t}"><span>${t}</span>
-  <button type="button" data-as="${k}" data-v="-1" aria-label="${t} niet mooi" aria-pressed="false">${NEER}</button>
-  <button type="button" data-as="${k}" data-v="1" aria-label="${t} mooi" aria-pressed="false">${DUIM}</button></div>`).join('');
+const rij = ([k, t]) => `<div class="as${k === 'cijfer' ? ' geheel' : ''}" role="group" aria-label="${t}"><span>${t}</span>${
+  [0, 1, 2, 3, 4, 5].map(v => `<button type="button" data-deel="${k}" data-v="${v}" aria-label="${t}: ${v}" aria-pressed="false">${v}</button>`).join('')}</div>`;
+$('geheel').innerHTML = rij(DELEN[0]);
+$('assen').innerHTML = DELEN.slice(1).map(rij).join('');
 
 const sleutel = s => `r${s.ronde}-${s.id}`;
 const oordeel = s => oordelen[sleutel(s)] || {};
+// Let op: 0 is een geldig cijfer. Vergelijk dus nooit met alleen 'waar of niet waar'.
+const cijfers = s => DELEN.map(([k]) => oordeel(s)[k]).filter(Number.isFinite);
+const klaar = s => cijfers(s).length > 0;
+function eind(s) {
+  const c = oordeel(s).cijfer, alle = cijfers(s);
+  return Number.isFinite(c) ? c : alle.reduce((a, b) => a + b, 0) / alle.length;
+}
 
 // ---- opslaan: één document per site, één schrijfactie tegelijk
 function wijzig(velden, s = sites[nu]) {
@@ -154,8 +160,7 @@ async function bewaar(k) {
 // ---- tekenen
 function teken() {
   const o = oordeel(sites[nu]);
-  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', o.cijfer === +b.dataset.c));
-  document.querySelectorAll('[data-as]').forEach(b => b.setAttribute('aria-pressed', o[b.dataset.as] === +b.dataset.v));
+  document.querySelectorAll('[data-deel]').forEach(b => b.setAttribute('aria-pressed', o[b.dataset.deel] === +b.dataset.v));
 }
 function pas() {
   const f = $('toneel').querySelector('iframe'); if (!f) return;
@@ -188,35 +193,54 @@ function overzicht() {
   document.body.classList.add('lijst');
   $('overzicht').hidden = false; $('toneel').hidden = $('paneel').hidden = true;
   $('naam').textContent = 'Stijlproeven'; $('teller').textContent = '';
-  const open = sites.filter(s => !oordeel(s).cijfer).length;
+  const open = sites.filter(s => !klaar(s)).length;
   $('kop').textContent = open ? `Nog ${open} van ${sites.length} te bekijken` : 'Alles is beoordeeld';
   $('sub').textContent = open ? 'Kies een site om te bekijken of om je oordeel aan te passen.' : 'Zeg in de chat "volgende ronde". Dan gebruik ik jouw oordelen voor twintig nieuwe sites.';
   $('lijst').replaceChildren(...[...rondes].reverse().map(r => {
     const sec = document.createElement('section'), h = document.createElement('h2'), t = document.createElement('div');
     h.textContent = 'Ronde ' + Number(r.ronde); t.className = 'tegels';
+    const eigen = sites.filter(s => s.ronde === r.ronde), onthul = eigen.every(s => klaar(s) && 'voorspeld' in s);
     sites.forEach((s, i) => {
       if (s.ronde !== r.ronde) return;
-      const c = oordeel(s).cijfer, b = document.createElement('button'), img = new Image(), d = document.createElement('div'), n = document.createElement('span'), e = document.createElement('em');
+      const c = klaar(s), b = document.createElement('button'), img = new Image(), d = document.createElement('div'), n = document.createElement('span'), e = document.createElement('em');
       b.type = 'button'; b.className = 'tegel' + (c ? ' klaar' : ''); b.onclick = () => toon(i);
       img.src = `r${s.ronde}/${s.id}.jpg`; img.alt = ''; img.loading = 'lazy';
       n.textContent = s.naam;
-      e.textContent = (c ? OORDEEL[c - 1] : 'Nog niet') + (c && s.voorspeld ? `, voorspeld: ${OORDEEL[s.voorspeld - 1].toLowerCase()}` : '');
+      e.textContent = c ? eind(s).toLocaleString('nl', { maximumFractionDigits: 1 }) + (onthul ? `, ik dacht ${s.voorspeld}` : '') : 'Nog niet';
+      if (onthul && s.tegenproef) n.textContent += ' (test)';
       d.append(n, e); b.append(img, d); t.append(b);
     });
-    sec.append(h, t); return sec;
+    sec.append(h);
+    if (onthul) { const p = document.createElement('p'); p.textContent = gelijk(eigen); sec.append(p); }
+    sec.append(t); return sec;
   }));
   history.replaceState(null, '', '#overzicht');
 }
 
+// Denken we hetzelfde? Van elke twee sites met een ander cijfer: wees de voorspelling de mooiste aan?
+function gelijk(lijst) {
+  let goed = 0, aantal = 0;
+  lijst.forEach((a, i) => lijst.slice(i + 1).forEach(b => {
+    const echt = eind(a) - eind(b), dacht = a.voorspeld - b.voorspeld;
+    if (!echt) return;
+    aantal++; goed += !dacht ? 0.5 : echt * dacht > 0 ? 1 : 0;
+  }));
+  return aantal ? `Van elke twee sites wist ik in ${Math.round(100 * goed / aantal)} procent van de gevallen welke jij mooier vindt. Met gokken is dat 50 procent. Bij de sites met (test) ging ik expres tegen jouw smaak in.` : '';
+}
+
 // ---- bediening
-$('cijfers').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { wijzig({ cijfer: +b.dataset.c }); klap(true); } };
-$('assen').onclick = e => { const b = e.target.closest('[data-as]'); if (!b) return; const { as, v } = b.dataset; wijzig({ [as]: oordeel(sites[nu])[as] === +v ? 0 : +v }); };
+$('geheel').onclick = $('assen').onclick = e => {
+  const b = e.target.closest('[data-deel]'); if (!b) return;
+  const { deel, v } = b.dataset;
+  wijzig({ [deel]: oordeel(sites[nu])[deel] === +v ? null : +v }); // nog een keer tikken haalt het cijfer weg
+  if (deel === 'cijfer') klap(true);
+};
 $('tekst').oninput = () => wijzig({ tekst: $('tekst').value });
 $('paneel').onsubmit = e => e.preventDefault();
 $('vorige').onclick = () => toon(nu - 1);
 $('volgende').onclick = () => nu === sites.length - 1 ? overzicht() : toon(nu + 1);
 $('naarOverzicht').onclick = () => $('overzicht').hidden ? overzicht() : toon(nu);
-function klap(o) { $('paneel').classList.toggle('open', o); $('uitleg').setAttribute('aria-expanded', o); $('uitleg').textContent = o ? 'Verbergen' : 'Toelichting'; }
+function klap(o) { $('paneel').classList.toggle('open', o); $('uitleg').setAttribute('aria-expanded', o); $('uitleg').textContent = o ? 'Verbergen' : 'Per onderdeel'; }
 $('uitleg').onclick = () => klap(!$('paneel').classList.contains('open'));
 $('computer').onclick = () => { breed = true; pas(); };
 $('telefoon').onclick = () => { breed = false; pas(); };
@@ -225,7 +249,10 @@ addEventListener('keydown', e => {
   if (e.target.id === 'tekst' || !$('overzicht').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight') $('volgende').click();
   if (e.key === 'ArrowLeft' && nu) toon(nu - 1);
-  if (/^[1-5]$/.test(e.key)) wijzig({ cijfer: +e.key });
+  if (/^[0-5]$/.test(e.key)) {
+    const leeg = DELEN.find(([k]) => !Number.isFinite(oordeel(sites[nu])[k]));
+    if (leeg) { wijzig({ [leeg[0]]: +e.key }); klap(true); }
+  }
 });
 
 // ---- inspreken
@@ -259,7 +286,7 @@ async function start() {
   const kies = () => {
     const h = location.hash.slice(1), i = sites.findIndex(s => sleutel(s) === h);
     if (h === 'overzicht') return overzicht();
-    const eerste = sites.findIndex(s => !oordeel(s).cijfer);
+    const eerste = sites.findIndex(s => !klaar(s));
     i >= 0 ? toon(i) : eerste < 0 ? overzicht() : toon(eerste);
   };
   const klok = new Promise(r => setTimeout(r, 6000, 'laat'));

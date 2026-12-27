@@ -89,83 +89,215 @@
   "sites": [
    {
     "id": "01-lichtkamer",
-    "naam": "Lichtkamer"
+    "naam": "Lichtkamer",
+    "voorspeld": 5
    },
    {
     "id": "02-kas",
-    "naam": "Kas"
+    "naam": "Kas",
+    "voorspeld": 3
    },
    {
     "id": "03-marktplein",
-    "naam": "Marktplein"
+    "naam": "Marktplein",
+    "voorspeld": 2,
+    "tegenproef": true
    },
    {
     "id": "04-duinen",
-    "naam": "Duinen"
+    "naam": "Duinen",
+    "voorspeld": 4
    },
    {
     "id": "05-muur-en-blad",
-    "naam": "Muur en blad"
+    "naam": "Muur en blad",
+    "voorspeld": 3
    },
    {
     "id": "06-waterlicht",
-    "naam": "Waterlicht"
+    "naam": "Waterlicht",
+    "voorspeld": 4
    },
    {
     "id": "07-prikbord",
-    "naam": "Prikbord"
+    "naam": "Prikbord",
+    "voorspeld": 1,
+    "tegenproef": true
    },
    {
     "id": "08-avondsteen",
-    "naam": "Avondsteen"
+    "naam": "Avondsteen",
+    "voorspeld": 3
    },
    {
     "id": "09-vlakken",
-    "naam": "Vlakken"
+    "naam": "Vlakken",
+    "voorspeld": 3
    },
    {
     "id": "10-glazen-huis",
-    "naam": "Glazen huis"
+    "naam": "Glazen huis",
+    "voorspeld": 4
    },
    {
     "id": "11-nevel",
-    "naam": "Nevel"
+    "naam": "Nevel",
+    "voorspeld": 4
    },
    {
     "id": "12-twee-zonnen",
-    "naam": "Twee zonnen"
+    "naam": "Twee zonnen",
+    "voorspeld": 3
    },
    {
     "id": "13-schaduwspel",
-    "naam": "Schaduwspel"
+    "naam": "Schaduwspel",
+    "voorspeld": 4
    },
    {
     "id": "14-zijde",
-    "naam": "Zijde"
+    "naam": "Zijde",
+    "voorspeld": 4
    },
    {
     "id": "15-binnenplaats",
-    "naam": "Binnenplaats"
+    "naam": "Binnenplaats",
+    "voorspeld": 5
    },
    {
     "id": "16-grand-theatre",
-    "naam": "Grand théâtre"
+    "naam": "Grand théâtre",
+    "voorspeld": 1,
+    "tegenproef": true
    },
    {
     "id": "17-open-lucht",
-    "naam": "Open lucht"
+    "naam": "Open lucht",
+    "voorspeld": 3
    },
    {
     "id": "18-zachte-vorm",
-    "naam": "Zachte vorm"
+    "naam": "Zachte vorm",
+    "voorspeld": 4
    },
    {
     "id": "19-zonneschijf",
-    "naam": "Zonneschijf"
+    "naam": "Zonneschijf",
+    "voorspeld": 4
    },
    {
     "id": "20-kustlijn",
-    "naam": "Kustlijn"
+    "naam": "Kustlijn",
+    "voorspeld": 4
+   }
+  ]
+ },
+ {
+  "ronde": "03",
+  "sites": [
+   {
+    "id": "01-vuurtoren",
+    "naam": "Vuurtoren",
+    "voorspeld": 5
+   },
+   {
+    "id": "02-luchtkussen",
+    "naam": "Luchtkussen",
+    "voorspeld": 4
+   },
+   {
+    "id": "03-tegels",
+    "naam": "Tegels",
+    "voorspeld": 3
+   },
+   {
+    "id": "04-schrijftafel",
+    "naam": "Schrijftafel",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "05-prisma",
+    "naam": "Prisma",
+    "voorspeld": 4
+   },
+   {
+    "id": "06-kleurdoos",
+    "naam": "Kleurdoos",
+    "voorspeld": 4
+   },
+   {
+    "id": "07-postkantoor",
+    "naam": "Postkantoor",
+    "voorspeld": 5
+   },
+   {
+    "id": "08-vertrekhal",
+    "naam": "Vertrekhal",
+    "voorspeld": 3
+   },
+   {
+    "id": "09-zwerm",
+    "naam": "Zwerm",
+    "voorspeld": 4
+   },
+   {
+    "id": "10-papiervlucht",
+    "naam": "Papiervlucht",
+    "voorspeld": 4
+   },
+   {
+    "id": "11-beeldscherm",
+    "naam": "Beeldscherm",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "12-geschilderd",
+    "naam": "Geschilderd",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-bureaublad",
+    "naam": "Bureaublad",
+    "voorspeld": 4
+   },
+   {
+    "id": "14-kobalt",
+    "naam": "Kobalt",
+    "voorspeld": 4
+   },
+   {
+    "id": "15-chroom",
+    "naam": "Chroom",
+    "voorspeld": 3
+   },
+   {
+    "id": "16-knikkerbaan",
+    "naam": "Knikkerbaan",
+    "voorspeld": 5
+   },
+   {
+    "id": "17-formulier",
+    "naam": "Formulier",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "18-linnen",
+    "naam": "Linnen",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "19-inktlijn",
+    "naam": "Inktlijn",
+    "voorspeld": 3
+   },
+   {
+    "id": "20-nachtploeg",
+    "naam": "Nachtploeg",
+    "voorspeld": 4
    }
   ]
  }

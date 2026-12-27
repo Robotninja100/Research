@@ -46,12 +46,12 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 ## 6. Bouwen en controleren
 - Schrijf wat de opdrachtgever mooi vindt in `rondes/MM/richting.md` en verwijs ernaar in de briefs, behalve in die van de tegenproeven.
 - Start de workflow `stijlronde` met `{ ronde: 'MM', onderwerp: '...', ids: [...], beelden: '<scratchmap>', tweelingen: [{ id, bron }] }`. Een tweeling staat niet in `ids`. Zijn brief beschrijft het ene verschil.
-- Bekijk zelf van elke site de beelden. Laat alleen echte fouten herstellen (overlap, afgesneden tekst, leeg beeld), niet de stijl.
+- Draai `node design-lab/kijk.js` per site en `node design-lab/bedien.js MM` voor de hele ronde. Bekijk zelf van elke site de beelden. Laat alleen echte fouten herstellen (overlap, afgesneden tekst, leeg beeld), niet de stijl.
 - Zet per site een schermbeeld van 960 pixels breed in `rondes/MM/beelden/<id>.jpg`.
 
 ## 7. Publiceren
-- Voeg de ronde toe aan `design-lab/kijkwijzer/rondes.json`, met alleen `id` en `naam`. Bij de vorige ronde mag nu `voorspeld` erbij, dan toont het overzicht het verschil.
+- Voeg de ronde toe aan `design-lab/kijkwijzer/rondes.json`, met per site `id`, `naam`, `voorspeld` en bij een tegenproef `tegenproef: true`. Het overzicht laat de voorspelling pas zien als alle sites van die ronde een cijfer hebben.
 - Publiceer met `publish_files` naar dezelfde kijkwijzer: `kijkwijzer/rondes.json` als `rondes.json`, sites als `rMM/<id>.html`, beelden als `rMM/<id>.jpg`.
 
 ## 8. Klaar?
-Stel voor om te stoppen als twee ronden achter elkaar minstens 12 van de 20 cijfers precies goed zijn voorspeld en duidelijk meer dan met altijd het gemiddelde, alle tegenproeven kloppen en meerdere sites in dezelfde richting een 5 kregen. Maak dan van de winnende richting een designsysteem: kleuren, letters, maten, vormen, beweging en onderdelen.
+Stel voor om te stoppen als twee ronden achter elkaar de volgorde in minstens 85 procent van de paren goed is, alle tegenproeven bij de laagste cijfers horen en meerdere sites in dezelfde richting een 5 kregen, ook op kleur. Maak dan van de winnende richting een designsysteem: kleuren, letters, maten, vormen, beweging en onderdelen.
