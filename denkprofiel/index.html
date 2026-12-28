@@ -64,6 +64,7 @@ details{margin-top:8px}
 summary{cursor:pointer;color:var(--link);font-weight:500;font-size:16px;padding:6px 0}
 details ul{margin:4px 0 0;padding-left:20px;font-size:16px}
 details li{margin:4px 0}
+.meer{grid-column:1/-1;justify-self:start}
 .weg h3{text-decoration:line-through;font-weight:500;color:var(--zacht)}
 .klus{padding:22px 0;border-top:1px solid var(--lijn)}
 dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 20px;margin:14px 0 0}
@@ -106,7 +107,7 @@ footer{height:56px}
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const lijst=v=>Array.isArray(v)?v:[];
-const staat={regels:null,oordelen:{},klussen:null,keuzes:{},filter:'nakijken',open:{},concept:{},bezig:{}};
+const staat={regels:null,oordelen:{},klussen:null,keuzes:{},filter:'nakijken',max:6,open:{},concept:{},bezig:{}};
 let db=null;
 const komma=n=>n.toLocaleString('nl-NL',{maximumFractionDigits:1});
 const datum=s=>{const d=/^\d{4}-\d\d-\d\d/.test(s||'')?new Date(s.slice(0,10)+'T12:00'):null;return d?d.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):''};
@@ -133,7 +134,7 @@ function tekenFilters(){
     if(!n&&id!=='nakijken'&&id!=='alles')continue;
     const k=el('button','',`${naam} (${n})`);k.id='f-'+id;k.type='button';
     k.setAttribute('aria-pressed',String(staat.filter===id));
-    k.onclick=()=>{staat.filter=id;staat.vast=null;tekenFilters();tekenRegels();$('f-'+id)?.focus()};
+    k.onclick=()=>{staat.filter=id;staat.vast=null;staat.max=6;tekenFilters();tekenRegels();$('f-'+id)?.focus()};
     b.append(k);
   }
 }
@@ -184,7 +185,10 @@ function tekenRegels(){
   staat.vast??=new Set(staat.regels.filter(r=>past(r,staat.filter)).map(r=>r.id));
   for(const r of staat.regels)if(past(r,staat.filter))staat.vast.add(r.id);
   const toon=staat.regels.filter(r=>staat.vast.has(r.id));
-  b.replaceChildren(...(toon.length?toon.map(regelRij):[el('p','leeg','Alles is nagekeken. Nieuwe regels verschijnen hier vanzelf.')]));
+  const rijen=toon.slice(0,staat.max).map(regelRij),rest=toon.length-rijen.length;
+  if(rest>0){const k=el('button','meer',`Nog ${rest} laten zien`);k.type='button';k.id='meer';
+    k.onclick=()=>{const eerste=toon[staat.max].id;staat.max=toon.length;tekenRegels();$('ja-'+eerste)?.focus({preventScroll:true})};rijen.push(k)}
+  b.replaceChildren(...(rijen.length?rijen:[el('p','leeg','Alles is nagekeken. Nieuwe regels verschijnen hier vanzelf.')]));
   if(actief){const e=$(actief);e?.focus({preventScroll:true});if(e?.tagName==='TEXTAREA'&&sel!=null)e.setSelectionRange(sel,sel)}
 }
 function ruimte(ks){
