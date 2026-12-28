@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Denkprofiel</title>
-<meta name="claude:search" content="Een beeldpagina waarop Claude leert hoe de eigenaar denkt. Bovenaan kies je bij elke vraag de tekening die past, en zie je of Claude dat had voorspeld. Daaronder staan getekende regels, die je met Klopt of Klopt niet beoordeelt, en de klussen in beeld. Strak, wit met een vol blauw vlak. Ook wel: keuzeplaat, werkprofiel, voorkeurenlijst.">
+<meta name="claude:search" content="Een beeldpagina waarop Claude leert wat de eigenaar wil. Bovenaan staan de functies die Claude er zelf bij bedacht, als tekeningen; je tikt alleen aan wat niet klopt. Daaronder staan getekende regels, die je met Klopt of Klopt niet beoordeelt, en de klussen in beeld. Strak, wit met een vol blauw vlak. Ook wel: keuzeplaat, werkprofiel, voorkeurenlijst.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap">
 <style>
@@ -50,6 +50,14 @@ button:disabled{opacity:.55;cursor:default}
 .keuze:disabled{opacity:1}
 .uitslag{font-weight:600;font-size:18px;margin:14px 0 0}
 .anders{margin-top:14px}
+.stand{align-self:flex-start;margin:10px 6px 0;min-height:28px;padding:0 12px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--blauw);color:#fff}
+.uit .stand{background:#fff;color:#4d586b;box-shadow:inset 0 0 0 2px #b9c3d4}
+.functie.aan{border-color:var(--blauw);background:var(--bg);color:var(--ink)}
+.functie .stand+b{margin-top:6px}
+.functie.uit .beeld{filter:grayscale(1);opacity:.5}
+.functie.anders-dan .stand{background:#ff5a36;color:#0b1b3b;box-shadow:none}
+.groep{margin-top:26px}.vast{background:var(--blauw);border-color:var(--blauw);color:#fff;font-size:19px;min-height:56px;padding:0 28px;margin-top:20px}
+.vast:hover{border-color:var(--ink)}
 .klaar{background:var(--blauw);color:#fff;border-radius:14px;padding:22px 24px;margin:36px 0 0;font-size:20px;font-weight:600}
 .strook{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:14px;margin-top:16px}
 .strook figure{margin:0}.strook figcaption{font-size:15px;line-height:1.35;margin-top:6px}
@@ -102,7 +110,7 @@ dialog::backdrop{background:rgb(4 10 26/.82)}
 <div class="filters" id="filters"></div>
 <div id="regels"></div></section>
 <section id="s-soorten" hidden><h2>Hoeveel ruimte Claude krijgt</h2>
-<p>Per soort werk. Eén keer verkeerd begrepen zet Claude terug naar vragen.</p>
+<p>Hoe vaker het klopt, hoe minder jij hoeft na te kijken.</p>
 <ul class="soorten" id="soorten"></ul></section>
 <section><h2>Klussen</h2>
 <p>Van wat je bedoelde naar wat het werd.</p>
@@ -119,7 +127,7 @@ dialog::backdrop{background:rgb(4 10 26/.82)}
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const lijst=v=>Array.isArray(v)?v:[];
-const staat={regels:null,oordelen:{},klussen:null,keuzes:{},filter:'nakijken',max:6,open:{},concept:{},bezig:{}};
+const staat={regels:null,oordelen:{},klussen:null,keuzes:{},filter:'nakijken',max:6,open:{},concept:{},bezig:{},om:{}};
 let db=null;
 const komma=n=>n.toLocaleString('nl-NL',{maximumFractionDigits:1});
 const datum=s=>{const d=/^\d{4}-\d\d-\d\d/.test(s||'')?new Date(s.slice(0,10)+'T12:00'):null;return d?d.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):''};
@@ -127,11 +135,16 @@ const optie=o=>typeof o==='string'?{naam:o}:o||{};
 // Een tekening is SVG-tekst in het geheugen of een bestand naast deze pagina. Als img kan er geen script in draaien.
 const bron=b=>typeof b!=='string'?'':/^\s*<svg/.test(b)?'data:image/svg+xml,'+encodeURIComponent(b):/^beelden\/[\w\-./]+$/.test(b)&&!b.includes('..')?b:'';
 const beeld=(b,alt)=>{const u=bron(b);if(!u)return null;const i=el('img','beeld');i.src=u;i.alt=alt||'';const foto=/\.(jpe?g|png|webp)$/i.test(b);if(foto)i.classList.add('foto');i.width=foto?800:400;i.height=foto?500:300;i.loading='lazy';i.decoding='async';return i};
+// Functies die Claude er zelf bij bedacht. Jij verandert alleen wat niet klopt.
+const metFuncties=k=>{const z=staat.keuzes[k.id+'.f'];return lijst(k.functies).map(f=>{
+  if(typeof f.antwoord==='boolean')return {...f,raak:f.antwoord===!!f.gok};
+  if(!z)return {...f,raak:null};const om=lijst(z.anders).includes(f.naam);return {...f,antwoord:om?!f.gok:!!f.gok,raak:!om}})};
 // Wat jij net aantikte telt meteen mee, ook als Claude het nog niet verwerkt heeft.
-const metKeuze=k=>({...k,voorspellingen:lijst(k.voorspellingen).map((v,i)=>{const z=staat.keuzes[k.id+'.'+i];
+const metKeuze=k=>({...k,functies:metFuncties(k),voorspellingen:lijst(k.voorspellingen).map((v,i)=>{const z=staat.keuzes[k.id+'.'+i];
   if(v.antwoord!=null||!z)return v;return z.keuze?{...v,antwoord:z.keuze,raak:(z.eerst??z.keuze)===v.gok}:{...v,eigen:z.tekst}})});
-const beslist=k=>lijst(k.voorspellingen).filter(v=>typeof v.raak==='boolean');
+const beslist=k=>[...lijst(k.voorspellingen),...lijst(k.functies)].filter(v=>typeof v.raak==='boolean');
 
+const EERST='Wat je erbij wilt';
 const ORDE={zeker:0,vermoeden:1,weerlegd:2};
 const FILTERS=[['nakijken','Nog nakijken'],['alles','Alles'],['zeker','Zeker'],['vermoeden','Vermoeden'],['weerlegd','Weerlegd']];
 // Een oordeel telt tot Claude het verwerkt heeft; daarna staat het in de regel zelf.
@@ -205,12 +218,11 @@ function tekenRegels(){
 }
 function ruimte(ks){
   // Zelfde regel als in de skill maakronde, stap 1.
-  const klaar=ks.filter(k=>k.status==='klaar'),mis=k=>lijst(k.rondes).some(r=>r.oorzaak==='verkeerd begrepen');
-  let sinds=ks;const i=ks.map(mis).lastIndexOf(true);if(i>=0)sinds=ks.slice(i+1);
-  const v=sinds.flatMap(beslist).slice(-10),goed=v.filter(x=>x.raak).length;
-  if(v.length<8||goed<8)return ['Vragen','Eerst vragen, dan een kleine proef.'];
-  if(klaar.filter(k=>sinds.includes(k)).length<3)return ['Bevestigen','Zegt wat het begrepen heeft en begint meteen.'];
-  return ['Zelf doen','Maakt het af en noemt de aannames bij de oplevering.'];
+  const fout=k=>lijst(k.rondes).some(r=>r.oorzaak==='verkeerd begrepen'),i=ks.map(fout).lastIndexOf(true);
+  const laatste=ks.slice(i+1).filter(k=>beslist(k).length).slice(-3),v=laatste.flatMap(beslist),goed=v.filter(x=>x.raak).length;
+  const gemist=laatste.some(k=>lijst(k.rondes).some(r=>r.oorzaak==='iets gemist')||k.mist);
+  if(laatste.length<3||goed/v.length<.9||gemist)return ['Eerst laten zien','Claude bedenkt de functies, jij verandert wat niet klopt.'];
+  return ['Zelf maken','Claude maakt het meteen en zegt wat er extra in zit.'];
 }
 async function kies(id,data){
   if(!db||staat.bezig[id])return;
@@ -223,9 +235,10 @@ async function kies(id,data){
 }
 function tekenBeurt(){
   const s=$('s-beurt'),actief=document.activeElement?.id,sel=document.activeElement?.selectionStart;
-  const k=(staat.klussen||[]).filter(k=>k.status==='wacht'&&lijst(k.voorspellingen).length).at(-1);
+  const k=(staat.klussen||[]).filter(k=>k.status==='wacht'&&(lijst(k.voorspellingen).length||lijst(k.functies).length)).at(-1);
   s.hidden=!k;if(!k){s.replaceChildren();return}
   const m=metKeuze(k),uit=[];
+  if(m.functies.length)uit.push(tekenFuncties(k,m));
   m.voorspellingen.forEach((v,i)=>{
     const id=k.id+'.'+i,z=staat.keuzes[id],d=el('div','vraag'),g=el('div','keuzes'),bezig=!db||!!staat.bezig[id]||k.voorspellingen[i].antwoord!=null;
     d.append(el('h3','',v.vraag),g);
@@ -243,10 +256,33 @@ function tekenBeurt(){
       if(staat.open[id])d.append(schrijf(id,'Wat dan wel?',z?.tekst,t=>t&&kies(id,{keuze:null,tekst:t})));
     }
     uit.push(d)});
-  const n=m.voorspellingen.filter(v=>v.antwoord!=null||v.eigen).length;
-  if(n===m.voorspellingen.length)uit.push(el('p','klaar','Dat was het. Ga terug naar de chat en typ: klaar'));
+  if(!open(m))uit.push(el('p','klaar','Dat was het. Ga terug naar de chat en typ: klaar'));
   s.replaceChildren(...uit);
   if(actief){const e=$(actief);e?.focus({preventScroll:true});if(e?.tagName==='TEXTAREA'&&sel!=null)e.setSelectionRange(sel,sel)}
+}
+const open=m=>m.voorspellingen.some(v=>v.antwoord==null&&!v.eigen)||m.functies.some(f=>f.raak==null);
+function tekenFuncties(k,m){
+  const id=k.id+'.f',z=staat.keuzes[id],d=el('div','vraag'),om=new Set(staat.om[id]??lijst(z?.anders)),bezig=!db||!!staat.bezig[id]||lijst(k.functies).every(f=>typeof f.antwoord==='boolean');
+  const groep=(kop,aan)=>{
+    const fs=m.functies.filter(f=>!!f.gok===aan);if(!fs.length)return;
+    const g=el('div','keuzes');d.append(el('h3','groep',kop),g);
+    for(const f of fs){
+      const is=om.has(f.naam)?!aan:aan,b=el('button',`keuze functie ${is?'aan':'uit'}${om.has(f.naam)?' anders-dan':''}`),pl=beeld(f.beeld,'');
+      b.type='button';b.id='fn-'+id+'-'+m.functies.indexOf(f);b.setAttribute('aria-pressed',String(is));b.disabled=bezig;
+      if(pl)b.append(pl);b.append(el('span','stand',is?'Erin':'Niet'),el('b','',f.naam));if(f.uitleg)b.append(el('small','',f.uitleg));
+      b.onclick=()=>{om.has(f.naam)?om.delete(f.naam):om.add(f.naam);staat.om[id]=[...om];h?.snapshot?.(foto);tekenBeurt()};g.append(b)}
+  };
+  groep('Dit maakt Claude erin',true);groep('Dit laat Claude weg',false);
+  if(!bezig){
+    const u=el('form','uitleg'),l=el('label','','Mis je nog iets?'),t=el('textarea'),b=el('button','vast',om.size?`Bewaar met ${om.size} ${om.size===1?'wijziging':'wijzigingen'}`:'Klopt zo');
+    t.id='t-'+id;l.htmlFor=t.id;t.value=staat.concept[id]??z?.mist??'';t.oninput=()=>{staat.concept[id]=t.value;h?.snapshot?.(foto)};
+    b.id='vast-'+id;b.style.justifySelf='start';u.style.marginTop='28px';u.append(l,t,b);d.append(u);
+    u.onsubmit=async e=>{e.preventDefault();if(staat.bezig[id])return;const mist=t.value.trim();staat.bezig[id]=true;tekenBeurt();
+      try{await db.doc('keuzes/'+id).set({anders:[...om],mist,tijd:new Date().toISOString()});delete staat.om[id];delete staat.concept[id];$('melding').textContent=''}
+      catch(e){$('melding').textContent='Opslaan lukte niet. Je wijzigingen staan er nog. Probeer het zo nog eens.'}
+      delete staat.bezig[id];tekenBeurt();tekenKlussen()};
+  }
+  return d;
 }
 function groot(id,v,n){
   const d=$('groot'),op=lijst(v.opties).map(optie);
@@ -268,15 +304,14 @@ function schrijf(id,vraag,oud,klaar){
 function tekenKlussen(){
   if(!staat.klussen)return;
   const ks=staat.klussen.map(metKeuze),alle=ks.flatMap(beslist),goed=alle.filter(v=>v.raak).length;
-  const beurt=ks.filter(k=>k.status==='wacht'&&k.voorspellingen.length).at(-1),open=beurt?.voorspellingen.some(v=>v.antwoord==null&&!v.eigen);
-  const kans=alle.reduce((s,v)=>s+(lijst(v.opties).length?1/v.opties.length:0),0);
-  $('kop').textContent=open?'Tik aan wat je bedoelt':alle.length?`${goed} van de ${alle.length} goed voorspeld`:'Claude leert hoe jij denkt';
-  $('sub').textContent=open?'Claude heeft zijn gok al opgeschreven. Die zie je zodra je kiest.':alle.length?`Met blind gokken zou het er ongeveer ${komma(kans)} zijn.`:'Bij elke klus kies je uit tekeningen. Zo leert Claude wat je bedoelt.';
+  const beurt=ks.filter(k=>k.status==='wacht'&&(k.voorspellingen.length||k.functies.length)).at(-1),wacht=beurt&&open(beurt);
+  $('kop').textContent=wacht?beurt.titel:alle.length?`${goed} van de ${alle.length} goed bedacht`:'Claude leert wat jij wilt';
+  $('sub').textContent=wacht?(beurt.functies.length?'Claude heeft de functies al bedacht. Tik alleen aan wat niet klopt.':'Tik aan wat je bedoelt.'):alle.length?'Goed betekent: jij hoefde het niet te verbeteren.':'Zeg in één zin wat je wilt. Claude bedenkt de rest.';
   const t=$('treffers');t.replaceChildren();
-  for(const k of ks.filter(k=>k.voorspellingen.length).slice(-12)){
+  for(const k of ks.filter(k=>k.status!=='gestopt'&&(k.voorspellingen.length||k.functies.length)).slice(-12)){
     const r=el('div','klusrij'),b=el('div','blok');r.append(el('span','',k.titel),b);
-    for(const v of k.voorspellingen){const w=v.raak===true?'raak':v.raak===false?'mis':v.antwoord!=null?'nul':'open',i=el('i',w,{raak:'✓',mis:'✕',open:'?',nul:'–'}[w]);
-      i.setAttribute('role','img');i.setAttribute('aria-label',{raak:'Goed voorspeld',mis:'Verkeerd voorspeld',open:'Nog open',nul:'Telt niet mee'}[w]);b.append(i)}
+    for(const v of [...k.voorspellingen,...k.functies]){const w=v.raak===true?'raak':v.raak===false?'mis':v.antwoord!=null?'nul':'open',i=el('i',w,{raak:'✓',mis:'✕',open:'?',nul:'–'}[w]);
+      i.setAttribute('role','img');i.setAttribute('aria-label',`${v.naam||v.vraag}: `+{raak:'goed bedacht',mis:'verkeerd bedacht',open:'nog open',nul:'telt niet mee'}[w]);b.append(i)}
     t.append(r);
   }
   const groep={};for(const k of ks)(groep[k.soort||'overig']??=[]).push(k);
@@ -290,24 +325,27 @@ function tekenKlussen(){
   const openStaan=new Set([...kb.querySelectorAll('details[open]')].map(x=>x.dataset.id));
   kb.replaceChildren(...[...ks].reverse().map(k=>{
     const a=el('article','klus');a.append(el('h3','',k.titel));
-    a.append(el('p','meta',[({wacht:'Wacht op jou',bezig:'Bezig',beoordelen:'Klaar om te bekijken',klaar:'Klaar'}[k.status]||''),datum(k.datum),k.soort].filter(Boolean).join(' · ')));
+    a.append(el('p','meta',[({wacht:'Wacht op jou',bezig:'Bezig',beoordelen:'Klaar om te bekijken',klaar:'Klaar',gestopt:'Gestopt'}[k.status]||''),datum(k.datum),k.soort].filter(Boolean).join(' · ')));
     const st=el('div','strook'),fig=(b,kop,tekst)=>{const i=beeld(b,'');if(!i)return;const f=el('figure'),c=el('figcaption');c.append(el('b','',kop),tekst||'');f.append(i,c);st.append(f)};
     fig(k.beeld,'Begrepen',k.nodig||k.doel);
     for(const v of k.voorspellingen)if(v.antwoord)fig(lijst(v.opties).map(optie).find(o=>o.naam===v.antwoord)?.beeld,v.raak===true?'Goed voorspeld':v.raak===false?'Mis':'Jouw keuze',v.antwoord);
+    for(const f of k.functies)if(f.antwoord===true)fig(f.beeld,f.naam,f.raak?'Zelf bedacht':'Jij zette hem erbij');
     for(const [i,r] of lijst(k.rondes).entries())fig(r.beeld,`Proef ${i+1}`,r.reactie&&`Jij: "${r.reactie}"`);
     if(st.children.length)a.append(st);
     const x=el('details'),d=el('dl');x.dataset.id=k.id;x.open=openStaan.has(k.id);x.append(el('summary','','Lees de details'),d);
     for(const [n,w] of [['Je vroeg',k.gevraagd],['Je doel',k.doel],['Echt nodig',k.nodig],['Klaar als',k.klaar],['Niet doen',k.niet]])if(w)d.append(el('dt','',n),el('dd','',w));
     // Een open gok blijft verborgen, anders stuurt hij je antwoord.
     for(const v of k.voorspellingen)if(v.antwoord)d.append(el('dt','',v.vraag),el('dd','',v.raak===false?`${v.antwoord} (Claude dacht: ${v.gok})`:typeof v.raak==='boolean'?v.antwoord:`${v.antwoord} (telt niet mee voor de score)`));
+    const fs=(kop,t)=>{const n=k.functies.filter(t).map(f=>f.waarom?`${f.naam}: ${f.waarom}`:f.naam);if(n.length)d.append(el('dt','',kop),el('dd','',n.join('\n')))};
+    fs('Erin',f=>f.antwoord??f.gok);fs('Weggelaten',f=>!(f.antwoord??f.gok));if(k.mist)d.append(el('dt','','Je miste'),el('dd','',k.mist));
     lijst(k.rondes).forEach((r,i)=>d.append(el('dt','',`Proef ${i+1}`),el('dd','',[r.gemaakt,r.reactie&&`Jij: "${r.reactie}"`,r.oorzaak&&`Oorzaak: ${r.oorzaak}`].filter(Boolean).join('\n'))));
     a.append(x);
     if(typeof k.link==='string'&&k.link.startsWith('https://')){const p=el('p'),l=el('a','','Bekijk het resultaat');l.href=k.link;l.style.color='var(--link)';p.append(l);a.append(p)}
     return a}));
 }
-const h=window.claude?.hot,foto=()=>({concept:staat.concept,open:staat.open,filter:staat.filter});
+const h=window.claude?.hot,foto=()=>({concept:staat.concept,open:staat.open,om:staat.om,filter:staat.filter});
 async function start(d={}){
-  Object.assign(staat.concept,d.concept);Object.assign(staat.open,d.open);if(d.filter)staat.filter=d.filter;
+  Object.assign(staat.concept,d.concept);Object.assign(staat.open,d.open);Object.assign(staat.om,d.om);if(d.filter)staat.filter=d.filter;
   h?.snapshot?.(foto);
   tekenKlussen();
   const klok=setTimeout(()=>{$('melding').textContent='De gegevens zijn nog niet te bereiken. Kijk of je verbinding hebt.'},10000);
@@ -315,7 +353,7 @@ async function start(d={}){
   if(!db){clearTimeout(klok);$('melding').textContent='Het geheugen is hier niet te openen. Open de pagina op claude.ai terwijl je bent ingelogd.';$('sub').textContent='';return}
   const fout=()=>{clearTimeout(klok);$('melding').textContent='De verbinding met het geheugen is weg. Open de pagina opnieuw.'};
   const ok=s=>{if(!s.metadata?.fromCache){clearTimeout(klok);$('melding').textContent=''}};
-  db.collection('regels').onSnapshot(s=>{ok(s);staat.regels=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(ORDE[a.status]??1)-(ORDE[b.status]??1)||lijst(b.bewijs).length-lijst(a.bewijs).length||a.id.localeCompare(b.id));tekenFilters();tekenRegels()},fout);
+  db.collection('regels').onSnapshot(s=>{ok(s);staat.regels=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(b.gebied===EERST)-(a.gebied===EERST)||(ORDE[a.status]??1)-(ORDE[b.status]??1)||lijst(b.bewijs).length-lijst(a.bewijs).length||a.id.localeCompare(b.id));tekenFilters();tekenRegels()},fout);
   db.collection('oordelen').onSnapshot(s=>{staat.oordelen=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));tekenFilters();tekenRegels()},fout);
   db.collection('klussen').onSnapshot(s=>{ok(s);staat.klussen=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.id.localeCompare(b.id));tekenBeurt();tekenKlussen()},fout);
   db.collection('keuzes').onSnapshot(s=>{staat.keuzes=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));tekenBeurt();tekenKlussen()},fout);
