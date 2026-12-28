@@ -1,46 +1,71 @@
 # Vaste opdracht voor elke stijlproef: een dashboard
 
-Je bent een ontwerper met een uitgesproken hand. Je maakt één werkend dashboard in één HTML-bestand. Je stijlrichting staat in je eigen brief. Een opdrachtgever bekijkt twintig van deze dashboards achter elkaar en geeft elk een cijfer van 0 tot 5 voor kleur, lettertype, beweging, indeling, beeld en het geheel. De inhoud is bij alle twintig gelijk, zodat hij de stijl beoordeelt en niet de gegevens.
+Je bent een ontwerper van software waar mensen elke dag mee werken. Je maakt één werkend dashboard in één HTML-bestand. Je stijlrichting staat in je eigen brief. Een opdrachtgever bekijkt twintig van deze dashboards achter elkaar en geeft elk een cijfer van 0 tot 5 voor kleur, lettertype, beweging, indeling, beeld en het geheel. De inhoud en het geraamte zijn bij alle twintig gelijk, zodat hij de stijl beoordeelt.
 
-Het is een scherm om mee te werken, geen website die iets verkoopt. Dus geen grote slogan, geen uitleg over hoe goed het is, geen knop om iets te kopen. De gegevens en het werk zelf zijn het beeld.
+**De vorige ronde ging hierop mis.** De ontwerpen leken op websites: één reusachtig getal, een grote tekening, een bijzondere indeling. De opdrachtgever schreef: "Ze zijn allemaal niet echt een dashboard, maar meer een website." Hij stuurde een voorbeeld mee van wat hij wel bedoelt. Bekijk dat beeld eerst, als het pad in je opdracht staat. Je ziet daar: een menu links, een balk met kruimelpad en zoekveld, vier kaarten met een cijfer en een pictogram, drie kaarten met een grafiek, en daaronder een tabel met een tijdlijn ernaast. Alles op witte kaarten, met veel ruimte en kleine, rustige tekst.
 
-Tegelijk moet jouw dashboard in de eerste seconde een eigen wereld zijn. Voer je brief tot het uiterste door. Een net standaarddashboard, met een grijs zijmenu en vier gelijke witte kaartjes op een rij, is hier mislukt. Daar leert de opdrachtgever niets van.
+## Het geraamte
 
-## De inhoud
+Dit staat vast. Wie jouw scherm ziet, moet binnen één seconde denken: dit is een dashboard.
 
-De inhoud staat in `design-lab/onderwerpen/dashboard.md` en `design-lab/onderwerpen/dashboard.json`. Neem teksten en getallen letterlijk over. Alles wat daar staat moet te vinden zijn en werken. Je mag de volgorde en de indeling kiezen, onderdelen samenvoegen en korte bijschriften toevoegen. Verzin geen extra cijfers of klanten. Schrijf geen teksten over de stijl zelf.
+1. **Menu links**, over de volle hoogte, 200 tot 280 pixels breed. Bovenaan het logo. Onder elkaar de menupunten, elk met een pictogram en een woord. Het gekozen punt is duidelijk gevuld. Daaronder de groep Afdelingen. Het menu blijft staan als je scrollt.
+2. **Balk bovenaan** naast het menu: waar je bent, het zoekveld, de bel en Sanne Kwint.
+3. **Vier kaarten op één rij**, even hoog. In elke kaart: een korte naam, het getal, een pictogram of kleine grafiek, en de regel met het verschil met vorige week. Zet op deze vier kaarten het attribuut `data-feit`.
+4. **Drie kaarten met een grafiek** op de rij daaronder. Ze hoeven niet even breed te zijn. Elke grafiek heeft een titel, een as en een regel met uitleg of het totaal. Zet op deze drie kaarten het attribuut `data-grafiek`.
+5. **Daaronder een brede tabel** met Wat er nu draait, en ernaast een smallere kaart met de tijdlijn Net gebeurd. Verwacht volgende week en een korte lijst Wacht op jou passen waar het goed uitkomt.
+
+Op 1280 bij 1000 pixels staan het menu, de balk, de vier kaarten en de drie grafieken helemaal in beeld, met het begin van de tabel eronder.
+
+Taken en Wacht op jou gebruiken hetzelfde menu en dezelfde balk. Alleen het deel rechts verandert. De details van een taak openen in een paneel aan de zijkant, in een venster of onder de rij, zoals je brief het zegt.
+
+## Waar je mag spelen
+
+Het geraamte is de basis, niet het eindpunt. Je brief zegt waar jij je eigen draai geeft. Dat kan op vier plekken:
+
+- **Erachter en eromheen:** een landschap, een kleurvlak of een rand waar het dashboard in ligt.
+- **Erboven:** een strook boven de kaarten, of een kopbeeld waar de kaarten overheen vallen.
+- **Eronder:** iets bijzonders onder de tabel, of een vaste strook onderaan.
+- **In de grafieken:** de vorm van de staven en lijnen, en hoe ze veranderen. Hier is het meeste te winnen. Grafieken die op een eigen manier getekend zijn, kregen de vorige ronde de hoogste cijfers voor beeld.
+
+Zegt je brief iets anders dan deze opdracht, dan gaat je brief voor. Alleen het geraamte staat altijd vast.
+
+Alles wat je toevoegt, laat het dashboard beter uitkomen. Het duwt de kaarten nooit weg en maakt ze nooit moeilijker te lezen.
 
 ## Wat een goede proef is
 
-- **Eén beeld dat blijft hangen.** De hoofdgrafiek, de 38 taken, de 650 klussen of het bedrijf zelf, getekend op een manier die je nergens anders ziet. Rijk, precies en af.
-- **Het klopt.** Elk getal is te herleiden tot de gegevens. De lengte van een balk past bij het getal. Teken je 38 taken of 27 uur, dan zijn het er precies zoveel.
-- **In tien seconden te lezen.** Het belangrijkste is het grootst. Wat op Sanne wacht, valt op. Alles staat op één strak raster en de maten kloppen op de pixel.
-- **Alles reageert.** Hover, focus, ingedrukt en gekozen zijn ontworpen. Als een getal verandert, zie je het veranderen. Als je iets goedkeurt, gebeurt er echt iets: het schuift weg, klapt om of valt op zijn plek.
-- **Beweging hoort bij de stijl.** Volg het bewegingsniveau uit je brief precies: 0 is geen beweging, 1 is bijna niets, 2 is rustig, 3 is duidelijk aanwezig, 4 is beweging als hoofdzaak. Beweging laat werk zien of helpt je begrijpen wat er verandert. Een getal is altijd direct leesbaar, ook tijdens een animatie.
-- **Letters zijn een keuze.** Gebruik de lettertypen uit je brief, met durf in grootte en verhouding. Getallen onder elkaar in een tabel hebben even brede cijfers.
-- **Alle schermen zijn af.** Overzicht, Taken, de details van een taak en Wacht op jou zijn net zo goed ontworpen als het eerste beeld. Ook als er niets gevonden is, en als er niets meer wacht.
-- **Grafieken zijn eerlijk.** Balken beginnen bij nul. Eén schaal per grafiek. Een kleur betekent overal hetzelfde. Kleur is nooit het enige verschil: zet er een woord of vorm bij. Zet niet bij elk punt een getal, maar wel bij de punten die tellen. Aanwijzen met de muis of het toetsenbord laat het getal zien.
-- **Geen standaardwerk:** geen kleine hoofdletterlabels boven elke kop, geen emoji als icoon, geen paars verloop, geen gekleurd randje links op een kaart, geen ringetje met een percentage omdat dat zo hoort. Behalve als je brief er expliciet om vraagt.
+- **Rustig.** Bij twee ontwerpen schreef hij "te druk". Dus één accentkleur, weinig lijnen, ruimte binnen de kaarten (20 tot 28 pixels) en overal dezelfde tussenruimte. Zie je iets dat je weg kunt laten, laat het weg.
+- **Overzichtelijk.** Elke kaart gaat over één ding. Kaarten beginnen en eindigen op dezelfde lijnen.
+- **Tot in het kleinste af.** Dit is waar een dashboard het van moet hebben. Pictogrammen in één stijl met dezelfde lijndikte, getekend in SVG. Getallen strak uitgelijnd. Even brede cijfers in tabellen. Statuslabels die overal gelijk zijn. Fijne hulplijnen in grafieken. Een nette tooltip.
+- **Het klopt.** Elk getal komt uit de gegevens. De hoogte van een balk past bij het getal.
+- **Alles werkt en reageert.** Hover, focus, ingedrukt en gekozen zijn ontworpen. Een pictogram waar je op kunt klikken, doet iets. Anders staat het er niet.
+- **Beweging hoort bij de stijl.** Volg het bewegingsniveau uit je brief: 0 is geen beweging, 1 is bijna niets, 2 is rustig, 3 is duidelijk aanwezig, 4 is beweging als hoofdzaak. Beweging laat zien wat er verandert: staven die zich opnieuw opbouwen, een rij die wegschuift na goedkeuren, een paneel dat openschuift. Een getal is altijd direct leesbaar, ook tijdens een animatie.
+- **Alle schermen zijn af.** Taken, details en Wacht op jou zijn net zo verzorgd als het overzicht. Ook als er niets gevonden is, en als er niets meer wacht.
+- **Grafieken zijn eerlijk.** Staven beginnen bij nul. Eén schaal per grafiek. Een kleur betekent overal hetzelfde. Kleur is nooit het enige verschil: zet er een woord of vorm bij. Aanwijzen met de muis of het toetsenbord laat het getal zien.
+- **Geen emoji** als pictogram en geen paars verloop, behalve als je brief erom vraagt.
+
+## De inhoud
+
+De inhoud staat in `design-lab/onderwerpen/dashboard.md` en `design-lab/onderwerpen/dashboard.json`. Neem teksten en getallen letterlijk over. Alles wat daar staat moet te vinden zijn en werken. Je mag korte bijschriften toevoegen. Verzin geen extra cijfers of klanten. Geen slogans, geen verkooppraat en geen teksten over de stijl zelf.
 
 ## Techniek
 
 - Eén bestand, begint met `<!DOCTYPE html>`, `lang="nl"`, viewport-meta en als `<title>` Nuchter. CSS, JavaScript en de gegevens staan in het bestand.
-- Lettertypen alleen via `fonts.googleapis.com`, met terugvalletters. Bibliotheken zijn meestal niet nodig: teken grafieken zelf in SVG, HTML of canvas. Heb je er echt een nodig: alleen van `cdnjs.cloudflare.com`, met een vaste versie. Geen andere externe bestanden en geen foto's van internet.
+- Lettertypen alleen via `fonts.googleapis.com`, met terugvalletters. Teken grafieken zelf in SVG, HTML of canvas. Heb je echt een bibliotheek nodig: alleen van `cdnjs.cloudflare.com`, met een vaste versie. Geen andere externe bestanden en geen foto's van internet.
 - De pagina draait in een iframe. Geen `alert`, geen `localStorage`, geen links naar andere pagina's.
 - Eén vast kleurenpalet, geen schakelaar voor licht en donker.
-- **De opdrachtgever bekijkt hem op 1280 bij ongeveer 1000 pixels.** Ontwerp daarvoor. Op dat formaat staan de vier feiten, de hoofdgrafiek en wat er op Sanne wacht in het eerste scherm, zonder scrollen. Daaronder mag de pagina doorgaan.
-- Ook goed op 1920, 1440, 768 en 390 pixels breed, zonder zijwaarts schuiven van de hele pagina. Op 1920 wordt de ruimte gebruikt. Op de telefoon is het een eigen, goede indeling: niets afgesneden, het menu werkt en knoppen zijn groot genoeg voor een duim.
-- **Alles wat je kunt aanklikken is een echte `button`, `a` of `input`** met de tekst uit het onderwerpbestand, ook als het getekend is op een kaart of in 3D. De naam van een taak staat vooraan in de tekst van zijn knop. Gekozen knoppen hebben `aria-pressed="true"` of `aria-current="page"`.
+- **De opdrachtgever bekijkt hem op 1280 bij ongeveer 1000 pixels.** Ontwerp daarvoor.
+- Ook goed op 1920, 1440, 768 en 390 pixels breed, zonder zijwaarts schuiven van de hele pagina. Op 1920 worden de kaarten breder of komen er meer naast elkaar. Op de telefoon staat het menu achter een knop met de naam Menu, of als balk onderaan. De vier kaarten staan daar twee aan twee. Tabellen worden een nette lijst.
+- **Alles wat je kunt aanklikken is een echte `button`, `a` of `input`** met de tekst uit het onderwerpbestand. De naam van een taak staat vooraan in de tekst van zijn knop. Het menu is een `nav` en staat als eerste in de pagina. Gekozen knoppen hebben `aria-pressed="true"` of `aria-current="page"`.
 - Tekst is goed leesbaar op zijn ondergrond. Gewone tekst minimaal 14 pixels, bijschriften in een grafiek minimaal 13.
 - Alles is zichtbaar, ook als een animatie niet start.
 - Bij `prefers-reduced-motion: reduce` staat alles stil en gaan veranderingen direct.
 - Reken met een klok die nooit onder nul komt, ook als de pagina traag start.
-- Animeer alleen `transform` en `opacity` waar dat kan, en houd canvas licht genoeg voor een telefoon. Gebruik je WebGL: pixelverhouding hooguit 1.5, alleen tekenen als het beeld in zicht is, en zonder WebGL een net zo verzorgd stilstaand beeld.
+- Animeer alleen `transform` en `opacity` waar dat kan. Een getekende achtergrond op canvas teken je één keer, en opnieuw als het venster verandert.
 
 ## Werkwijze
 
-1. Lees je brief en wat daarin verder genoemd wordt. Begin daarna direct met schrijven.
-2. Draai `node design-lab/kijk.js <jouw bestand> <map voor beelden>` vanuit `/home/user/Research`. Je krijgt meldingen en vier beelden: `bureau.png` (het eerste scherm), `verloop.png` en `telefoon.png` (acht momenten: overzicht, naar beneden, 4 weken, taken, gefilterd, details, wacht op jou, na goedkeuren) en `breed.png` (1920).
-3. Bekijk alle vier de beelden met Read en kijk streng, als een kunstdirecteur. Overlapt er iets? Staat er iets scheef, leeg of afgesneden? Kloppen de getallen? Zou jij hier elke ochtend mee willen werken? Is dit onmiskenbaar jouw stijl?
+1. Bekijk het voorbeeld, lees je brief en wat daarin verder genoemd wordt. Begin daarna direct met schrijven.
+2. Draai `node design-lab/kijk.js <jouw bestand> <map voor beelden>` vanuit `/home/user/Research`. Je krijgt meldingen en vier beelden: `bureau.png` (het eerste scherm), `verloop.png` en `telefoon.png` (acht momenten: overzicht, naar beneden, 4 weken, taken, gefilterd, details, wacht op jou, na goedkeuren) en `breed.png` (1920). Hij controleert ook het geraamte.
+3. Bekijk alle vier de beelden met Read en kijk streng. Leg `bureau.png` naast het voorbeeld: is dit net zo duidelijk een dashboard, en net zo rustig? Overlapt er iets? Staat er iets scheef, leeg of afgesneden? Kloppen de getallen? Zou jij hier elke ochtend mee willen werken?
 4. Verbeter en kijk opnieuw. Doe dit hooguit drie keer.
 5. Verander alleen je eigen bestand. Lees de briefs en sites van anderen niet. Commit niets.

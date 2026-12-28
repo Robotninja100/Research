@@ -47,6 +47,8 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 ## 6. Bouwen en controleren
 - Schrijf wat de opdrachtgever mooi vindt in `rondes/MM/richting.md` en verwijs ernaar in de briefs, behalve in die van de tegenproeven.
 - Start de workflow `stijlronde` met `{ ronde: 'MM', onderwerp: '...', ids: [...], beelden: '<scratchmap>', tweelingen: [{ id, bron }] }`. Is het onderwerp een scherm om mee te werken, geef dan ook `opdracht: 'opdracht-dashboard.md'` mee. Een tweeling staat niet in `ids`. Zijn brief beschrijft het ene verschil.
+- Stuurde de opdrachtgever een voorbeeldbeeld, geef het pad dan mee als `voorbeeld`. Zet het niet in de repo als het van een ander is.
+- Een dashboard heeft een vast geraamte (menu links, balk, vier kaarten, drie grafieken, tabel met tijdlijn). Zet `geraamte` in `plan.json`, dan controleren `kijk.js` en `bedien.js` dat ook.
 - Draai `node design-lab/kijk.js` per site en `node design-lab/bedien.js MM` voor de hele ronde. Bekijk zelf van elke site de beelden. Laat alleen echte fouten herstellen (overlap, afgesneden tekst, leeg beeld), niet de stijl.
 - Zet per site een schermbeeld van 960 pixels breed in `rondes/MM/beelden/<id>.jpg`.
 

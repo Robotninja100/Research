@@ -4,7 +4,7 @@ Hier zoeken we een designsysteem door te kijken en te kiezen. Elke ronde maken t
 
 Kijkwijzer: https://claude.ai/artifact/WbfVzE1wf269E4hG72a9TV
 
-Binnen een ronde is de inhoud van alle sites gelijk. Zo gaat het oordeel over de stijl en niet over het onderwerp. Ronde 1 en 2 gingen over een verzonnen thuisbatterij, ronde 3 over een verzonnen AI-collega, ronde 4 over een verzonnen adviesbureau voor AI en ronde 5 over het dashboard van dat bureau.
+Binnen een ronde is de inhoud van alle sites gelijk. Zo gaat het oordeel over de stijl en niet over het onderwerp. Ronde 1 en 2 gingen over een verzonnen thuisbatterij, ronde 3 over een verzonnen AI-collega, ronde 4 over een verzonnen adviesbureau voor AI en ronde 5 en 6 over het dashboard van dat bureau.
 
 | Bestand | Wat het is |
 |---|---|

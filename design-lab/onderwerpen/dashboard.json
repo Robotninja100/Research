@@ -55,5 +55,10 @@
   ["10:31", "14 mails gesorteerd"],
   ["10:24", "Werkbon 2291 uitgewerkt"],
   ["10:17", "Offerte voor familie Bakker klaargezet"]
- ]
+ ],
+ "verwerktPerWeek": [{"week": 40, "klussen": 96}, {"week": 41, "klussen": 148}, {"week": 42, "klussen": 171}, {"week": 43, "klussen": 224}, {"week": 44, "klussen": 298}, {"week": 45, "klussen": 342}, {"week": 46, "klussen": 371}, {"week": 47, "klussen": 463}, {"week": 48, "klussen": 521}, {"week": 49, "klussen": 548}, {"week": 50, "klussen": 604}, {"week": 51, "klussen": 650}],
+ "zonderHulpPerWeek": [{"week": 40, "procent": 71}, {"week": 41, "procent": 74}, {"week": 42, "procent": 78}, {"week": 43, "procent": 80}, {"week": 44, "procent": 83}, {"week": 45, "procent": 85}, {"week": 46, "procent": 86}, {"week": 47, "procent": 89}, {"week": 48, "procent": 91}, {"week": 49, "procent": 92}, {"week": 50, "procent": 94}, {"week": 51, "procent": 95}],
+ "verwerktPerDag": [155, 124, 125, 133, 113],
+ "vorigeWeek": {"uur": 26, "klussen": 604, "zonderHulp": 94, "wachten": 5},
+ "takenPerAfdeling": [{"afdeling": "Administratie", "taken": 6}, {"afdeling": "Verkoop", "taken": 8}, {"afdeling": "Planning", "taken": 6}, {"afdeling": "Buitendienst", "taken": 7}, {"afdeling": "Magazijn", "taken": 5}, {"afdeling": "Personeel", "taken": 6}]
 }

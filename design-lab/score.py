@@ -38,5 +38,5 @@ for i, s in gok.items():
         soorten.setdefault(s.get('soort'), []).append(echt[i]['cijfer'])
 print('gemiddelde per soort:', ', '.join(f'{k} {sum(v) / len(v):.2f}' for k, v in soorten.items()))
 for i, s in gok.items():
-    if s.get('soort') == 'tegenproef' or abs(s['cijfer'] - echt[i]['cijfer']) > 1:
+    if i in echt and (s.get('soort') == 'tegenproef' or abs(s['cijfer'] - echt[i]['cijfer']) > 1):
         print(f"  {i} ({s['soort']}): voorspeld {s['cijfer']}, gekregen {echt[i]['cijfer']}")

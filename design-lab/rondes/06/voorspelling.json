@@ -1,0 +1,227 @@
+{
+ "ronde": 6,
+ "vastgelegd": "voor het bouwen en voor het beoordelen",
+ "schaal": "0 lelijk tot 5 prachtig, per onderdeel en voor het geheel",
+ "sites": [
+  {
+   "id": "01-helder",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 5,
+   "beeld": 3,
+   "waarom": "Komt het dichtst bij het voorbeeld dat hij stuurde. Blauw en wit kreeg in Rekenblad een 4."
+  },
+  {
+   "id": "02-kader",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 1,
+   "letter": 3,
+   "beweging": 3,
+   "indeling": 2,
+   "beeld": 2,
+   "waarom": "Hij schreef: \"Ik hou niet van die zwarte randen stijl.\" Hier is dat de hele stijl."
+  },
+  {
+   "id": "03-raam",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 5,
+   "beeld": 5,
+   "waarom": "Een rustig dashboard voor een geschilderd landschap: precies de opbouw van zijn eigen voorbeeld."
+  },
+  {
+   "id": "04-limoen",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Tegels was grijs, zwart en limoen en kreeg een 5. De grafiek heeft karakter."
+  },
+  {
+   "id": "05-rail",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 2,
+   "indeling": 4,
+   "beeld": 2,
+   "waarom": "Rustig en overzichtelijk, maar misschien te kaal om mooi te vinden."
+  },
+  {
+   "id": "06-hemel",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 5,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Papiervlucht had deze kleuren en kreeg als enige een 5 voor kleur."
+  },
+  {
+   "id": "07-glas",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Glazen huis en Prisma kregen een 5. Het risico is dat het druk wordt."
+  },
+  {
+   "id": "08-flank",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "De blokjes van Wand kregen een 4 voor beeld. Nu in een echt dashboard."
+  },
+  {
+   "id": "09-saldo",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Herkenbaar, rustig en verzorgd. Donkergroen is een gok."
+  },
+  {
+   "id": "10-avond",
+   "soort": "bouwen",
+   "cijfer": 3,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 5,
+   "beeld": 3,
+   "waarom": "Tweeling van Helder. Donker kreeg eerder een 3 of een 4, en zijn voorbeeld is licht."
+  },
+  {
+   "id": "11-dok",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 3,
+   "beeld": 3,
+   "waarom": "De strook onderaan is iets bijzonders, maar maakt het scherm voller."
+  },
+  {
+   "id": "12-lijn",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Koers kreeg een 4 op bijna alles. Dit is dezelfde stijl met het geraamte dat hij miste."
+  },
+  {
+   "id": "13-zilver",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Chroom kreeg een 5, maar een apparaat nadoen kan ouderwets ogen."
+  },
+  {
+   "id": "14-meldkamer",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 2,
+   "letter": 2,
+   "beweging": 3,
+   "indeling": 1,
+   "beeld": 2,
+   "waarom": "Cockpit was volgens hem \"veelste druk\". Dit is nog voller en bont."
+  },
+  {
+   "id": "15-kleurkaart",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Duidelijk en vrolijk, maar vier kleuren is er misschien een paar te veel."
+  },
+  {
+   "id": "16-vlak",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 5,
+   "beeld": 4,
+   "waarom": "Wand kreeg de eerste 5 ooit voor indeling. Dit is Wand als dashboard, met meer wit."
+  },
+  {
+   "id": "17-drieluik",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 2,
+   "waarom": "Een bekende, handige indeling. Netjes, zonder groot beeld."
+  },
+  {
+   "id": "18-horizon",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Het landschap uit zijn voorbeeld, maar dan met betekenis."
+  },
+  {
+   "id": "19-linde",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 0,
+   "letter": 0,
+   "beweging": 2,
+   "indeling": 3,
+   "beeld": 1,
+   "waarom": "Beige met schreefletters kreeg in elke ronde een 0 of een 1."
+  },
+  {
+   "id": "20-pluim",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 1,
+   "letter": 2,
+   "beweging": 3,
+   "indeling": 3,
+   "beeld": 2,
+   "waarom": "Pasteltinten en zachte vormen. Hij wil strak, niet zacht."
+  }
+ ]
+}

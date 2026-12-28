@@ -8,7 +8,8 @@ const [ronde, van = 0, tot = 99] = process.argv.slice(2);
 const D = path.join(__dirname, 'rondes', ronde, 'sites');
 
 // Wat er per onderwerp te bedienen valt.
-const NAAM = JSON.parse(fs.readFileSync(path.join(D, '../plan.json'))).onderwerp || 'nocht';
+const PLAN = JSON.parse(fs.readFileSync(path.join(D, '../plan.json')));
+const NAAM = PLAN.onderwerp || 'nocht';
 const T = {
   advies: {
     schuif: [[1, 'Kennismaking'], [7, 'Kennismaking'], [8, 'AI-audit'], [40, 'AI-audit'], [41, 'Samen bouwen'], [80, 'Samen bouwen']], uitkomst: /(Kennismaking|AI-audit|Samen bouwen)/gi,
@@ -45,6 +46,13 @@ async function testDashboard(p, r) {
   await heeft('Kwint Installaties', 'kop'); await heeft('Sanne Kwint', 'kop'); await heeft('650', 'feit'); await heeft('95', 'feit');
   await doe(klik(p, '4 weken'), 'knop 4 weken'); await heeft('96', '4 weken');
   await doe(klik(p, '12 weken'), 'knop 12 weken'); await heeft('182', '12 weken');
+  if (PLAN.geraamte) { // menu aan de zijkant met afdelingen, en een zoekveld dat vanaf elk scherm werkt
+    await doe(naar(p, 'Verkoop'), 'menu Verkoop'); await heeft('8 taken', 'afdeling Verkoop');
+    await doe(naar(p, 'Overzicht'), 'menu Overzicht');
+    const z = p.locator('input:visible').first();
+    await z.fill('ketel').catch(() => r.push('zoekveld in de balk niet te vinden')); await heeft('Ketels keuren', 'zoeken vanaf het overzicht');
+    await p.locator('input:visible').first().fill('').catch(() => {});
+  }
   await doe(naar(p, 'Taken'), 'menu Taken');
   for (const [k, t] of [['Niet doen', '17 taken'], ['Later', '12 taken'], ['In bouw', '3 taken'], ['Draait', '6 taken'], ['Alles', '38 taken']]) { await doe(klik(p, k), 'filter ' + k); await heeft(t, 'filter ' + k); }
   const zoek = p.locator('input:not([type=range]):not([type=checkbox]):not([type=radio]):visible').first();

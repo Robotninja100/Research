@@ -518,5 +518,114 @@
     "voorspeld": 4
    }
   ]
+ },
+ {
+  "ronde": "06",
+  "sites": [
+   {
+    "id": "01-helder",
+    "naam": "Helder",
+    "voorspeld": 4
+   },
+   {
+    "id": "02-kader",
+    "naam": "Kader",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "03-raam",
+    "naam": "Raam",
+    "voorspeld": 5
+   },
+   {
+    "id": "04-limoen",
+    "naam": "Limoen",
+    "voorspeld": 4
+   },
+   {
+    "id": "05-rail",
+    "naam": "Rail",
+    "voorspeld": 3
+   },
+   {
+    "id": "06-hemel",
+    "naam": "Hemel",
+    "voorspeld": 4
+   },
+   {
+    "id": "07-glas",
+    "naam": "Glas",
+    "voorspeld": 4
+   },
+   {
+    "id": "08-flank",
+    "naam": "Flank",
+    "voorspeld": 4
+   },
+   {
+    "id": "09-saldo",
+    "naam": "Saldo",
+    "voorspeld": 4
+   },
+   {
+    "id": "10-avond",
+    "naam": "Avond",
+    "voorspeld": 3
+   },
+   {
+    "id": "11-dok",
+    "naam": "Dok",
+    "voorspeld": 3
+   },
+   {
+    "id": "12-lijn",
+    "naam": "Lijn",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-zilver",
+    "naam": "Zilver",
+    "voorspeld": 3
+   },
+   {
+    "id": "14-meldkamer",
+    "naam": "Meldkamer",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "15-kleurkaart",
+    "naam": "Kleurkaart",
+    "voorspeld": 3
+   },
+   {
+    "id": "16-vlak",
+    "naam": "Vlak",
+    "voorspeld": 4
+   },
+   {
+    "id": "17-drieluik",
+    "naam": "Drieluik",
+    "voorspeld": 4
+   },
+   {
+    "id": "18-horizon",
+    "naam": "Horizon",
+    "voorspeld": 4
+   },
+   {
+    "id": "19-linde",
+    "naam": "Linde",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "20-pluim",
+    "naam": "Pluim",
+    "voorspeld": 2,
+    "tegenproef": true
+   }
+  ]
  }
 ]

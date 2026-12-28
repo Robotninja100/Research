@@ -8,28 +8,33 @@ Alle gegevens staan in `design-lab/onderwerpen/dashboard.json`. Neem ze letterli
 
 ## Vast in beeld
 
-- De naam Nuchter, de klant Kwint Installaties, Sanne Kwint, en: Vrijdag 18 december, week 51.
-- **Menu:** Overzicht, Taken, Wacht op jou. Alle drie werken. Het mogen aparte schermen zijn of plekken op één pagina. Bij Wacht op jou staat hoeveel er wachten.
+- **Menu aan de linkerkant.** Bovenaan de naam Nuchter. Daaronder Overzicht, Taken en Wacht op jou, met een pictogram ervoor. Bij Wacht op jou staat hoeveel er wachten. Daaronder een groep **Afdelingen**: Administratie 6, Verkoop 8, Planning 6, Buitendienst 7, Magazijn 5, Personeel 6. Klik je op een afdeling, dan open je Taken met alleen die afdeling. Klik je op Taken, dan zie je weer alle 38.
+- **Balk bovenaan:** waar je bent (bijvoorbeeld Kwint Installaties / Overzicht), het zoekveld, een bel met Net gebeurd erachter, en Sanne Kwint.
+- Ergens op het scherm: Vrijdag 18 december, week 51.
 
 ## Overzicht
 
-1. **Vier feiten van deze week:**
+1. **Vier kaarten op één rij:**
    - 27 uur bespaard, 1 meer dan vorige week
-   - 650 klussen verwerkt
-   - 95 procent zonder hulp (618 van de 650)
-   - 3 wachten op jou
-2. **Bespaarde uren per week**, week 40 tot en met 51. Dit is de hoofdgrafiek. Twee knoppen: **4 weken** en **12 weken**. Hij begint op 12 weken. Het totaal verandert mee: 96 uur of 182 uur. Wie een week aanwijst, ziet het getal van die week.
-3. **Wat er nu draait:** de zes taken met hun stand, wat ze deze week verwerkten en hoeveel uur dat scheelt.
-4. **Waar de tijd vrijkomt:** de 27 uur per afdeling: Administratie 9, Verkoop 8, Planning 5, Buitendienst 4, Magazijn 1.
-5. **Net gebeurd:** de laatste vijf dingen met hun tijd.
-6. **Verwacht volgende week:** 27 uur. Dit getal is de som van alle taken die draaien. Het verandert zodra je een taak pauzeert.
+   - 650 klussen verwerkt, 46 meer dan vorige week
+   - 95 procent zonder hulp, 1 punt meer dan vorige week (618 van de 650)
+   - 3 wachten op jou, vorige week 5
+2. **Drie kaarten met een grafiek:**
+   - **Bespaarde uren per week**, week 40 tot en met 51. Dit is de hoofdgrafiek. Twee knoppen: **4 weken** en **12 weken**. Hij begint op 12 weken. Het totaal verandert mee: 96 uur of 182 uur.
+   - **Klussen per dag**, deze week: 155, 124, 125, 133 en 113.
+   - **Waar de tijd vrijkomt**, de 27 uur per afdeling: Administratie 9, Verkoop 8, Planning 5, Buitendienst 4, Magazijn 1.
+   - Wie een punt of balk aanwijst, ziet het getal. In het gegevensbestand staan ook de klussen en het percentage zonder hulp per week, bijvoorbeeld voor een kleine lijn in een kaart.
+3. **Wat er nu draait:** een tabel met de zes taken, hun afdeling, hun stand, wat ze deze week verwerkten, hoeveel daarvan zonder hulp ging en hoeveel uur dat scheelt.
+4. **Net gebeurd:** een tijdlijn met de laatste vijf dingen en hun tijd.
+5. **Verwacht volgende week:** 27 uur. Dit getal is de som van alle taken die draaien. Het verandert zodra je een taak pauzeert.
+6. **Wacht op jou** mag hier ook als korte lijst staan, met een weg naar het scherm.
 
 ## Taken
 
-Alle 38 taken met naam, afdeling en stand: Draait 6, In bouw 3, Later 12, Niet doen 17.
+Een tabel of lijst met alle 38 taken: naam, afdeling, uren per week en stand. Draait 6, In bouw 3, Later 12, Niet doen 17.
 
 - **Knoppen om te kiezen:** Alles, Draait, In bouw, Later, Niet doen. Met een regel die het aantal noemt, precies zo: "17 taken", of "1 taak".
-- **Zoekveld:** Zoek een taak. Filtert direct tijdens het typen. Vindt hij niets, dan staat er: Geen taak gevonden.
+- **Zoekveld:** Zoek een taak. Het staat in de balk bovenaan, op elk scherm. Begin je te typen, dan opent Taken en filtert de lijst direct. Vindt hij niets, dan staat er: Geen taak gevonden.
 - **Klik op een taak** en je ziet de details: afdeling, uren per week, de stand en de reden. Bij Draait ook: uren nu, bespaard, verwerkt en zonder hulp. Bij In bouw: klaar op die datum.
 - **Pauzeren:** bij de details van een taak die draait staat een knop Pauzeren. Daarna staat de taak op Gepauzeerd en heet de knop Hervatten. Verwacht volgende week verandert mee. Pauzeer je Offertes opstellen, dan wordt 27 uur 19 uur.
 
@@ -42,6 +47,6 @@ Drie dingen die de AI niet zelf doet. Per ding: de titel, het detail, de reden w
 
 ## Zo laat je AI aan het werk zien
 
-Het werk zelf is het beeld: offertes die klaarstaan, facturen die geboekt worden, mails die naar de juiste afdeling gaan, busjes, werkbonnen, een magazijn. Of de 38 taken, de 650 klussen en de 27 uur zelf, zo getekend dat je ze kunt tellen.
+Met cijfers, grafieken, een tabel en een tijdlijn. Het werk staat er gewoon: 18 offertes, 64 facturen, 386 mails.
 
-Niet gebruiken, want dat doet elk AI-scherm al: robots, gezichtjes, hersenen, glinsterende sterretjes, netwerken van lichtpuntjes, een gloeiende bol, "Goedemorgen, Sanne" met een zwaaiend handje.
+Niet gebruiken: robots, gezichtjes, hersenen, glinsterende sterretjes, netwerken van lichtpuntjes, een gloeiende bol, "Goedemorgen, Sanne" met een zwaaiend handje. Ook geen tekeningen van busjes, ketels of gebouwen.

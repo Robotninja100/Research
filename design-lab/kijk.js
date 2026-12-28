@@ -11,7 +11,8 @@ const url = 'file://' + path.resolve(bestand);
 const TOEGESTAAN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 const meldingen = new Set();
 const plan = path.join(path.dirname(path.resolve(bestand)), '../plan.json');
-const dashboard = fs.existsSync(plan) && JSON.parse(fs.readFileSync(plan)).onderwerp === 'dashboard';
+const P = fs.existsSync(plan) ? JSON.parse(fs.readFileSync(plan)) : {};
+const dashboard = P.onderwerp === 'dashboard';
 
 async function open(browser, width, height) {
   const p = await browser.newPage({ viewport: { width, height } });
@@ -77,6 +78,23 @@ async function stappen(p, waar) {
   return beelden;
 }
 
+// Is het echt een dashboard? Menu links, zoekveld boven, vier kaarten op een rij, drie grafieken in het eerste scherm.
+async function geraamte(p) {
+  const { vind } = require('./klik.js'), H = await p.evaluate(() => innerHeight), mis = m => meldingen.add('Geraamte: ' + m);
+  const doos = async n => { const e = await vind(p, n); return e && e.boundingBox(); };
+  const menu = await Promise.all(['Overzicht', 'Taken', 'Wacht op jou', 'Verkoop'].map(doos));
+  if (menu.some(m => !m)) mis('niet alle menupunten zijn te zien (Overzicht, Taken, Wacht op jou, Verkoop)');
+  else if (menu.some(m => m.x > 340) || menu.some((m, i) => i && m.y < menu[i - 1].y + 16)) mis('de menupunten staan niet onder elkaar aan de linkerkant');
+  const zoek = await p.locator('input:visible').first().boundingBox().catch(() => null);
+  if (!zoek || zoek.y > 160) mis('geen zoekveld in de balk bovenaan');
+  const maten = s => p.locator(s).evaluateAll(l => l.map(e => e.getBoundingClientRect()).map(r => ({ y: r.top, h: r.height, b: r.bottom })));
+  const feit = await maten('[data-feit]'), graf = await maten('[data-grafiek]');
+  if (feit.length !== 4) mis(`${feit.length} kaarten met data-feit in plaats van 4`);
+  else if (feit.some(f => Math.abs(f.y - feit[0].y) > 2 || Math.abs(f.h - feit[0].h) > 2)) mis('de vier kaarten staan niet op een rij of zijn niet even hoog');
+  if (graf.length !== 3) mis(`${graf.length} kaarten met data-grafiek in plaats van 3`);
+  else if (graf.some(g => g.b > H + 2)) mis(`een grafiek loopt tot ${Math.round(Math.max(...graf.map(g => g.b)))}px en valt buiten het eerste scherm van ${H}px`);
+}
+
 async function plak(browser, beelden, kolommen, breed, naar) {
   const p = await browser.newPage({ viewport: { width: kolommen * (breed + 12) + 12, height: 400 } });
   await p.setContent(`<body style="margin:12px;display:grid;gap:12px;background:#777;grid-template-columns:repeat(${kolommen},${breed}px)">` +
@@ -126,7 +144,7 @@ function keur() {
   const bureau = async () => {
     const d = await open(browser, 1440, 900);
     await d.screenshot({ path: path.join(uit, 'bureau.png') });
-    const beelden = dashboard ? await (async () => { await d.setViewportSize({ width: 1280, height: 1000 }); await d.waitForTimeout(500); return stappen(d, 'computer'); })() : await reeks(d, 8);
+    const beelden = dashboard ? await (async () => { await d.setViewportSize({ width: 1280, height: 1000 }); await d.waitForTimeout(500); if (P.geraamte) await geraamte(d); return stappen(d, 'computer'); })() : await reeks(d, 8);
     await plak(browser, beelden, 2, dashboard ? 900 : 720, path.join(uit, 'verloop.png'));
     return d.evaluate(keur);
   };
