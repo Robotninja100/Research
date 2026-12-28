@@ -34,6 +34,7 @@ button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visibl
 button[aria-pressed=true]{background:var(--blauw);border-color:var(--blauw);color:#fff}
 button:disabled{opacity:.55;cursor:default}
 .beeld{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#edf1f7;border-radius:10px}
+.beeld.foto{aspect-ratio:8/5}
 #regels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:32px 24px;margin-top:20px}
 #regels>.leeg{grid-column:1/-1;margin:0}
 .regel{display:flex;flex-direction:column;gap:12px}
@@ -74,6 +75,12 @@ dt{font-weight:600}dd{margin:0;white-space:pre-line}
 #melding{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:10px 20px;font-size:16px}
 #melding:empty{display:none}
 footer{height:56px}
+dialog{width:min(1180px,100vw);max-width:none;max-height:100dvh;border:0;border-radius:14px;padding:16px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(4 10 26/.82)}
+.g-kop{display:flex;align-items:center;gap:14px;margin-bottom:12px}.g-kop span{color:var(--zacht);font-size:15px;flex:1}
+#g-beeld{touch-action:pan-y pinch-zoom;user-select:none}#g-beeld img{pointer-events:none;max-height:calc(100dvh - 190px);object-fit:contain}
+.g-knop{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:12px}.g-knop button{padding:0 6px}
+#g-kies{background:var(--blauw);border-color:var(--blauw);color:#fff}
 .soorten{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .soorten li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.6fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--lijn)}
 .soorten b{font-weight:600}
@@ -102,6 +109,11 @@ footer{height:56px}
 <div id="klussen"></div></section>
 </main>
 <footer></footer>
+<dialog id="groot" aria-labelledby="g-naam">
+<div class="g-kop"><h3 id="g-naam"></h3><span id="g-tel"></span><button type="button" id="g-dicht">Sluiten</button></div>
+<div id="g-beeld"></div>
+<div class="g-knop"><button type="button" id="g-terug">Vorige</button><button type="button" id="g-kies">Kies deze</button><button type="button" id="g-verder">Volgende</button></div>
+</dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -114,10 +126,10 @@ const datum=s=>{const d=/^\d{4}-\d\d-\d\d/.test(s||'')?new Date(s.slice(0,10)+'T
 const optie=o=>typeof o==='string'?{naam:o}:o||{};
 // Een tekening is SVG-tekst in het geheugen of een bestand naast deze pagina. Als img kan er geen script in draaien.
 const bron=b=>typeof b!=='string'?'':/^\s*<svg/.test(b)?'data:image/svg+xml,'+encodeURIComponent(b):/^beelden\/[\w\-./]+$/.test(b)&&!b.includes('..')?b:'';
-const beeld=(b,alt)=>{const u=bron(b);if(!u)return null;const i=el('img','beeld');i.src=u;i.alt=alt||'';i.width=400;i.height=300;i.decoding='async';return i};
+const beeld=(b,alt)=>{const u=bron(b);if(!u)return null;const i=el('img','beeld');i.src=u;i.alt=alt||'';const foto=/\.(jpe?g|png|webp)$/i.test(b);if(foto)i.classList.add('foto');i.width=foto?800:400;i.height=foto?500:300;i.loading='lazy';i.decoding='async';return i};
 // Wat jij net aantikte telt meteen mee, ook als Claude het nog niet verwerkt heeft.
 const metKeuze=k=>({...k,voorspellingen:lijst(k.voorspellingen).map((v,i)=>{const z=staat.keuzes[k.id+'.'+i];
-  if(v.antwoord!=null||!z)return v;return z.keuze?{...v,antwoord:z.keuze,raak:z.keuze===v.gok}:{...v,eigen:z.tekst}})});
+  if(v.antwoord!=null||!z)return v;return z.keuze?{...v,antwoord:z.keuze,raak:(z.eerst??z.keuze)===v.gok}:{...v,eigen:z.tekst}})});
 const beslist=k=>lijst(k.voorspellingen).filter(v=>typeof v.raak==='boolean');
 
 const ORDE={zeker:0,vermoeden:1,weerlegd:2};
@@ -202,8 +214,10 @@ function ruimte(ks){
 }
 async function kies(id,data){
   if(!db||staat.bezig[id])return;
+  // Na de eerste keuze is de gok zichtbaar, dus alleen die eerste telt voor de score.
+  const oud=staat.keuzes[id],eerst=oud?.eerst??oud?.keuze??data.keuze;
   staat.bezig[id]=true;tekenBeurt();
-  try{await db.doc('keuzes/'+id).set({...data,tijd:new Date().toISOString()});delete staat.open[id];delete staat.concept[id];$('melding').textContent=''}
+  try{await db.doc('keuzes/'+id).set({...data,...(eerst?{eerst}:{}),tijd:new Date().toISOString()});delete staat.open[id];delete staat.concept[id];$('melding').textContent=''}
   catch(e){$('melding').textContent='Opslaan lukte niet. Probeer het zo nog eens.'}
   delete staat.bezig[id];tekenBeurt();tekenKlussen();
 }
@@ -219,7 +233,8 @@ function tekenBeurt(){
       const b=el('button','keuze'),pl=beeld(o.beeld,'');b.type='button';b.id='k-'+id+'-'+n;
       b.setAttribute('aria-pressed',String(v.antwoord===o.naam));b.disabled=bezig;
       if(pl)b.append(pl);b.append(el('b','',o.naam));if(o.uitleg)b.append(el('small','',o.uitleg));
-      b.onclick=()=>kies(id,{keuze:o.naam});g.append(b)});
+      const foto=pl?.classList.contains('foto');if(foto)b.setAttribute('aria-haspopup','dialog');
+      b.onclick=()=>foto?groot(id,v,n):kies(id,{keuze:o.naam});g.append(b)});
     if(typeof v.raak==='boolean')d.append(el('p','uitslag',v.raak?'Dat dacht Claude ook.':`Claude dacht: ${v.gok}.`));
     else if(v.eigen)d.append(el('p','uitslag','Jij: '+v.eigen));
     if(k.voorspellingen[i].antwoord==null){
@@ -232,6 +247,17 @@ function tekenBeurt(){
   if(n===m.voorspellingen.length)uit.push(el('p','klaar','Dat was het. Ga terug naar de chat en typ: klaar'));
   s.replaceChildren(...uit);
   if(actief){const e=$(actief);e?.focus({preventScroll:true});if(e?.tagName==='TEXTAREA'&&sel!=null)e.setSelectionRange(sel,sel)}
+}
+function groot(id,v,n){
+  const d=$('groot'),op=lijst(v.opties).map(optie);
+  const toon=i=>{n=(i+op.length)%op.length;const p=beeld(op[n].beeld,op[n].naam);p.loading='eager';$('g-beeld').replaceChildren(p);
+    $('g-naam').textContent=op[n].naam;$('g-tel').textContent=`${n+1} van ${op.length}`;d.scrollTop=0};
+  $('g-terug').onclick=()=>toon(n-1);$('g-verder').onclick=()=>toon(n+1);$('g-dicht').onclick=()=>d.close();
+  $('g-kies').onclick=()=>{d.close();kies(id,{keuze:op[n].naam})};
+  d.onkeydown=e=>{if(e.key==='ArrowLeft')toon(n-1);if(e.key==='ArrowRight')toon(n+1)};
+  let x0=null;$('g-beeld').onpointerdown=e=>x0=e.clientX;$('g-beeld').onpointerup=e=>{if(x0!=null&&Math.abs(e.clientX-x0)>50)toon(n+(e.clientX<x0?1:-1));x0=null};
+  d.onclose=()=>$('k-'+id+'-'+n)?.scrollIntoView({block:'nearest'});
+  toon(n);if(!d.open)d.showModal();$('g-verder').focus();
 }
 function schrijf(id,vraag,oud,klaar){
   const u=el('form','uitleg'),l=el('label','',vraag),t=el('textarea'),s=el('button','','Bewaren');
@@ -249,8 +275,8 @@ function tekenKlussen(){
   const t=$('treffers');t.replaceChildren();
   for(const k of ks.filter(k=>k.voorspellingen.length).slice(-12)){
     const r=el('div','klusrij'),b=el('div','blok');r.append(el('span','',k.titel),b);
-    for(const v of k.voorspellingen){const w=v.raak===true?'raak':v.raak===false?'mis':'open',i=el('i',w,{raak:'✓',mis:'✕',open:'?'}[w]);
-      i.setAttribute('role','img');i.setAttribute('aria-label',{raak:'Goed voorspeld',mis:'Verkeerd voorspeld',open:'Nog open'}[w]);b.append(i)}
+    for(const v of k.voorspellingen){const w=v.raak===true?'raak':v.raak===false?'mis':v.antwoord!=null?'nul':'open',i=el('i',w,{raak:'✓',mis:'✕',open:'?',nul:'–'}[w]);
+      i.setAttribute('role','img');i.setAttribute('aria-label',{raak:'Goed voorspeld',mis:'Verkeerd voorspeld',open:'Nog open',nul:'Telt niet mee'}[w]);b.append(i)}
     t.append(r);
   }
   const groep={};for(const k of ks)(groep[k.soort||'overig']??=[]).push(k);
@@ -267,13 +293,13 @@ function tekenKlussen(){
     a.append(el('p','meta',[({wacht:'Wacht op jou',bezig:'Bezig',beoordelen:'Klaar om te bekijken',klaar:'Klaar'}[k.status]||''),datum(k.datum),k.soort].filter(Boolean).join(' · ')));
     const st=el('div','strook'),fig=(b,kop,tekst)=>{const i=beeld(b,'');if(!i)return;const f=el('figure'),c=el('figcaption');c.append(el('b','',kop),tekst||'');f.append(i,c);st.append(f)};
     fig(k.beeld,'Begrepen',k.nodig||k.doel);
-    for(const v of k.voorspellingen)if(v.antwoord)fig(lijst(v.opties).map(optie).find(o=>o.naam===v.antwoord)?.beeld,v.raak?'Goed voorspeld':'Mis',v.antwoord);
+    for(const v of k.voorspellingen)if(v.antwoord)fig(lijst(v.opties).map(optie).find(o=>o.naam===v.antwoord)?.beeld,v.raak===true?'Goed voorspeld':v.raak===false?'Mis':'Jouw keuze',v.antwoord);
     for(const [i,r] of lijst(k.rondes).entries())fig(r.beeld,`Proef ${i+1}`,r.reactie&&`Jij: "${r.reactie}"`);
     if(st.children.length)a.append(st);
     const x=el('details'),d=el('dl');x.dataset.id=k.id;x.open=openStaan.has(k.id);x.append(el('summary','','Lees de details'),d);
     for(const [n,w] of [['Je vroeg',k.gevraagd],['Je doel',k.doel],['Echt nodig',k.nodig],['Klaar als',k.klaar],['Niet doen',k.niet]])if(w)d.append(el('dt','',n),el('dd','',w));
     // Een open gok blijft verborgen, anders stuurt hij je antwoord.
-    for(const v of k.voorspellingen)if(typeof v.raak==='boolean')d.append(el('dt','',v.vraag),el('dd','',v.raak?v.antwoord:`${v.antwoord} (Claude dacht: ${v.gok})`));
+    for(const v of k.voorspellingen)if(v.antwoord)d.append(el('dt','',v.vraag),el('dd','',v.raak===false?`${v.antwoord} (Claude dacht: ${v.gok})`:typeof v.raak==='boolean'?v.antwoord:`${v.antwoord} (telt niet mee voor de score)`));
     lijst(k.rondes).forEach((r,i)=>d.append(el('dt','',`Proef ${i+1}`),el('dd','',[r.gemaakt,r.reactie&&`Jij: "${r.reactie}"`,r.oorzaak&&`Oorzaak: ${r.oorzaak}`].filter(Boolean).join('\n'))));
     a.append(x);
     if(typeof k.link==='string'&&k.link.startsWith('https://')){const p=el('p'),l=el('a','','Bekijk het resultaat');l.href=k.link;l.style.color='var(--link)';p.append(l);a.append(p)}

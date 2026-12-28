@@ -41,12 +41,12 @@ Schrijf dan op:
 ## 3. Voorspellen, dan vragen
 Bepaal welke antwoorden het werk echt veranderen. Dat zijn er hooguit drie. Al het andere vul je zelf in volgens het profiel en noem je als aanname.
 
-1. Bedenk per vraag twee tot vier keuzes die echt van elkaar verschillen, en teken ze (zie "Tekenen"). Kun je de keuzes niet tekenen, dan is de vraag te vaag.
+1. Bedenk per vraag keuzes die echt van elkaar verschillen: twee tot vier bij een gewone vraag, twaalf tot twintig als het gaat om wát er gemaakt wordt of hoe het eruitziet. Teken ze (zie "Tekenen"). Kun je de keuzes niet tekenen, dan is de vraag te vaag.
 2. Teken ook in één beeld wat je begrepen hebt, voor `beeld` van de klus.
 3. Zet de tekeningen met `publish_files` naast de pagina, in `beelden/<klus>/`. Kijk eerst met `get_artifact` wat de huidige versie is en noem alleen de nieuwe bestanden. Kun je geen bestanden publiceren, zet dan de SVG-tekst zelf in `beeld`.
 4. Schrijf de klus met je gok in het geheugen, met status `wacht`. De pagina zet de vragen bovenaan en houdt je gok verborgen tot er gekozen is. Noem je gok ook niet in de chat, anders meet je niets.
 5. Zeg in de chat in één of twee zinnen wat je begrepen hebt, geef de link en vraag om "klaar" te typen na het kiezen. Kan de pagina niet open, stel de vragen dan met `AskUserQuestion`.
-6. Lees na "klaar" de collectie `keuzes`. Vul `antwoord` en `raak` in de klus in, zet de status op `bezig` en verwijder de verwerkte keuzes. Een eigen antwoord dat op hetzelfde neerkomt als je gok is raak. Bij twijfel is het mis.
+6. Lees na "klaar" de collectie `keuzes`. Vul `antwoord` en `raak` in de klus in, zet de status op `bezig` en verwijder de verwerkte keuzes. Staat er een `eerst` bij, dan bepaalt die of het raak is, want na de eerste keuze is je gok zichtbaar. Een eigen antwoord dat op hetzelfde neerkomt als je gok is raak. Bij twijfel is het mis. Kun je het niet eerlijk bepalen, laat `raak` dan weg: de vraag telt dan niet mee.
 
 Corrigeert de gebruiker je doel, dan is dat belangrijker dan alle antwoorden samen. Pas het doel aan voordat je iets maakt.
 
@@ -87,7 +87,7 @@ Ga door met proef en reactie tot de gebruiker tevreden is. Maak het dan pas hele
 - Teken het ding zelf: een scherm, een document, een stap. Geen gloeilampen, tandwielen of robots.
 - Op een telefoon is een keuze ongeveer 150 pixels breed. Gebruik dus grote vormen en hooguit een paar cijfers of letters.
 - De keuzes binnen één vraag zijn even mooi getekend, zodat het over de inhoud gaat.
-- Gaat de keuze over hoe iets eruitziet, gebruik dan een echt schermbeeld (jpg, 800 pixels breed) in plaats van een tekening.
+- Gaat de keuze over hoe iets eruitziet, gebruik dan een echt schermbeeld (jpg, 960 bij 600) in plaats van een tekening. De pagina laat zo'n beeld groot zien om te bladeren.
 - Zet alle tekeningen naast elkaar in één schermbeeld en kijk ze na voordat je ze plaatst.
 
 ## Vorm van het geheugen
@@ -111,4 +111,4 @@ Datums als `2026-12-31`. Bij een wijziging van een bestaand document geef je `if
                        "regels": ["..."], "antwoord": "...", "raak": true }],
   "rondes": [{ "gemaakt": "...", "beeld": "beelden/<klus>/proef-1.jpg", "reactie": "letterlijk", "oorzaak": "..." }] }
 ```
-Laat `antwoord` en `raak` weg tot er een antwoord is. De pagina schrijft zelf `oordelen/<regel>` (`oordeel`, `tekst`, `tijd`) en `keuzes/<klus>.<nummer van de vraag, vanaf 0>` (`keuze` of anders `tekst`, `tijd`). Is een vraag twee keer beantwoord, op de pagina en in de chat, dan telt het laatste.
+Laat `antwoord` en `raak` weg tot er een antwoord is. De pagina schrijft zelf `oordelen/<regel>` (`oordeel`, `tekst`, `tijd`) en `keuzes/<klus>.<nummer van de vraag, vanaf 0>` (`keuze` of anders `tekst`, `eerst`, `tijd`). Is een vraag twee keer beantwoord, op de pagina en in de chat, dan telt het laatste.
