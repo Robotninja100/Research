@@ -12,7 +12,7 @@ const TOEGESTAAN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudfla
 const meldingen = new Set();
 const plan = path.join(path.dirname(path.resolve(bestand)), '../plan.json');
 const P = fs.existsSync(plan) ? JSON.parse(fs.readFileSync(plan)) : {};
-const dashboard = P.onderwerp === 'dashboard';
+const product = P.onderwerp === 'werkplek', dashboard = P.onderwerp === 'dashboard' || product;
 
 async function open(browser, width, height) {
   const p = await browser.newPage({ viewport: { width, height } });
@@ -62,10 +62,22 @@ async function reeks(p, aantal) {
 
 // Acht momenten van een dashboard, zoals iemand er doorheen klikt.
 async function stappen(p, waar) {
-  const { klik, naar } = require('./klik.js'), beelden = [];
+  const { klik, naar, schuif } = require('./klik.js'), beelden = [];
   const foto = async () => { await p.waitForTimeout(1100); beelden.push(await p.screenshot({ type: 'jpeg', quality: 82 })); };
   const doe = async (wat, f) => { if (!await f().then(x => x !== false, () => false)) meldingen.add(`Lukt niet op ${waar}: ${wat}`); await foto(); };
   await foto();
+  if (product) {
+    await doe('klus Offerte voor familie Van Dam', () => klik(p, 'Offerte voor familie Van Dam'));
+    await p.keyboard.press('Escape');
+    await doe('onderdeel Wacht op jou', () => naar(p, 'Wacht op jou'));
+    await doe('knop Terugsturen bij Factuur van Groothandel Meijer', async () => await klik(p, 'Terugsturen') || (await klik(p, 'Factuur van Groothandel Meijer') && await klik(p, 'Terugsturen')));
+    await p.keyboard.press('Escape');
+    await doe('onderdeel Afspraken', () => naar(p, 'Afspraken'));
+    await doe('schuif Korting', () => schuif(p, 'Korting', 5));
+    await doe('onderdeel Fouten', () => naar(p, 'Fouten'));
+    await doe('onderdeel Verloop', () => naar(p, 'Verloop'));
+    return beelden;
+  }
   await p.evaluate(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('main,main *,section,div')]) if (e.scrollHeight > e.clientHeight + 40 && (e === document.scrollingElement || (e.clientHeight > innerHeight * .5 && /auto|scroll/.test(getComputedStyle(e).overflowY)))) { e.scrollTo({ top: e === document.scrollingElement ? innerHeight * .85 : e.clientHeight * .85, behavior: 'instant' }); break; } });
   await foto();
   await doe('knop 4 weken', async () => await naar(p, 'Overzicht') && await klik(p, '4 weken'));

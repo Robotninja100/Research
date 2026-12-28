@@ -44,11 +44,14 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 - Schrijf vóór het bouwen `rondes/MM/voorspelling.json`: per site `soort`, `cijfer`, `kleur`, `letter`, `beweging`, `indeling`, `beeld` en `waarom`. Commit dit bestand voordat de opdrachtgever de ronde ziet, zodat het niet achteraf is aangepast.
 - Zeg wel dat er tegenproeven in zitten, maar niet welke. Dat vertel je pas na het beoordelen.
 
+- **Vrije indeling.** Wil de opdrachtgever dat de sites zelf hun indeling kiezen, zet dan in de brief alleen de stijl en waar het om draait. Start daarna de workflow `indelingen` met `{ ronde, onderwerp, opdracht, ids }`. Elke agent schetst er drie. Kies per site de voorkeur van de agent, behalve als twee sites daardoor op elkaar lijken: neem dan bij een van de twee een andere schets van diezelfde agent. Zet de keuze in `rondes/MM/indelingen/<id>.md` en doe daarna pas de voorspelling.
+
 ## 6. Bouwen en controleren
 - Schrijf wat de opdrachtgever mooi vindt in `rondes/MM/richting.md` en verwijs ernaar in de briefs, behalve in die van de tegenproeven.
-- Start de workflow `stijlronde` met `{ ronde: 'MM', onderwerp: '...', ids: [...], beelden: '<scratchmap>', tweelingen: [{ id, bron }] }`. Is het onderwerp een scherm om mee te werken, geef dan ook `opdracht: 'opdracht-dashboard.md'` mee. Een tweeling staat niet in `ids`. Zijn brief beschrijft het ene verschil.
+- Start de workflow `stijlronde` met `{ ronde: 'MM', onderwerp: '...', ids: [...], beelden: '<scratchmap>', tweelingen: [{ id, bron }] }`. Is het onderwerp een scherm om mee te werken, geef dan ook `opdracht` mee, bijvoorbeeld `'opdracht-product.md'`. Zijn er indelingen gekozen, geef dan `indelingen: true` mee. Een tweeling staat niet in `ids`. Zijn brief beschrijft het ene verschil.
 - Stuurde de opdrachtgever een voorbeeldbeeld, geef het pad dan mee als `voorbeeld`. Zet het niet in de repo als het van een ander is.
-- Een dashboard heeft een vast geraamte (menu links, balk, vier kaarten, drie grafieken, tabel met tijdlijn). Zet `geraamte` in `plan.json`, dan controleren `kijk.js` en `bedien.js` dat ook.
+- Er zijn twee soorten schermen. Onderwerp `dashboard` met `opdracht-dashboard.md` heeft een vast geraamte. Zet `geraamte` in `plan.json`, dan controleren `kijk.js` en `bedien.js` dat ook. In ronde 6 vond de opdrachtgever dat te veel hetzelfde. Onderwerp `werkplek` met `opdracht-product.md` heeft een vrije indeling en rijkere inhoud.
+- `bedien.js MM van tot` draait een deel van de ronde. Draai vier delen naast elkaar, dat scheelt minuten.
 - Draai `node design-lab/kijk.js` per site en `node design-lab/bedien.js MM` voor de hele ronde. Bekijk zelf van elke site de beelden. Laat alleen echte fouten herstellen (overlap, afgesneden tekst, leeg beeld), niet de stijl.
 - Zet per site een schermbeeld van 960 pixels breed in `rondes/MM/beelden/<id>.jpg`.
 

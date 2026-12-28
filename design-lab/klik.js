@@ -1,9 +1,12 @@
 // Vindt en bedient knoppen in een dashboard op hun tekst, zoals een bezoeker. Gebruikt door kijk.js en bedien.js.
 const vind = async (p, naam) => {
-  const re = new RegExp('^[^a-z]*' + naam.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z])', 'i');
-  let l = p.getByRole('button', { name: re });
-  for (const rol of ['link', 'tab', 'radio', 'option', 'menuitem']) l = l.or(p.getByRole(rol, { name: re }));
-  for (const e of await l.all()) if (await e.isVisible() && (await e.boundingBox())?.width > 2) return e;
+  const begin = '^[^a-z]*' + naam.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Eerst precies deze naam (Afspraken), dan pas een naam die zo begint (Afspraken bevestigen).
+  for (const re of [new RegExp(begin + '[^a-z]*$', 'i'), new RegExp(begin + '(?![a-z])', 'i')]) {
+    let l = p.getByRole('button', { name: re });
+    for (const rol of ['link', 'tab', 'radio', 'option', 'menuitem']) l = l.or(p.getByRole(rol, { name: re }));
+    for (const e of await l.all()) if (await e.isVisible() && (await e.boundingBox())?.width > 2) return e;
+  }
   return null;
 };
 const klik = async (p, naam) => {
@@ -25,4 +28,13 @@ const naar = async (p, naam) => {
   await p.waitForTimeout(700);
   return true;
 };
-module.exports = { vind, klik, naar };
+// Zet een schuif op een stap, zoals een bezoeker die hem versleept.
+const schuif = async (p, naam, stap) => {
+  const e = p.locator(`input[type=range][aria-label="${naam}"]`).first();
+  if (!await e.count()) return false;
+  await e.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+  await e.evaluate((n, v) => { n.value = v; for (const s of ['input', 'change']) n.dispatchEvent(new Event(s, { bubbles: true })); }, stap);
+  await p.waitForTimeout(350);
+  return true;
+};
+module.exports = { vind, klik, naar, schuif };

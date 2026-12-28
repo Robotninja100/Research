@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Bedient alle sites van een ronde zoals een bezoeker: schuif, voorbeeld, vragen, formulier, mobiel menu.
 // Bij dashboards: periode, zoeken, filteren, details, pauzeren en goedkeuren.
+// Bij de werkplek: zoeken, een klus openen, besluiten, grenzen verschuiven en alle vijf onderdelen.
 // Gebruik: node design-lab/bedien.js 03 [van] [tot]     Draai twee helften naast elkaar als het snel moet.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -76,6 +77,56 @@ async function testDashboard(p, r) {
   await doe(klik(p, 'Goedkeuren'), 'tweede keer Goedkeuren'); await heeft('Niets wacht op jou', 'alles klaar');
 }
 
+// Een product met een vrije indeling: alles gaat op naam, niet op plek.
+async function testProduct(p, r) {
+  const { klik, naar, schuif } = require('./klik.js');
+  const lees = async () => (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').toLowerCase();
+  const wacht1 = async f => { for (let i = 0; i < 10; i++) { if (await f()) return true; await p.waitForTimeout(120); } return false; }; // kijkt steeds opnieuw, hooguit ruim een seconde
+  const heeft = async (wat, naam) => { if (!await wacht1(async () => (await lees()).includes(wat.toLowerCase()))) r.push(naam + `: "${wat}" niet te zien`); };
+  const doe = async (f, wat) => { if (!await f.catch(() => false)) r.push(wat + ' lukt niet'); };
+  const dicht = async () => { await p.keyboard.press('Escape'); await p.waitForTimeout(400); };
+  // Een besluit kan direct op het scherm staan, of pas als de klus open is.
+  const besluit = async (klus, knop) => await klik(p, knop) || (await klik(p, klus) && await klik(p, knop));
+  const wacht = async (n, wanneer) => { if (!await wacht1(async () => new RegExp(`wacht op jou\\D{0,12}${n}|${n}\\D{0,24}wacht`).test(await lees()))) r.push(`${wanneer}: aantal bij Wacht op jou is geen ${n}`); };
+
+  await heeft('Nuchter', 'kop'); await heeft('Sanne Kwint', 'kop'); await heeft('14 januari', 'kop'); await wacht(3, 'begin');
+  const zoek = p.locator('input:not([type=range]):not([type=checkbox]):not([type=radio]):visible').first();
+  await zoek.fill('Meijer').catch(() => r.push('zoekveld niet te vinden')); await heeft('Factuur van Groothandel Meijer', 'zoeken');
+  await zoek.fill('zzzz').catch(() => {}); await heeft('Niets gevonden', 'zoeken');
+  await zoek.fill('').catch(() => {}); await dicht();
+  await doe(naar(p, 'Vandaag'), 'onderdeel Vandaag');
+  for (const k of ['Bezig', 'Met hulp', 'Zelf gedaan']) { await doe(klik(p, k), 'keuze ' + k); if (k === 'Met hulp') await heeft('Offerte voor VvE De Hoven', 'keuze ' + k); await klik(p, 'Alles').catch(() => {}); }
+  await naar(p, 'Vandaag').catch(() => {});
+  await doe(klik(p, 'Werkbon 2318 van Karim uitgewerkt'), 'klus Werkbon 2318'); await heeft('Pomp vervangen, anderhalf uur bezig geweest', 'werkbon'); await heeft('Inspraakbericht uitgeschreven', 'stappen'); await dicht();
+  await naar(p, 'Vandaag').catch(() => {});
+  await doe(klik(p, 'Planning voor maandag'), 'klus Planning voor maandag'); await heeft('Nieuwbouw Zandweerd', 'planning'); await heeft('mevrouw Kok', 'planning');
+  await doe(klik(p, 'Herinner Mark'), 'knop Herinner Mark'); await heeft('Mark kreeg een seintje', 'herinneren'); await dicht();
+
+  await doe(naar(p, 'Wacht op jou'), 'onderdeel Wacht op jou');
+  await doe(besluit('Offerte voor familie Van Dam', 'Maak er 5 procent van'), 'knop Maak er 5 procent van'); await heeft('Goedgekeurd met 5 procent korting', 'korting'); await heeft('11.400', 'korting'); await wacht(2, 'na één besluit');
+  await doe(klik(p, 'Ongedaan maken'), 'knop Ongedaan maken'); await p.waitForTimeout(800); await wacht(3, 'na ongedaan maken');
+  for (const [k, b, t] of [['Offerte voor familie Van Dam', 'Goedkeuren', 'Goedgekeurd'], ['Factuur van Groothandel Meijer', 'Terugsturen', 'Teruggestuurd'], ['Mail van meneer Post', 'Ik bel zelf', 'Jij belt']]) {
+    await dicht(); await naar(p, 'Wacht op jou').catch(() => {}); await doe(besluit(k, b), 'knop ' + b); await heeft(t, b);
+  }
+  await dicht(); await naar(p, 'Wacht op jou').catch(() => {}); await heeft('Niets wacht op jou', 'alles klaar');
+
+  await doe(naar(p, 'Afspraken'), 'onderdeel Afspraken');
+  for (const [n, stap, t] of [['Korting', 3, '8 van de 40 offertes'], ['Korting', 5, '1 van de 40 offertes'], ['Verschil op een factuur', 1, '16 van de 196 facturen'], ['Bestelling', 3, '3 van de 64 bestellingen']]) { await doe(schuif(p, n, stap), 'schuif ' + n); await heeft(t, `${n} op stap ${stap}`); }
+  await heeft('Een boze klant gaat altijd naar een mens', 'vaste afspraken');
+  const groep = () => p.locator('[role=group][aria-label="Voorraad bijbestellen"], [role=radiogroup][aria-label="Voorraad bijbestellen"]').first();
+  if (!await groep().count()) await klik(p, 'Voorraad bijbestellen').catch(() => {});
+  if (!await groep().count()) r.push('vrijheid: geen groep Voorraad bijbestellen');
+  else {
+    const knop = () => groep().locator('button,[role=radio]', { hasText: 'Vraagt eerst' }).first();
+    await knop().click().catch(() => r.push('vrijheid: Vraagt eerst niet klikbaar')); await p.waitForTimeout(500);
+    if (!await knop().evaluate(e => [e.getAttribute('aria-pressed'), e.getAttribute('aria-checked')].includes('true')).catch(() => false)) r.push('vrijheid: Vraagt eerst wordt niet gekozen');
+  }
+  await doe(naar(p, 'Fouten'), 'onderdeel Fouten');
+  if (!(await lees()).includes('dat kostte € 35') && !await klik(p, 'Twee boilers besteld').catch(() => false)) r.push('fouten: boilers niet te vinden');
+  await heeft('Dat kostte € 35', 'fouten');
+  await doe(naar(p, 'Verloop'), 'onderdeel Verloop'); await heeft('Leert twee leerlingen het vak', 'verloop'); await heeft('52', 'verloop');
+}
+
 const tekst = p => p.evaluate(() => document.body.innerText);
 async function testSite(p, r) {
   const rg = p.locator('input[type=range]').first();
@@ -135,14 +186,14 @@ async function testSite(p, r) {
 }
 
 async function test(b, id) {
-  const dash = NAAM === 'dashboard';
+  const product = NAAM === 'werkplek', dash = NAAM === 'dashboard' || product;
   const r = [], url = 'file://' + path.join(D, id + '.html');
   const c = await b.newContext({ viewport: { width: 1280, height: 850 }, reducedMotion: 'reduce' }), p = await c.newPage();
   p.setDefaultTimeout(5000);
   p.on('pageerror', e => r.push('scriptfout: ' + e.message));
   await p.goto(url, { timeout: 20000 }); await p.waitForTimeout(700);
 
-  if (dash) await testDashboard(p, r); else await testSite(p, r);
+  await (product ? testProduct : dash ? testDashboard : testSite)(p, r);
   await c.close();
 
   const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', hasTouch: true }), m = await c2.newPage();
@@ -151,8 +202,8 @@ async function test(b, id) {
   await m.goto(url, { timeout: 20000 }); await m.waitForTimeout(700);
   if (dash) {
     const { naar, klik } = require('./klik.js');
-    for (const n of ['Taken', 'Wacht op jou', 'Overzicht']) if (!await naar(m, n).catch(() => false)) r.push('telefoon: menu ' + n + ' lukt niet');
-    if (!await klik(m, '4 weken').catch(() => false)) r.push('telefoon: knop 4 weken lukt niet');
+    for (const n of product ? ['Wacht op jou', 'Afspraken', 'Fouten', 'Verloop', 'Vandaag'] : ['Taken', 'Wacht op jou', 'Overzicht']) if (!await naar(m, n).catch(() => false)) r.push('telefoon: menu ' + n + ' lukt niet');
+    if (!product && !await klik(m, '4 weken').catch(() => false)) r.push('telefoon: knop 4 weken lukt niet');
   }
   const link = () => m.evaluate(bron => [...document.querySelectorAll('a,button')].some(e => {
     if (e.closest('footer') || !new RegExp(bron, 'i').test(e.textContent)) return false;

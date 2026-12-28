@@ -627,5 +627,114 @@
     "tegenproef": true
    }
   ]
+ },
+ {
+  "ronde": "07",
+  "sites": [
+   {
+    "id": "01-stapel",
+    "naam": "Stapel",
+    "voorspeld": 4
+   },
+   {
+    "id": "02-blad",
+    "naam": "Blad",
+    "voorspeld": 5
+   },
+   {
+    "id": "03-spoor",
+    "naam": "Spoor",
+    "voorspeld": 3
+   },
+   {
+    "id": "04-kantoor",
+    "naam": "Kantoor",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "05-diep",
+    "naam": "Diep",
+    "voorspeld": 4
+   },
+   {
+    "id": "06-uurwerk",
+    "naam": "Uurwerk",
+    "voorspeld": 4
+   },
+   {
+    "id": "07-potlood",
+    "naam": "Potlood",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "08-draad",
+    "naam": "Draad",
+    "voorspeld": 4
+   },
+   {
+    "id": "09-haver",
+    "naam": "Haver",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "10-atelier",
+    "naam": "Atelier",
+    "voorspeld": 5
+   },
+   {
+    "id": "11-notering",
+    "naam": "Notering",
+    "voorspeld": 3
+   },
+   {
+    "id": "12-schuif",
+    "naam": "Schuif",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-paneel",
+    "naam": "Paneel",
+    "voorspeld": 5
+   },
+   {
+    "id": "14-spectrum",
+    "naam": "Spectrum",
+    "voorspeld": 4
+   },
+   {
+    "id": "15-tachtig",
+    "naam": "Tachtig",
+    "voorspeld": 4
+   },
+   {
+    "id": "16-kern",
+    "naam": "Kern",
+    "voorspeld": 4
+   },
+   {
+    "id": "17-contrast",
+    "naam": "Contrast",
+    "voorspeld": 3
+   },
+   {
+    "id": "18-bundel",
+    "naam": "Bundel",
+    "voorspeld": 4
+   },
+   {
+    "id": "19-weergave",
+    "naam": "Weergave",
+    "voorspeld": 3
+   },
+   {
+    "id": "20-sprong",
+    "naam": "Sprong",
+    "voorspeld": 2,
+    "tegenproef": true
+   }
+  ]
  }
 ]

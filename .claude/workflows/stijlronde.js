@@ -4,7 +4,7 @@ export const meta = {
   whenToUse: 'Als de briefs van een nieuwe ronde in design-lab/rondes/<ronde>/briefs klaarstaan',
   phases: [{ title: 'Bouwen', detail: 'één agent per stijlbrief', model: 'sonnet' }],
 }
-// args: { ronde: '03', onderwerp: 'bode', opdracht: 'opdracht.md', ids: ['01-vuurtoren', ...], beelden: '/pad/naar/scratchmap', voorbeeld: '/pad/naar/beeld.png', tweelingen: [{ id, bron }] }
+// args: { ronde: '03', onderwerp: 'bode', opdracht: 'opdracht.md', ids: ['01-vuurtoren', ...], beelden: '/pad/naar/scratchmap', indelingen: true, voorbeeld: '/pad/naar/beeld.png', tweelingen: [{ id, bron }] }
 const DNA = {
   type: 'object',
   required: ['klaar', 'palet', 'lettertypen', 'beweging', 'handtekening', 'zwak'],
@@ -27,7 +27,7 @@ const bouw = id => maak(id, `Bouw één stijlproef. Werk vanuit /home/user/Resea
 
 1. Lees design-lab/${args.opdracht || 'opdracht.md'}: de eisen en de werkwijze.
 2. Lees design-lab/onderwerpen/${args.onderwerp}.md: de vaste inhoud.
-3. Lees ${map}/briefs/${id}.md: jouw stijl.${args.voorbeeld ? ` Bekijk ook met Read het voorbeeld dat de opdrachtgever stuurde: ${args.voorbeeld}. Neem de opbouw over, niet de stijl.` : ''}
+3. Lees ${map}/briefs/${id}.md: jouw stijl.${args.indelingen ? ` Lees ook ${map}/indelingen/${id}.md: de indeling die jij hebt gekozen. Werk hem beter uit, maar houd het hoofdidee overeind.` : ''}${args.voorbeeld ? ` Bekijk ook met Read het voorbeeld dat de opdrachtgever stuurde: ${args.voorbeeld}. Neem de opbouw over, niet de stijl.` : ''}
 4. Schrijf de site naar ${map}/sites/${id}.html en verander geen enkel ander bestand in de repo. Hulpbestanden zet je in ${args.beelden}/${id}.
 5. ${controle(id)}
 

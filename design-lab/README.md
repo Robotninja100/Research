@@ -4,15 +4,17 @@ Hier zoeken we een designsysteem door te kijken en te kiezen. Elke ronde maken t
 
 Kijkwijzer: https://claude.ai/artifact/WbfVzE1wf269E4hG72a9TV
 
-Binnen een ronde is de inhoud van alle sites gelijk. Zo gaat het oordeel over de stijl en niet over het onderwerp. Ronde 1 en 2 gingen over een verzonnen thuisbatterij, ronde 3 over een verzonnen AI-collega, ronde 4 over een verzonnen adviesbureau voor AI en ronde 5 en 6 over het dashboard van dat bureau.
+Binnen een ronde is de inhoud van alle sites gelijk. Zo gaat het oordeel over de stijl en niet over het onderwerp. Ronde 1 en 2 gingen over een verzonnen thuisbatterij, ronde 3 over een verzonnen AI-collega, ronde 4 over een verzonnen adviesbureau voor AI, ronde 5 en 6 over het dashboard van dat bureau en ronde 7 over de software waarmee een klant de AI volgt en bijstuurt.
 
 | Bestand | Wat het is |
 |---|---|
 | `opdracht.md` | De eisen en werkwijze voor elke site |
-| `opdracht-dashboard.md` | Hetzelfde, maar dan voor een dashboard |
+| `opdracht-dashboard.md` | Hetzelfde, maar dan voor een dashboard met een vast geraamte |
+| `opdracht-product.md` | Hetzelfde, maar dan voor een product met een vrije indeling |
 | `onderwerpen/` | De vaste teksten en gegevens, per onderwerp |
 | `rondes/01/plan.json` | De stijlen van een ronde en waarin ze verschillen |
 | `rondes/01/briefs/` | De stijlbrief per agent |
+| `rondes/07/indelingen/` | De indeling die elke agent zelf koos, sinds ronde 7 |
 | `rondes/01/sites/` | De websites |
 | `rondes/01/beelden/` | Een schermbeeld per site |
 | `rondes/01/kenmerken.json` | Per site de gebruikte kleuren, letters en beweging |
