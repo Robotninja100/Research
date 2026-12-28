@@ -1,0 +1,598 @@
+[
+ {
+  "id": "01-stapel",
+  "klaar": true,
+  "palet": [
+   "#ffffff vel, kop en balk",
+   "#f5f7fb tafel (ondergrond)",
+   "#0c1220 tekst",
+   "#566178 bijschriften",
+   "#1f5eff hoofdknop, gekozen rug, doet het zelf, blokjes",
+   "#eaf0ff gekozen vlak en besluitmelding",
+   "#b9ccff eerdere weken",
+   "#ff5a3c alleen wat op Sanne wacht: stip, teller, gemarkeerde regel",
+   "#e3e8f1 haarlijnen"
+  ],
+  "lettertypen": [
+   "Instrument Sans 600: titels en getallen, grootste maat 40 px (uren in Verloop); totaal op het vel 32 px",
+   "Instrument Sans 500: knoppen, 14 px",
+   "Instrument Sans 400: tekst 14 tot 18 px, bijschriften 13 px"
+  ],
+  "beweging": [
+   "besloten vel schuift weg",
+   "volgende vel komt omhoog",
+   "teller rolt 3, 2, 1",
+   "regel wordt opgetild tot vel",
+   "nieuw bedrag schuift in bij 5 procent",
+   "stempel op het besloten vel",
+   "urenblokjes vallen op hun plek"
+  ],
+  "handtekening": "Het bovenste vel van de stapel: de offerte, factuur of mail als echt papier in het midden, met de reden in de kantlijn precies op de hoogte van de gemarkeerde regel.",
+  "zwak": "Het bestand staat in /home/user/Research/design-lab/rondes/07/sites/01-stapel.html; kijk.js gaf geen meldingen. Op 1920 staan er brede lege marges links en rechts naast de stapel. Bij korte documenten (werkbon, klus zonder stuk) is de onderkant van het vel leeg. Op de telefoon zijn de ruggen een zijwaarts schuivende strook met afgekorte titels (niet \"1 van 3\" met pijlen zoals in de indeling), en de stappen staan pas onder het vel. De vier vragen uit de gegevens zitten er niet in (mocht, hoefde niet)."
+ },
+ {
+  "id": "02-blad",
+  "klaar": true,
+  "palet": [
+   "#f3f4f7 koele grijze ondergrond (tafel)",
+   "#ffffff papier, balken en knoppen",
+   "#0b0d12 tekst, documentlijnen, gekozen onderdeel en staven",
+   "#5a606d bijschriften",
+   "#1a3df0 enige kleur: wacht op een mens, de regel waar het om gaat, hoofdknop",
+   "#e9edfe zachte kobalttint om een regel in een stuk aan te wijzen"
+  ],
+  "lettertypen": [
+   "Geist 700 voor titels en documentkoppen, grootste 24 px",
+   "Geist 500 voor knoppen en regeltitels, 14 px",
+   "Geist 400 voor tekst en bijschriften, 13 tot 18 px",
+   "Geist Mono 500 voor tijden en bedragen, grootste 32 px (totaal en weekcijfer)"
+  ],
+  "beweging": [
+   "klus groeit uit zijn blad tot document",
+   "stap aanwijzen licht de regel en de verbindingslijn op",
+   "bij 5 procent schuift het nieuwe bedrag in de offerte",
+   "besluit: blad krimpt iets en krijgt een stempel",
+   "bladen schuiven naar hun plek na zoeken of kiezen",
+   "taakfiche verhuist naar een andere bak"
+  ],
+  "handtekening": "De ochtend ligt als papieren op tafel in vier uurkolommen, en wie er een oppakt krijgt het echte stuk met wat de AI deed als kanttekening precies naast de regel. Bestand: /home/user/Research/design-lab/rondes/07/sites/02-blad.html",
+  "zwak": "De kolommen van 07:00 en 08:00 hebben geen stukken en blijven onderaan leeg. Bij een besluit verhuist het blad niet echt terug naar de tafel: het krimpt en krijgt een stempel, die hetzelfde zegt als de balk eronder. Op 1440 bij 900 moet de kolom van 10:00 schuiven. In Afspraken staan de vaste afspraken en systemen onder de vouw."
+ },
+ {
+  "id": "03-spoor",
+  "klaar": true,
+  "palet": [
+   "#ffffff vlak",
+   "#f7f8f9 kopbalk van de tijdas en opengeklapte klus",
+   "#14181f tekst, stap van een mens en hoofdknop",
+   "#5b6472 bijschriften",
+   "#e4e7eb lijnen",
+   "#0b9b6c stap van de AI en goed gegaan",
+   "#f59e0b wacht en alles boven een grens",
+   "#2f6df6 gekozen, loodlijn over de tijdas en grenslijn"
+  ],
+  "lettertypen": [
+   "IBM Plex Sans 400, 500 en 600, grootste maat 24 px (uitkomst van een grens)",
+   "IBM Plex Mono 400 en 500 voor tijden, nummers en systemen, 13 px"
+  ],
+  "beweging": [
+   "waterval tekent zich bij openen",
+   "rijen schuiven omlaag en terug",
+   "loodlijn volgt de muis",
+   "grenslijn schuift mee",
+   "amberbalk kleurt groen na besluit",
+   "panelen faden kort in"
+  ],
+  "handtekening": "De hele ochtend als één waterval op een tijdas van 07:00 tot nu, waarin de lange amberbalken laten zien wat er nog op een mens wacht en elke regel openklapt tot de stappen en het stuk zelf.",
+  "zwak": "De stappen van de AI duren maar minuten, dus in het dagoverzicht zijn het kleine groene blokjes met veel wit eromheen. Op Wacht op jou passen de drie klussen niet samen in 1000 pixels hoogte; de mail valt deels en de planning helemaal onder de vouw. Fouten en Verloop zijn rustiger en minder eigen dan Vandaag. Het bestand staat in /home/user/Research/design-lab/rondes/07/sites/03-spoor.html."
+ },
+ {
+  "id": "04-kantoor",
+  "klaar": true,
+  "palet": [
+   "#f0f0f0 venster",
+   "#ffffff velden en bladen",
+   "#d4dbe6 kolomkoppen en tabbladen",
+   "#316ac5 gekozen rij, hoofdknop en 'doet de AI'",
+   "#fff8c4 wacht, waarom en advies",
+   "#1f3a68 titelbalk, groepstitels, aangevinkte vakjes",
+   "#a9b1bd lijnen om elk vak",
+   "#161b26 tekst"
+  ],
+  "lettertypen": [
+   "Arimo 700, grootste maat 20px (titel van het stuk, totaal op de offerte, aantal boven de verdeling)",
+   "Arimo 400, 14px gewone tekst",
+   "Arimo 400 en 700, 13px labels en koppen"
+  ],
+  "beweging": [
+   "Geen (niveau 0): alles verandert direct"
+  ],
+  "handtekening": "Eén boekhoudstaat met negen taken als regels, waarin per regel de vrijheid als drie aanvinkvakjes, de klussen van vandaag per uur met gele 'wacht'-vakjes, de grens als schuif en de laatste fout naast elkaar staan, met daaronder de regels en het stuk als formulier.",
+  "zwak": "Het is bewust vol: de staat staat op alle vijf onderdelen boven in beeld, dus Afspraken, Fouten en Verloop krijgen alleen de onderhelft en de opdrachtgever kan het druk vinden. Op lagere schermen dan 1000 pixels (bijvoorbeeld 1440 bij 900) past de waarschuwing onder de offerte maar net en moet de stappenlijst in het klusformulier schuiven. Op de telefoon is Vandaag lang, omdat de negen taakvakken boven de regels staan, en staat 'fout' in Verloop gekanteld. Bestand: /home/user/Research/design-lab/rondes/07/sites/04-kantoor.html; kijk.js geeft geen meldingen."
+ },
+ {
+  "id": "05-diep",
+  "klaar": true,
+  "palet": [
+   "#0a2a78 vel Geheel, lijnen op papier en gekozen keuze",
+   "#1149c9 vel Taken en Afspraken, hoofdknop, staven",
+   "#a9cdff vel Klussen en Wacht op jou",
+   "#dcebff vel Stappen en aangewezen plek op het stuk",
+   "#f3f8ff lichtste vel onder het stuk",
+   "#ffffff papier",
+   "#3f86ff focusrand en golfvorm",
+   "#081a3f tekst",
+   "#ffc53d alleen wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "Albert Sans 700: titels en getallen, grootste 40 px (grens en bespaarde uren), verder 24, 20 en 16",
+   "Albert Sans 500: tekst 14 px, bijschriften 13 px"
+  ],
+  "beweging": [
+   "Nieuwe laag schuift van rechts over de vorige",
+   "Vorige lijst wijkt 12 px terug en komt weer op zijn plek",
+   "Andere klus of taak: inhoud schuift kort in",
+   "Afgehandelde kaart verhuist naar Afgehandeld",
+   "Taak verhuist naar een andere standgroep",
+   "Klusregels schuiven op bij filteren",
+   "Waterlijn van de grens glijdt naar de gekozen stap",
+   "Telling van de grens tikt omhoog bij verschuiven"
+  ],
+  "handtekening": "Een rij vellen van diepblauw naar wit papier, waarbij de taken tot een smalle rug vouwen zodra je een klus opent en je in één blik taak, klus, stappen en het echte stuk met de gele korting ziet.",
+  "zwak": "Bestand staat in /home/user/Research/design-lab/rondes/07/sites/05-diep.html. De onderste helft van het papier en van de vellen Stappen, Fouten en Afspraken is op 1280 x 1000 vaak leeg. In de smalle kluslijst zie je de stand alleen als vorm (het woord staat in de filterknoppen en de stappen) en de taak staat niet op de regel. De optionele onderdelen Vragen en Systemen zijn niet apart gebouwd; systemen verschijnen alleen op het blad van klussen zonder stuk. De beweging is niet als film bekeken, alleen de eindbeelden. Tussen 720 en 1179 px zie je nog maar één inhoudsvel tegelijk."
+ },
+ {
+  "id": "06-uurwerk",
+  "klaar": true,
+  "palet": [
+   "#38a1ff blok-rand, ruggengraat, wat de AI deed, hoofdknop",
+   "#e4f2ff vlak van de AI-blokken en het zoekveld",
+   "#ffffff ondergrond en blokken met een mens",
+   "#0a1b2e tekst, gekozen onderdeel, klussen en 'naar een mens'",
+   "#4c637c bijschriften",
+   "#ff4b24 alleen nu-lijn en wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "Figtree 700, titels en getallen, grootste maat 32 px",
+   "Figtree 500, lopende tekst 14-15 px en bijschriften 13 px, even brede cijfers"
+  ],
+  "beweging": [
+   "Bij openen loopt de nu-lijn van 07:00 naar 10:45 en komt elke klus op zijn minuut",
+   "Klok en nu-lijn lopen echt door",
+   "Kiezen op stand, taak of zoekwoord laat de andere blokken wegzakken",
+   "Klus opent uit zijn eigen blok, de rest van de dag wordt dunne strepen",
+   "Wachtende blokken schuiven open tot grote vakken",
+   "Na een besluit krimpt het vak en schuiven de volgende op",
+   "De stip van de vrijheid glijdt naar de gekozen stand",
+   "Blokjes steken de grenslijn over bij het schuiven",
+   "Balken van blokjes schuiven uit vanaf de ruggengraat in Verloop"
+  ],
+  "handtekening": "Eén verticale ochtend met de uren als ruggengraat: links wat de AI alleen deed, rechts waar een mens aan te pas kwam, met drie oranjerode blokken op precies het moment dat Sanne nodig was.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/07/sites/06-uurwerk.html. In Wacht op jou blijft de linkerhelft onder de korte stappenlijst grotendeels leeg. Bij een geopende klus zijn de dunne strepen van de rest van de dag wat nadrukkelijk. Rond 10:00 tot 10:45 lopen de verbindingslijntjes dicht op elkaar en deels achter het uurlabel. Vragen en Systemen (mag erbij) zitten er niet in."
+ },
+ {
+  "id": "07-potlood",
+  "klaar": true,
+  "palet": [
+   "#fdfdfb ruitjespapier",
+   "#dbe6f2 ruitjeslijnen",
+   "#3a3a3c potlood voor tekst en kaders",
+   "#2456c7 blauwe balpen voor het denkwerk van de AI, met hulp en gekozen vrijheid",
+   "#ffe95c markeerstift voor wat gekozen is en het bedrag waar het om gaat",
+   "#d8352a rode balpen voor wachten, tegengehouden en fouten"
+  ],
+  "lettertypen": [
+   "Kalam 700, grootste 26 px (merknaam), titels 18-24 px",
+   "Patrick Hand 400, 16-22 px"
+  ],
+  "beweging": [
+   "Potloodlijnen van bladen en kaders tekenen zich",
+   "Pijlen van de kantlijn verschijnen een voor een",
+   "Geopend blad wordt bovenop gelegd",
+   "Besloten blad schuift weg en het volgende ligt boven",
+   "Stempel valt op het blad na een besluit"
+  ],
+  "handtekening": "Een echt stuk op ruitjespapier, met in de brede kantlijn achter de rode lijn de stappen van de AI die met een balpenpijl naar de regel wijzen waar ze over gaan, onder een dag van 80 turfstreepjes.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/07/sites/07-potlood.html. Op 1280 bij 1000 blijft onderaan het blad en onder Fouten en Afspraken wat papier leeg. Op de telefoon staan de knoppen van een wachtend stuk ver onder de vouw, na de tabstroken en de ingevoegde notities. De kleine turfstreepjes van losse klussen zijn smalle doelen om aan te klikken. De animaties heb ik alleen via stilstaande beelden gezien, niet in beweging."
+ },
+ {
+  "id": "08-draad",
+  "klaar": true,
+  "palet": [
+   "#f4f5f8 canvas met puntjesraster #d9dce5",
+   "#ffffff blokken en balk",
+   "#12141c tekst en gekozen onderdeel",
+   "#3b6cff verbindingen en werk van de AI",
+   "#2f5eee hoofdknop",
+   "#7a4dff menselijke stap",
+   "#ff7a1a wachten",
+   "#fff2e7 vlak achter wat wacht"
+  ],
+  "lettertypen": [
+   "Geist 600, tot 40 px (het getal 67); titels 16 tot 24 px",
+   "Geist 400, 13 tot 14 px voor lopende tekst",
+   "Geist Mono 600 en 400, tot 20 px, voor tijden en getallen op de verbindingen"
+  ],
+  "beweging": [
+   "streepjes lopen langzaam over de draden",
+   "bij wachten staat de draad stil",
+   "na een besluit loopt de klus over zijn draad verder",
+   "alleen het pad van de gekozen klus, taak of zoekopdracht blijft helder",
+   "klusvel schuift van onderen open",
+   "camera schuift in bij wisselen van onderdeel",
+   "grens verschuiven maakt de violette draad dikker of dunner"
+  ],
+  "handtekening": "De dag als één schema van binnenkomst tot einde, met draden zo dik als het aantal klussen en de wachtende klussen als oranje draden die met een pauzeteken stilstaan voor het blok Wacht op jou.",
+  "zwak": "Het bestand staat in /home/user/Research/design-lab/rondes/07/sites/08-draad.html. Bij 1440 x 900 vallen Wacht op jou en Afspraken iets onder de rand, zodat je het vlak moet verschuiven. Op de telefoon is het schema teruggebracht tot een kolom blokken met een dunne draad. Op Vandaag kruisen een paar lijnen elkaar (Planbord naar Monteurs, en vlak voor Einde). Het schema past bij openen, maar wie inzoomt of sleept krijgt geen overzichtskaartje."
+ },
+ {
+  "id": "09-haver",
+  "klaar": true,
+  "palet": [
+   "#f3ede2 haver, grond",
+   "#fbf8f2 papier, het vel en de stukken",
+   "#e8dfcf zand, open rijen en vlakken",
+   "#ddd1bc donker zand, tweede knoppen en gekozen keuze",
+   "#b8683f klei, wat naar een mens gaat en foutweken",
+   "#9d532e donkere klei, hoofdknop en telbadge",
+   "#f2e0d0 lichte klei, markering van wat wacht",
+   "#c5b496 graan, staven",
+   "#33291f donkerbruin, tekst",
+   "#75675a bijschriften"
+  ],
+  "lettertypen": [
+   "Instrument Sans 600, titels 24 px, grootste getal 28 px (uitkomst bij een grens)",
+   "Instrument Sans 400, tekst 15 en 14 px met regelafstand 1,5 tot 1,6",
+   "Instrument Sans 400, bijschriften 13 px, cijfers even breed"
+  ],
+  "beweging": [
+   "Een regel klapt in 300 ms open op zijn eigen plek",
+   "Het vel komt zacht op bij het wisselen van onderdeel",
+   "Bij 5 procent schuiven de nieuwe korting en het totaal in beeld, met de oude doorgestreept",
+   "Na een besluit verschijnt de uitslagbalk zacht",
+   "Staven groeien of krimpen bij wisselen tussen uren en klussen",
+   "Grensstaven verkleuren mee met de schuif",
+   "Pijltjes draaien bij openen",
+   "Alles staat stil bij verminderde beweging"
+  ],
+  "handtekening": "De ochtend leest als één goed gezet verslag op papier, per uur, waarin elke regel op zijn eigen plek openklapt tot de stappen naast het echte stuk.",
+  "zwak": "Wacht op jou is lang: op 1280 bij 1000 zie je alleen de factuur volledig en moet je scrollen naar de offerte en de mail. De drie wachtende klussen staan op Vandaag twee keer, in het blok bovenaan en in hun uur. Bij Verschil op een factuur zijn de kleine staven nauwelijks te zien naast de 171, omdat de schaal bij nul begint. Bestand: /home/user/Research/design-lab/rondes/07/sites/09-haver.html"
+ },
+ {
+  "id": "10-atelier",
+  "klaar": true,
+  "palet": [
+   "#1746e0 achtergrond, knoppen en wat de AI zelf doet",
+   "#6cb7ff achtergrondverloop, met hulp en kerstvakantie",
+   "#ffffff vensters op 93 procent dekking en papier",
+   "#0b1330 tekst",
+   "#46507a bijschriften",
+   "#ff6a4d wat op Sanne wacht of naar een mens gaat",
+   "#ffe7e1 gemarkeerde regel op stuk en afspraak",
+   "#eef3ff rustige vlakken en hover"
+  ],
+  "lettertypen": [
+   "Plus Jakarta Sans 700, titels en getallen, grootste maat 40 px (uren in Verloop)",
+   "Plus Jakarta Sans 500, gewone tekst 14 px en bijschriften 13 px"
+  ],
+  "beweging": [
+   "Vensters veren open vanaf de klikplek",
+   "Koraal draad tekent zich van stuk naar regel",
+   "Draad beweegt mee bij slepen",
+   "Blokjes kantelen als de grens verschuift",
+   "Uitslag springt op na een besluit",
+   "Offertebedragen tikken even groter bij 5 procent",
+   "Miniaturen lichten op bij aanwijzen"
+  ],
+  "handtekening": "Een koraal draad loopt van de precieze plek op het document (de 8 procent korting, de derde pomp, de zin van meneer Post) naar de afspraak die de AI tegenhield, met de verdeling van de laatste vier weken in losse blokjes.",
+  "zwak": "Onder het papier en in sommige regelvensters blijft bij 1000 px en op 1920 veel leeg wit. Fouten is rustiger maar vlakker dan de andere schermen. Bij 390 px staat op Wacht op jou alleen een mini-verdeling per klus; stuk, regel en stappen zie je pas na een tik. Bij 1100 px is het in Vandaag krap, met afgekorte bijschriften. Het verslepen is alleen kort getest, en de bewegingen zijn alleen op stilstaande beelden bekeken. Het bestand staat in /home/user/Research/design-lab/rondes/07/sites/10-atelier.html; er is niets gecommit."
+ },
+ {
+  "id": "11-notering",
+  "klaar": true,
+  "palet": [
+   "#ffffff ondergrond",
+   "#0a0a0b tekst, grenslijn, hoofdknoppen en wat al beslist is",
+   "#60636b bijschriften",
+   "#e9eaed haarlijnen",
+   "#0057ff wat de AI zelf deed",
+   "#f0304a wat bij een mens ligt"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 700, titels en grote uitkomsten, tot 40px",
+   "Hanken Grotesk 500, tekst, 13 tot 16px",
+   "DM Mono 400 en 500, getallen en tijden, tot 32px"
+  ],
+  "beweging": [
+   "grenslijn tekent zich van links",
+   "rode leiders en koersjes tekenen zich in één keer",
+   "blokjes en staven groeien vanaf de lijn",
+   "kruisdraad leest tijd en aantal af",
+   "na een besluit zakt het blokje door de lijn",
+   "uitkomst schuift op zijn plek",
+   "grenslijn verschuift met de schuif en staven kleuren om",
+   "klus opent vanuit de aangeklikte plek"
+  ],
+  "handtekening": "Eén zwarte lijn door de dag, met daaronder de 80 klussen als losse blauwe blokjes en daarboven de rode die via een dunne draad aan hun offerte, factuur of mail hangen.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/07/sites/11-notering.html. Een klus zonder stuk, geopend, heeft veel leeg wit boven de stappenlijn. Op de telefoon staan de wachtende klussen twee keer (boven de lijn en in de lijst) en is de blokjesgrafiek per kwartier niet aanklikbaar. Onder 1000px vallen de namen bij de klussen met hulp en de leiders weg. Vragen en Systemen (mochten erbij) zijn niet opgenomen. Na de allerlaatste kleine wijziging (uurlabel 10:00 op smalle schermen) is alleen de automatische controle gedraaid, de beelden zijn daarna niet opnieuw bekeken."
+ },
+ {
+  "id": "12-schuif",
+  "klaar": true,
+  "palet": [
+   "#e9ebee ondergrond van de tafel",
+   "#ffffff kanaalkoppen, klussen en paneel",
+   "#22262c tekst, schuifknoppen, gekozen rij en hoofdknop",
+   "#8b919b maatstreepjes en schuifbanen",
+   "#565c66 bijschriften",
+   "#ff5a00 wacht: klusvakje, lampje, teller en alles wat naar een mens gaat",
+   "#2a63ff alleen de meters en urenblokjes"
+  ],
+  "lettertypen": [
+   "Archivo 700 voor het woordmerk, 20px",
+   "Archivo 600 voor titels en getallen, grootste maat 40px (80 klussen, uren en klussen per week)",
+   "Archivo 500 voor gewone tekst, 13 tot 15px, in de kanalen smaller (font-stretch 80%)"
+  ],
+  "beweging": [
+   "schuiven klikken vast op hun stand, ook te slepen",
+   "meters lopen eenmalig in stappen vol",
+   "paneel opent vanuit het aangeklikte vakje",
+   "lampje dooft na een besluit",
+   "nieuwe korting en totaal schuiven in de offerte",
+   "bezig-balk vult een keer",
+   "alles stil bij minder beweging"
+  ],
+  "handtekening": "Negen taken als kanalen van een mengtafel, met boven de klussen van vandaag, daaronder een schuif met drie standen, een blauwe meter en een oranje lampje, en onderin het echte stuk van de gekozen klus.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/07/sites/12-schuif.html. In de smalle kanalen op 1280 breken titels over twee of drie regels. Op de telefoon zijn Vandaag en Afspraken lange kolommen van negen stroken, met bij Afspraken een knop om naar de grenzen te springen. Fouten laat onderaan wat leegte over. Breedtes tussen 1000 en 1220 pixels heb ik niet op beeld bekeken. De optionele onderdelen Vragen en Systemen zitten er niet in."
+ },
+ {
+  "id": "13-paneel",
+  "klaar": true,
+  "palet": [
+   "#1a4dff vlak Afspraken, zelf gedaan en blokjes",
+   "#ff5338 vlak Wacht op jou en alles wat op Sanne wacht of naar een mens gaat",
+   "#0c0f16 vlak Verloop, merk, tekst en met hulp",
+   "#dfe6f7 vlak Vandaag, Fouten en bovenbalk",
+   "#ffffff tussenruimte, rijen en stukken",
+   "#a9bcff bezig en de lopende week",
+   "#ffc4bb wacht op Mark"
+  ],
+  "lettertypen": [
+   "Manrope 800, titels en getallen, tot 40 px",
+   "Manrope 600, knoppen en labels, 13 tot 16 px",
+   "Manrope 500, tekst, 13 tot 16 px"
+  ],
+  "beweging": [
+   "Gekozen vlak groeit in 400 ms, de andere vier schikken mee",
+   "Inhoud verschijnt pas als het vlak staat",
+   "Klus klapt open vanuit de aangeklikte rij",
+   "Vakjes schuiven van plek na een besluit",
+   "Korting en totaal flitsen bij 5 procent",
+   "Blokjes verkleuren bij het schuiven van een grens",
+   "Telefoon: vlak groeit uit de onderbalk"
+  ],
+  "handtekening": "Vijf volle vlakken die altijd in beeld blijven als levende miniaturen, waarvan het gekozen vlak uitgroeit tot twee derde van het scherm, met de 80 klussen als losse vakjes zodra Vandaag klein wordt.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/07/sites/13-paneel.html. In de verdeling bij Verschil op een factuur zijn de stippen heel klein door de 171 facturen. De kleine staven van Verloop lezen eerder als streepjes dan als blokjes. Bij een geopende klus blijft onder korte stukken veel wit over. Grote koraal en witte vlakken naast elkaar zijn op het eerste scherm vrij vol. De groeibeweging zelf heb ik niet beeld voor beeld bekeken, alleen de eindstanden."
+ },
+ {
+  "id": "14-spectrum",
+  "klaar": true,
+  "palet": [
+   "#ffffff vlak",
+   "#f7f8fb werkvlak achter de stukken",
+   "#0e1330 tekst",
+   "#59607c bijschriften",
+   "#e6e8f0 dunne lijnen",
+   "#2b5cff de AI deed het zelf, en knoppen",
+   "#c02bff bezig",
+   "#ff2f7e met hulp, vraagt eerst en de grens",
+   "#ff8a1f wacht op een mens, kijkt mee"
+  ],
+  "lettertypen": [
+   "Sora 600, titels en getallen, tot 36 px",
+   "Inter 400 en 500, tekst 14 px en bijschriften 13 px, mailtekst 16 px"
+  ],
+  "beweging": [
+   "de dag sorteert bij het openen van links naar zijn plek",
+   "stippen glijden naar hun nieuwe plek na een besluit",
+   "het veld krimpt tot een smalle kolom bij Wacht op jou",
+   "gekozen klus schuift omhoog onder de as",
+   "vrijheidsknop glijdt over de schaal",
+   "grenslijn glijdt mee met de schuif",
+   "kleurbaan dimt tot de gekozen stand",
+   "blokjes vallen in de weekstapels"
+  ],
+  "handtekening": "Eén kleurbaan van blauw naar oranje is de indeling zelf: elke klus staat met een draad op zijn plek tussen 'de AI deed het zelf' en 'een mens is nodig', en schuift op als je beslist.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/07/sites/14-spectrum.html. Op 1920 blijft rechts van de kolom Wacht veel wit, en onder Afspraken, Fouten en de detailschermen blijft ruimte over. Wacht op jou toont de dag links als stippen zonder titels, wat vooral sfeer geeft en weinig informatie. De onderdelen Vragen en Systemen (niet verplicht) zitten er niet als eigen scherm in; wat de AI in een systeem mag zie je alleen als tooltip bij een stap. De beweging zelf heb ik niet als film bekeken, alleen de eindbeelden."
+ },
+ {
+  "id": "15-tachtig",
+  "klaar": true,
+  "palet": [
+   "#1557ff zelf gedaan, gekozen keuze en hoofdknop",
+   "#d6e2ff met hulp en aangewezen regel",
+   "#0a0f1c tekst, wacht op een mens, week met een fout",
+   "#ffffff ondergrond (bezig is een wit blokje met blauwe rand)",
+   "#f4f6fc rustig vlak voor keuzeknoppen en hover",
+   "#4c556b bijschriften"
+  ],
+  "lettertypen": [
+   "Wix Madefor Display 700, titels en getallen, grootste maat 32 px",
+   "Wix Madefor Display 500, lopende tekst 14 px en bijschriften 13 px"
+  ],
+  "beweging": [
+   "Blokjes en titels reizen bij Op tijd, Op taak en Op stand",
+   "Blokjes van een klus vliegen naar linksboven en terug",
+   "Wachtende blokjes groeien tot kolombalken",
+   "Balk kleurt blauw na een besluit",
+   "Stukken boven de grens worden zwart en schuiven omhoog",
+   "Korting en totaal veren bij 5 procent"
+  ],
+  "handtekening": "Tachtig blokjes, een per klus, in vier uurkolommen met de titels er recht onder, die zich samen herschikken op tijd, taak of stand.",
+  "zwak": "Onder Afspraken zijn de 196 factuurblokjes erg klein en blijft er boven de kortingen veel wit. Op Op stand is de kolom Zelf gedaan veel langer dan de andere drie, en Fouten is rustiger en gewoner dan het eerste scherm. De beweging zelf heb ik niet als film bekeken, alleen de eindstanden op beeld. Het bestand staat in /home/user/Research/design-lab/rondes/07/sites/15-tachtig.html."
+ },
+ {
+  "id": "16-kern",
+  "klaar": true,
+  "palet": [
+   "#0b0c0f grond",
+   "#131519 lade en vlakken",
+   "#1a1d23 klussen en gekozen achtergrond",
+   "#262a32 haarlijnen",
+   "#f2f4f8 tekst",
+   "#9aa1ae bijschriften",
+   "#4b83ff gekozen, actief, bezig en nu-lijn",
+   "#ffb020 alleen wat wacht of zou wachten"
+  ],
+  "lettertypen": [
+   "Inter Tight 400/500/600, grootste 20px (titels en de uitkomst bij een grens)",
+   "JetBrains Mono 400/500 voor tijden, nummers, bedragen en toetsen, grootste 40px (uren in Verloop); totaal op offerte en factuur 28px"
+  ],
+  "beweging": [
+   "Lade en schermwissel faden in 160ms",
+   "Loodlijn zakt van de gekozen klus naar de lade",
+   "Amberen draad trekt zich in na een besluit en komt terug bij ongedaan maken",
+   "Niet-wachtende klussen vervagen in Wacht op jou",
+   "Korting en totaal lichten blauw op bij 5 procent",
+   "Staafjes kleuren mee met de schuif",
+   "Alles stil bij prefers-reduced-motion"
+  ],
+  "handtekening": "De ochtend als negen sporen op een tijdas, waarbij elke wachtende klus een amberen stippeldraad tot de nu-lijn van 10:45 trekt, zodat je ziet hoe lang iets al stilstaat.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/07/sites/16-kern.html (geen kijk.js-meldingen). Rond 1024px worden enkele labels op de sporen ingekort (bij wachtende klussen valt het woord weg, alleen de kleur en de draad blijven over, en '5 mails' kan afbreken). Onder de stukken en in de linkerkolom van Fouten en Afspraken blijft op 1280 bij 1000 wat lege ruimte. De zes systemen staan alleen in de zoeklijst."
+ },
+ {
+  "id": "17-contrast",
+  "klaar": true,
+  "palet": [
+   "#ffffff ondergrond",
+   "#000000 titels, getallen en het ene zwarte vlak (wacht op jou of gekozen)",
+   "#171717 gewone tekst",
+   "#666666 bijschriften en het lichte deel van de volzin",
+   "#a1a1a1 stille tekst op zwart en ongekozen weekblokjes",
+   "#eaeaea haarlijnen, gekozen filter en deel dat de AI zelf doet",
+   "#fafafa tafel onder de stukken"
+  ],
+  "lettertypen": [
+   "Geist 600, grootste maat 40 px (paginatitels en de getallen in de volzin), spatie -0.04em",
+   "Geist 300, 40 px (de woorden in de volzin)",
+   "Geist 400 en 500, 13 tot 16 px (tekst en bediening)",
+   "Geist Mono 400 en 500, 13 tot 24 px (tijden en bedragen)"
+  ],
+  "beweging": [
+   "Registerregels schuiven na een filter of besluit naar hun nieuwe plek",
+   "Een klus vouwt open op zijn eigen plek en de inhoud komt kort van boven in",
+   "De zwarte kopstrook wisselt na een besluit naar wit",
+   "Het zwarte vlak in de drie standen schuift naar de gekozen stand",
+   "Balken van de grens wisselen tussen grijs en zwart bij het schuiven",
+   "De streep in de onderbalk groeit onder het gekozen onderdeel",
+   "Bij verminderde beweging staat alles stil"
+  ],
+  "handtekening": "De stand van de dag als groot gezette volzin waarin elk getal een knop is, met daaronder het enige zwarte vlak van het scherm: de drie klussen die op Sanne wachten. Het bestand staat in /home/user/Research/design-lab/rondes/07/sites/17-contrast.html.",
+  "zwak": "Op het scherm Wacht op jou staan tot drie zwarte kopstroken onder elkaar, waardoor de regel van één zwart vlak daar minder streng is; hetzelfde geldt voor de negen zwarte standknoppen bij Afspraken. Op 1920 blijft onder het zwarte blok in de linkerkolom veel wit over en wikkelt de rij taakfilters over drie regels. Op de telefoon staan de namen van de grensstappen gekanteld en moet je de filterrijen zijwaarts vegen. Vragen (het optionele onderdeel) zit er niet in. De vloeiendheid van de animaties is niet op beeld gecontroleerd, alleen de eindstanden."
+ },
+ {
+  "id": "18-bundel",
+  "klaar": true,
+  "palet": [
+   "#ffffff vlak (vellen, kop, balk)",
+   "#f5f7fb ondergrond",
+   "#0c1220 tekst",
+   "#566178 bijschrift",
+   "#e3e8f1 lijnen",
+   "#1f5eff actie en goedgekeurd",
+   "#ff5a3c aandacht",
+   "#fff0ed gemarkeerde regel"
+  ],
+  "lettertypen": [
+   "Bricolage Grotesque 700, titels en getallen, grootste maat 40px (urenteller in Verloop)",
+   "Bricolage Grotesque 600, knoppen en klusnamen in lijsten en planning, 14px",
+   "Inter 400 en 500, lopende tekst, bijschriften en tabellen, grootste maat 18px (mailtekst en uitleg), met font-size-adjust .525"
+  ],
+  "beweging": [
+   "vel komt omhoog",
+   "afgehandeld vel schuift weg",
+   "stempel landt",
+   "teller rolt",
+   "klus vliegt open",
+   "weekstaven vallen in",
+   "uitslag verschijnt"
+  ],
+  "handtekening": "Het witte vel op de stapel met de koraalrode lijn van de gemarkeerde regel naar de kanttekening, nu in een stevige Bricolage.",
+  "zwak": "Het bestand staat in /home/user/Research/design-lab/rondes/07/sites/18-bundel.html. De letter is niet het enige kleine verschil: nadruk in lopende tekst en tabellen (gemarkeerde regel, mailzin) is nu 500 in plaats van 600 en valt minder op. De klusnamen in de lange lijst van Vandaag (600 in plaats van 500) ogen duidelijk zwaarder dan in Stapel. Inter is optisch verkleind om gelijk te ogen, waardoor bijschriften van 13px als ongeveer 12,5px renderen; op telefoon is de tabel 13,5px. Een paar regels breken net anders af. Lege toestand, werkbon, factuur en de kleine telefoonschermen onder 390px zijn niet apart op beeld bekeken."
+ },
+ {
+  "id": "19-weergave",
+  "klaar": true,
+  "palet": [
+   "#ffffff vlak",
+   "#fafafa kopregels en uitgeklapte klus",
+   "#ececee haarlijnen",
+   "#1c1c1f tekst, knoppen, gekozen en urenblokjes",
+   "#63636b bijschriften",
+   "#bd2f1c waar het om gaat en fouten, op #fdecea",
+   "#1d4f91 op #e6f0fd label Mail sorteren",
+   "#1d6637 op #e4f4e9 label Afspraken bevestigen",
+   "#8f440d op #fdeee0 label Inkoopfacturen boeken",
+   "#41546c op #e9eef4 label Werkbonnen uitwerken",
+   "#705403 op #fbf2cf label Voorraad bijbestellen",
+   "#57379a op #f1ebfb label Offertes opstellen",
+   "#962a5c op #fcebf2 label Monteurs inplannen",
+   "#0c5d61 op #dff2f2 en #6b4731 op #f3ece7 labels Onderhoud en Foto's"
+  ],
+  "lettertypen": [
+   "Inter 600, tot 20 px (titels van stukken, totalen, uitkomst bij een grens)",
+   "Inter 500, tot 16 px (namen van klussen en knoppen)",
+   "Inter 400, 14 px tekst en 13 px bijschriften"
+  ],
+  "beweging": [
+   "weergave wisselen: dezelfde rijen schuiven naar hun nieuwe plek",
+   "groeperen, sorteren en filteren: rijen herschikken",
+   "na een besluit verhuist de klus van groep",
+   "klus klapt open onder de rij en duwt de rest omlaag",
+   "in bord en stukken groeit een venster uit de kaart",
+   "blokjes boven een grens schuiven apart en worden zwart",
+   "korting en totaal van de offerte verversen",
+   "onderdeel en menu faden kort in"
+  ],
+  "handtekening": "Dezelfde 24 klussen verhuizen met één klik van lijst naar bord, tijdlijn en een galerij met de echte stukken, en alle keuzes blijven staan. Het bestand is /home/user/Research/design-lab/rondes/07/sites/19-weergave.html.",
+  "zwak": "De lijst als eerste scherm is erg wit en ingetogen, het idee valt pas echt op als je van weergave wisselt. In de tijdlijn zijn klussen van één of twee minuten maar kleine streepjes. Bij het wisselen verandert de breedte van een rij in één keer terwijl hij schuift, en halverwege kruisen rijen elkaar. Op de telefoon moet de balk met weergaven zijwaarts schuiven om sorteren en taak te bereiken. De beweging is alleen op stilstaande beelden en één tussenbeeld gecontroleerd."
+ },
+ {
+  "id": "20-sprong",
+  "klaar": true,
+  "palet": [
+   "#58cc02 pad, zelf gedaan en hoofdknop",
+   "#ffc800 wacht op een mens: ring, strook en staafjes boven de grens",
+   "#1cb0f6 bezig, schuif, zuilen en Mail sorteren",
+   "#a560ff Inkoopfacturen boeken en vaste afspraken",
+   "#ff6fb5 Offertes opstellen",
+   "#00bfa5 Afspraken bevestigen",
+   "#ff9600 Werkbonnen uitwerken",
+   "#5b6cff Monteurs inplannen",
+   "#c4874f Voorraad bijbestellen",
+   "#ff4b4b fouten en afwijkingen",
+   "#ffffff ondergrond",
+   "#3c3c3c tekst"
+  ],
+  "lettertypen": [
+   "Baloo 2 700 voor titels, knoppen en getallen, grootste maat 40 px",
+   "Nunito 700 voor tekst, 13 tot 15 px"
+  ],
+  "beweging": [
+   "pad tekent zich",
+   "stations ploffen er een voor een op",
+   "wachtende stations hupsen en pulsen",
+   "ring draait bij Bezig",
+   "speld Nu deint",
+   "klus veert open vanuit zijn station",
+   "confetti en vinkje na een besluit",
+   "teller stuitert",
+   "taakmunt springt naar een andere trede",
+   "staafjes veren mee met de schuif",
+   "zuilen groeien",
+   "knoppen drukken in"
+  ],
+  "handtekening": "De dag als een groen slingerpad van 24 ronde stations, één rij per uur, dat eindigt bij de speld Nu 10:45, met gele, huppende haltes waar nog op jou gewacht wordt.",
+  "zwak": "Het pad loopt van rij tot rij om en om van richting, dus 08 en 10 uur lees je van rechts naar links. Onder Afspraken staan de taakkaart en de grenzen dicht op elkaar en is het minder speels dan het bord. Op de telefoon zijn Vandaag en Afspraken lang scrollen. De vier vragen en de zes systemen (mochten erbij) zitten er niet in. Het bestand is /home/user/Research/design-lab/rondes/07/sites/20-sprong.html."
+ }
+]

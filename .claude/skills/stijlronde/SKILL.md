@@ -53,6 +53,7 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 - Er zijn twee soorten schermen. Onderwerp `dashboard` met `opdracht-dashboard.md` heeft een vast geraamte. Zet `geraamte` in `plan.json`, dan controleren `kijk.js` en `bedien.js` dat ook. In ronde 6 vond de opdrachtgever dat te veel hetzelfde. Onderwerp `werkplek` met `opdracht-product.md` heeft een vrije indeling en rijkere inhoud.
 - `bedien.js MM van tot` draait een deel van de ronde. Draai vier delen naast elkaar, dat scheelt minuten.
 - Draai `node design-lab/kijk.js` per site en `node design-lab/bedien.js MM` voor de hele ronde. Bekijk zelf van elke site de beelden. Laat alleen echte fouten herstellen (overlap, afgesneden tekst, leeg beeld), niet de stijl.
+- De kijkwijzer toont een site op een laptop op 1280 bij ongeveer 1024 pixels, verkleind. Bekijk elk onderdeel van elke site op die maat, en daarna op 1280 bij 720 en op 1024 breed: daar gaan kaarten over elkaar heen vallen.
 - Zet per site een schermbeeld van 960 pixels breed in `rondes/MM/beelden/<id>.jpg`.
 
 ## 7. Publiceren

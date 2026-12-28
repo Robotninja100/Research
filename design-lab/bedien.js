@@ -79,15 +79,24 @@ async function testDashboard(p, r) {
 
 // Een product met een vrije indeling: alles gaat op naam, niet op plek.
 async function testProduct(p, r) {
-  const { klik, naar, schuif } = require('./klik.js');
-  const lees = async () => (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').toLowerCase();
+  const { vind, klik, naar, schuif } = require('./klik.js');
+  const lees = async () => (await p.evaluate(() => document.body.innerText)).replace(/\u00AD/g, '').replace(/\s+/g, ' ').toLowerCase();
   const wacht1 = async f => { for (let i = 0; i < 10; i++) { if (await f()) return true; await p.waitForTimeout(120); } return false; }; // kijkt steeds opnieuw, hooguit ruim een seconde
   const heeft = async (wat, naam) => { if (!await wacht1(async () => (await lees()).includes(wat.toLowerCase()))) r.push(naam + `: "${wat}" niet te zien`); };
   const doe = async (f, wat) => { if (!await f.catch(() => false)) r.push(wat + ' lukt niet'); };
   const dicht = async () => { await p.keyboard.press('Escape'); await p.waitForTimeout(400); };
+  // De keuze weer uitzetten: via Alles of Alle, of door nog eens op dezelfde knop te klikken.
+  const alles = async k => {
+    for (const n of ['Alles', 'Alle']) if (await klik(p, n).catch(() => false)) break;
+    if (await (await vind(p, k))?.getAttribute('aria-pressed') === 'true') await klik(p, k).catch(() => {});
+  };
+  // Een klus openen: direct, en anders via het zoekveld. In een schema staat niet elke klus los in beeld.
+  const opent = async klus => { if (await klik(p, klus).catch(() => false)) return true; await zoek.fill(klus); await p.waitForTimeout(500); return klik(p, klus); };
+  const bevat = async t => { const e = p.locator('button,a,summary,[role=button]').filter({ hasText: t }).first(); if (!await e.count()) return false; await e.click({ timeout: 3000 }); return true; };
   // Een besluit kan direct op het scherm staan, of pas als de klus open is.
   const besluit = async (klus, knop) => await klik(p, knop) || (await klik(p, klus) && await klik(p, knop));
-  const wacht = async (n, wanneer) => { if (!await wacht1(async () => new RegExp(`wacht op jou\\D{0,12}${n}|${n}\\D{0,24}wacht`).test(await lees()))) r.push(`${wanneer}: aantal bij Wacht op jou is geen ${n}`); };
+  const aantal = n => new RegExp(`wacht op jou\\D{0,12}${n}(?!\\d)|(?<![\\d:.])${n}(?!\\d)\\D{0,24}wacht`); // 10:33 Wacht op Mark telt niet mee
+  const wacht = async (n, wanneer) => { if (!await wacht1(async () => aantal(n).test(await lees()))) r.push(`${wanneer}: aantal bij Wacht op jou is geen ${n}`); };
 
   await heeft('Nuchter', 'kop'); await heeft('Sanne Kwint', 'kop'); await heeft('14 januari', 'kop'); await wacht(3, 'begin');
   const zoek = p.locator('input:not([type=range]):not([type=checkbox]):not([type=radio]):visible').first();
@@ -95,23 +104,26 @@ async function testProduct(p, r) {
   await zoek.fill('zzzz').catch(() => {}); await heeft('Niets gevonden', 'zoeken');
   await zoek.fill('').catch(() => {}); await dicht();
   await doe(naar(p, 'Vandaag'), 'onderdeel Vandaag');
-  for (const k of ['Bezig', 'Met hulp', 'Zelf gedaan']) { await doe(klik(p, k), 'keuze ' + k); if (k === 'Met hulp') await heeft('Offerte voor VvE De Hoven', 'keuze ' + k); await klik(p, 'Alles').catch(() => {}); }
+  for (const k of ['Bezig', 'Met hulp', 'Zelf gedaan']) { await doe(klik(p, k), 'keuze ' + k); if (k === 'Met hulp' && !await vind(p, 'Lijst')) await heeft('Offerte voor VvE De Hoven', 'keuze ' + k); await alles(k); }
   await naar(p, 'Vandaag').catch(() => {});
-  await doe(klik(p, 'Werkbon 2318 van Karim uitgewerkt'), 'klus Werkbon 2318'); await heeft('Pomp vervangen, anderhalf uur bezig geweest', 'werkbon'); await heeft('Inspraakbericht uitgeschreven', 'stappen'); await dicht();
+  await doe(opent('Werkbon 2318 van Karim uitgewerkt'), 'klus Werkbon 2318'); await heeft('Pomp vervangen, anderhalf uur bezig geweest', 'werkbon'); await heeft('Inspraakbericht uitgeschreven', 'stappen'); await dicht(); await zoek.fill('').catch(() => {});
   await naar(p, 'Vandaag').catch(() => {});
-  await doe(klik(p, 'Planning voor maandag'), 'klus Planning voor maandag'); await heeft('Nieuwbouw Zandweerd', 'planning'); await heeft('mevrouw Kok', 'planning');
+  await doe(opent('Planning voor maandag'), 'klus Planning voor maandag'); await heeft('Nieuwbouw Zandweerd', 'planning'); await heeft('mevrouw Kok', 'planning');
   await doe(klik(p, 'Herinner Mark'), 'knop Herinner Mark'); await heeft('Mark kreeg een seintje', 'herinneren'); await dicht();
 
   await doe(naar(p, 'Wacht op jou'), 'onderdeel Wacht op jou');
   await doe(besluit('Offerte voor familie Van Dam', 'Maak er 5 procent van'), 'knop Maak er 5 procent van'); await heeft('Goedgekeurd met 5 procent korting', 'korting'); await heeft('11.400', 'korting'); await wacht(2, 'na één besluit');
-  await doe(klik(p, 'Ongedaan maken'), 'knop Ongedaan maken'); await p.waitForTimeout(800); await wacht(3, 'na ongedaan maken');
+  // Ook het seintje aan Mark kan een knop Ongedaan maken hebben: van achter naar voren, tot de korting weer open staat.
+  const terug = p.getByRole('button', { name: /ongedaan maken/i }).filter({ visible: true });
+  if (!await terug.count()) r.push('knop Ongedaan maken lukt niet');
+  for (let i = await terug.count(); i-- > 0 && (await lees()).includes('goedgekeurd met 5 procent');) { await terug.nth(i).click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(800); } await wacht(3, 'na ongedaan maken');
   for (const [k, b, t] of [['Offerte voor familie Van Dam', 'Goedkeuren', 'Goedgekeurd'], ['Factuur van Groothandel Meijer', 'Terugsturen', 'Teruggestuurd'], ['Mail van meneer Post', 'Ik bel zelf', 'Jij belt']]) {
     await dicht(); await naar(p, 'Wacht op jou').catch(() => {}); await doe(besluit(k, b), 'knop ' + b); await heeft(t, b);
   }
   await dicht(); await naar(p, 'Wacht op jou').catch(() => {}); await heeft('Niets wacht op jou', 'alles klaar');
 
   await doe(naar(p, 'Afspraken'), 'onderdeel Afspraken');
-  for (const [n, stap, t] of [['Korting', 3, '8 van de 40 offertes'], ['Korting', 5, '1 van de 40 offertes'], ['Verschil op een factuur', 1, '16 van de 196 facturen'], ['Bestelling', 3, '3 van de 64 bestellingen']]) { await doe(schuif(p, n, stap), 'schuif ' + n); await heeft(t, `${n} op stap ${stap}`); }
+  for (const [n, stap, t] of [['Korting', 3, '8 van de 40 offertes'], ['Korting', 5, '1 van de 40 offertes'], ['Verschil op een factuur', 1, '16 van de 196 facturen'], ['Bestelling', 3, '3 van de 64 bestellingen']]) { await doe(schuif(p, n, stap).then(async x => x || (await klik(p, n) && await schuif(p, n, stap))), 'schuif ' + n); await heeft(t, `${n} op stap ${stap}`); }
   await heeft('Een boze klant gaat altijd naar een mens', 'vaste afspraken');
   const groep = () => p.locator('[role=group][aria-label="Voorraad bijbestellen"], [role=radiogroup][aria-label="Voorraad bijbestellen"]').first();
   if (!await groep().count()) await klik(p, 'Voorraad bijbestellen').catch(() => {});
@@ -122,7 +134,7 @@ async function testProduct(p, r) {
     if (!await knop().evaluate(e => [e.getAttribute('aria-pressed'), e.getAttribute('aria-checked')].includes('true')).catch(() => false)) r.push('vrijheid: Vraagt eerst wordt niet gekozen');
   }
   await doe(naar(p, 'Fouten'), 'onderdeel Fouten');
-  if (!(await lees()).includes('dat kostte € 35') && !await klik(p, 'Twee boilers besteld').catch(() => false)) r.push('fouten: boilers niet te vinden');
+  if (!(await lees()).includes('dat kostte € 35') && !await bevat('Twee boilers besteld').catch(() => false)) r.push('fouten: boilers niet te vinden');
   await heeft('Dat kostte € 35', 'fouten');
   await doe(naar(p, 'Verloop'), 'onderdeel Verloop'); await heeft('Leert twee leerlingen het vak', 'verloop'); await heeft('52', 'verloop');
 }
