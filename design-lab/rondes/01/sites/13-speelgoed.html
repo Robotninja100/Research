@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#b9f0dc;--roze:#ffb8d2;--geel:#ffe27a;--lav:#cdbdff;--ink:#2d2459;--wit:#fffaff;
+--bol:inset 0 8px 0 rgba(255,255,255,.65),inset 0 -12px 18px rgba(45,36,89,.14),0 8px 0 rgba(45,36,89,.16),0 24px 34px -10px rgba(45,36,89,.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--mint);color:var(--ink);font:600 18px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.fred{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:700;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,92px);letter-spacing:-.01em}
+h3{font-size:clamp(28px,3vw,40px);font-weight:600}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.5vw,44px)}
+.fig{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 8px rgba(45,36,89,.2))}
+.vloeistof{transform:translateY(calc((1 - var(--vul,.6))*104px));transition:transform .7s cubic-bezier(.3,2,.5,1)}
+.pup{transform:translate(var(--lx,0px),var(--ly,0px))}
+:focus-visible{outline:5px solid var(--ink);outline-offset:5px}
+
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:14px 32px;border:0;border-radius:99px;background:var(--roze);color:var(--ink);font:600 21px/1.1 Fredoka,sans-serif;text-decoration:none;cursor:pointer;box-shadow:var(--bol);position:relative;transition:transform .45s cubic-bezier(.3,2.6,.4,1)}
+.knop::after{content:"";position:absolute;left:20px;top:10px;width:18px;height:9px;border-radius:50%;background:#fff;opacity:.9;transform:rotate(-24deg)}
+.knop:hover{transform:translateY(-4px) scale(1.05,1.03)}
+.knop:active{transform:translateY(7px) scale(1.14,.78);transition-duration:.07s}
+.knop.twee{background:var(--wit)}
+.knop.geel{background:var(--geel)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;position:relative;z-index:30}
+.merk{font:700 44px/1 Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.merk svg{width:36px;filter:drop-shadow(0 4px 3px rgba(45,36,89,.25))}
+nav{display:flex;gap:6px;background:var(--wit);padding:8px;border-radius:99px;box-shadow:var(--bol)}
+nav a{padding:8px 18px;border-radius:99px;text-decoration:none;font:600 18px Fredoka,sans-serif;transition:transform .4s cubic-bezier(.3,2.6,.4,1),background-color .2s}
+nav a:hover{background:var(--geel);transform:scale(1.1)}
+header .knop{min-height:54px;font-size:18px;padding:12px 24px;background:var(--geel)}
+.burger{display:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:stretch;padding-top:34px;padding-bottom:40px;min-height:calc(100svh - 100px);max-height:900px}
+.hero>div:first-child{align-self:center}
+h1{font-size:clamp(48px,6.7vw,98px);letter-spacing:-.015em}
+h1 span{display:inline-block;transition:transform .5s cubic-bezier(.3,3,.4,1)}
+h1 span:hover{transform:translateY(-10px) rotate(-3deg) scale(1.05)}
+.hero p{font-size:21px;max-width:470px;margin:24px 0 32px}
+.knoppen{display:flex;flex-wrap:wrap;gap:18px}
+.doos{position:relative;border-radius:64px;background:var(--lav);box-shadow:inset 0 14px 30px rgba(45,36,89,.28),inset 0 -8px 0 rgba(255,255,255,.55),0 0 0 14px var(--wit),0 22px 0 8px rgba(45,36,89,.16);min-height:560px;margin:14px 0;overflow:hidden}
+.doos::before{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--roze);border-radius:50% 50% 0 0/34px 34px 0 0;box-shadow:inset 0 7px 0 rgba(255,255,255,.55)}
+.toy{position:absolute;left:0;top:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:40%;will-change:transform;z-index:2}
+.toy:active{cursor:grabbing;z-index:5}
+.squish{transform-origin:50% 92%}
+.t-zon{width:30%;left:8%;top:12%}.t-batterij{width:34%;left:40%;top:30%}.t-huis{width:31%;left:3%;top:56%}.t-vaatwasser{width:26%;left:72%;top:60%}
+.hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:15px;font-weight:800;pointer-events:none;padding:0 14px;z-index:3}
+.meter{position:absolute;right:22px;top:20px;background:var(--wit);border-radius:99px;box-shadow:var(--bol);padding:11px 18px 13px;display:flex;gap:6px;z-index:1}
+.meter i{width:17px;height:28px;border-radius:9px;background:rgba(45,36,89,.14);transition:transform .5s cubic-bezier(.3,3,.4,1)}
+.meter i.vol{background:var(--geel);box-shadow:inset 0 -5px 7px rgba(220,140,0,.45),inset 0 4px 0 rgba(255,255,255,.8);transform:scaleY(1.2)}
+
+section{padding-top:100px}
+.kopje{text-align:center;margin-bottom:56px}
+
+.stap{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:40px;margin:0 auto 34px;max-width:1040px;padding:36px 52px;border-radius:100px;background:var(--geel);box-shadow:var(--bol)}
+.stap p{font-size:21px;max-width:420px;margin-top:14px}
+.stap .plaat{max-width:270px;width:100%;justify-self:center}
+.stap:nth-of-type(2){background:var(--lav);grid-template-columns:1.15fr 1fr;border-radius:80px 140px}
+.stap:nth-of-type(2) .plaat{order:2}
+.stap:nth-of-type(3){background:var(--roze);border-radius:140px 80px}
+.fig text{font:600 19px Fredoka,sans-serif;fill:var(--ink)}
+.zonpaneel{position:relative;padding-bottom:20px}
+.zonpaneel>.fig:first-child{width:66%;margin-left:30%;animation:wieg 3.2s ease-in-out infinite}
+.paneel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:var(--wit);border-radius:30px;box-shadow:var(--bol);transform:perspective(500px) rotateX(32deg);margin-top:-30px;position:relative}
+.paneel i{height:40px;border-radius:14px;background:#6c5fae;box-shadow:inset 0 6px 0 rgba(255,255,255,.3),inset 0 -6px 8px rgba(45,36,89,.5)}
+.avond{position:relative}
+.avond>.fig:last-child{position:absolute;width:38%;right:-8%;top:-10%;animation:wieg 4s ease-in-out infinite}
+.kast{animation:adem 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wieg{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes adem{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.96)}}
+
+.dagbak{background:var(--wit);border-radius:72px;box-shadow:var(--bol);padding:48px clamp(18px,3.5vw,52px) 56px}
+.bron{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:30px}
+.bron .fig{width:150px;animation:wieg 4s ease-in-out infinite}
+.getal{font:700 clamp(40px,4.6vw,68px)/1 Fredoka,sans-serif;display:block;white-space:nowrap}
+.getal small{font-size:.45em;font-weight:600;margin-left:6px}
+.bron .getal{font-size:clamp(52px,8vw,112px)}
+.worst{display:flex;gap:8px;align-items:stretch}
+.deel{flex:var(--v) 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.buis{width:100%;height:100px;border-radius:50px;box-shadow:var(--bol);background:var(--roze);transform-origin:left;position:relative}
+.buis::after{content:"";position:absolute;left:26px;right:35%;top:15px;height:13px;border-radius:9px;background:rgba(255,255,255,.8)}
+.deel:nth-child(2) .buis{background:var(--geel)}.deel:nth-child(3) .buis{background:var(--lav)}
+.deel .fig{width:auto;height:130px;margin:34px auto 14px;cursor:pointer}
+.deel:nth-child(2) .fig{height:200px;margin-top:34px}
+.deel:nth-child(1) .fig,.deel:nth-child(3) .fig{margin-top:74px;height:120px;margin-bottom:44px}
+.deel b{font-size:17px;line-height:1.3}
+.deel:hover .fig,.deel:active .fig{animation:hup .7s}
+@keyframes hup{20%{transform:scale(1.15,.82)}50%{transform:translateY(-24px) scale(.92,1.1)}75%{transform:scale(1.07,.93)}}
+.js .buis{transform:scaleX(1)}
+.in .buis{animation:vul .9s cubic-bezier(.3,1.8,.45,1) backwards}
+.in .deel:nth-child(2) .buis{animation-delay:.18s}.in .deel:nth-child(3) .buis{animation-delay:.36s}
+@keyframes vul{from{transform:scale(.2,.6)}}
+
+.keuze{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:end;background:var(--lav);border-radius:72px;box-shadow:var(--bol);padding:40px clamp(20px,4vw,60px)}
+.voer{position:relative;height:420px;display:flex;align-items:flex-end;justify-content:center}
+.voer .fig{width:230px;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,2.4,.4,1)}
+.hap{position:absolute;left:50%;top:0;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--geel);box-shadow:inset -4px -6px 8px rgba(220,140,0,.55),inset 4px 4px 0 rgba(255,255,255,.8);pointer-events:none}
+.kiezer{align-self:center}
+.kiezer h2{font-size:clamp(42px,5vw,72px)}
+.kiezer label{display:block;margin:22px 0 4px;font-weight:800}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:80px;background:transparent;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:40px;border-radius:30px;background:linear-gradient(var(--geel),var(--geel)) 0/var(--p,40%) 100% no-repeat,#fff;box-shadow:inset 0 8px 10px rgba(45,36,89,.25),0 4px 0 rgba(255,255,255,.7)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:68px;height:68px;margin-top:-14px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,#ffe3ee 16%,#ffb8d2 50%,#e878a6);box-shadow:0 8px 0 rgba(45,36,89,.22),0 12px 18px rgba(45,36,89,.3);transition:transform .35s cubic-bezier(.3,3,.4,1)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25,.85);cursor:grabbing}
+input[type=range]::-moz-range-track{height:40px;border-radius:30px;background:#fff}
+input[type=range]::-moz-range-progress{height:40px;border-radius:30px;background:var(--geel)}
+input[type=range]::-moz-range-thumb{width:66px;height:66px;border:0;border-radius:50%;background:var(--roze)}
+.eind{display:flex;justify-content:space-between;font-size:15px;font-weight:800}
+.uitslag{margin-top:22px;background:var(--wit);border-radius:40px;padding:18px 28px;box-shadow:var(--bol)}
+.uitslag strong{font:700 40px/1.2 Fredoka,sans-serif;display:block}
+
+.plank{display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:22px;align-items:end;margin-top:80px}
+.model{display:flex;flex-direction:column;align-items:center;text-align:center}
+.model>.fig{width:var(--w);margin-bottom:-16px;position:relative;z-index:2;transition:transform .6s cubic-bezier(.3,2.6,.4,1)}
+.model:hover>.fig{transform:translateY(-16px) rotate(-5deg)}
+.label{width:100%;background:var(--wit);border-radius:48px;box-shadow:var(--bol);padding:34px 18px 28px;min-height:232px;transition:transform .5s cubic-bezier(.3,2.6,.4,1),background-color .3s}
+.label .prijs{font:700 clamp(34px,4vw,56px)/1.15 Fredoka,sans-serif;display:block}
+.label .inh{display:block;font-weight:800}
+.label p{margin-top:8px;font-size:17px}
+.model.aan .label{background:var(--geel);transform:scale(1.05)}
+.model.aan>.fig{transform:translateY(-22px) scale(1.06)}
+
+.nacht{margin-top:120px;background:var(--ink);color:var(--wit);border-radius:100px;padding:70px clamp(22px,5vw,80px);display:grid;grid-template-columns:1.5fr .8fr;gap:30px;align-items:center;position:relative;box-shadow:inset 0 12px 0 rgba(255,255,255,.14),0 16px 0 rgba(45,36,89,.2)}
+.nacht blockquote{font:600 clamp(34px,4.4vw,66px)/1.1 Fredoka,sans-serif;text-wrap:balance}
+.nacht cite{display:block;margin-top:26px;font:800 19px Nunito,sans-serif;color:var(--roze)}
+.afwas{position:relative;max-width:300px;width:100%;justify-self:center}
+.afwas>.fig:first-child{width:96px;margin:0 0 6px auto;animation:wieg 5s ease-in-out infinite}
+.afwas>.fig:last-of-type{animation:schud 1.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes schud{0%,55%,100%{transform:none}62%{transform:rotate(-4deg) scale(1.03,.97)}70%{transform:rotate(4deg) scale(.97,1.04)}78%{transform:rotate(-3deg)}86%{transform:rotate(2deg)}}
+
+.vragen{max-width:900px;margin:0 auto}
+details{background:var(--wit);border-radius:44px;box-shadow:var(--bol);margin-bottom:28px;transition:background-color .3s}
+details[open]{background:var(--geel)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 24px 26px 36px;border-radius:44px;font:600 clamp(21px,2.6vw,30px)/1.2 Fredoka,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--roze);box-shadow:inset 0 5px 0 rgba(255,255,255,.7),inset 0 -6px 9px rgba(45,36,89,.18),0 5px 0 rgba(45,36,89,.18);position:relative;transition:transform .5s cubic-bezier(.3,2.6,.4,1)}
+summary i::before,summary i::after{content:"";position:absolute;left:16px;top:25px;width:24px;height:7px;border-radius:5px;background:var(--ink)}
+summary i::after{transform:rotate(90deg)}
+summary:hover i{transform:scale(1.15)}
+summary:active i{transform:scale(1.25,.75)}
+details[open] summary i{transform:rotate(135deg)}
+details p{padding:0 36px 30px;font-size:20px}
+details[open] p{animation:plop .5s cubic-bezier(.3,2,.5,1)}
+@keyframes plop{from{transform:translateY(-12px) scale(.96)}}
+
+.slot{background:var(--roze);border-radius:100px 100px 64px 64px;box-shadow:var(--bol);padding:64px clamp(20px,5vw,80px);display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}
+.slot p{font-size:21px;margin:18px 0 28px;max-width:500px}
+form label{display:block;font-weight:800;margin:0 0 8px 24px}
+.rij{display:flex;flex-wrap:wrap;gap:16px}
+input[type=text]{min-width:0;flex:1 1 200px;max-width:300px;height:64px;border:0;border-radius:99px;padding:0 28px;font:700 22px Nunito,sans-serif;color:var(--ink);background:var(--wit);box-shadow:inset 0 7px 12px rgba(45,36,89,.22),0 4px 0 rgba(255,255,255,.7)}
+input::placeholder{color:#6b6196}
+#klaar{font-weight:800;min-height:28px;margin:18px 0 0 24px;max-width:none}
+.thuis{max-width:320px;width:100%;justify-self:center;cursor:pointer}
+.spring{animation:hup .8s}
+
+footer{margin-top:100px;background:var(--lav);border-radius:80px 80px 0 0;padding:56px 0 34px;box-shadow:inset 0 10px 0 rgba(255,255,255,.6)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .merk{font-size:clamp(80px,14vw,190px);gap:14px}
+footer .merk svg{width:.55em}
+footer nav{flex-wrap:wrap;justify-content:center}
+footer small{font-size:14px;width:100%;text-align:center;margin-top:12px}
+
+@media(max-width:1060px){
+ header nav{display:none;position:absolute;left:16px;right:16px;top:92px;flex-direction:column;border-radius:36px;padding:16px;text-align:center}
+ header nav.open{display:flex;animation:plop .45s cubic-bezier(.3,2,.5,1)}
+ header nav a{font-size:22px;padding:12px}
+ .burger{display:inline-flex;margin-left:auto}
+ header .burger{background:var(--wit)}
+}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;max-height:none;min-height:0;padding-top:28px}
+ .doos{min-height:0;height:min(600px,125vw)}
+ .keuze,.nacht,.slot{grid-template-columns:1fr}
+ .keuze{gap:10px}.kiezer{order:-1}.voer{height:360px}
+ .plank{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;gap:44px}
+ .nacht,.slot{border-radius:64px}
+}
+@media(max-width:700px){
+ body{font-size:17px}
+ section{padding-top:80px}
+ .kopje{margin-bottom:36px}
+ header>.knop.plan{display:none}
+ nav .knop{display:inline-flex}
+ .hero{gap:0;padding-top:18px}
+ .hero>div:first-child{display:contents}
+ h1{font-size:clamp(44px,13vw,70px);order:1}
+ .hero p{font-size:18px;order:3;margin:14px 0 20px}
+ .doos{order:2;border-radius:40px;margin:30px 8px 14px;height:350px}
+ .knoppen{order:4;gap:14px}
+ .hint{font-size:13px;bottom:10px}
+ .meter{transform:scale(.8);transform-origin:100% 0}
+ .meter{right:14px;top:14px}
+ .voer{height:270px}.voer .fig{width:160px}
+ .model>.fig{width:calc(var(--w)*.75)}
+ .stap,.stap:nth-of-type(2){grid-template-columns:1fr;border-radius:64px;padding:34px 24px 40px;text-align:center;gap:22px}
+ .stap:nth-of-type(2) .plaat{order:0}
+ .stap .plaat{max-width:220px}.stap p{margin-left:auto;margin-right:auto}
+ .dagbak,.keuze{border-radius:48px}
+ .worst{flex-direction:column;gap:18px}
+ .deel{flex:none;flex-direction:row;text-align:left;gap:18px;height:calc(var(--v)*17px + 70px)}
+ .buis{width:66px;height:100%;flex:none;transform-origin:top}
+ .buis::after{left:12px;width:11px;right:auto;top:20px;bottom:40%;height:auto}
+ .deel .fig,.deel:nth-child(n) .fig{height:auto;width:84px;margin:0;flex:none}
+ .deel .txt{min-width:0}
+ .bron{gap:14px}.bron .fig{width:96px}
+ .nacht{margin-top:90px;padding:52px 26px}
+ summary{padding:18px 18px 20px 24px}summary i{width:48px;height:48px}summary i::before,summary i::after{left:12px;top:21px}
+ details p{padding:0 24px 26px}
+ .rij .knop{flex:1 1 100%;max-width:300px}
+ input[type=text]{flex-basis:100%}
+ footer .wrap{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gRoze" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#ffe3ee"/><stop offset=".52" stop-color="#ffb8d2"/><stop offset="1" stop-color="#e878a6"/></radialGradient><radialGradient id="gGeel" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#fff8d4"/><stop offset=".52" stop-color="#ffe27a"/><stop offset="1" stop-color="#eeb23a"/></radialGradient><radialGradient id="gLav" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#eee8ff"/><stop offset=".52" stop-color="#cdbdff"/><stop offset="1" stop-color="#8f77dd"/></radialGradient><radialGradient id="gMint" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#e8fff6"/><stop offset=".52" stop-color="#b9f0dc"/><stop offset="1" stop-color="#62bf9d"/></radialGradient><radialGradient id="gWit" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".52" stop-color="#f7f1ff"/><stop offset="1" stop-color="#c4b4ee"/></radialGradient><radialGradient id="gInk" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#6c5fae"/><stop offset=".52" stop-color="#453885"/><stop offset="1" stop-color="#2d2459"/></radialGradient></defs><symbol id="batterij" viewBox="0 0 220 290">
+<rect x="72" y="6" width="76" height="50" rx="22" fill="url(#gLav)"/>
+<rect x="14" y="32" width="192" height="250" rx="76" fill="url(#gWit)"/>
+<rect x="36" y="160" width="148" height="102" rx="44" fill="#2d2459" opacity=".13"/>
+<clipPath id="buik"><rect x="36" y="160" width="148" height="102" rx="44"/></clipPath>
+<g clip-path="url(#buik)"><g class="vloeistof"><rect x="30" y="160" width="160" height="110" rx="26" fill="url(#gGeel)"/></g></g>
+<path d="M58 180q-7 8-7 22" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+<g class="oog"><ellipse cx="78" cy="98" rx="14" ry="16.52" fill="#2d2459"/><g class="pup"><circle cx="73.52" cy="91.7" r="5.04" fill="#fff"/><circle cx="82.9" cy="103.6" r="2.3800000000000003" fill="#fff"/></g></g><g class="oog"><ellipse cx="142" cy="98" rx="14" ry="16.52" fill="#2d2459"/><g class="pup"><circle cx="137.52" cy="91.7" r="5.04" fill="#fff"/><circle cx="146.9" cy="103.6" r="2.3800000000000003" fill="#fff"/></g></g><ellipse cx="52" cy="126" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><ellipse cx="168" cy="126" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><path d="M91 121q19 21.849999999999998 38 0q-19 5.7 -38 0z" fill="#2d2459" stroke="#2d2459" stroke-width="6" stroke-linejoin="round"/>
+<path d="M36 112q0-50 46-64" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".85"/><circle cx="37" cy="134" r="7" fill="#fff" opacity=".85"/>
+</symbol><symbol id="zon" viewBox="0 0 240 240"><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(0 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(40 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(80 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(120 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(160 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(200 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(240 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(280 120 120)"/><rect x="103" y="2" width="34" height="56" rx="17" fill="url(#gGeel)" transform="rotate(320 120 120)"/>
+<circle cx="120" cy="120" r="78" fill="url(#gGeel)"/>
+<g class="oog"><ellipse cx="94" cy="108" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="90.48" cy="103.05" r="3.96" fill="#fff"/><circle cx="97.85" cy="112.4" r="1.87" fill="#fff"/></g></g><g class="oog"><ellipse cx="146" cy="108" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="142.48" cy="103.05" r="3.96" fill="#fff"/><circle cx="149.85" cy="112.4" r="1.87" fill="#fff"/></g></g><ellipse cx="73" cy="132" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><ellipse cx="167" cy="132" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><path d="M103 134q17 19.549999999999997 34 0q-17 5.1 -34 0z" fill="#2d2459" stroke="#2d2459" stroke-width="6" stroke-linejoin="round"/>
+<path d="M62 106q8-35 40-46" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".85"/></symbol><symbol id="huis" viewBox="0 0 240 240">
+<rect x="166" y="30" width="34" height="70" rx="12" fill="url(#gLav)"/>
+<rect x="32" y="86" width="176" height="146" rx="48" fill="url(#gRoze)"/>
+<path d="M22 112 108 30q12-10 24 0l86 82q12 16-8 20H30q-20-4-8-20z" fill="url(#gLav)" stroke="url(#gLav)" stroke-width="14" stroke-linejoin="round"/>
+<rect x="96" y="170" width="48" height="62" rx="22" fill="url(#gGeel)"/><circle cx="132" cy="203" r="5" fill="#2d2459"/>
+<g class="oog"><ellipse cx="78" cy="142" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="74.48" cy="137.05" r="3.96" fill="#fff"/><circle cx="81.85" cy="146.4" r="1.87" fill="#fff"/></g></g><g class="oog"><ellipse cx="162" cy="142" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="158.48" cy="137.05" r="3.96" fill="#fff"/><circle cx="165.85" cy="146.4" r="1.87" fill="#fff"/></g></g><ellipse cx="60" cy="166" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><ellipse cx="180" cy="166" rx="14" ry="8" fill="#ff7fae" opacity=".6"/>
+<path d="M104 150q16 16 32 0" fill="none" stroke="#2d2459" stroke-width="7" stroke-linecap="round"/>
+<path d="M54 100 104 53" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".85"/></symbol><symbol id="vaatwasser" viewBox="0 0 220 240">
+<rect x="34" y="208" width="44" height="28" rx="13" fill="url(#gInk)"/><rect x="142" y="208" width="44" height="28" rx="13" fill="url(#gInk)"/>
+<rect x="14" y="12" width="192" height="212" rx="54" fill="url(#gMint)"/>
+<rect x="34" y="32" width="152" height="38" rx="19" fill="url(#gWit)"/>
+<circle cx="58" cy="51" r="9" fill="url(#gRoze)"/><circle cx="84" cy="51" r="9" fill="url(#gGeel)"/><rect x="120" y="44" width="48" height="14" rx="7" fill="#2d2459"/>
+<rect x="40" y="86" width="140" height="116" rx="46" fill="url(#gWit)"/>
+<g class="oog"><ellipse cx="82" cy="128" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="78.48" cy="123.05" r="3.96" fill="#fff"/><circle cx="85.85" cy="132.4" r="1.87" fill="#fff"/></g></g><g class="oog"><ellipse cx="138" cy="128" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="134.48" cy="123.05" r="3.96" fill="#fff"/><circle cx="141.85" cy="132.4" r="1.87" fill="#fff"/></g></g><ellipse cx="64" cy="154" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><ellipse cx="156" cy="154" rx="14" ry="8" fill="#ff7fae" opacity=".6"/>
+<ellipse cx="110" cy="166" rx="15" ry="17" fill="#2d2459"/><ellipse cx="110" cy="174" rx="9" ry="7" fill="#ff7fae"/>
+<circle cx="187" cy="92" r="12" fill="#fff" opacity=".8"/><circle cx="196" cy="116" r="6" fill="#fff" opacity=".8"/>
+<path d="M33 130V66q2-24 22-35" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".85"/></symbol><symbol id="mast" viewBox="0 0 220 240">
+<g stroke="url(#gLav)" stroke-width="30" stroke-linecap="round" fill="none"><path d="M58 218 98 40M162 218 122 40"/><path d="M38 62h144"/><path d="M52 114h116"/></g>
+<g fill="url(#gRoze)"><circle cx="34" cy="62" r="20"/><circle cx="186" cy="62" r="20"/></g>
+<rect x="66" y="126" width="88" height="80" rx="34" fill="url(#gWit)"/>
+<g class="oog"><ellipse cx="92" cy="158" rx="8" ry="9.44" fill="#2d2459"/><g class="pup"><circle cx="89.44" cy="154.4" r="2.88" fill="#fff"/><circle cx="94.8" cy="161.2" r="1.36" fill="#fff"/></g></g><g class="oog"><ellipse cx="128" cy="158" rx="8" ry="9.44" fill="#2d2459"/><g class="pup"><circle cx="125.44" cy="154.4" r="2.88" fill="#fff"/><circle cx="130.8" cy="161.2" r="1.36" fill="#fff"/></g></g><path d="M99 180q11 10 22 0" fill="none" stroke="#2d2459" stroke-width="6" stroke-linecap="round"/>
+</symbol><symbol id="maan" viewBox="0 0 160 160"><path d="M96 10C54 18 44 76 76 104c20 18 48 20 72 8-12 28-40 42-70 40C38 148 8 116 8 78 10 30 54 2 96 10z" fill="url(#gGeel)" stroke="url(#gGeel)" stroke-width="10" stroke-linejoin="round"/>
+<path d="M28 82q8 8 17 0M62 108q7 8 16 1" fill="none" stroke="#2d2459" stroke-width="6" stroke-linecap="round"/><path d="M28 62q8-28 32-38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/></symbol></svg>
+
+<header class="wrap">
+ <a class="merk" href="#top"><svg viewBox="0 0 220 290" aria-hidden="true"><use href="#batterij"/></svg>Nocht</a>
+ <nav aria-label="Hoofdmenu"><a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a></nav>
+ <button class="knop burger" aria-expanded="false">Menu</button>
+ <a class="knop plan" href="#bezoek">Plan een huisbezoek</a>
+</header>
+
+<main id="top">
+<div class="hero wrap">
+ <div>
+  <h1><span>Bewaar</span> <span>de</span> <span>middag</span> <span>voor</span> <span>vanavond</span></h1>
+  <p>Nocht is een thuisbatterij. Hij slaat overdag je zonnestroom op en geeft hem terug als de zon onder is.</p>
+  <div class="knoppen"><a class="knop" href="#bezoek">Plan een huisbezoek</a><a class="knop twee" href="#werkt">Zo werkt het</a></div>
+ </div>
+ <div class="doos">
+  <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="toy t-zon" data-n="zon" tabindex="0" role="button" aria-label="De zon: sleep, of druk op Enter om te laten springen"><div class="squish"><svg class="fig " viewBox="0 0 240 240" aria-hidden="true" ><use href="#zon"/></svg></div></div><div class="toy t-batterij" data-n="batterij" tabindex="0" role="button" aria-label="De batterij: sleep, of druk op Enter om te laten springen"><div class="squish"><svg class="fig " viewBox="0 0 220 290" aria-hidden="true" ><use href="#batterij"/></svg></div></div><div class="toy t-huis" data-n="huis" tabindex="0" role="button" aria-label="Het huis: sleep, of druk op Enter om te laten springen"><div class="squish"><svg class="fig " viewBox="0 0 240 240" aria-hidden="true" ><use href="#huis"/></svg></div></div><div class="toy t-vaatwasser" data-n="vaatwasser" tabindex="0" role="button" aria-label="De vaatwasser: sleep, of druk op Enter om te laten springen"><div class="squish"><svg class="fig " viewBox="0 0 220 240" aria-hidden="true" ><use href="#vaatwasser"/></svg></div></div>
+  <div class="hint">Pak ze op en gooi. Bots de zon tegen de batterij.</div>
+ </div>
+</div>
+
+<section id="werkt" class="wrap">
+ <h2 class="kopje">Zo werkt het</h2>
+ <article class="stap">
+  <div class="plaat zonpaneel"><svg class="fig " viewBox="0 0 240 240" aria-hidden="true" ><use href="#zon"/></svg><div class="paneel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div><h3>Opslaan</h3><p>Tussen tien en vier maken je panelen meer dan je gebruikt. Nocht vangt dat op.</p></div>
+ </article>
+ <article class="stap">
+  <div class="plaat"><svg class="fig kast" viewBox="0 0 240 280" role="img" aria-label="De kast van Nocht, 60 bij 90 centimeter"><rect x="26" y="14" width="150" height="220" rx="46" fill="url(#gWit)"/><g class="oog"><ellipse cx="72" cy="92" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="68.48" cy="87.05" r="3.96" fill="#fff"/><circle cx="75.85" cy="96.4" r="1.87" fill="#fff"/></g></g><g class="oog"><ellipse cx="130" cy="92" rx="11" ry="12.979999999999999" fill="#2d2459"/><g class="pup"><circle cx="126.48" cy="87.05" r="3.96" fill="#fff"/><circle cx="133.85" cy="96.4" r="1.87" fill="#fff"/></g></g><ellipse cx="52" cy="118" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><ellipse cx="150" cy="118" rx="14" ry="8" fill="#ff7fae" opacity=".6"/><path d="M84 124q17 16 34 0" fill="none" stroke="#2d2459" stroke-width="7" stroke-linecap="round"/><rect x="62" y="164" width="78" height="24" rx="12" fill="url(#gGeel)"/><path d="M46 100V62q3-22 26-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".85"/><g stroke="#2d2459" stroke-width="6" stroke-linecap="round" fill="none"><path d="M26 260h150M26 250v20M176 250v20M212 14v220M202 14h20M202 234h20"/></g><text x="101" y="279" text-anchor="middle">60 cm</text><text transform="translate(236 124) rotate(-90)" text-anchor="middle">90 cm</text></svg></div>
+  <div><h3>Bewaren</h3><p>De stroom staat klaar in een kast van 60 bij 90 centimeter, in de garage of de bijkeuken.</p></div>
+ </article>
+ <article class="stap">
+  <div class="plaat avond"><svg class="fig " viewBox="0 0 240 240" aria-hidden="true" ><use href="#huis"/></svg><svg class="fig " viewBox="0 0 160 160" aria-hidden="true" ><use href="#maan"/></svg></div>
+  <div><h3>Teruggeven</h3><p>Vanaf een uur of zes draait je huis op je eigen middag.</p></div>
+ </article>
+</section>
+
+<section id="dag" class="wrap">
+ <h2 class="kopje">Een dag met Nocht</h2>
+ <div class="dagbak">
+  <div class="bron"><svg class="fig " viewBox="0 0 240 240" aria-hidden="true" ><use href="#zon"/></svg><div><span class="getal">14,2<small>kWh</small></span><b>Opgewekt</b></div></div>
+  <div class="worst">
+   <div class="deel" style="--v:4.1"><div class="buis"></div><svg class="fig " viewBox="0 0 240 240" aria-hidden="true" ><use href="#huis"/></svg><div class="txt"><span class="getal">4,1<small>kWh</small></span><b>Direct gebruikt</b></div></div>
+   <div class="deel" style="--v:8.6"><div class="buis"></div><svg class="fig " viewBox="0 0 220 290" aria-hidden="true" style="--vul:.8"><use href="#batterij"/></svg><div class="txt"><span class="getal">8,6<small>kWh</small></span><b>Opgeslagen voor de avond</b></div></div>
+   <div class="deel" style="--v:1.5"><div class="buis"></div><svg class="fig " viewBox="0 0 220 240" aria-hidden="true" ><use href="#mast"/></svg><div class="txt"><span class="getal">1,5<small>kWh</small></span><b>Teruggeleverd aan het net</b></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="modellen" class="wrap">
+ <div class="keuze">
+  <div class="voer"><svg class="fig " viewBox="0 0 220 290" aria-hidden="true" ><use href="#batterij"/></svg></div>
+  <div class="kiezer">
+   <h2>Wat past bij jou?</h2>
+   <label for="verbruik">Jaarverbruik: <output id="kwh" for="verbruik">3.500 kWh</output></label>
+   <input type="range" id="verbruik" min="1500" max="8000" step="100" value="3500">
+   <div class="eind"><span>1.500 kWh</span><span>8.000 kWh</span></div>
+   <div class="uitslag" aria-live="polite"><strong id="naam">Nocht 10</strong><span id="past">€ 5.890. Een gezin</span></div>
+  </div>
+ </div>
+ <h2 class="kopje" style="margin:100px 0 0">Modellen</h2>
+ <div class="plank">
+  <article class="model"><svg class="fig " viewBox="0 0 220 290" aria-hidden="true" style="--w:130px;--vul:1"><use href="#batterij"/></svg><div class="label"><h3>Nocht 5</h3><span class="inh">5 kWh</span><span class="prijs">€ 3.490</span><p>Een of twee personen</p></div></article>
+  <article class="model"><svg class="fig " viewBox="0 0 220 290" aria-hidden="true" style="--w:180px;--vul:1"><use href="#batterij"/></svg><div class="label"><h3>Nocht 10</h3><span class="inh">10 kWh</span><span class="prijs">€ 5.890</span><p>Een gezin</p></div></article>
+  <article class="model"><svg class="fig " viewBox="0 0 220 290" aria-hidden="true" style="--w:230px;--vul:1"><use href="#batterij"/></svg><div class="label"><h3>Nocht 15</h3><span class="inh">15 kWh</span><span class="prijs">€ 7.990</span><p>Een warmtepomp of elektrische auto</p></div></article>
+ </div>
+</section>
+
+<div class="wrap">
+ <figure class="nacht">
+  <div><blockquote>Om tien uur ’s avonds draait de vaatwasser nog op de middagzon.</blockquote><cite>Familie De Wit, Zwolle</cite></div>
+  <div class="afwas"><svg class="fig " viewBox="0 0 160 160" aria-hidden="true" ><use href="#maan"/></svg><svg class="fig " viewBox="0 0 220 240" aria-hidden="true" ><use href="#vaatwasser"/></svg></div>
+ </figure>
+</div>
+
+<section id="vragen" class="wrap">
+ <h2 class="kopje">Vragen</h2>
+ <div class="vragen">
+  <details><summary>Heb ik zonnepanelen nodig?<i aria-hidden="true"></i></summary><p>Ja. Zonder panelen valt er overdag weinig te bewaren.</p></details>
+  <details><summary>Hoe lang duurt het plaatsen?<i aria-hidden="true"></i></summary><p>Eén dag. Een monteur sluit de kast aan op je meterkast.</p></details>
+  <details><summary>Wat doet hij bij stroomuitval?<i aria-hidden="true"></i></summary><p>Nocht houdt de koelkast, het licht en de wifi aan.</p></details>
+ </div>
+</section>
+
+<section id="bezoek" class="wrap">
+ <div class="slot">
+  <div>
+   <h2>Plan een huisbezoek</h2>
+   <p>We kijken naar je dak, je meterkast en je verbruik.</p>
+   <form novalidate>
+    <label for="postcode">Postcode</label>
+    <div class="rij"><input type="text" id="postcode" placeholder="1234 AB" maxlength="7" autocomplete="postal-code"><button class="knop geel" type="submit">Kies een dag</button></div>
+    <p id="klaar" role="status"></p>
+   </form>
+  </div>
+  <div class="thuis"><svg class="fig " viewBox="0 0 240 240" aria-hidden="true" ><use href="#huis"/></svg></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="merk" href="#top"><svg viewBox="0 0 220 290" aria-hidden="true"><use href="#batterij"/></svg>Nocht</a>
+  <nav aria-label="Menu onderaan"><a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a></nav>
+  <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+ </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+const stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* menu */
+const burger=$('.burger'), nav=$('header nav');
+function menu(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)}
+burger.onclick=()=>menu(!nav.classList.contains('open'));
+nav.onclick=e=>e.target.closest('a')&&menu(false);
+addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+
+/* speelveld */
+const doos=$('.doos'), meter=$$('.meter i');
+let W=0,H=0,lading=2,loopt=false,zichtbaar=true,vorige=0,laatsteVoer=0;
+const toys=$$('.toy').map(el=>({el,n:el.dataset.n,sq:el.firstElementChild,x:0,y:0,vx:0,vy:0,s:0,sv:0,hoek:0,vast:false}));
+const batt=toys.find(t=>t.n==='batterij');
+function toonLading(){meter.forEach((m,i)=>m.classList.toggle('vol',i<lading));batt.el.style.setProperty('--vul',lading/5)}
+function meet(){
+  W=doos.clientWidth;H=doos.clientHeight;
+  const b=Math.min(W,H*1.1), maat={zon:.31,batterij:.37,huis:.34,vaatwasser:.28};
+  toys.forEach(t=>{t.w=b*maat[t.n];t.el.style.width=t.w+'px';t.el.style.left=t.el.style.top=0;
+    t.h=t.el.offsetHeight;t.r=(t.w+t.h)/4*.8});
+}
+const vloer=()=>H-48;
+function zet(){
+  /* x en y zijn het midden */
+  const sm=W<560, p={zon:[.27,.22],batterij:[.53,null],huis:[.18,null],vaatwasser:[.84,.5]};
+  toys.forEach(t=>{const q=p[t.n];t.x=W*q[0];t.y=q[1]==null?vloer()-t.h/2:H*q[1];
+    if(stil&&t.n==='vaatwasser')t.y=H*(sm?.3:.34);
+    t.vx=stil||t.n==='batterij'?0:(Math.random()-.5)*160;teken(t)});
+}
+function teken(t){
+  const s=t.s;
+  t.el.style.transform=`translate(${t.x-t.w/2}px,${t.y-t.h/2}px) rotate(${t.hoek}deg)`;
+  t.sq.style.transform=`scale(${1+s},${1-s})`;
+}
+function stap(dt){
+  for(const t of toys){
+    if(!t.vast){
+      if(t.n==='zon'){t.vy+=(H*.22-t.y)*14*dt-t.vy*1.6*dt;t.vx+=Math.sin(performance.now()/1400)*26*dt}else t.vy+=1900*dt;t.x+=t.vx*dt;t.y+=t.vy*dt;t.vx*=1-.5*dt;
+      const hw=t.w*.46, hh=t.h/2;
+      if(t.x<hw){t.x=hw;t.vx=Math.abs(t.vx)*.72;t.sv-=1.5}
+      if(t.x>W-hw){t.x=W-hw;t.vx=-Math.abs(t.vx)*.72;t.sv-=1.5}
+      if(t.y<hh){t.y=hh;t.vy=Math.abs(t.vy)*.6}
+      if(t.y>vloer()-hh){t.y=vloer()-hh;
+        if(t.vy>130){t.sv+=Math.min(t.vy/300,4.5);t.vy=-t.vy*.62}else t.vy=0;
+        t.vx*=1-4*dt}
+      t.hoek+=(Math.max(-14,Math.min(14,t.vx*.025))-t.hoek)*Math.min(1,8*dt);
+    }
+    t.sv+=(-260*t.s-11*t.sv)*dt;t.s=Math.max(-.22,Math.min(.22,t.s+t.sv*dt));
+  }
+  for(let i=0;i<toys.length;i++)for(let j=i+1;j<toys.length;j++){
+    const a=toys[i],b=toys[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=a.r+b.r-d;
+    if(o<=0)continue;
+    const nx=dx/d,ny=dy/d,ma=a.vast?0:1,mb=b.vast?0:1,m=ma+mb||1;
+    a.x-=nx*o*ma/m;a.y-=ny*o*ma/m;b.x+=nx*o*mb/m;b.y+=ny*o*mb/m;
+    const v=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+    if(v<0){const k=-(1.6)*v/m;a.vx-=k*nx*ma;a.vy-=k*ny*ma;b.vx+=k*nx*mb;b.vy+=k*ny*mb;
+      if(v<-150){a.sv+=1.6;b.sv+=1.6}}
+    const paar=a.n+b.n;
+    if(paar==='zonbatterij'&&performance.now()-laatsteVoer>800&&(a.vast||v<-120)){
+      laatsteVoer=performance.now();lading=lading>=5?1:lading+1;toonLading();b.sv+=4;
+    }
+  }
+}
+function lus(nu){
+  if(!zichtbaar){loopt=false;return}
+  const dt=Math.min((nu-vorige)/1000,.033);vorige=nu;
+  for(let i=0;i<3;i++)stap(dt/3);
+  toys.forEach(teken);requestAnimationFrame(lus);
+}
+function start(){if(!stil&&!loopt&&zichtbaar){loopt=true;vorige=performance.now();requestAnimationFrame(lus)}}
+toys.forEach(t=>{
+  let ox,oy,lx,ly,lt;
+  t.el.addEventListener('pointerdown',e=>{
+    const r=doos.getBoundingClientRect();t.vast=true;t.el.setPointerCapture(e.pointerId);
+    ox=e.clientX-r.left-t.x;oy=e.clientY-r.top-t.y;lx=e.clientX;ly=e.clientY;lt=e.timeStamp;t.vx=t.vy=0;t.sv-=2.5;start();e.preventDefault();
+  });
+  t.el.addEventListener('pointermove',e=>{
+    if(!t.vast)return;const r=doos.getBoundingClientRect(),dt=Math.max(e.timeStamp-lt,8)/1000;
+    t.x=Math.max(t.w*.4,Math.min(W-t.w*.4,e.clientX-r.left-ox));t.y=Math.max(t.h*.4,Math.min(vloer()-t.h/2,e.clientY-r.top-oy));
+    t.vx=Math.max(-1800,Math.min(1800,(e.clientX-lx)/dt));t.vy=Math.max(-1800,Math.min(1800,(e.clientY-ly)/dt));
+    lx=e.clientX;ly=e.clientY;lt=e.timeStamp;if(stil)teken(t);
+  });
+  const los=e=>{if(e.timeStamp-lt>90)t.vx=t.vy=0;t.vast=false;
+    if(stil&&t.n==='zon'&&Math.hypot(t.x-batt.x,t.y-batt.y)<t.r+batt.r){lading=lading>=5?1:lading+1;toonLading()}};
+  t.el.addEventListener('pointerup',los);t.el.addEventListener('pointercancel',los);
+  t.el.addEventListener('keydown',e=>{
+    const k={Enter:[0,-900],' ':[0,-900],ArrowUp:[0,-900],ArrowLeft:[-500,-300],ArrowRight:[500,-300]}[e.key];
+    if(!k)return;e.preventDefault();
+    if(stil){t.x=Math.max(t.w/2,Math.min(W-t.w/2,t.x+Math.sign(k[0])*30));teken(t);return}
+    t.vx=k[0];t.vy=k[1];t.sv-=2;start();
+  });
+});
+meet();zet();toonLading();start();
+let breed=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==breed){breed=innerWidth;meet();zet()}});
+document.fonts.ready.then(()=>{const w=W,h=H;meet();if(w!==W||h!==H)zet()});
+new IntersectionObserver(([e])=>{zichtbaar=e.isIntersecting;start()}).observe(doos);
+
+/* ogen volgen */
+if(!stil)addEventListener('pointermove',e=>{
+  const x=(e.clientX/innerWidth-.5)*9, y=(e.clientY/innerHeight-.5)*9;
+  document.body.style.setProperty('--lx',x.toFixed(1)+'px');document.body.style.setProperty('--ly',y.toFixed(1)+'px');
+},{passive:true});
+
+/* dag */
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.classList.add('in');o.disconnect()}},{threshold:.4}).observe($('.worst'));
+
+/* schuif voert de batterij */
+const schuif=$('#verbruik'), voer=$('.voer'), voerfig=voer.querySelector('.fig');
+let hapT=0,oud=+schuif.value;
+function kies(echt){
+  const v=+schuif.value, m=v<3000?0:v<=5000?1:2, deel=(v-1500)/6500;
+  schuif.style.setProperty('--p',`calc(${deel*100}% + ${34-deel*68}px)`);
+  $('#kwh').textContent=v.toLocaleString('nl-NL')+' kWh';
+  $('#naam').textContent=['Nocht 5','Nocht 10','Nocht 15'][m];
+  $('#past').textContent=['€ 3.490. Een of twee personen','€ 5.890. Een gezin','€ 7.990. Een warmtepomp of elektrische auto'][m];
+  $$('.model').forEach((e,i)=>e.classList.toggle('aan',i===m));
+  voerfig.style.setProperty('--vul',.12+.88*deel);
+  const dik=.82+deel*.34, hoog=.84+deel*.3;
+  voerfig.style.transform=`scale(${dik},${hoog})`;
+  if(echt&&!stil&&v>oud&&performance.now()-hapT>90){
+    hapT=performance.now();
+    const h=document.createElement('i');h.className='hap';voer.appendChild(h);
+    const doel=voer.clientHeight-voerfig.clientHeight*hoog*.55;
+    h.animate([{transform:`translate(${(Math.random()-.5)*220}px,0) scale(1)`},{transform:`translate(${(Math.random()-.5)*60}px,${doel*.5}px) scale(1.2)`,offset:.6},{transform:`translate(0,${doel}px) scale(.3)`}],{duration:520,easing:'cubic-bezier(.4,0,1,.8)'}).onfinish=()=>h.remove();
+  }
+  oud=v;
+}
+schuif.oninput=()=>kies(true);kies(false);
+
+/* afspraak */
+const thuis=$('.thuis');
+function hop(){thuis.classList.remove('spring');void thuis.getBoundingClientRect();thuis.classList.add('spring')}
+thuis.onclick=hop;
+$('form').onsubmit=e=>{e.preventDefault();const i=$('#postcode'),p=i.value.trim().toUpperCase();
+  if(!/^\d{4}\s?[A-Z]{2}$/.test(p)){$('#klaar').textContent='Vul een postcode in zoals 1234 AB.';i.focus();return}
+  $('#klaar').textContent='Gelukt. We nemen '+p+' mee. Dit is een proef, er is niets verstuurd.';hop()};
+</script>
+</body>
+</html>

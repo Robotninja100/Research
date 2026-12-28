@@ -1,0 +1,227 @@
+{
+ "ronde": 5,
+ "vastgelegd": "voor het bouwen en voor het beoordelen",
+ "schaal": "0 lelijk tot 5 prachtig, per onderdeel en voor het geheel",
+ "sites": [
+  {
+   "id": "01-etages",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Lagen kreeg een 5 voor het beeld en een 4 voor kleur. Hier zijn de lagen echt: vier standen met precies hun taken erop."
+  },
+  {
+   "id": "02-plattegrond",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Stadskaart kreeg een 5 met een 5 voor beeld en beweging. Hier is de kaart het bedrijf van de klant zelf, dus het beeld past nog beter."
+  },
+  {
+   "id": "03-wand",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Mozaïek en Tegels kregen een 5. Dit is die lijn, maar nu als echt werkscherm."
+  },
+  {
+   "id": "04-grootboek",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 1,
+   "letter": 1,
+   "beweging": 1,
+   "indeling": 2,
+   "beeld": 1,
+   "waarom": "Klassiek, roomwit en met schreefletters. Zelfde familie als Schrijftafel (1), Sierglas (1) en Leesblad (0)."
+  },
+  {
+   "id": "05-cockpit",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Commando kreeg een 4, ook voor kleur en beeld. Dit is dezelfde messcherpe donkere stijl, nu in zijn natuurlijke vorm."
+  },
+  {
+   "id": "06-koers",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 3,
+   "beeld": 3,
+   "waarom": "Nieuw: bijna niets op het scherm. Test hoeveel rust hij wil, en of een groen accent op wit wel werkt."
+  },
+  {
+   "id": "07-moestuin",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 2,
+   "letter": 1,
+   "beweging": 3,
+   "indeling": 2,
+   "beeld": 1,
+   "waarom": "Vrolijk en goed gemaakt, maar het heeft niets met het bedrijf te maken. Test de zin: idee super leuk, alleen niet passend."
+  },
+  {
+   "id": "08-vraagbaak",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 3,
+   "beeld": 3,
+   "waarom": "Nieuw: het dashboard als vraag en antwoord. Past bij AI en is heel duidelijk, maar je ziet maar één ding tegelijk."
+  },
+  {
+   "id": "09-rekenblad",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Nieuw: alles is een cel. Heel zakelijk en precies, maar misschien te droog."
+  },
+  {
+   "id": "10-nachtwand",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Tweeling van Wand met één verschil: donker in plaats van licht. Commando liet zien dat strak donker een 4 kan halen, maar licht won tot nu toe vaker."
+  },
+  {
+   "id": "11-stroom",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Nieuw: één stroomschema over het hele scherm. Rustig, helder en het laat precies zien waar het werk heen gaat."
+  },
+  {
+   "id": "12-oppervlak",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Nieuw: het hele scherm is één vlakverdeling waarin grootte tijd is. Strak en sterk van idee, maar rood was tot nu toe een 3."
+  },
+  {
+   "id": "13-montage",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Nieuw: het scherm van een montageprogramma. Het laat het werk zelf zien en alles beweegt met een reden, maar de kleuren kunnen te bont zijn."
+  },
+  {
+   "id": "14-wolk",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 2,
+   "letter": 1,
+   "beweging": 2,
+   "indeling": 2,
+   "beeld": 2,
+   "waarom": "Zacht, wazig, pastel en dunne letters. Hij schreef bij Kleurdoos dat hij zacht niet mooi vindt, en Vilt kreeg een 1."
+  },
+  {
+   "id": "15-ringen",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 3,
+   "beeld": 3,
+   "waarom": "Nieuw: alles rond, met felle kleuren op zwart zoals op een sporthorloge. Kan te bont zijn."
+  },
+  {
+   "id": "16-kristal",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 3,
+   "beeld": 5,
+   "waarom": "Prisma kreeg een 5, Cijferwerk een 4 met een 4 voor beeld. Hier is het glas de grafiek zelf, dus het beeld heeft een taak."
+  },
+  {
+   "id": "17-vensters",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Bureaublad had in ronde 3 de meeste punten van allemaal. Dit is hetzelfde idee als echt gereedschap, met scherpere randen."
+  },
+  {
+   "id": "18-beheer",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 1,
+   "letter": 1,
+   "beweging": 0,
+   "indeling": 2,
+   "beeld": 1,
+   "waarom": "Grijs, klein en zonder beeld of beweging. Zelfde familie als Formulier (2, beweging 0), en het tegendeel van werk als beeld."
+  },
+  {
+   "id": "19-weekrooster",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Nieuw: het dashboard is de week zelf. Heel herkenbaar, maar misschien te gewoon."
+  },
+  {
+   "id": "20-punten",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 3,
+   "beeld": 4,
+   "waarom": "Zwerm kreeg een 5 met een 5 voor beweging. Hier heeft elk punt een betekenis: één klus van deze week."
+  }
+ ]
+}

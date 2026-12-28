@@ -1,0 +1,27 @@
+{
+ "ronde": "03",
+ "schaal": "0 lelijk tot 5 prachtig, voor het geheel en per onderdeel.",
+ "opmerking": "Eerste ronde met een cijfer per onderdeel. Alle twintig sites zijn op alles beoordeeld.",
+ "oordelen": [
+  {"site": "01-vuurtoren", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 5, "indeling": 3, "beeld": 4},
+  {"site": "02-luchtkussen", "cijfer": 4, "kleur": 2, "letter": 4, "beweging": 2, "indeling": 4, "beeld": 4},
+  {"site": "03-tegels", "cijfer": 5, "kleur": 4, "letter": 4, "beweging": 5, "indeling": 4, "beeld": 4},
+  {"site": "04-schrijftafel", "cijfer": 1, "kleur": 2, "letter": 1, "beweging": 1, "indeling": 3, "beeld": 3},
+  {"site": "05-prisma", "cijfer": 5, "kleur": 4, "letter": 3, "beweging": 3, "indeling": 4, "beeld": 5},
+  {"site": "06-kleurdoos", "cijfer": 5, "kleur": 4, "letter": 4, "beweging": 5, "indeling": 3, "beeld": 4, "tekst": "Ik vind niet mooi dat het zoo zacht is"},
+  {"site": "07-postkantoor", "cijfer": 5, "kleur": 4, "letter": 3, "beweging": 3, "indeling": 4, "beeld": 4},
+  {"site": "08-vertrekhal", "cijfer": 4, "kleur": 2, "letter": 3, "beweging": 3, "indeling": 3, "beeld": 4},
+  {"site": "09-zwerm", "cijfer": 5, "kleur": 4, "letter": 3, "beweging": 5, "indeling": 3, "beeld": 4},
+  {"site": "10-papiervlucht", "cijfer": 4, "kleur": 5, "letter": 3, "beweging": 4, "indeling": 4, "beeld": 5},
+  {"site": "11-beeldscherm", "cijfer": 2, "kleur": 1, "letter": 2, "beweging": 3, "indeling": 3, "beeld": 2},
+  {"site": "12-geschilderd", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 4},
+  {"site": "13-bureaublad", "cijfer": 5, "kleur": 4, "letter": 4, "beweging": 5, "indeling": 4, "beeld": 5},
+  {"site": "14-kobalt", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 3, "indeling": 4, "beeld": 4},
+  {"site": "15-chroom", "cijfer": 5, "kleur": 4, "letter": 4, "beweging": 4, "indeling": 3, "beeld": 5},
+  {"site": "16-knikkerbaan", "cijfer": 4, "kleur": 3, "letter": 3, "beweging": 5, "indeling": 4, "beeld": 4},
+  {"site": "17-formulier", "cijfer": 2, "kleur": 2, "letter": 2, "beweging": 0, "indeling": 3, "beeld": 1},
+  {"site": "18-linnen", "cijfer": 2, "kleur": 0, "letter": 2, "beweging": 1, "indeling": 3, "beeld": 2},
+  {"site": "19-inktlijn", "cijfer": 4, "kleur": 3, "letter": 3, "beweging": 4, "indeling": 4, "beeld": 5},
+  {"site": "20-nachtploeg", "cijfer": 3, "kleur": 3, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 4}
+ ]
+}

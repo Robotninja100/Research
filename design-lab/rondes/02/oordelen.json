@@ -1,0 +1,230 @@
+{
+ "ronde": "02",
+ "schaal": "1 lelijk, 2 niet echt, 3 gaat wel, 4 mooi, 5 prachtig. Duimen: 1 omhoog, -1 omlaag.",
+ "opmerking": "Alle twintig sites kregen op elk onderdeel een duim, dus een middelmatig onderdeel kreeg ook een duim omlaag ('Kleur is middel'). Daarom vroeg de opdrachtgever daarna om cijfers van 0 tot 5 per onderdeel.",
+ "oordelen": [
+  {
+   "site": "01-lichtkamer",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": -1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "02-kas",
+   "cijfer": 3,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": -1
+   }
+  },
+  {
+   "site": "03-marktplein",
+   "cijfer": 2,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": -1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "04-duinen",
+   "cijfer": 3,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": 1
+   },
+   "tekst": "Kleur is middel"
+  },
+  {
+   "site": "05-muur-en-blad",
+   "cijfer": 3,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": 1
+   },
+   "tekst": "Idee is goed"
+  },
+  {
+   "site": "06-waterlicht",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": -1
+   }
+  },
+  {
+   "site": "07-prikbord",
+   "cijfer": 2,
+   "duimen": {
+    "kleur": -1,
+    "letter": 1,
+    "beweging": 1,
+    "indeling": -1,
+    "beeld": -1
+   },
+   "tekst": "Te druk"
+  },
+  {
+   "site": "08-avondsteen",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": 1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "09-vlakken",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": -1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "10-glazen-huis",
+   "cijfer": 5,
+   "duimen": {
+    "kleur": -1,
+    "letter": 1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "11-nevel",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": 1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "12-twee-zonnen",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": 1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "13-schaduwspel",
+   "cijfer": 2,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": -1
+   }
+  },
+  {
+   "site": "14-zijde",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": 1,
+    "letter": -1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "15-binnenplaats",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": -1,
+    "indeling": 1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "16-grand-theatre",
+   "cijfer": 2,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": -1,
+    "indeling": 1,
+    "beeld": -1
+   }
+  },
+  {
+   "site": "17-open-lucht",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": 1,
+    "letter": -1,
+    "beweging": -1,
+    "indeling": 1,
+    "beeld": -1
+   }
+  },
+  {
+   "site": "18-zachte-vorm",
+   "cijfer": 5,
+   "duimen": {
+    "kleur": -1,
+    "letter": 1,
+    "beweging": 1,
+    "indeling": -1,
+    "beeld": 1
+   }
+  },
+  {
+   "site": "19-zonneschijf",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": -1,
+    "letter": -1,
+    "beweging": 1,
+    "indeling": 1,
+    "beeld": -1
+   }
+  },
+  {
+   "site": "20-kustlijn",
+   "cijfer": 4,
+   "duimen": {
+    "kleur": 1,
+    "letter": -1,
+    "beweging": -1,
+    "indeling": -1,
+    "beeld": 1
+   }
+  }
+ ]
+}

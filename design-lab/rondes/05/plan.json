@@ -1,0 +1,247 @@
+{
+ "ronde": 5,
+ "onderwerp": "dashboard",
+ "doel": "Voor het eerst een dashboard in plaats van een website. Uitzoeken of dezelfde smaak geldt voor een scherm om mee te werken, hoe vol het mag zijn, en of licht of donker beter werkt.",
+ "sites": [
+  {
+   "id": "01-etages",
+   "naam": "Etages",
+   "assen": {
+    "kleur": "wit, helder blauw, zwart, geel",
+    "letter": "vet schreefloos",
+    "beweging": 3,
+    "beeld": "vier lagen met 38 blokken",
+    "vorm": "gestapelde platen",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "02-plattegrond",
+   "naam": "Plattegrond",
+   "assen": {
+    "kleur": "wit, helder blauw, inkt, rood",
+    "letter": "stevig schreefloos",
+    "beweging": 4,
+    "beeld": "het bedrijf zelf in 3D",
+    "vorm": "gebouwen, wegen en vaste panelen",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "03-wand",
+   "naam": "Wand",
+   "assen": {
+    "kleur": "helder blauw, wit, zwart, koraal",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "wand van werkende tegels",
+    "vorm": "strak raster, van klein tot heel groot",
+    "dichtheid": "vol"
+   }
+  },
+  {
+   "id": "04-grootboek",
+   "naam": "Grootboek",
+   "assen": {
+    "kleur": "roomwit, sepia, wijnrood",
+    "letter": "klassieke schreef",
+    "beweging": 1,
+    "beeld": "handgeschreven kasboek met gravures",
+    "vorm": "dubbele lijnen en sierranden",
+    "dichtheid": "vol"
+   }
+  },
+  {
+   "id": "05-cockpit",
+   "naam": "Cockpit",
+   "assen": {
+    "kleur": "bijna zwart, wit, elektrisch blauw",
+    "letter": "compact schreefloos",
+    "beweging": 3,
+    "beeld": "650 cellen die oplichten",
+    "vorm": "haarscherpe lijnen en panelen",
+    "dichtheid": "heel vol"
+   }
+  },
+  {
+   "id": "06-koers",
+   "naam": "Koers",
+   "assen": {
+    "kleur": "wit, zwart, felgroen",
+    "letter": "vet schreefloos",
+    "beweging": 3,
+    "beeld": "één lijn en één reusachtig getal",
+    "vorm": "leeg vlak met één lijn",
+    "dichtheid": "heel rustig"
+   }
+  },
+  {
+   "id": "07-moestuin",
+   "naam": "Moestuin",
+   "assen": {
+    "kleur": "grasgroen, aardebruin, tomaatrood, geel",
+    "letter": "rond en speels",
+    "beweging": 3,
+    "beeld": "getekende moestuin met groente",
+    "vorm": "bedden, bordjes en mandjes",
+    "dichtheid": "vol"
+   }
+  },
+  {
+   "id": "08-vraagbaak",
+   "naam": "Vraagbaak",
+   "assen": {
+    "kleur": "wit, zwart, oranje, lichtgrijs",
+    "letter": "breed en vet, met karakter",
+    "beweging": 4,
+    "beeld": "27 blokken die een antwoord vormen",
+    "vorm": "één podium met één vraag",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "09-rekenblad",
+   "naam": "Rekenblad",
+   "assen": {
+    "kleur": "wit, zwart, blauwe tinten",
+    "letter": "technisch schreefloos",
+    "beweging": 2,
+    "beeld": "een levend rekenblad",
+    "vorm": "cellen, van klein tot samengevoegd",
+    "dichtheid": "heel vol"
+   }
+  },
+  {
+   "id": "10-nachtwand",
+   "naam": "Nachtwand",
+   "assen": {
+    "kleur": "bijna zwart, helder blauw, wit, koraal",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "wand van werkende tegels",
+    "vorm": "strak raster, van klein tot heel groot",
+    "dichtheid": "vol"
+   }
+  },
+  {
+   "id": "11-stroom",
+   "naam": "Stroom",
+   "assen": {
+    "kleur": "wit, diepblauw naar cyaan, oranje",
+    "letter": "stevig schreefloos",
+    "beweging": 4,
+    "beeld": "één brede stroom van werk",
+    "vorm": "linten die splitsen",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "12-oppervlak",
+   "naam": "Oppervlak",
+   "assen": {
+    "kleur": "wit, zwart, staalgrijs, vermiljoen",
+    "letter": "groot en vet",
+    "beweging": 3,
+    "beeld": "38 vlakken op maat van hun uren",
+    "vorm": "vlakken die samen het scherm vullen",
+    "dichtheid": "vol"
+   }
+  },
+  {
+   "id": "13-montage",
+   "naam": "Montage",
+   "assen": {
+    "kleur": "grafiet, wit, blauw, paars, groen, amber",
+    "letter": "compact schreefloos",
+    "beweging": 4,
+    "beeld": "tijdlijn met sporen en stukjes werk",
+    "vorm": "sporen en een afspeelkop",
+    "dichtheid": "vol"
+   }
+  },
+  {
+   "id": "14-wolk",
+   "naam": "Wolk",
+   "assen": {
+    "kleur": "lila, perzik, zachtroze, wit",
+    "letter": "dun en rond",
+    "beweging": 2,
+    "beeld": "zwevende zachte bollen",
+    "vorm": "ronde, wazige vormen",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "15-ringen",
+   "naam": "Ringen",
+   "assen": {
+    "kleur": "zwart, felroze, limoen, cyaan, wit",
+    "letter": "rond maar vet",
+    "beweging": 3,
+    "beeld": "grote schijf met ringen",
+    "vorm": "cirkels",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "16-kristal",
+   "naam": "Kristal",
+   "assen": {
+    "kleur": "wit, zwart, blauw, met roze en geel in het glas",
+    "letter": "vet schreefloos",
+    "beweging": 3,
+    "beeld": "grafiek van geslepen glas in 3D",
+    "vorm": "zuilen en strakke lijnen",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "17-vensters",
+   "naam": "Vensters",
+   "assen": {
+    "kleur": "diep helderblauw, wit, zwart, oranjerood",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "bureaublad vol werkende vensters",
+    "vorm": "vensters die zich ordenen",
+    "dichtheid": "vol"
+   }
+  },
+  {
+   "id": "18-beheer",
+   "naam": "Beheer",
+   "assen": {
+    "kleur": "grijstinten, gedempt blauw",
+    "letter": "klein en gewoon",
+    "beweging": 0,
+    "beeld": "geen, alleen tabellen",
+    "vorm": "kaders, tabbladen en een boomstructuur",
+    "dichtheid": "heel vol"
+   }
+  },
+  {
+   "id": "19-weekrooster",
+   "naam": "Weekrooster",
+   "assen": {
+    "kleur": "wit, hemelsblauw, inkt, zonnig geel",
+    "letter": "vriendelijk en stevig",
+    "beweging": 3,
+    "beeld": "een week waarin uren vrijkomen",
+    "vorm": "vijf dagen naast elkaar",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "20-punten",
+   "naam": "Punten",
+   "assen": {
+    "kleur": "wit, helder blauw, zwart, koraal",
+    "letter": "vet schreefloos",
+    "beweging": 4,
+    "beeld": "650 punten die zich ordenen",
+    "vorm": "punten op een strak raster",
+    "dichtheid": "midden"
+   }
+  }
+ ]
+}

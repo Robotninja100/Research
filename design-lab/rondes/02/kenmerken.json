@@ -1,0 +1,569 @@
+[
+ {
+  "id": "01-lichtkamer",
+  "klaar": true,
+  "palet": [
+   "#ffd0b0 perzik licht (middagkamer, achtergrond)",
+   "#ff8a72 koraal (overgang en gloed)",
+   "#e8638f magentaroze (citaat en modellen)",
+   "#7a5bc7 violet (avondkamer en net-deel in de grafiek)",
+   "#2a1235 diepe toon voor tekst, knoppen en voet",
+   "#fff5ee warm wit voor lichtranden en knoptekst"
+  ],
+  "lettertypen": [
+   "Outfit 200, kop en cijfers, tot 118px",
+   "Outfit 500, het woord 'middag', 112px",
+   "Outfit 300, lopende tekst, 18 tot 20px",
+   "Outfit 400, knoppen en menu, 15 tot 17px"
+  ],
+  "beweging": [
+   "niveau 3",
+   "licht in de opening ademt en golft traag",
+   "uur van het licht schuift mee met scrollen",
+   "zachte gloeivlekken ademen per kamer",
+   "lichtstreep in de kast pulseert",
+   "gekozen model licht langzaam op",
+   "stil bij reduced motion"
+  ],
+  "handtekening": "Een lege kamer in zuiver perspectief met een grote afgeronde opening vol gelaagd perzik- en koraallicht, en daarvoor de kleine batterij met haar schaduw op de vloer.",
+  "zwak": "De kast in de WebGL-kamers heeft wat zachte, wollige randen en oogt minder strak dan de rest. Vanaf Zo werkt het zijn de kamers in CSS en SVG gesuggereerd, zonder het echte perspectief van het eerste scherm en de afsluiter. Op tablet (768x1000) valt de onderkant van de batterij net onder de vouw. Kijk.js meldt 4,0:1 contrast bij de afsluiter, maar die tekst staat op de lichte opening en is op beeld goed leesbaar. De beweging zelf is alleen op stilstaande beelden gecontroleerd. Bestand: /home/user/Research/design-lab/rondes/02/sites/01-lichtkamer.html"
+ },
+ {
+  "id": "02-kas",
+  "klaar": true,
+  "palet": [
+   "#f3f8f3 melkwit ondergrond en glas",
+   "#c4d9c8 salie vlakken en weerschijn",
+   "#7fb09a zeegroen roeden, planten en balken",
+   "#17392f diep voor tekst, knoppen, citaat en voet",
+   "#fff3cf zonlicht voor lichtbanen en oplichtende keuze",
+   "#f3d674 warm geel voor de lading van batterij en schuif"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 300, tot 122px (grote koppen)",
+   "Hanken Grotesk 500, tot 122px (het woord 'middag'), 54px bij de modeluitkomst",
+   "Instrument Sans 400, 18px (lopende tekst)",
+   "Instrument Sans 500, 15px (knoppen)"
+  ],
+  "beweging": [
+   "lichtbanen schuiven traag door de kas en het eerste scherm",
+   "lichtvlekken op de vloer schuiven mee",
+   "plantensilhouetten wiegen nauwelijks",
+   "gloed in de batterij ademt",
+   "stofjes zweven in het licht",
+   "lichtband schuift over het afsluitpaneel",
+   "knoppen lichten op bij hover"
+  ],
+  "handtekening": "Een slanke, spits gebogen kas in perspectief, vol melkglas en vage planten, waarin de Nocht-kast op de vloer in een baan middagzon staat.",
+  "zwak": "Op de telefoon staat de batterij in het eerste scherm maar half in beeld. De lichtbanen zijn zacht en vallen als stilstaand beeld minder op dan de kas zelf. De vorm van de daggrafiek is getekend: alleen de oppervlakken volgen de cijfers, niet een gemeten dagverloop. Onder de kop van de daggrafiek staat een kort eigen bijschrift. Beweging en mobiel menu heb ik niet in werking bekeken, alleen stilstaande beelden. Bestand: /home/user/Research/design-lab/rondes/02/sites/02-kas.html"
+ },
+ {
+  "id": "03-marktplein",
+  "klaar": true,
+  "palet": [
+   "#ffcf23 knalgeel: kopvlak, vragen, zon, hoofdaccent",
+   "#f0402f tomaatrood: Zo werkt het, afsluiter, luifels",
+   "#1fa055 grasgroen: Een dag, marktplein-grond",
+   "#2f9be8 hemelsblauw: lucht in het hoofdbeeld, Modellen",
+   "#6b3fd4 violet: schuif-sectie, hoofdknop",
+   "#ff8fc4 roze: introblok, citaat",
+   "#1d1438 inktblauw: tekst, contouren, harde schaduwen, voet",
+   "#fff7e6 room: menubalk en kaarten"
+  ],
+  "lettertypen": [
+   "Rubik 900: koppen tot 112 px, woordmerk in de voet tot 220 px",
+   "Rubik 800: knoppen, menu, vragen, bijschriften, 15 tot 30 px",
+   "Rubik 400 en 500: lopende tekst, 18 px"
+  ],
+  "beweging": [
+   "Vlaggetjes wapperen",
+   "Figuren zwaaien",
+   "Achtergrondpatronen schuiven per sectie",
+   "Zon en zonnestralen draaien langzaam",
+   "Batterijblokjes pulseren als lading",
+   "Stroom loopt door de kabel",
+   "Ballon wiegt, hondenstaart kwispelt, sterren twinkelen, wastrommel draait",
+   "Knoppen, menulinks, modelkasten en plustekens reageren op hover",
+   "Alles staat stil bij reduced motion"
+  ],
+  "handtekening": "Een volle, vlakke straatmarkt onder slingers, met in het midden de batterij als lachende kraam met een geel-rode luifel tussen fruit, bloemen, zwaaiende mensen en een lachende zon.",
+  "zwak": "De figuren zijn eenvoudig en lijken op elkaar. Op de telefoon vallen de fruit- en bloemenkraam grotendeels buiten beeld en begint de markt pas onderaan het eerste scherm. In 'Een dag' is de grafiek hoog, waardoor bolletjes en cijfers op een laptop niet altijd samen in beeld staan. De onderste secties zijn rustiger dan het marktbeeld bovenaan. De beweging is alleen als code en in stilstaande beelden gecontroleerd, niet als lopende animatie."
+ },
+ {
+  "id": "04-duinen",
+  "klaar": true,
+  "palet": [
+   "#f9e4c8 licht zand, pagina en lichte duinflank",
+   "#eebd86 honing, sectie Een dag",
+   "#d18452 warm oranjebruin, ribbels, lijnen en accent",
+   "#7d3f2b schaduwzijde en citaatvlak",
+   "#cfdde3 bleekblauwe lucht, verlopend naar perzik #f9cda6",
+   "#33180f tekst, knoppen en voet",
+   "#fffaf3 wit van het batterijmonument en de kaarten"
+  ],
+  "lettertypen": [
+   "Onest 200, koppen en grote cijfers, tot 124 px",
+   "Onest 300, tweede kopregel (tot 124 px) en lopende tekst 17-19 px",
+   "Onest 400, menu, knoppen en woordmerk (27 px)"
+  ],
+  "beweging": [
+   "zon zakt met scrollen",
+   "schaduwzijde en monumentschaduw groeien",
+   "stuifzand waait van de kammen",
+   "losse korrels drijven",
+   "welvingen tussen secties verschuiven hun schaduw",
+   "knoppen en gekozen model tillen licht op"
+  ],
+  "handtekening": "Een strak wit batterijmonument op de flank van een groot zandduin, met één haarscherpe kam tussen honinglicht en roodbruine schaduw en een lange slagschaduw die groeit als je scrolt.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/02/sites/04-duinen.html. De welvingen tussen de secties zijn vlakker en herhalen zich meer dan de duinen in het eerste scherm. De voorste kammen ogen hier en daar als een lint, en de drijvende korrels lezen in stilstand als kleine streepjes. Op de telefoon is de sectie Modellen lang. De beweging is alleen op stilstaande beelden beoordeeld, niet vloeiend op een echt toestel."
+ },
+ {
+  "id": "05-muur-en-blad",
+  "klaar": true,
+  "palet": [
+   "#fbf1e7 muurlicht",
+   "#efd9c3 zand",
+   "#ffd9ae warm zonlicht",
+   "#b98f7f bladschaduw",
+   "#3b1f17 inkt en volle knop",
+   "#573529 zachte tekst"
+  ],
+  "lettertypen": [
+   "Newsreader 300, tot 131px (h1; verder slotkop 127px, groot dagcijfer 201px, citaat 78px, modelnamen)",
+   "Newsreader 400, tot 32px (stapkoppen en woordmerk, waar de bron 500 had)",
+   "Hanken Grotesk 300/400/500, tot 24px (lopende tekst, menu, knoppen, labels)"
+  ],
+  "beweging": [
+   "bladschaduwen wuiven in de wind",
+   "raamlicht schuift en zakt bij scrollen",
+   "laadlijn op de kast pulseert",
+   "knoppen tillen bij hover",
+   "vragen schuiven bij hover",
+   "schuifknop groeit bij hover"
+  ],
+  "handtekening": "Zonlicht door een raam met wuivende bladschaduwen op een gestucte muur, nu met een dunne, hoge schreefletter als een rustige tijdschriftkop op die muur.",
+  "zwak": "Newsreader 300 is dun op kleinere maten (de vragen op de telefoon, rond 23px) en oogt daar lichter dan de bron, zeker over de bladschaduw. Ik heb ook het woordmerk Nocht (kop, voet en op de kast) en de vragen in Newsreader gezet, al noemt de brief die niet letterlijk; de kleine kWh onder de ruiten bleef Hanken. Door de andere letterbreedte breken enkele regels anders, zo past de derde vraag op de telefoon nu op één regel. De stand van 768px en de variant zonder WebGL heb ik niet op beeld bekeken. Bestand: /home/user/Research/design-lab/rondes/02/sites/05-muur-en-blad.html"
+ },
+ {
+  "id": "06-waterlicht",
+  "klaar": true,
+  "palet": [
+   "#c9f1ee helder aqua, bodem en zonlicht",
+   "#6fd0cf turkoois, diepere plekken in de bodem",
+   "#2b8fa3 zeeblauw, lijnen en balken",
+   "#0c3a4a diep, tekst, knoppen en het avondwater onderaan",
+   "#fff0dc perzikwit, lichtlijnen en bewaarde stroom",
+   "#ffbd73 warm perzik, lading in de batterij"
+  ],
+  "lettertypen": [
+   "Red Hat Display 300, koppen tot 128 px",
+   "Red Hat Display 600, het woord 'vanavond' tot 128 px en de knoppen",
+   "Red Hat Display 400, lopende tekst 17 tot 22 px"
+  ],
+  "beweging": [
+   "Lichtnet golft continu en traag",
+   "Muis en tik maken een rimpeling",
+   "Lading in de batterij deint",
+   "Licht stroomt door de daglinten",
+   "Waterpeil in de keuzehulp golft en stijgt",
+   "Knoppen en modelrijen schuiven zacht bij hover"
+  ],
+  "handtekening": "Een glazen batterij op de bodem van een zonnig zwembad, half gevuld met warm middaglicht, waar de lichtlijnen overheen spelen.",
+  "zwak": "Het lichtnet oogt op sommige plekken nog wat regelmatig, als een honingraat. Het waterpeilvlak in de keuzehulp is vlakker dan de rest. Op telefoon en tablet valt de onderkant van de batterij deels buiten het eerste scherm. De rimpeling van de muis en de snelheid op een echte telefoon zijn niet getest, alleen in een headless browser. De contrastmeldingen van kijk.js komen doordat het script het donkere canvas onderaan niet ziet; op beeld is die tekst goed leesbaar."
+ },
+ {
+  "id": "07-prikbord",
+  "klaar": true,
+  "palet": [
+   "#ffffff ondergrond en tabelvlakken",
+   "#0000ff banden, rasterlijnen, kopvlak 'de middag', uitkomstvlak",
+   "#ff0000 grote letter N, woord 'voor', afsluiter, accenten",
+   "#00e05a gifgroen: batterijvulling, hoofdknoppen, opgeslagen stroom",
+   "#000000 tekst en dikke tabelranden"
+  ],
+  "lettertypen": [
+   "Anton 400, tot 480px (merknaam in de voet); kop tot 190px",
+   "Tinos 400, 700 en cursief, 13 tot 30px, vaak onderstreept (lopende band 28px)"
+  ],
+  "beweging": [
+   "Lopende tekstbanden in twee richtingen",
+   "Verspringende collageblokken en zon in harde stappen",
+   "Batterij vult per segment",
+   "Harde kleurwissel van pijl en raam",
+   "Groene rastervakjes knipperen",
+   "Kleurflits bij wisselen van model",
+   "Knoppen springen en kantelen bij hover"
+  ],
+  "handtekening": "Een grof getekende batterij die zich in harde stappen met gifgroen vult, vastgeprikt tussen pijlen en briefjes over een reusachtige rode N op blauw ruitjespapier.",
+  "zwak": "De onderste helft is rustiger en meer tabelmatig dan het eerste scherm. Het woord NOCHT dekt een deel van de batterijsegmenten af. Op de telefoon staat de collage onder de kop en is de onderkant ervan in het eerste scherm mogelijk niet helemaal zichtbaar. Hover-toestanden zijn niet op beeld gecontroleerd. Het bestand staat op /home/user/Research/design-lab/rondes/02/sites/07-prikbord.html."
+ },
+ {
+  "id": "08-avondsteen",
+  "klaar": true,
+  "palet": [
+   "#241110 ondergrond en grootste vlak",
+   "#3a1d19 verhoogde volumes",
+   "#5a2f27 tussentoon volumes en citaatvlak",
+   "#8a4d3d lichtste volume en schuifvulling",
+   "#f8e6dc tekst",
+   "#f0c3ae hoofdknop en oplichtende vormen (donkere tekst #241110)",
+   "#1b0c0b verzonken vlakken",
+   "#b9775f tussenlicht in de beelden",
+   "rgb(255,163,110) warm avondlicht op de randen"
+  ],
+  "lettertypen": [
+   "Manrope 300, tot 114px (h1)",
+   "Manrope 600, tot 114px (vette woorden in h1)"
+  ],
+  "beweging": [
+   "vormen rijzen op",
+   "licht volgt muis",
+   "tegels schuiven omhoog",
+   "knoppen lichten op bij hover",
+   "plusteken draait open",
+   "blokjes wippen bij schuiven"
+  ],
+  "handtekening": "Zachte roodbruine volumes in het donker, waar warm avondlicht langs de randen van boog en batterij strijkt en de perzikkleurige vormen gloeien.",
+  "zwak": "De donkerste vormen, zoals de boog op het eerste scherm en het onderste zuildeel bij Een dag, steken minder af dan in de lichte versie en leunen op het randlicht. Ook is het aria-label 'zandroze' aangepast naar 'avondrood'. Het 2D-vangnet zonder WebGL is omgekleurd, maar niet op beeld bekeken. Bestand: /home/user/Research/design-lab/rondes/02/sites/08-avondsteen.html"
+ },
+ {
+  "id": "09-vlakken",
+  "klaar": true,
+  "palet": [
+   "#ffd3b6 perzik, lucht en lichte vlakken, tekst op wijnrood",
+   "#f2856d koraal, zon, vloer, secties en voet",
+   "#c9566a roestroze, muur en middelste vlakken",
+   "#4a1530 wijnrood, batterij, tekst, knoppen en donkere secties"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 300, koppen en grote cijfers, tot 122px (H1); voetlogo tot 190px",
+   "Hanken Grotesk 500, kleine koppen, knoppen en logo, 15 tot 30px",
+   "Hanken Grotesk 400, lopende tekst, 15 tot 22px"
+  ],
+  "beweging": [
+   "Bij het scrollen zakt de zon in het eerste scherm achter de muur",
+   "De wijnrode wand schuift een klein stukje op",
+   "Sectieranden in rechte en gebogen vormen schuiven over de vorige sectie",
+   "In de daggrafiek zakt het opgeslagen deel op zijn plek in de halve zon",
+   "Kleine zonnen in de stappen, het citaat en de afsluiter schuiven licht",
+   "Hover en focus op knoppen en uitklapvragen, niveau in de batterij volgt de schuif",
+   "Bij verminderde beweging staat alles stil"
+  ],
+  "handtekening": "Een wijnrode batterij tegen een roestroze muur met daarin een halve zon die bewaard wordt, terwijl de grote koraalzon erachter ondergaat.",
+  "zwak": "De batterij in het eerste scherm blijft vrij pictogramachtig. De kleine tekeningen bij Zo werkt het, vooral het dak met paneel, zijn minder sterk dan het hoofdbeeld. De gebogen sectieranden ogen op sommige scrollstanden als losse bulten. Op de telefoon valt de batterij grotendeels onder de eerste vouw."
+ },
+ {
+  "id": "10-glazen-huis",
+  "klaar": true,
+  "palet": [
+   "#ffd9c0 perzik, ochtend- en middaglucht",
+   "#f9c1cf roze, lucht eerste twee secties",
+   "#c7b8f5 lila, daggrafiek en modellen",
+   "#4b4a93 avondblauw, citaat, vragen en afsluiter",
+   "#ffcf7d lamplicht, ramen, batterij, stroom en avondknop",
+   "#1c1838 tekst, hoofdknop en voet"
+  ],
+  "lettertypen": [
+   "Sora 200, kop tot 106px, en de voetnaam Nocht tot 350px",
+   "Sora 600, tot 106px, alleen voor middag en huisbezoek (klein ook logo en modeladvies)",
+   "Sora 300, lopende tekst en knoppen, 13 tot 27px"
+  ],
+  "beweging": [
+   "Maquette zweeft zacht op en neer",
+   "Draait bij elke sectie naar een andere kant en wisselt links en rechts",
+   "Scrollen zet de klok: zon beweegt, schaduw draait en wordt langer",
+   "Kamerlampen en ramen gloeien op naarmate het avond wordt",
+   "Batterij vult overdag en loopt 's avonds leeg",
+   "Lichtstippen stromen van panelen naar batterij en 's avonds het huis in",
+   "Stofjes licht stijgen op",
+   "Lichtstippen lopen door de daggrafiek",
+   "Knoppen en modelrijen verschuiven licht bij hover"
+  ],
+  "handtekening": "Een zwevende maquette van een modern glazen huis op een glazen sokkel, die met je meedraait terwijl de middag avond wordt en de ramen warm oplichten rond de batterij.",
+  "zwak": "Overdag is het huis bleek en minder sprekend dan in de avond, en de batterij is in het eerste scherm klein. Halverwege een sectiewissel op breed scherm vervaagt het model en kruist het even de tekst. Op de telefoon draait het model alleen in drie vaste plekken (begin, Zo werkt het, citaat en afsluiter), niet bij elke sectie. Het mobiele menu en de stand met minder beweging heb ik niet op beeld gecontroleerd. Het beeld is eigen 3D op een 2D-canvas, geen three.js. Bestand: /home/user/Research/design-lab/rondes/02/sites/10-glazen-huis.html"
+ },
+ {
+  "id": "11-nevel",
+  "klaar": true,
+  "palet": [
+   "#dcebf7 ijsblauwe lucht en lichte tekst op donker",
+   "#d3d9f1 eerste dal (Zo werkt het)",
+   "#b9b5e3 lila dal (Een dag) en verre ruggen",
+   "#6d6fb5 blauwviolet, middelste ruggen",
+   "#55579b dal van Modellen en de avondsecties",
+   "#20224d diep inkt: tekst, knoppen, voorgrond en nacht",
+   "#f8d5d8 zachtroze: zonnegloed, randlicht, schuif en accenten",
+   "#ffd9ac warm raamlicht"
+  ],
+  "lettertypen": [
+   "Lexend 200: sectiekoppen tot 108 px, grote cijfers tot 128 px, citaat tot 70 px",
+   "Lexend 200 met 'middag' in 300: hoofdkop tot 120 px",
+   "Lexend 300: lopende tekst 17 tot 19 px",
+   "Lexend 400: knoppen 15 tot 16 px"
+  ],
+  "beweging": [
+   "Nevelbanken drijven traag in de dalen, afwisselend van richting",
+   "Heuvellagen verschuiven met parallax bij het scrollen",
+   "De lucht kleurt naar avond bij het scrollen",
+   "De ramen gaan kort na het laden aan",
+   "De zonnegloed ademt",
+   "De schoorsteenrook wiegt",
+   "Sterren in het slot flakkeren zacht",
+   "Knoppen komen omhoog met een roze halo bij hover",
+   "Uitklapvragen openen zacht"
+  ],
+  "handtekening": "Acht heuvelruggen die in roze ochtendnevel oplossen, met een lage zon en één klein huis met brandende ramen, dat aan het eind van de pagina in de nacht terugkomt.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/02/sites/11-nevel.html. Het huis is een strakke vectortekening en wat vlakker dan het landschap. Het dal van Zo werkt het en het onderste deel van het citaat zijn rustig tot kaal, en de ruggen tussen de donkere secties zijn subtiel. Op de telefoon zijn de modellen onder elkaar een lange kolom. De beweging is niet als video beoordeeld, alleen op stilstaande beelden."
+ },
+ {
+  "id": "12-twee-zonnen",
+  "klaar": true,
+  "palet": [
+   "#1f35d6 kobalt: het avondveld en de avondzon",
+   "#ff7a1a oranje: het dagveld en de dagzon",
+   "#ffe2cc gloeiende grenszone",
+   "#fdf6f0 bijna wit: matglazen panelen en licht",
+   "#0d1240 inkt: tekst, knoppen, citaat en voet",
+   "#bedcff en #4a78f0 lichtere tinten van kobalt, zodat de overgang niet paars wordt"
+  ],
+  "lettertypen": [
+   "Sora 300: kop en sectietitels, tot 122 px",
+   "Sora 600: het zware deel van de kop ('voor vanavond') en de sectietitels, tot 122 px",
+   "Sora 400: menu, knoppen en bijschriften, 13 tot 16 px"
+  ],
+  "beweging": [
+   "grens tussen oranje en blauw golft traag",
+   "grens schuift met het scrollen naar blauw",
+   "glazen kast zweeft licht en het licht erin golft",
+   "lichtpulsen in de daggrafiek",
+   "zon en lamp ademen zacht",
+   "knoppen en uitklapvragen reageren rustig",
+   "alles staat stil bij verminderde beweging"
+  ],
+  "handtekening": "Een glazen kast op de gloeiende grens tussen twee zonnen, die als een lens de kleuren omdraait: blauw tegen het oranje en oranje tegen het blauw.",
+  "zwak": "Onder het eerste scherm liggen grote bijna witte panelen over het licht, waardoor de twee zonnen daar vooral in de marges te zien zijn en het matglas weinig doorschijnt. De diepte van de glazen kast leest nog een beetje als twee lagen glas achter elkaar, en de lamp bij 'Teruggeven' is wat vlakker dan de rest. Op tablet (768 px) valt de onderkant van de kast buiten het eerste scherm. De terugval zonder WebGL is niet op beeld gecontroleerd, en de vloeiendheid is niet op een echte telefoon gemeten."
+ },
+ {
+  "id": "13-schaduwspel",
+  "klaar": true,
+  "palet": [
+   "#fbf1e7 warm wit (basis en lichtrand)",
+   "#ffead4 zonlicht op de muur, naar #ffd9ae goudperzik aan de lichtranden",
+   "#e3c9b8 muur in de schaduw",
+   "#c49a88 warm grijsroze bladschaduw",
+   "#efd9c3 zand",
+   "#3b1f17 tekst en hoofdknop"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 300, koppen tot 124px en het dagcijfer tot 190px",
+   "Hanken Grotesk 400, lopende tekst 19 tot 22px",
+   "Hanken Grotesk 500, kleine koppen en merknaam, tot 30px"
+  ],
+  "beweging": [
+   "takken deinen zacht in de wind",
+   "bladeren trillen licht",
+   "raamlicht schuift en wordt warmer bij het scrollen",
+   "laadlijn op de kast ademt",
+   "knoppen komen bij hover iets van de muur"
+  ],
+  "handtekening": "De batterij hangt aan een gestucte muur in de middagzon, waar het raamkruis en bewegende bladschaduwen overheen vallen, ook over de kast zelf.",
+  "zwak": "De onderste secties hebben overal dezelfde muur en zijn daardoor rustiger dan het eerste scherm. De leiding en het doosje onder de kast zijn bleek en weinig overtuigend. Zonder WebGL is het stilstaande beeld vlakker. Vloeiendheid en scrollgedrag zijn niet op een echte telefoon getest, alleen in headless Chromium."
+ },
+ {
+  "id": "14-zijde",
+  "klaar": true,
+  "palet": [
+   "#fdf9f7 ondergrond",
+   "#1d1630 tekst, knoppen en voet",
+   "#ffb98f perzik, begin van het lint bij de zon",
+   "#ff8fae roze, lint",
+   "#b79bff lila, lint",
+   "#9fc6ff zacht blauw, einde van het lint",
+   "#564d6e lopende tekst",
+   "#63519a schemering in de overgang naar de avond"
+  ],
+  "lettertypen": [
+   "Plus Jakarta Sans 300, kop 122px, secties 100px, citaat 84px",
+   "Plus Jakarta Sans 600, 'vanavond' en 'huisbezoek' tot 122px, '8,6 kWh' 86px"
+  ],
+  "beweging": [
+   "Lint golft en draait traag (WebGL, drie lagen)",
+   "Lint wijkt licht voor de muis",
+   "Zongloed ademt",
+   "Laadstreep op de kast vult en zakt",
+   "Banen in de daggrafiek deinen",
+   "Knoppen, schuif en uitklapvragen reageren op hover en klik",
+   "Alles staat stil bij minder beweging"
+  ],
+  "handtekening": "Een doorschijnend zijden lint dat uit de zon waait, wazig door een matglazen thuisbatterij trekt, langs de hele pagina plooit en in de avond bij een maansikkel uitloopt.",
+  "zwak": "Op de telefoon loopt het lint op een paar plekken achter een kop of alinea langs (leesbaar, maar niet vrij). In scherpe bochten oogt het lint soms als een penseelstreek met een wat hoekige punt. De daggrafiek is vlakker dan het grote lint en mist echte plooien. Beweging en muisreactie zijn alleen op stilstaande beelden gecontroleerd en de snelheid is niet op een echte telefoon gemeten. De drie contrastmeldingen van kijk.js komen van het avondverloop dat het script niet ziet; op beeld is die tekst wit op donker en goed leesbaar. Bestand: /home/user/Research/design-lab/rondes/02/sites/14-zijde.html"
+ },
+ {
+  "id": "15-binnenplaats",
+  "klaar": true,
+  "palet": [
+   "#f0a58a zalm, muren en vlakken",
+   "#dc6f52 koraal, diepere wanden en afsluiter",
+   "#f7dcc8 zand, lichte secties en randen",
+   "#8c3b2c schaduw, nisranden, slagschaduw en citaatwand",
+   "#3a1510 tekst, hoofdknoppen en voet",
+   "#aacbe6 lucht boven, loopt over in perzik #fbc9a6",
+   "#fffcf8 batterij"
+  ],
+  "lettertypen": [
+   "Albert Sans 300, kop tot 118px",
+   "Albert Sans 300, sectiekoppen tot 98px",
+   "Albert Sans 400, onderkop en menu 16-19px",
+   "Albert Sans 500, kleine koppen en knoppen 15-26px"
+  ],
+  "beweging": [
+   "zon zakt met scrollen",
+   "schaduwen worden langer en draaien",
+   "licht en lucht worden warmer",
+   "gloed in de batterijnis groeit",
+   "nis- en kaartschaduwen verschuiven",
+   "nis licht op bij schuif",
+   "rustige hover op knoppen"
+  ],
+  "handtekening": "Een ruimtelijke zalmkleurige binnenplaats in late zon, met de witte batterij in een boognis naast een doorgang en trap, weerspiegeld in een ondiep water, terwijl bij het scrollen een lange schaduw het plein op schuift.",
+  "zwak": "De secties onder het eerste scherm zijn getekend in SVG en CSS en voelen platter dan de binnenplaats zelf. Het zakken van de zon zie je vooral in het eerste scherm; verderop is het subtiel. De waterspiegel rimpelt niet en op de telefoon is er maar een smalle strook van te zien. De 3D-scene heeft WebGL2 nodig (anders verschijnt een ingebouwd stilstaand beeld) en is niet op een echte telefoon getest; die terugval is ook niet apart bekeken. Bestand: /home/user/Research/design-lab/rondes/02/sites/15-binnenplaats.html"
+ },
+ {
+  "id": "16-grand-theatre",
+  "klaar": true,
+  "palet": [
+   "#07150f ondergrond (bijna zwart groen)",
+   "#0f3d2e smaragd vlak, doek en pijlers",
+   "#c39a4a messing lijnen, hoofdknop en accentletter",
+   "#efe6d0 ivoor tekst, lichtglans en toegangskaart"
+  ],
+  "lettertypen": [
+   "Playfair Display 400, cursief 400 en 700; koppen tot 76px",
+   "Cormorant Garamond 500 en cursief 500; tekst 20px, tot 24px"
+  ],
+  "beweging": [
+   "Toneeldoek schuift bij het laden langzaam open",
+   "Messinglijnen van boog, stralenkrans en altaar glanzen om de beurt op",
+   "Laadmeter in de batterij vult zich van onder naar boven",
+   "Wandlampen en toortsen ademen zacht",
+   "Kleine overgangen bij knoppen, schuif, keuze en vragen"
+  ],
+  "handtekening": "De batterij staat als een altaar op een trappenpodium onder een art-decostralenkrans, terwijl het smaragden doek openschuift in een symmetrisch toneel van messinglijnen.",
+  "zwak": "Op de telefoon vallen de zijvleugels van de gevel weg en begint het toneel pas onder de knoppen, dus deels onder de vouw. De secties gebruiken allemaal dezelfde dubbele lijst met waaier erboven, wat onderaan wat eentonig wordt. Bestand: /home/user/Research/design-lab/rondes/02/sites/16-grand-theatre.html"
+ },
+ {
+  "id": "17-open-lucht",
+  "klaar": true,
+  "palet": [
+   "#cfe6fb ochtendblauw, lucht bovenaan",
+   "#fdf4ec melkwit, lucht bij Zo werkt het en Een dag",
+   "#ffcfae perzik, lucht bij Modellen en citaat",
+   "#f59fae roze, lucht bij de schuif en Vragen",
+   "#5d4b8f schemerviolet, lucht bij afsluiter en voet (naar #48387a)",
+   "#14305a diepblauw, tekst en knoppen in de ochtend",
+   "#4a2344 aubergine, tekst in de middag",
+   "#3b1038 pruim, tekst in de avond",
+   "#fff7f2 warm wit, tekst op violet"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 200: kop tot 166 px, dagtotaal tot 250 px, sectiekoppen tot 112 px",
+   "Hanken Grotesk 300: lopende tekst 18 tot 27 px",
+   "Hanken Grotesk 400: menu en knoppen 16 tot 17 px"
+  ],
+  "beweging": [
+   "Niveau 2: brede lichtvelden in de lucht verschuiven en verkleuren heel langzaam (WebGL, ongeveer 16 beelden per seconde)",
+   "Knoppen komen bij hover twee pixels omhoog",
+   "Menulijn schuift in bij hover",
+   "Plusje in de vragen draait tot kruis",
+   "Bij verminderde beweging staat alles stil"
+  ],
+  "handtekening": "Eén wolkeloze lucht die over de hele pagina van ochtendblauw tot schemerviolet loopt, met daarin een reusachtige dunne kop die zelf van middagblauw naar avondpruim verkleurt.",
+  "zwak": "Tussen Vragen en de afsluiter zit een lange strook lege lucht voor de overgang van roze naar violet, die vooral op de telefoon als leegte kan aanvoelen. De beweging van de lucht is zo traag dat je haar in de eerste seconden nauwelijks ziet, en ze is alleen in stilstaande beelden gecontroleerd. Op de telefoon breekt de kop in vier regels. Bestand: /home/user/Research/design-lab/rondes/02/sites/17-open-lucht.html"
+ },
+ {
+  "id": "18-zachte-vorm",
+  "klaar": true,
+  "palet": [
+   "#f6e3da ondergrond, vloer en lichte tegels",
+   "#ecccbd verzonken tegels en middelste volumes",
+   "#d9a48f batterij, bollen en citaattegel",
+   "#a9644f diepste volumes, opgeslagen stroom en schuifvulling",
+   "#3a1a14 tekst en hoofdknop"
+  ],
+  "lettertypen": [
+   "Manrope 300, koppen en lopende tekst, tot 114px",
+   "Manrope 600, zwaar deel van de kop, tussenkoppen en knoppen, tot 114px"
+  ],
+  "beweging": [
+   "Volumes komen bij laden en bij in beeld scrollen zacht omhoog uit het vlak",
+   "Studiolicht en schaduwen in de 3D-beelden en de tegels schuiven mee met de muis",
+   "Tegels schuiven een klein stukje omhoog",
+   "Knoppen veren bij hover en zakken in bij klikken",
+   "Plusknop van de vragen draait open",
+   "Bij prefers-reduced-motion staat alles stil"
+  ],
+  "handtekening": "De batterij als mat zandroze volume op een ronde dubbele sokkel voor een dikke boog, met treden en bollen, alles in zacht licht van linksboven alsof het uit één blok steen komt.",
+  "zwak": "Het bestand staat op /home/user/Research/design-lab/rondes/02/sites/18-zachte-vorm.html. De 3D-beelden worden live in een eigen shader berekend; dat is alleen in headless Chromium bekeken, niet op een echte telefoon of zwakke laptop, waar het meeschuivende licht kan haperen. Zonder WebGL is het stilstaande beeld duidelijk platter, en alleen het eerste scherm daarvan is bekeken. Op de telefoon staat de batterij pas onder de kop en de knoppen, dus grotendeels onder de vouw. De daggrafiek verliest daar de uitlijning van de cijfers onder de zuilen en gebruikt een legenda. De kaart van Nocht 5 heeft veel lege ruimte boven het volume, omdat de hoogtes op schaal zijn."
+ },
+ {
+  "id": "19-zonneschijf",
+  "klaar": true,
+  "palet": [
+   "#ffc48a abrikoos vlak (opening en bovenste secties)",
+   "#ff7f5c koraal vlak en onderrand van de zon",
+   "#d9486b diep roze overgang, citaatveld en direct gebruikt in de dagschijf",
+   "#5a1f4d pruim vlak (modellen, vragen, afsluiter)",
+   "#2a0c28 nachtpruim voet en grond",
+   "#fffaee zonlicht in kern en gloeiende rand",
+   "#2b0f26 tekst en hoofdknop op licht",
+   "#fff1e4 tekst en knoppen op donker"
+  ],
+  "lettertypen": [
+   "Urbanist 200, kop en sectiekoppen, tot 140px",
+   "Urbanist 300, nadruk op 'middag', stapkoppen en 8,6 kWh, tot 96px",
+   "Urbanist 400, lopende tekst, 18 tot 23px",
+   "Urbanist 500, menu, knoppen en bijschriften, 14 tot 19px"
+  ],
+  "beweging": [
+   "Zon zakt traag bij het laden",
+   "Gloed rond de zon ademt",
+   "Licht binnen de schijf draait heel langzaam",
+   "Zon zakt verder mee met het scrollen",
+   "Lichtpeil in de batterij ademt",
+   "Knoppen tillen licht op bij hover",
+   "Plusteken draait open bij de vragen"
+  ],
+  "handtekening": "Een zon groter dan het scherm, met de dunne kop eroverheen, die per sectie lager zakt tot de batterij op de horizon zijn laatste rand vangt.",
+  "zwak": "De onderste helft van de openingszon is zacht en heeft minder vorm dan de bovenrand, zeker op de telefoon. De zon zakt per sectie in losse standen en niet als één doorlopende schijf. Het smalle deel voor 1,5 kWh in de dagschijf is subtiel. De batterij verschijnt pas helemaal onderaan in beeld. Bediening van de vragen, het formulier en de schuif is niet in de browser doorgeklikt."
+ },
+ {
+  "id": "20-kustlijn",
+  "klaar": true,
+  "palet": [
+   "#cfe8f5 ijsblauwe daglucht",
+   "#ffe3ad bleek goud voor kim, nachtknoppen en baken",
+   "#ff9676 koraal zonsondergang en opgeslagen stroom",
+   "#6a5aa8 violet schemerlucht",
+   "#1a1b47 indigo tekst, hoofdknop en nacht",
+   "#edf2ff ijswitte tekst 's nachts"
+  ],
+  "lettertypen": [
+   "Figtree 300: eerste deel van de kop, tot 118 px",
+   "Figtree 600: tweede deel van de kop, tot 118 px, en de modeluitkomst tot 68 px",
+   "Figtree 300: sectiekoppen tot 76 px en cijfers tot 100 px",
+   "Figtree 400/500: lopende tekst en knoppen, 13 tot 21 px"
+  ],
+  "beweging": [
+   "Scrollen laat de zon zakken tot in de nacht",
+   "Water en lichtbaan glinsteren doorlopend",
+   "Nevel en wolkenslierten drijven traag",
+   "Sterren flonkeren en het baken neemt het licht over",
+   "Matglazen panelen drijven voorbij over de vaste zee",
+   "Weerspiegeling in de daggrafiek deint zacht",
+   "Plusje bij vragen zakt als een zon onder de kim",
+   "Knoppen lichten op en tillen bij hover"
+  ],
+  "handtekening": "De zon zakt in een spiegelgladde zee en de batterij op de lage steiger blijft als warm baken over, met zijn eigen lichtkolom in het water.",
+  "zwak": "De daggrafiek is op een laptop van 900 px hoog niet in zijn geheel met de kop onder het menu te zien. Op de telefoon schuiven de brede panelen voor het baken, zodat de zee daar minder meespeelt, en daar staan de voetlinks over twee regels. De WebGL-zee is alleen in headless Chromium bekeken, niet op een echte telefoon, en het stilstaande beeld zonder WebGL is niet op beeld gecontroleerd. De contrastmelding van kijk.js over de kop is vals alarm."
+ }
+]

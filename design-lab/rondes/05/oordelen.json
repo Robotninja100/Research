@@ -1,0 +1,92 @@
+{
+ "ronde": "05",
+ "schaal": "0 lelijk tot 5 prachtig, voor het geheel en per onderdeel.",
+ "opmerking": "Negen van de twintig beoordeeld. In de chat: \"Oke ik heb hem niet helemaal afgemaakt, omdat ze allemaal niet echt een dashboard zijn maar meer een website. als ik kijk naar een dashboard ziet het er meer uit als een afbeelding die ik heb gestuurd. je mag er zelf meespelen dus erboven dingen doen en eronder ook maar het moet meer een dashboard zijn\". De afbeelding toont een beheerscherm: zijmenu links, kruimelpad en zoekveld boven, vier kaarten met een cijfer en een pictogram, drie kaarten met een grafiek, daaronder een tabel en een tijdlijn. Witte kaarten op lichtgrijs, veel ruimte, en een geschilderd landschap om het venster heen.",
+ "oordelen": [
+  {
+   "site": "01-etages",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 3,
+   "indeling": 1,
+   "beeld": 1
+  },
+  {
+   "site": "02-plattegrond",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 1,
+   "beeld": 1,
+   "tekst": "Te druk en ik hou niey van die zwarte randen stijl"
+  },
+  {
+   "site": "03-wand",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 5,
+   "beeld": 4
+  },
+  {
+   "site": "04-grootboek",
+   "cijfer": 1,
+   "kleur": 0,
+   "letter": 0,
+   "beweging": 2,
+   "indeling": 3,
+   "beeld": 1
+  },
+  {
+   "site": "05-cockpit",
+   "cijfer": 3,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 1,
+   "beeld": 1,
+   "tekst": "Veelste druk"
+  },
+  {
+   "site": "06-koers",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 3
+  },
+  {
+   "site": "07-moestuin",
+   "cijfer": 3,
+   "kleur": 1,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 3,
+   "beeld": 1,
+   "tekst": "wel grappig uniek"
+  },
+  {
+   "site": "08-vraagbaak",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 5,
+   "indeling": 3,
+   "beeld": 4
+  },
+  {
+   "site": "09-rekenblad",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 2,
+   "tekst": "Wel mooi uniek, alleen onoverzichtelijk"
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "ronde": 2,
+ "doel": "Voortbouwen op zacht licht, verwante kleuren en een grote dunne schreefloze kop, en uitzoeken welk van die drie het werk doet.",
+ "sites": [
+  {
+   "id": "01-lichtkamer",
+   "naam": "Lichtkamer",
+   "assen": {
+    "grond": "verloop",
+    "kleur": "koraal, perzik, violet",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 3,
+    "dichtheid": 1,
+    "vorm": "ruimte, afgeronde opening",
+    "beeld": "lichtruimte",
+    "indeling": "schermvullend",
+    "toon": "verstild"
+   }
+  },
+  {
+   "id": "02-kas",
+   "naam": "Kas",
+   "assen": {
+    "grond": "licht, koel",
+    "kleur": "salie, zeegroen, melkwit",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 2,
+    "dichtheid": 2,
+    "vorm": "glas en bogen",
+    "beeld": "lichte kas",
+    "indeling": "ruim, met glasvlakken",
+    "toon": "fris en stil"
+   }
+  },
+  {
+   "id": "03-marktplein",
+   "naam": "Marktplein",
+   "assen": {
+    "grond": "felle kleur",
+    "kleur": "veel volle kleuren",
+    "letter": "dikke ronde schreefloze",
+    "beweging": 2,
+    "dichtheid": 4,
+    "vorm": "geometrisch met patronen",
+    "beeld": "vlakke illustratie met mensen",
+    "indeling": "kleurrijke blokken",
+    "toon": "uitbundig"
+   }
+  },
+  {
+   "id": "04-duinen",
+   "naam": "Duinen",
+   "assen": {
+    "grond": "warm",
+    "kleur": "zand, honing, roodbruin",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 3,
+    "dichtheid": 1,
+    "vorm": "zachte welvingen",
+    "beeld": "woestijnduinen",
+    "indeling": "schermvullend, gelaagd",
+    "toon": "weids en warm"
+   }
+  },
+  {
+   "id": "05-muur-en-blad",
+   "naam": "Muur en blad",
+   "assen": {
+    "grond": "licht, warm",
+    "kleur": "crème, zand, terracotta",
+    "letter": "dunne schreef",
+    "beweging": 2,
+    "dichtheid": 1,
+    "vorm": "zacht",
+    "beeld": "schaduw op een muur",
+    "indeling": "ruim, tekst op de muur",
+    "toon": "sereen"
+   }
+  },
+  {
+   "id": "06-waterlicht",
+   "naam": "Waterlicht",
+   "assen": {
+    "grond": "verloop, koel",
+    "kleur": "aqua, turkoois, perzikglans",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 3,
+    "dichtheid": 2,
+    "vorm": "vloeiend, glas",
+    "beeld": "lichtspel in water",
+    "indeling": "zwevende panelen",
+    "toon": "fris en helder"
+   }
+  },
+  {
+   "id": "07-prikbord",
+   "naam": "Prikbord",
+   "assen": {
+    "grond": "wit, hard",
+    "kleur": "blauw, rood en groen op wit",
+    "letter": "zware smalle en standaardletters",
+    "beweging": 3,
+    "dichtheid": 5,
+    "vorm": "hoekig, rauw",
+    "beeld": "collage van tekst",
+    "indeling": "overvol, botsend",
+    "toon": "dwars"
+   }
+  },
+  {
+   "id": "08-avondsteen",
+   "naam": "Avondsteen",
+   "assen": {
+    "grond": "donker, warm",
+    "kleur": "één zandroze familie",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 2,
+    "dichtheid": 3,
+    "vorm": "zachte volumes, ronde hoeken",
+    "beeld": "mat gerenderd product",
+    "indeling": "tegels",
+    "toon": "tastbaar"
+   }
+  },
+  {
+   "id": "09-vlakken",
+   "naam": "Vlakken",
+   "assen": {
+    "grond": "gekleurd, warm",
+    "kleur": "perzik, koraal, wijnrood",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 1,
+    "dichtheid": 1,
+    "vorm": "grote platte vlakken",
+    "beeld": "abstracte compositie",
+    "indeling": "ruim",
+    "toon": "grafisch en rustig"
+   }
+  },
+  {
+   "id": "10-glazen-huis",
+   "naam": "Glazen huis",
+   "assen": {
+    "grond": "verloop",
+    "kleur": "perzik, lila, avondblauw",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 4,
+    "dichtheid": 2,
+    "vorm": "glas, ronde hoeken",
+    "beeld": "glazen maquette",
+    "indeling": "zwevend model met panelen",
+    "toon": "toekomstgericht"
+   }
+  },
+  {
+   "id": "11-nevel",
+   "naam": "Nevel",
+   "assen": {
+    "grond": "verloop, koel",
+    "kleur": "ijsblauw, lila, zachtroze",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 3,
+    "dichtheid": 1,
+    "vorm": "zachte lagen",
+    "beeld": "heuvels in nevel",
+    "indeling": "schermvullend, gelaagd",
+    "toon": "dromerig"
+   }
+  },
+  {
+   "id": "12-twee-zonnen",
+   "naam": "Twee zonnen",
+   "assen": {
+    "grond": "verloop, contrast",
+    "kleur": "kobaltblauw en fel oranje",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 3,
+    "dichtheid": 1,
+    "vorm": "zacht, vloeiend",
+    "beeld": "botsend licht",
+    "indeling": "schermvullend",
+    "toon": "krachtig"
+   }
+  },
+  {
+   "id": "13-schaduwspel",
+   "naam": "Schaduwspel",
+   "assen": {
+    "grond": "licht, warm",
+    "kleur": "crème, zand, terracotta",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 2,
+    "dichtheid": 1,
+    "vorm": "zacht",
+    "beeld": "schaduw op een muur",
+    "indeling": "ruim, tekst op de muur",
+    "toon": "sereen"
+   }
+  },
+  {
+   "id": "14-zijde",
+   "naam": "Zijde",
+   "assen": {
+    "grond": "licht",
+    "kleur": "perzik, roze, lila op bijna wit",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 3,
+    "dichtheid": 2,
+    "vorm": "vloeiend",
+    "beeld": "stromend lint van licht",
+    "indeling": "ruim, asymmetrisch",
+    "toon": "verfijnd"
+   }
+  },
+  {
+   "id": "15-binnenplaats",
+   "naam": "Binnenplaats",
+   "assen": {
+    "grond": "gekleurd, warm",
+    "kleur": "koraal, zalm, zand",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 3,
+    "dichtheid": 2,
+    "vorm": "bogen en volumes",
+    "beeld": "architectuur in 3D",
+    "indeling": "ruim, grote volumes",
+    "toon": "warm en kalm"
+   }
+  },
+  {
+   "id": "16-grand-theatre",
+   "naam": "Grand théâtre",
+   "assen": {
+    "grond": "donker",
+    "kleur": "smaragd, zwart, messing",
+    "letter": "sierlijke schreef met veel contrast",
+    "beweging": 2,
+    "dichtheid": 3,
+    "vorm": "symmetrisch ornament",
+    "beeld": "theatergevel",
+    "indeling": "gecentreerd en omlijst",
+    "toon": "plechtig"
+   }
+  },
+  {
+   "id": "17-open-lucht",
+   "naam": "Open lucht",
+   "assen": {
+    "grond": "verloop",
+    "kleur": "ochtendblauw, perzik, roze",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 2,
+    "dichtheid": 1,
+    "vorm": "geen vormen",
+    "beeld": "geen beeld, alleen lucht en letters",
+    "indeling": "typografisch, ruim",
+    "toon": "puur"
+   }
+  },
+  {
+   "id": "18-zachte-vorm",
+   "naam": "Zachte vorm",
+   "assen": {
+    "grond": "licht, warm",
+    "kleur": "één zandroze familie",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 2,
+    "dichtheid": 3,
+    "vorm": "zachte volumes, ronde hoeken",
+    "beeld": "mat gerenderd product",
+    "indeling": "tegels",
+    "toon": "tastbaar"
+   }
+  },
+  {
+   "id": "19-zonneschijf",
+   "naam": "Zonneschijf",
+   "assen": {
+    "grond": "verloop, warm",
+    "kleur": "abrikoos, koraal, pruim",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 2,
+    "dichtheid": 1,
+    "vorm": "cirkel, korrelige gloed",
+    "beeld": "één grote zon",
+    "indeling": "schermvullend, minimaal",
+    "toon": "krachtig en stil"
+   }
+  },
+  {
+   "id": "20-kustlijn",
+   "naam": "Kustlijn",
+   "assen": {
+    "grond": "verloop, lucht en zee",
+    "kleur": "ijsblauw, goud, koraal, indigo",
+    "letter": "dunne moderne schreefloze",
+    "beweging": 4,
+    "dichtheid": 1,
+    "vorm": "zacht, filmisch",
+    "beeld": "zeegezicht",
+    "indeling": "schermvullend scrollverhaal",
+    "toon": "weids"
+   }
+  }
+ ]
+}

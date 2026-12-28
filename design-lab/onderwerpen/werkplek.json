@@ -1,0 +1,102 @@
+{
+ "bedrijf": {"naam": "Kwint Installaties", "plaats": "Deventer", "mensen": 32, "gebruiker": "Sanne Kwint", "rol": "Eigenaar"},
+ "nu": {"datum": "Donderdag 14 januari", "week": 2, "tijd": "10:45"},
+ "vandaag": {"totaal": 80, "zelf": 67, "metHulp": 7, "bezig": 2, "wacht": 4, "wachtOpSanne": 3},
+ "klussen": [
+  {"id": "m1", "tijd": "07:02", "taak": "Mail sorteren", "titel": "11 mails van vannacht gesorteerd", "aantal": 11, "stand": "Zelf gedaan", "wie": null, "uitleg": "Zes voor Planning, drie voor Administratie, twee reclame.", "stappen": [["07:02", "Nieuwe mails gelezen", "Mailbox"], ["07:03", "Bij de juiste afdeling gezet", "Mailbox"]]},
+  {"id": "p1", "tijd": "07:05", "taak": "Monteurs inplannen", "titel": "3 klussen voor vrijdag ingepland", "aantal": 3, "stand": "Met hulp", "wie": "Mark", "uitleg": "Mark verschoof één klus. Karim had al een afspraak bij de tandarts.", "stappen": [["07:05", "Drie nieuwe klussen verdeeld", "Planbord"], ["07:06", "Reistijd nagekeken", "Planbord"], ["07:41", "Mark zet één klus om en keurt goed", "Mark"]]},
+  {"id": "a1", "tijd": "07:15", "taak": "Afspraken bevestigen", "titel": "9 afspraken voor vrijdag bevestigd", "aantal": 9, "stand": "Zelf gedaan", "wie": null, "uitleg": "Alle negen klanten kregen een bericht met de naam van de monteur.", "stappen": [["07:15", "Afspraken van vrijdag opgehaald", "Planbord"], ["07:16", "Negen berichten verstuurd", "Mailbox"]]},
+  {"id": "f1", "tijd": "07:30", "taak": "Inkoopfacturen boeken", "titel": "5 facturen van Buizenhandel Oost geboekt", "aantal": 5, "stand": "Zelf gedaan", "wie": null, "uitleg": "Samen € 2.310. Alles klopt met de bestelling.", "stappen": [["07:30", "Vijf facturen gelezen", "Mailbox"], ["07:31", "Naast de bestellingen gelegd", "Voorraad"], ["07:32", "Geboekt", "Boekhouding"]]},
+  {"id": "w1", "tijd": "07:48", "taak": "Werkbonnen uitwerken", "titel": "4 werkbonnen van gisteren uitgewerkt", "aantal": 4, "stand": "Zelf gedaan", "wie": null, "uitleg": "Samen 14 uur werk en 9 onderdelen.", "stappen": [["07:48", "Vier inspraakberichten uitgeschreven", "Telefoon"], ["07:50", "Uren en onderdelen ingevuld", "Planbord"]]},
+  {"id": "m2", "tijd": "08:05", "taak": "Mail sorteren", "titel": "14 mails gesorteerd", "aantal": 14, "stand": "Zelf gedaan", "wie": null, "uitleg": "Acht voor Verkoop, vijf voor Planning, één voor Personeel.", "stappen": [["08:05", "Nieuwe mails gelezen", "Mailbox"], ["08:06", "Bij de juiste afdeling gezet", "Mailbox"]]},
+  {"id": "v1", "tijd": "08:10", "taak": "Voorraad bijbestellen", "titel": "12 expansievaten besteld", "aantal": 1, "stand": "Zelf gedaan", "wie": null, "uitleg": "€ 384 bij Groothandel Meijer. Er lagen er nog twee.", "stappen": [["08:10", "Voorraad onder het minimum gezien", "Voorraad"], ["08:10", "Prijs vergeleken bij twee leveranciers", "Voorraad"], ["08:11", "Bestelling verstuurd", "Mailbox"]]},
+  {"id": "o1", "tijd": "08:20", "taak": "Offertes opstellen", "titel": "Offerte voor VvE De Hoven", "aantal": 1, "stand": "Met hulp", "wie": "Tom", "uitleg": "€ 18.450 voor twee ketels. Tom paste de levertijd aan.", "stappen": [["08:20", "Aanvraag en opname gelezen", "Klantkaart"], ["08:24", "Offerte opgesteld", "Klantkaart"], ["09:05", "Tom verandert de levertijd en verstuurt", "Tom"]]},
+  {"id": "a2", "tijd": "08:32", "taak": "Afspraken bevestigen", "titel": "Afspraak met familie De Boer verzet", "aantal": 1, "stand": "Zelf gedaan", "wie": null, "uitleg": "Van vrijdag naar dinsdag 19 januari om 09:00. De klant vroeg er zelf om.", "stappen": [["08:32", "Vraag van de klant gelezen", "Mailbox"], ["08:33", "Eerste vrije plek gezocht", "Planbord"], ["08:33", "Nieuwe afspraak bevestigd", "Mailbox"]]},
+  {"id": "f2", "tijd": "08:48", "taak": "Inkoopfacturen boeken", "titel": "Factuur van Sanitair Zuid geboekt", "aantal": 1, "stand": "Met hulp", "wie": "Els", "uitleg": "€ 726. Er stond geen projectnummer op. Els vulde het aan.", "stappen": [["08:48", "Factuur gelezen", "Mailbox"], ["08:49", "Geen projectnummer gevonden", "Boekhouding"], ["09:02", "Els vult project 2614 in", "Els"], ["09:02", "Geboekt", "Boekhouding"]]},
+  {"id": "p2", "tijd": "08:55", "taak": "Monteurs inplannen", "titel": "Zieke monteur opgevangen", "aantal": 1, "stand": "Met hulp", "wie": "Mark", "uitleg": "Youssef is ziek. Zijn klus bij school De Linde ging naar Bram.", "stappen": [["08:55", "Ziekmelding gezien", "Planbord"], ["08:56", "Drie mogelijkheden naast elkaar gezet", "Planbord"], ["09:10", "Mark kiest Bram", "Mark"]]},
+  {"id": "m3", "tijd": "09:03", "taak": "Mail sorteren", "titel": "10 mails gesorteerd", "aantal": 10, "stand": "Zelf gedaan", "wie": null, "uitleg": "Vier voor Administratie, vier voor Verkoop, twee reclame.", "stappen": [["09:03", "Nieuwe mails gelezen", "Mailbox"], ["09:04", "Bij de juiste afdeling gezet", "Mailbox"]]},
+  {"id": "w2", "tijd": "09:11", "taak": "Werkbonnen uitwerken", "titel": "Werkbon 2318 van Karim uitgewerkt", "aantal": 1, "stand": "Zelf gedaan", "wie": null, "uitleg": "Circulatiepomp vervangen bij bakkerij Holt. Anderhalf uur werk.", "stappen": [["09:11", "Inspraakbericht uitgeschreven", "Telefoon"], ["09:12", "Uren en onderdelen ingevuld", "Planbord"], ["09:12", "Pomp van de voorraad gehaald", "Voorraad"]], "stuk": {"soort": "werkbon", "ingesproken": "Karim hier. Ik ben klaar bij bakkerij Holt. Pomp vervangen, anderhalf uur bezig geweest. Eén circulatiepomp gebruikt en twee koppelingen. Alles is getest, hij loopt weer.", "ingevuld": [["Klant", "Bakkerij Holt"], ["Gewerkt", "1,5 uur"], ["Onderdelen", "1 circulatiepomp, 2 koppelingen"], ["Getest", "Ja"], ["Vervolg nodig", "Nee"]]}},
+  {"id": "a3", "tijd": "09:20", "taak": "Afspraken bevestigen", "titel": "3 afspraken voor maandag bevestigd", "aantal": 3, "stand": "Zelf gedaan", "wie": null, "uitleg": "Eén klant wilde liever gebeld worden. Dat staat nu op de klantkaart.", "stappen": [["09:20", "Afspraken van maandag opgehaald", "Planbord"], ["09:21", "Drie berichten verstuurd", "Mailbox"], ["09:34", "Voorkeur genoteerd", "Klantkaart"]]},
+  {"id": "f3", "tijd": "09:36", "taak": "Inkoopfacturen boeken", "titel": "Factuur van Groothandel Meijer", "aantal": 1, "stand": "Wacht", "wie": "Sanne", "uitleg": "Er staan drie pompen op de factuur. Er zijn er twee besteld en twee geleverd.", "stappen": [["09:36", "Factuur gelezen", "Mailbox"], ["09:37", "Naast bestelling 4471 gelegd", "Voorraad"], ["09:37", "Verschil van € 236 gevonden", "Boekhouding"], ["09:38", "Tegengehouden: het verschil is meer dan € 50", "Afspraken"]], "waarom": "Het verschil is € 236. Boven € 50 beslis jij.", "knoppen": ["Toch goedkeuren", "Terugsturen"], "stuk": {"soort": "factuur", "kolommen": ["Artikel", "Besteld", "Op de factuur", "Prijs per stuk"], "regels": [["Radiator type 22", 6, 6, 148], ["Thermostaatkraan", 12, 12, 21], ["Circulatiepomp", 2, 3, 236]], "besteld": 1612, "gefactureerd": 1848, "verschil": 236}},
+  {"id": "o2", "tijd": "09:52", "taak": "Offertes opstellen", "titel": "Offerte voor familie Van Dam", "aantal": 1, "stand": "Wacht", "wie": "Sanne", "uitleg": "Warmtepomp met boiler voor een huis uit 1987. Tom beloofde 8 procent korting.", "stappen": [["09:52", "Aanvraag en foto's gelezen", "Klantkaart"], ["09:54", "Warmtepomp van 8 kW gekozen", "Klantkaart"], ["09:57", "Offerte opgesteld", "Klantkaart"], ["09:58", "Tegengehouden: de korting is meer dan 5 procent", "Afspraken"]], "waarom": "De korting is 8 procent. Boven 5 procent beslis jij.", "knoppen": ["Goedkeuren", "Maak er 5 procent van", "Afwijzen"], "stuk": {"soort": "offerte", "kolommen": ["Onderdeel", "Aantal", "Bedrag"], "regels": [["Warmtepomp 8 kW", "1", 6900], ["Boiler 200 liter", "1", 1600], ["Montage", "24 uur à € 70", 1680], ["Leidingen en toebehoren", "1", 1420], ["Oude ketel afvoeren", "1", 400]], "subtotaal": 12000, "korting": 8, "kortingBedrag": 960, "totaal": 11040, "bijVijfProcent": {"kortingBedrag": 600, "totaal": 11400}}},
+  {"id": "m4", "tijd": "10:04", "taak": "Mail sorteren", "titel": "5 mails gesorteerd", "aantal": 5, "stand": "Zelf gedaan", "wie": null, "uitleg": "Drie voor Planning, twee voor Magazijn.", "stappen": [["10:04", "Nieuwe mails gelezen", "Mailbox"], ["10:04", "Bij de juiste afdeling gezet", "Mailbox"]]},
+  {"id": "f4", "tijd": "10:12", "taak": "Inkoopfacturen boeken", "titel": "2 facturen van Verhuur Stam geboekt", "aantal": 2, "stand": "Zelf gedaan", "wie": null, "uitleg": "Samen € 418. Alles klopt met de bestelling.", "stappen": [["10:12", "Twee facturen gelezen", "Mailbox"], ["10:13", "Naast de bestellingen gelegd", "Voorraad"], ["10:13", "Geboekt", "Boekhouding"]]},
+  {"id": "v2", "tijd": "10:15", "taak": "Voorraad bijbestellen", "titel": "Koperen buis van 22 mm besteld", "aantal": 1, "stand": "Zelf gedaan", "wie": null, "uitleg": "€ 212 bij Buizenhandel Oost. Genoeg voor drie weken.", "stappen": [["10:15", "Voorraad onder het minimum gezien", "Voorraad"], ["10:15", "Bestelling verstuurd", "Mailbox"]]},
+  {"id": "m5", "tijd": "10:21", "taak": "Mail sorteren", "titel": "Mail van meneer Post", "aantal": 1, "stand": "Wacht", "wie": "Sanne", "uitleg": "Zijn vloerverwarming werkt na twee bezoeken nog niet. Hij is boos.", "stappen": [["10:21", "Mail gelezen", "Mailbox"], ["10:21", "Twee eerdere bezoeken gevonden", "Planbord"], ["10:22", "Niet beantwoord: een boze klant gaat naar een mens", "Afspraken"]], "waarom": "Hij wil een mens spreken. De AI geeft geen antwoord.", "knoppen": ["Ik bel zelf", "Vraag Tom"], "stuk": {"soort": "mail", "van": "Meneer Post", "tekst": ["Goedemorgen,", "Er zijn nu twee monteurs geweest en de vloer in de keuken is nog steeds koud. Niemand belt terug. Ik wil vandaag iemand spreken die dit oplost.", "A. Post"], "eerder": [["6 januari", "Bram heeft de groepen opnieuw ingeregeld"], ["11 januari", "Youssef heeft een klep vervangen"]]}},
+  {"id": "o3", "tijd": "10:26", "taak": "Offertes opstellen", "titel": "Offerte voor tandarts Mulder", "aantal": 1, "stand": "Met hulp", "wie": "Tom", "uitleg": "€ 7.280 voor airco in drie kamers. Tom las hem na en verstuurde hem.", "stappen": [["10:26", "Aanvraag gelezen", "Klantkaart"], ["10:29", "Offerte opgesteld", "Klantkaart"], ["10:36", "Tom leest na en verstuurt", "Tom"]]},
+  {"id": "p3", "tijd": "10:31", "taak": "Monteurs inplannen", "titel": "Planning voor maandag", "aantal": 1, "stand": "Wacht", "wie": "Mark", "uitleg": "Vier monteurs, zeven klussen. Eén klus past nog niet.", "stappen": [["10:31", "Klussen en vrije uren opgehaald", "Planbord"], ["10:33", "Zeven klussen verdeeld", "Planbord"], ["10:33", "Wacht op Mark", "Mark"]], "waarom": "Mark keurt elke planning goed zolang deze taak op proef draait.", "knoppen": ["Herinner Mark"], "stuk": {"soort": "planning", "dag": "Maandag 18 januari", "monteurs": [["Karim", [["08:00", "12:00", "Familie Aydin"], ["13:00", "16:00", "Kapsalon Vera"]]], ["Bram", [["08:00", "10:00", "Familie Wolters"], ["10:30", "15:00", "Familie Scholten"]]], ["Ilse", [["09:00", "12:00", "Hotel De Brug"], ["13:00", "15:00", "Familie Kuiper"]]], ["Daan", [["08:00", "16:00", "Nieuwbouw Zandweerd"]]]], "pastNiet": "Onderhoud bij mevrouw Kok, 2 uur"}},
+  {"id": "w3", "tijd": "10:39", "taak": "Werkbonnen uitwerken", "titel": "Werkbon 2321 van Ilse", "aantal": 1, "stand": "Bezig", "wie": null, "uitleg": "Het bericht van Ilse wordt uitgeschreven.", "stappen": [["10:39", "Inspraakbericht ontvangen", "Telefoon"], ["10:44", "Uitschrijven", "Telefoon"]]},
+  {"id": "a4", "tijd": "10:42", "taak": "Afspraken bevestigen", "titel": "Afspraak met garage Veldkamp", "aantal": 1, "stand": "Bezig", "wie": null, "uitleg": "Voorstel verstuurd. Wacht op antwoord van de klant.", "stappen": [["10:42", "Twee tijden voorgesteld", "Mailbox"], ["10:42", "Wacht op antwoord van de klant", "Mailbox"]]}
+ ],
+ "taken": [
+  {"naam": "Mail sorteren", "eigenaar": "Els", "afdeling": "Administratie", "vrijheid": "Doet het zelf", "sinds": "week 43", "gedaan": 980, "aangepast": 29, "periode": "laatste vier weken", "advies": "Laat zo. Dit gaat goed.", "mag": "Mails lezen en doorzetten", "magNiet": "Mails beantwoorden"},
+  {"naam": "Afspraken bevestigen", "eigenaar": "Mark", "afdeling": "Planning", "vrijheid": "Doet het zelf", "sinds": "week 42", "gedaan": 268, "aangepast": 3, "periode": "laatste vier weken", "advies": "Laat zo. Dit gaat goed.", "mag": "Berichten sturen tussen 07:00 en 18:00", "magNiet": "Een afspraak afzeggen"},
+  {"naam": "Inkoopfacturen boeken", "eigenaar": "Els", "afdeling": "Administratie", "vrijheid": "Doet het zelf", "sinds": "week 45", "gedaan": 196, "aangepast": 14, "periode": "laatste vier weken", "advies": "Laat zo. De meeste fouten komen van facturen zonder projectnummer.", "mag": "Boeken als de factuur klopt", "magNiet": "Betalen"},
+  {"naam": "Werkbonnen uitwerken", "eigenaar": "Karim", "afdeling": "Buitendienst", "vrijheid": "Doet het zelf", "sinds": "week 46", "gedaan": 121, "aangepast": 12, "periode": "laatste vier weken", "advies": "Laat zo. Vraag monteurs om het adres als eerste te noemen.", "mag": "Uren en onderdelen invullen", "magNiet": "Een factuur sturen"},
+  {"naam": "Voorraad bijbestellen", "eigenaar": "Ria", "afdeling": "Magazijn", "vrijheid": "Doet het zelf", "sinds": "week 49", "gedaan": 64, "aangepast": 1, "periode": "laatste vier weken", "advies": "De grens kan omhoog naar € 1.000.", "mag": "Bestellen bij vaste leveranciers", "magNiet": "Een nieuwe leverancier kiezen"},
+  {"naam": "Offertes opstellen", "eigenaar": "Tom", "afdeling": "Verkoop", "vrijheid": "Vraagt eerst", "sinds": "week 44", "gedaan": 40, "aangepast": 7, "periode": "laatste vier weken", "advies": "Nog zo laten. Tom paste 7 van de 40 offertes aan.", "mag": "Een offerte klaarzetten", "magNiet": "Een offerte versturen"},
+  {"naam": "Monteurs inplannen", "eigenaar": "Mark", "afdeling": "Planning", "vrijheid": "Vraagt eerst", "sinds": "11 januari", "gedaan": 16, "aangepast": 5, "periode": "sinds maandag", "advies": "Eerst twee weken kijken. Beslis op 25 januari.", "mag": "Een planning voorstellen", "magNiet": "Een spoedklus verdelen"},
+  {"naam": "Onderhoud inplannen", "eigenaar": "Mark", "afdeling": "Planning", "vrijheid": "Kijkt mee", "sinds": "11 januari", "gedaan": 0, "aangepast": 0, "periode": null, "advies": "Begint op 18 januari.", "mag": "Meelezen in het planbord", "magNiet": "Iets veranderen"},
+  {"naam": "Foto's bij werkbonnen", "eigenaar": "Karim", "afdeling": "Buitendienst", "vrijheid": "Kijkt mee", "sinds": "7 januari", "gedaan": 0, "aangepast": 0, "periode": null, "advies": "Begint op 25 januari.", "mag": "Foto's bekijken", "magNiet": "Iets veranderen"}
+ ],
+ "grenzen": [
+  {"naam": "Korting", "vraag": "Hoeveel korting mag de AI geven zonder te vragen?", "taak": "Offertes opstellen", "wie": "Sanne", "stukken": "offertes", "totaal": 40, "nu": 3, "stappen": [{"tot": "geen korting", "aantal": 14}, {"tot": "2 procent", "aantal": 5}, {"tot": "3 procent", "aantal": 6}, {"tot": "5 procent", "aantal": 7}, {"tot": "8 procent", "aantal": 5}, {"tot": "10 procent", "aantal": 2}, {"tot": "12 procent", "aantal": 1}]},
+  {"naam": "Verschil op een factuur", "vraag": "Hoeveel mag een factuur afwijken van de bestelling?", "taak": "Inkoopfacturen boeken", "wie": "Sanne", "stukken": "facturen", "totaal": 196, "nu": 2, "stappen": [{"tot": "€ 0", "aantal": 171}, {"tot": "€ 25", "aantal": 9}, {"tot": "€ 50", "aantal": 6}, {"tot": "€ 100", "aantal": 5}, {"tot": "€ 250", "aantal": 4}, {"tot": "€ 500", "aantal": 1}]},
+  {"naam": "Bestelling", "vraag": "Tot welk bedrag mag de AI zelf bestellen?", "taak": "Voorraad bijbestellen", "wie": "Ria", "stukken": "bestellingen", "totaal": 64, "nu": 2, "stappen": [{"tot": "€ 100", "aantal": 22}, {"tot": "€ 250", "aantal": 19}, {"tot": "€ 500", "aantal": 14}, {"tot": "€ 1.000", "aantal": 6}, {"tot": "€ 2.500", "aantal": 3}]}
+ ],
+ "vasteAfspraken": [
+  ["Een boze klant gaat altijd naar een mens.", 11],
+  ["Betalen doet Els altijd zelf.", 196],
+  ["Geen berichten na 18:00.", 23],
+  ["Een offerte boven € 25.000 maakt Tom zelf.", 2]
+ ],
+ "fouten": [
+  {"datum": "12 januari", "week": 2, "taak": "Monteurs inplannen", "wat": "Een monteur ingepland die op cursus was.", "gezien": "Mark", "gevolg": "Geen. Mark zag het voordat de planning de deur uit ging.", "geleerd": "Cursusdagen staan nu in het planbord."},
+  {"datum": "8 januari", "week": 1, "taak": "Inkoopfacturen boeken", "wat": "Een factuur op het verkeerde project geboekt.", "gezien": "Els", "gevolg": "Els boekte hem om. Vijf minuten werk.", "geleerd": "Staat er geen projectnummer op, dan vraagt hij het aan Els."},
+  {"datum": "17 december", "week": 51, "taak": "Offertes opstellen", "wat": "Een offerte met een oude prijs gemaakt.", "gezien": "Tom", "gevolg": "De klant kreeg een nieuwe offerte, € 140 hoger.", "geleerd": "Hij kijkt eerst of de prijslijst jonger is dan een maand."},
+  {"datum": "4 december", "week": 49, "taak": "Mail sorteren", "wat": "Een sollicitatie bij de reclame gezet.", "gezien": "Els", "gevolg": "De sollicitant kreeg twee dagen later antwoord.", "geleerd": "Bij twijfel gaat een mail nu naar Els."},
+  {"datum": "26 november", "week": 48, "taak": "Voorraad bijbestellen", "wat": "Twee boilers besteld in plaats van één.", "gezien": "Ria", "gevolg": "Eén ging terug. Dat kostte € 35.", "geleerd": "Bij dure onderdelen telt hij eerst wat er al onderweg is."},
+  {"datum": "12 november", "week": 46, "taak": "Afspraken bevestigen", "wat": "Om 22:10 een bericht naar een klant gestuurd.", "gezien": "Sanne", "gevolg": "De klant vond het vervelend.", "geleerd": "Na 18:00 wacht elk bericht tot de volgende ochtend."}
+ ],
+ "weken": [
+  {"week": 44, "uur": 12, "klussen": 298},
+  {"week": 45, "uur": 14, "klussen": 342},
+  {"week": 46, "uur": 15, "klussen": 371},
+  {"week": 47, "uur": 19, "klussen": 463},
+  {"week": 48, "uur": 21, "klussen": 521},
+  {"week": 49, "uur": 22, "klussen": 548},
+  {"week": 50, "uur": 26, "klussen": 604},
+  {"week": 51, "uur": 27, "klussen": 650},
+  {"week": 52, "uur": 11, "klussen": 262},
+  {"week": 53, "uur": 9, "klussen": 214},
+  {"week": 1, "uur": 24, "klussen": 543},
+  {"week": 2, "uur": 17, "klussen": 508}
+ ],
+ "weekPerDag": [
+  ["ma", 148],
+  ["di", 139],
+  ["wo", 141],
+  ["do", 80]
+ ],
+ "mensen": [
+  {"naam": "Els", "rol": "Administratie", "uur": 6, "doet": "Belt nu elke week klanten met een open rekening."},
+  {"naam": "Tom", "rol": "Verkoop", "uur": 5, "doet": "Gaat vaker bij klanten thuis kijken."},
+  {"naam": "Karim", "rol": "Voorman", "uur": 3, "doet": "Leert twee leerlingen het vak."},
+  {"naam": "Mark", "rol": "Planning", "uur": 2, "doet": "Test de nieuwe planning."},
+  {"naam": "Ria", "rol": "Magazijn", "uur": 1, "doet": "Ruimt de retouren op."}
+ ],
+ "systemen": [
+  ["Mailbox", "Lezen, doorzetten en vaste berichten sturen"],
+  ["Planbord", "Lezen en voorstellen"],
+  ["Boekhouding", "Lezen en boeken, niet betalen"],
+  ["Voorraad", "Lezen en bijhouden"],
+  ["Klantkaart", "Lezen en offertes klaarzetten"],
+  ["Telefoon", "Ingesproken werkbonnen uitschrijven"]
+ ],
+ "vragen": [
+  ["Waarom wacht de offerte voor familie Van Dam?", "De korting is 8 procent. Boven 5 procent beslis jij. Met 5 procent korting wordt het € 11.400 in plaats van € 11.040.", ["o2"]],
+  ["Wat ging er deze week mis?", "Eén ding. Op 12 januari stond er een monteur ingepland die op cursus was. Mark zag het voordat de planning de deur uit ging.", ["Fouten"]],
+  ["Waarom was week 52 zo rustig?", "Het was kerstvakantie. Er kwamen 262 klussen binnen. In week 51 waren dat er 650.", ["Verloop"]],
+  ["Mag de AI meer zelf bestellen?", "Dat kan. In vier weken gingen 9 van de 64 bestellingen naar Ria. Bij een grens van € 1.000 zijn dat er 3.", ["Afspraken"]]
+ ]
+}

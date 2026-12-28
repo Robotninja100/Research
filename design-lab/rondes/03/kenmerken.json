@@ -1,0 +1,573 @@
+[
+ {
+  "id": "01-vuurtoren",
+  "klaar": true,
+  "palet": [
+   "#0b1a4a nachtlucht en begin van de pagina",
+   "#2f6bff koningsblauw overgang, gekozen abonnement en knoppen",
+   "#9fd0ff ochtendblauw van lucht en zee",
+   "#f3f9ff bijna wit aan het eind",
+   "#ffdf9e lichtbundel, ramen en hoofdknop",
+   "#ff8a4c / #ffb27a warm accent: daken, zegels, steiger 'voor jou bewaard', horizongloed",
+   "#0a1638 tekst in de ochtend"
+  ],
+  "lettertypen": [
+   "Lexend 200: koppen tot 112px, grote cijfers 96px",
+   "Lexend 300: lopende tekst 17-20px",
+   "Lexend 500: een nadrukwoord per kop, tot 112px"
+  ],
+  "beweging": [
+   "scrollen stuurt de tijd van nacht tot ochtend",
+   "lichtbundel draait",
+   "water golft en spiegelt",
+   "envelopbootjes deinen en varen naar drie steigers",
+   "camera schuift per sectie",
+   "klok loopt van 22:14 naar 08:30",
+   "knoppen en kaarten reageren op hover"
+  ],
+  "handtekening": "Een slanke witte vuurtoren in zee waar 's nachts 64 envelopbootjes op afvaren, die in de ochtend netjes aan drie steigers liggen (41, 17 en 6).",
+  "zwak": "Alleen in de testbrowser bekeken, niet op een echte telefoon, dus de vloeiendheid van de 3D is niet gemeten. Op de telefoon gaan kaarten en koppen vaak over de toren en steigers heen. In de haven staan de bootjes dicht op elkaar, waardoor losse enveloppen klein lezen. De rots is hoekig vergeleken met de rest. Het stilstaande beeld zonder WebGL is duidelijk eenvoudiger. Staat in design-lab/rondes/03/sites/01-vuurtoren.html. De contrastmelding van kijk.js lijkt een vals alarm (de tekst staat op de 3D-achtergrond, en de beelden zijn goed leesbaar)."
+ },
+ {
+  "id": "02-luchtkussen",
+  "klaar": true,
+  "palet": [
+   "#fcfcff grond",
+   "#8fc0ff envelop, grote ballon en afsluitvlak",
+   "#bda6ff klep, paperclip en tweede ballon",
+   "#ff9ec4 zegel, verstuurknop en citaatvlak",
+   "#ffb98a vinkje en de ballon 'voor jou bewaard'",
+   "#171a45 tekst en knoppen"
+  ],
+  "lettertypen": [
+   "Lexend 300, koppen tot 112 px",
+   "Lexend 600, vette woorden in de kop tot 112 px, schuifgetal tot 150 px"
+  ],
+  "beweging": [
+   "voorwerpen dobberen",
+   "traag draaien en meerollen bij scrollen",
+   "indeuken bij aanraken of indrukken",
+   "kaarten opzij geduwd",
+   "vinkje tolt bij versturen",
+   "envelop groeit met de schuif",
+   "knoppen veren bij hover en druk"
+  ],
+  "handtekening": "Een enorme opgeblazen folie-envelop met gesealde kartelrand, plooien en glimlichten, waar je in wilt knijpen.",
+  "zwak": "De deuk bij indrukken is in stilstaand beeld subtiel en de beweging is niet op een echte telefoon getest. De stilstaande SVG-versie zonder WebGL is duidelijk platter dan de 3D-versie, en zonder JavaScript ontbreken de voorwerpen helemaal. De plooien rond de rand zijn erg regelmatig. De onderste helft heeft minder en kleinere voorwerpen dan het eerste scherm."
+ },
+ {
+  "id": "03-tegels",
+  "klaar": true,
+  "palet": [
+   "#eceff3 ijsgrijze grond",
+   "#ffffff witte tegels",
+   "#0c0d10 zwarte tegels, knoppen en tekst",
+   "#c9f43a limoen, vooral waar iets klaar is",
+   "#5a7dff koel blauw voor grafiek, schuif, voor jou bewaard en focus"
+  ],
+  "lettertypen": [
+   "Manrope 700, kop tot 134px, cijfers tot 210px",
+   "Manrope 500, lopende tekst 16 tot 22px"
+  ],
+  "beweging": [
+   "64 berichttegels klappen om",
+   "klok en teller lopen mee",
+   "afspraak valt in de agenda",
+   "leesstraal en bronnen",
+   "concept vult en krijgt stempel",
+   "stroomgrafiek vloeit",
+   "schakelaar en verstuurknop schuiven",
+   "tegels liften en lichten op bij de muis",
+   "tegels glijden naar een nieuwe schermmaat",
+   "stoom boven de koffie"
+  ],
+  "handtekening": "Een zwarte tegel met 64 berichten die in de nacht een voor een omklappen tot limoen, opgeruimd of voor jou bewaard, terwijl de klok naar 08:30 loopt. Bestand: /home/user/Research/design-lab/rondes/03/sites/03-tegels.html",
+  "zwak": "Onder de vouw is het rustiger en lichter dan het eerste scherm, en de stijl ligt dicht bij het bekende bento-raster van softwaremerken. De limoen staat ook op een paar plekken die niet strikt 'klaar' betekenen (de knop Begin vandaag, het teken 'Past bij jou' en de vulling van de uitkomst). Op de telefoon vervalt de stroomgrafiek en blijven er gekleurde blokken met cijfers over. Muisbeweging en het glijden bij een andere schermmaat zijn niet op beeld gecontroleerd."
+ },
+ {
+  "id": "04-schrijftafel",
+  "klaar": true,
+  "palet": [
+   "#4a2e1c notenhout (bureau, lambrisering, voet, kopletters)",
+   "#ead9b5 perkament (papier en ondergrond)",
+   "#1f3d2e flessengroen (wand, leren blad, lampkap, tarievenvlak)",
+   "#8e2418 lakrood (hoofdknop, zegel, lint, accentwoorden)",
+   "#b08a45 oud messing (lamp, gouddruk, sierlijnen, schuifknop)",
+   "#2a180d inkt (tekst)"
+  ],
+  "lettertypen": [
+   "IM Fell English 400 en cursief, grootste maat 110px (cijfer bij de schuif); hoofdkop 82px",
+   "EB Garamond 400 en 500 voor lopende tekst en knoppen, grootste maat 22px in de onderkop"
+  ],
+  "beweging": [
+   "Lamplicht flakkert bijna onmerkbaar (niveau 1)",
+   "Lakzegel stempelt op de brief bij Versturen",
+   "Kleine hoverbewegingen op knoppen, menulijn en uitklapteken",
+   "Alles stil bij prefers-reduced-motion"
+  ],
+  "handtekening": "Een geschilderd notarisbureau onder een groene bankierslamp, met de klaargelegde brief aan Karin onder een lakzegel en de post gebundeld met een rood lint.",
+  "zwak": "De SVG-schildering blijft vlakker dan een echt schilderij: de houtnerf is druk en donker en het handschrift op de brief zijn krullen, geen leesbare tekst. Op de telefoon is het bureau klein (ongeveer 250px hoog) en vallen klok, raam en koffie weg. De onderste helft is rustiger en minder rijk dan het eerste scherm."
+ },
+ {
+  "id": "05-prisma",
+  "klaar": true,
+  "palet": [
+   "#ffffff naar #eef3fa ondergrond (wit blad, koel grijs)",
+   "#2456ff kobaltblauw: straal klaargezet, accenten en prijsvlak",
+   "#ff3d8b magenta: straal opgeruimd",
+   "#ffb800 zonnegeel: straal voor jou en knop Goedkeuren",
+   "#0d1333 tekst en hoofdknoppen"
+  ],
+  "lettertypen": [
+   "Sora 200, koppen tot 112px",
+   "Sora 600, één woord per kop (dezelfde maat, tot 112px)",
+   "Sora 300, lopende tekst 17 tot 19px",
+   "Sora 400, menu en knoppen 15 tot 16px",
+   "Sora 200, getal bij de schuif tot 150px"
+  ],
+  "beweging": [
+   "Briefkaarten glijden wit het blok in en gekleurd eruit",
+   "Het glazen blok draait mee met scrollen",
+   "De drie stralen waaieren met de muis",
+   "Knoppen lichten op en komen omhoog, abonnementen schuiven bij hover",
+   "Verstuurd-melding schuift in",
+   "Bij verminderde beweging staat alles stil"
+  ],
+  "handtekening": "Een geslepen glazen prisma op een wit blad waar witte post in gaat en in blauw, magenta en geel (41, 17, 6) weer uitkomt, waarna die drie banen als leidingen door de hele pagina lopen.",
+  "zwak": "Het glas is helder en licht maar voelt nog niet loodzwaar, en het gekleurde licht op het blad is meer een zachte waaier dan echte breking. De onderste helft is vlakker dan het eerste scherm: de prisma's in de grafiek, het voorbeeld en de afsluiter zijn eenvoudige SVG-tekeningen zonder echt glas. Beweging en telefoonprestaties van de shader zijn alleen met stilstaande beelden in een headless browser gecontroleerd, niet op een echt toestel. Bestand: /home/user/Research/design-lab/rondes/03/sites/05-prisma.html"
+ },
+ {
+  "id": "06-kleurdoos",
+  "klaar": true,
+  "palet": [
+   "#fffdfa grond",
+   "#14183a tekst",
+   "#3d7bff blauw, voorwerpen: klaargezet en de baas",
+   "#2a66ea dieper blauw voor knoppen en vlakken met witte tekst",
+   "#1b429f diep blauw, totaalvlak",
+   "#e6eeff lichtblauwe vlakken",
+   "#35cfa4 mint: opgeruimd",
+   "#0d8463 mint voor het cijfer 17",
+   "#ff6f5e koraal: voor jou bewaard",
+   "#d33f30 koraal voor het cijfer 6",
+   "#ffc83d zonnegeel: ochtend (klok, koffie, vlag, voortgangsbalk)",
+   "#fff0c4 gele ochtendgloed achter de kop"
+  ],
+  "lettertypen": [
+   "Manrope 300, grootste maat 200px (het getal 64); kop 108px",
+   "Manrope 400, knoppen en kleine tekst 14 tot 21px",
+   "Manrope 700, accentwoorden in koppen tot 108px"
+  ],
+  "beweging": [
+   "post vliegt bij scrollen de bus in",
+   "klok en voortgangsbalk lopen van avond naar ochtend",
+   "brievenbusvlag gaat omhoog",
+   "voorwerpen veren bij aanwijzen",
+   "knop drukt in",
+   "druppel valt",
+   "envelop vliegt weg na versturen"
+  ],
+  "handtekening": "Het rommelige bureau van klei waarop 's ochtends alleen nog een koraalrood bakje ligt met wat voor jou bewaard is.",
+  "zwak": "De gegooide schaduwen op de vloer blijven blauwig; alleen de zachte contactschaduwen nemen de kleur van het voorwerp over. De witte brievenbus onderaan oogt iets beige op het blauwe vlak. Knoppen en blauwe vlakken gebruiken een dieper blauw (#2a66ea) dan de brief noemt, zodat witte tekst leesbaar blijft. De betekenis van de kleuren wordt nergens in woorden uitgelegd, want de tekst bleef gelijk. Beweging en aanwijseffecten zijn niet los getest, alleen stilstaande beelden. Bestand: /home/user/Research/design-lab/rondes/03/sites/06-kleurdoos.html"
+ },
+ {
+  "id": "07-postkantoor",
+  "klaar": true,
+  "palet": [
+   "#cfe2ff grond bij nacht",
+   "#f5f9ff ijswit bij ochtend",
+   "#5f93ff glas, buizen en schuif",
+   "#b9d3ff licht glas en details",
+   "#ffffff lijnen en vloeren",
+   "#ff6a4d koraal, alleen brieven en keuze-accent",
+   "#0c1a40 tekst, hoofdknop en voet"
+  ],
+  "lettertypen": [
+   "Sora 200, koppen en cijfers, tot 150px (schuifgetal); kop tot 104px",
+   "Sora 300, lopende tekst en knoppen, 13 tot 20px",
+   "Sora 600, het ene vette woord en het logo, tot 104px"
+  ],
+  "beweging": [
+   "brieven reizen door buizen en glijbaan",
+   "scrollen draait en zoomt de maquette",
+   "dak en voorgevel openen per sectie",
+   "nacht wordt ochtend, klok loopt van 22:14 tot 08:30",
+   "verstuurde brief vliegt het gebouw uit",
+   "brieven vallen in de glazen vakken",
+   "schuif versnelt de brievenstroom",
+   "knoppen en kaarten tillen bij hover"
+  ],
+  "handtekening": "Een glazen postkantoortje in 3D (/home/user/Research/design-lab/rondes/03/sites/07-postkantoor.html) dat 's nachts vanzelf doorwerkt, met koraalrode brieven als enige warme kleur.",
+  "zwak": "Ingezoomd is de maquette aan de randen zacht weggevaagd en zijn de vormen eenvoudiger dan in een echte render. Het verschil tussen nacht en ochtend is subtiel. Op de telefoon staat het model in vakken per sectie en draait het niet mee met scrollen. De beweging is niet op een echt toestel op vloeiendheid getest, alleen op stilstaande beelden bekeken."
+ },
+ {
+  "id": "08-vertrekhal",
+  "klaar": true,
+  "palet": [
+   "#ffd21a signaalgeel: grote vlakken, knoppen, looplijn op zwart",
+   "#0b0b0c diepzwart: klapbord, secties, letters, looplijn op geel en wit",
+   "#ffffff wit: rustige secties en letters op zwart",
+   "#18b26b groen: alleen voor klaar en verstuurd, secondewijzer"
+  ],
+  "lettertypen": [
+   "Archivo 700, breedte 122-125%: koppen tot 86px, aantal bij de schuif tot 176px",
+   "Archivo 700, normale breedte: klapletters, teller 64 tot ongeveer 164px",
+   "Archivo 500, breedte 118%: lopende tekst 17-22px"
+  ],
+  "beweging": [
+   "Klapletters slaan om, bord schuift elke 5 s een bericht op",
+   "Looplijn met pijlpunten schuift mee",
+   "Teller klapt op naar 64",
+   "Treinen rijden de perrons binnen",
+   "Stationsklok tikt per seconde",
+   "Pijlen verschuiven bij hover"
+  ],
+  "handtekening": "Een groot zwart klapbord op een signaalgele wand, waarop de nacht ratelend voorbijkomt met achter elk bericht klaar, opgeruimd of voor jou.",
+  "zwak": "Tijdens het omklappen staan er ongeveer een seconde lang onleesbare tussenletters op het bord, zoals bij een echt klapbord; een momentopname kan er daardoor rommelig uitzien. Op de telefoon zijn de klapletters klein en valt het bord deels onder het eerste scherm. De secties Vragen en Abonnementen zijn soberer dan het eerste scherm. Niet op een echt toestel of in Firefox en Safari getest."
+ },
+ {
+  "id": "09-zwerm",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond",
+   "#1238e0 diep blauw: schaduwkant van de korrels, hoofdknop",
+   "#4d9bff helder blauw: halftoon van de korrels",
+   "#ff8fb8 roze: lichtkant van de korrels",
+   "#ff6542 koraal: hoogste licht, schuifbol, de 6 bewaarde berichten",
+   "#0b0f2b tekst"
+  ],
+  "lettertypen": [
+   "Unbounded 200, tot 200px (schuifgetal; kop tot 96px)",
+   "Unbounded 300, tot 58px (uitkomst, stapkoppen, vragen)",
+   "Manrope 400/500/700, tekst tot 25px"
+  ],
+  "beweging": [
+   "niveau 4",
+   "scrollen vormt de zwerm om: post, envelop, post, bureau, koffie, envelop",
+   "muis blaast een rafelige opening",
+   "voorwerpen wiegen in 3D",
+   "damp stijgt",
+   "64 bollen vallen in drie hopen",
+   "korrelbollen draaien",
+   "korrels stuiven bij Versturen"
+  ],
+  "handtekening": "Tienduizenden korrels, van blauw in de schaduw tot koraal in het licht, die als een zwerm spreeuwen van een wolk post een envelop, een leeg bureau en een dampende kop koffie maken.",
+  "zwak": "Midden in een overgang, vooral op de telefoon tussen Lezen en Klaarzetten, is de zwerm een vage waas achter de tekst. De vorm bij Klaarzetten herhaalt de postwolk van het eerste scherm. Het bureau oogt wat doorzichtig, meer lijntekening dan massief voorwerp. De beweging is alleen op schermbeelden gecontroleerd, niet live op vloeiendheid of op een echte telefoon."
+ },
+ {
+  "id": "10-papiervlucht",
+  "klaar": true,
+  "palet": [
+   "#5aa9ff hemel boven",
+   "#e2f1ff hemel onder",
+   "#ffffff papier en kaarten",
+   "#bcd6f7 koele schaduwkant van papier",
+   "#ff5631 accent voor de zes brieven, de brief op het bureau en de hoofdknop",
+   "#0a1f4d tekst",
+   "#2d66c4 lamp, lades en potlood"
+  ],
+  "lettertypen": [
+   "Sora 300, koppen tot 112px",
+   "Sora 600, één woord per kop, grafiekcijfers tot 112px",
+   "Sora 400, knoppen en menu 15-16px"
+  ],
+  "beweging": [
+   "brieven vouwen boven het bureau tot vliegers en vliegen weg",
+   "scrollen vouwt de brieven bij Klaarzetten",
+   "brief schuift uit envelop",
+   "oranjerode vlieger trekt een stippellus",
+   "losse zwerm ordent zich tot 41, 17 en 6",
+   "Versturen vouwt het antwoord op en laat het wegvliegen",
+   "vliegroute door de pagina met meevliegend vliegertje",
+   "papieren vogel slaat met de vleugels",
+   "aantal vliegers volgt de schuif",
+   "vlieger landt op het lege bureau",
+   "uitklapvraag vouwt open"
+  ],
+  "handtekening": "Een wit bureau dat op wolken zweeft, waar de post zich blad voor blad tot papieren vliegers vouwt en de blauwe lucht in vliegt.",
+  "zwak": "De wolken zijn zachte geschilderde vlakken met weinig echte diepte en zien er bobbelig uit. Halverwege de vouw lijken de vellen eerder op platte waaiers dan op strak gevouwen papier. De witte papieren vogel bij het citaat is licht tegen de lucht en minder sprekend dan de vliegers. De terugval zonder WebGL is duidelijk vlakker dan de 3D-versie. De soepelheid op een echte telefoon is niet gemeten, alleen bekeken in een headless browser. Bestand: /home/user/Research/design-lab/rondes/03/sites/10-papiervlucht.html"
+ },
+ {
+  "id": "11-beeldscherm",
+  "klaar": true,
+  "palet": [
+   "#040a06 zwartgroen ondergrond",
+   "#3dff7a fosforgroen tekst, tekening, kopbalk en tabelkop",
+   "#2fbf5d middengroen bijschriften, randen en zuilen",
+   "#1b6b36 donkergroen sterren, scheidingslijnen en lege blokken",
+   "#ffb000 amber waarschuwingen, hoofdknop, verlichte ramen en klaargezet antwoord"
+  ],
+  "lettertypen": [
+   "VT323 400, tot 208px (het getal 64); hoofdkop tot 128px",
+   "IBM Plex Mono 400, 500 en 700, lopende tekst 16 tot 17px"
+  ],
+  "beweging": [
+   "beeldlijn zakt traag over het scherm",
+   "knipperende cursor",
+   "brieven waaien het postkantoor in",
+   "sorteervakken achter de ramen verversen per teken",
+   "statusregel in de buis ontcijfert zich per teken",
+   "verversing loopt door de 64 enveloppen",
+   "stoom boven de koffiemok"
+  ],
+  "handtekening": "Een bol fosforscherm met een postkantoor van louter tekens en blokken, waar 's nachts brieven binnenwaaien en achter amberkleurige ramen worden gesorteerd.",
+  "zwak": "De vliegende enveloppen schuiven soms over de daklijst, de ramen en de deur. De tekeningetjes bij Zo werkt het en de koffiemok zijn dunner en eenvoudiger dan het grote beeld. Op de telefoon zijn klok en details in het postkantoor erg klein."
+ },
+ {
+  "id": "12-geschilderd",
+  "klaar": true,
+  "palet": [
+   "#2f8be6 lucht",
+   "#1a69c6 diepe bovenlucht",
+   "#bfe4ff lichte horizon",
+   "#fdf8ea roomwitte wolken",
+   "#6cc24a gras",
+   "#1f7a4d diepgroen in gras en bomen",
+   "#d23f2c rode knoppen",
+   "#f0503c rode accenten in beeld",
+   "#0f2747 tekst",
+   "#fdfaf1 aquarelpapier"
+  ],
+  "lettertypen": [
+   "Montserrat 300, koppen tot 86px",
+   "Montserrat 600, kop tot 86px, prijzen 54px, vogelaantallen tot 62px"
+  ],
+  "beweging": [
+   "wolken schuiven",
+   "gras golft in de wind",
+   "wolkenschaduw trekt over de heuvel",
+   "bode fietst weg over het pad",
+   "koffie dampt",
+   "64 vogels vliegen uit de boom en blijven klapwieken",
+   "papieren kaarten komen omhoog bij hover"
+  ],
+  "handtekening": "Een leeg houten bureau met een dampende kop koffie in een geschilderde zomerweide onder torenhoge wolken, terwijl de bode wegfietst.",
+  "zwak": "De wolken lezen soms als losse bollen, vooral aan de bovenkant op tabletbreedte, en zijn gladder dan echte gouache. Het bureau, de fiets en de rijder zijn vlakker getekend dan lucht en gras. Op de telefoon bedekt de voet een deel van het slotbeeld. De vogelvlucht is in de controlebeelden halverwege te zien; de eindstand heb ik apart bekeken. De soepelheid op een echte telefoon is niet gemeten. Bestand: /home/user/Research/design-lab/rondes/03/sites/12-geschilderd.html"
+ },
+ {
+  "id": "13-bureaublad",
+  "klaar": true,
+  "palet": [
+   "#1b5cff achtergrond bovenin",
+   "#4fa3ff achtergrond midden",
+   "#bfe3ff achtergrond onderin",
+   "#ffc9a0 warme gloed in de hoek rechtsonder",
+   "#ffffff licht doorschijnende glazen vensters",
+   "#0a2a8c knoppen, koppen en gekozen abonnement",
+   "#ff5d4a meldingen, de 6 bewaarde berichten en schuifknop",
+   "#0b1c52 tekst"
+  ],
+  "lettertypen": [
+   "Wix Madefor Display 700, grootste maat 104px (kop), cijfers in de mappen 112px",
+   "Wix Madefor Display 400, broodtekst 17px, onderkop tot 21px"
+  ],
+  "beweging": [
+   "Bij scrollen vallen de vensters een voor een in de balk",
+   "Balkpictogram hapt als er een venster landt",
+   "Vensters verslepen en wegklikken",
+   "Telefoon: kaarten wegvegen",
+   "Vensters zweven licht",
+   "Secties schuiven soepel binnen",
+   "64 meldingen ruimen zich in drie mappen",
+   "Kleine lussen in de drie stappen",
+   "Stoom boven de koffie"
+  ],
+  "handtekening": "Een rommelig bureaublad vol glazen vensters dat tijdens het scrollen in de balk verdwijnt, tot er op helder blauw alleen een dampende kop koffie om half negen overblijft.",
+  "zwak": "De prijslijst en een deel van de post tonen grijze streepjes in plaats van echte inhoud, omdat er geen cijfers of klanten verzonnen mochten worden. Op de telefoon valt de onderkant van de kaartenstapel in het eerste scherm achter de balk, waardoor het vegen minder vanzelf spreekt. De contrastmelding van de controle (2.6:1) gaat uit van de terugvalkleur; de witte tekst staat op donkerder blauw, maar lager in beeld is het contrast krapper. Het verslepen is niet apart met een muistest nagelopen."
+ },
+ {
+  "id": "14-kobalt",
+  "klaar": true,
+  "palet": [
+   "#f7f9ff grond, kaarten en wit in de klei",
+   "#dfe7ff zachte vlakken en bladrand",
+   "#a9bdff poten, pot, stapel en schaduwtint",
+   "#5c7dff lamparm, plant en brievenbakje",
+   "#1f49ff hoofdkleur: lamp, kop, brievenbus, knoppen, slotvlak",
+   "#0f2799 diepe vlakken (64 berichten), koffie, wijzers en 3D-schaduw",
+   "#0b1447 tekst"
+  ],
+  "lettertypen": [
+   "Manrope 300 voor koppen (tot 108px) en lopende tekst",
+   "Manrope 700 voor de nadrukwoorden in de koppen (tot 108px) en de cijfers 41, 17, 6 (60px)",
+   "Manrope 400 voor knoppen, menu en kleine tekst (13 tot 17px)"
+  ],
+  "beweging": [
+   "Bureau ruimt zich op tijdens scrollen: post de bus in, zes brieven in het bakje",
+   "Proppen de prullenbak in en potloden in de bak",
+   "Klok loopt van 22:14 naar 08:30 en de vlag gaat omhoog",
+   "Voorwerpen veren terug bij aanraken",
+   "Ketel druppelt, envelop vliegt weg na Versturen",
+   "Goedkeurknop wordt ingedrukt bij aanwijzen",
+   "Brievenbakje vult zich met de schuif",
+   "Stil bij reduced motion"
+  ],
+  "handtekening": "Een wit-met-kobalt bureau van matte klei dat zichzelf tijdens het scrollen voorwerp voor voorwerp leeg ruimt terwijl de nacht ochtend wordt.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/03/sites/14-kobalt.html. De klei is vooral glad en gaaf, met weinig voelbare textuur. De ketel in het voorbeeld is klein en minder rijk dan het bureau, en de drie stapels zijn sober. Het opruimen gebeurt alleen in het eerste scherm; in de andere secties is de beweging veel rustiger. Zonder WebGL verschijnt een veel eenvoudiger plat SVG-beeld, niet even verzorgd als de 3D-versie. Niet getest op een echte telefoon (snelheid en aanraken)."
+ },
+ {
+  "id": "15-chroom",
+  "klaar": true,
+  "palet": [
+   "#ffffff ondergrond (witte studio)",
+   "#dfe4ea koel zilver voor vlakken",
+   "#2a2d33 grafiet voor lopende tekst en lijnen",
+   "#08090b diepzwart voor tekst, knoppen, grafiekvlak en voet",
+   "#9db8d6 koel blauw als spiegeling in het chroom"
+  ],
+  "lettertypen": [
+   "Sora 200, koppen en grote cijfers, tot 240px (getal bij de schuif); woordmerk in de voet in Sora 600 tot 460px",
+   "Sora 600 voor één woord (leeg, dertig), kop tot 168px",
+   "Sora 300 en 400 voor lopende tekst en knoppen, 13 tot 20px"
+  ],
+  "beweging": [
+   "Paperclip van chroom draait traag en zwaar",
+   "Spiegelingen schuiven mee met muis en scrollen",
+   "Het metaal smelt in druppels om tot envelop, ring en vinkje",
+   "64 druppels vloeien bij het scrollen samen tot drie plassen",
+   "Lichtveeg en lichte lift op de knoppen",
+   "Het voorbeeldbericht wipt op bij Versturen",
+   "Alles stil bij verminderde beweging"
+  ],
+  "handtekening": "Een reusachtige paperclip van vloeibaar chroom die in een witte studio door de dunne, enorme kop heen snijdt en verderop omsmelt tot envelop, ring en vinkje.",
+  "zwak": "Het chroom en de plassen zijn alleen in headless Chromium bekeken, niet op een echte telefoon, en de soepelheid is niet gemeten. Op de telefoon staat de paperclip vooral boven de kop en snijdt er nauwelijks doorheen. De uiteinden van de ring overlappen met een zichtbaar knobbeltje, en halverwege een omsmelting ziet de vorm er even als een klont uit."
+ },
+ {
+  "id": "16-knikkerbaan",
+  "klaar": true,
+  "palet": [
+   "#e6f1ff ondergrond, lopend naar wit",
+   "#ffffff mat witte baan, kaarten en bureaublad",
+   "#2456ff kobalt: knikkers, hoofdknoppen, envelop",
+   "#ff6352 koraal: knikkers, schuifknop, hart van de molentjes",
+   "#ffc727 zonnegeel: knikkers en het woord Voorbeeld",
+   "#0c1a45 tekst",
+   "#8fb0f0 blauwe randen en schaduwen van de baan"
+  ],
+  "lettertypen": [
+   "Manrope 300, kop tot 98px",
+   "Manrope 700, tot 98px voor 'leeg bureau'; verder voor vette woorden in koppen en kleine tussenkoppen",
+   "Manrope 300, cijfer 64 op 110px",
+   "Manrope 400 en 500, lopende tekst en knoppen 15 tot 22px"
+  ],
+  "beweging": [
+   "Knikkers rollen altijd, versnellen op de helling en tikken tegen elkaar",
+   "Spiraal door de trechter",
+   "Wip kantelt onder een knikker",
+   "Molentjes draaien sneller als er een knikker langskomt",
+   "Scrollen laat de knikkers sneller lopen",
+   "Knikkers vallen in de drie bakjes van de grafiek",
+   "Knikker rolt binnen bij Verstuurd",
+   "Knoppen en kaarten komen iets omhoog bij hover",
+   "Bij minder beweging staat alles stil"
+  ],
+  "handtekening": "Eén witte knikkerbaan die bij de brievenbus begint, door trechter, wip en molentje de hele pagina afdaalt en de berichten per kleur in drie bakjes op een leeg bureau laat vallen.",
+  "zwak": "De baan is getekend in gelaagde SVG, niet in echte 3D: de diepte is zachter dan bij een gerenderd model en in de steile stukken mist de voorrand. Op de telefoon loopt de baan in de smalle marge deels achter de kaarten en is de machine klein. De knikkers die onderweg in de eindbakjes vallen, stapelen niet op; de stapels daar zijn vast. Het bewegen zelf is niet als video bekeken, alleen op stilstaande beelden."
+ },
+ {
+  "id": "17-formulier",
+  "klaar": true,
+  "palet": [
+   "#f3d3cf doordrukroze vlak (eerste en vierde blad)",
+   "#cfe0cd mintgroen vlak (werkwijze, ochtend, voet)",
+   "#f2ebc4 lichtgeel vlak (menubalk, abonnementen, vragen)",
+   "#2b3f86 doordrukblauw lijnen, tekst, knoppen en ondergrond achter de bladen",
+   "#b5382c stempelrood stempels, bewaarde post, schuifknop",
+   "#8e241b donkerrood kleine rode tekst"
+  ],
+  "lettertypen": [
+   "Archivo Narrow 400, 500 en 700 voor vakjes en rubrieken, grootste 64px (voet)",
+   "Courier Prime 400 en 700 voor het ingevulde, grootste 114px (kop)"
+  ],
+  "beweging": [
+   "Stempel VERSTUURD komt neer bij Versturen",
+   "Antwoordvak geeft een korte tik mee"
+  ],
+  "handtekening": "Een doordrukformulier in drievoud met kettinggaatjes, de kop getypt over drie stippellijnen en een rood stempel 'LEEG, ter goedkeuring' ernaast, terwijl het vakje Goedkeuren nog op jou wacht.",
+  "zwak": "Het staat in /home/user/Research/design-lab/rondes/03/sites/17-formulier.html. De onderste helft is rustiger en herhaalt meer dan het eerste scherm; het citaat en de afsluiter hebben veel lege ruimte en de parafen zijn eenvoudige krabbels. Op telefoon en tablet ligt het stempel over de stippellijnen, en op de telefoon raakt het verzendstempel de uitgeschakelde knop Aanpassen. Na Versturen kan het voorbeeld alleen opnieuw door de pagina te herladen. Op 1440 breed is er geen beeld van de post in het eerste scherm: het formulier zelf is daar het beeld, de 64 enveloppen staan pas verderop."
+ },
+ {
+  "id": "18-linnen",
+  "klaar": true,
+  "palet": [
+   "#ece3d3 ongebleekt linnen, ondergrond",
+   "#d9c7ab zand, stofvlakken en lappen",
+   "#b39372 klei, schaduw in de plooien, draden en gekozen abonnement",
+   "#4b3a2b gebrand omber, tekst, knoppen en voet",
+   "#f7f0e2 licht, zonlicht en antwoordlap"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 200, koppen en cijfers, grootste maat 250px (naam in de voet), hoofdkop 142px",
+   "Hanken Grotesk 300, lopende tekst 17 tot 25px",
+   "Hanken Grotesk 400, knoppen 16px"
+  ],
+  "beweging": [
+   "Gordijnstof wappert heel traag in een zucht wind (WebGL)",
+   "Kier tussen de banen gaat licht open en dicht",
+   "Banen zonlicht schuiven langzaam over de plooien",
+   "Draden bij de stappen en in de grafiek wiegen",
+   "Abonnementsbanen hangen en deinen mee",
+   "Rustige hover op knoppen, menu en vragen"
+  ],
+  "handtekening": "Een schermvullend linnen gordijn in namiddaglicht, met een smalle kier warm licht die zachtjes meebeweegt en de grote ijle kop laag op de stof.",
+  "zwak": "Het bestand is /home/user/Research/design-lab/rondes/03/sites/18-linnen.html. De controle geeft geen meldingen. De beweging is alleen in stilstaande beelden bekeken, niet live, en niet op een echte telefoon. De plooien blijven vrij verticaal en de kier oogt van dichtbij wat glad. De geweven grafiek is vlakker en grafischer dan de gordijnen."
+ },
+ {
+  "id": "19-inktlijn",
+  "klaar": true,
+  "palet": [
+   "#ffffff ondergrond",
+   "#1a2fd0 inktblauw voor de lijn, inktvlakken, hoofdknoppen en grote cijfers",
+   "#ff7a1a oranje, spaarzaam: zon, postzegel, de 6 bewaarde brieven en het vinkje bij Verstuurd",
+   "#10153a tekst",
+   "#1a2fd0 op 5 tot 6 procent als lichte wassing achter de tekeningen"
+  ],
+  "lettertypen": [
+   "Geologica 200: koppen en cijfers, tot 128px (grafiekcijfers); hoofdkop tot 90px",
+   "Geologica 300: lopende tekst 19 tot 22px",
+   "Geologica 400: knoppen 15 tot 17px"
+  ],
+  "beweging": [
+   "Niveau 4: scrollen tekent één doorlopende inktlijn met wisselende dikte, tot en met de voet",
+   "Damp kringelt boven de koffie",
+   "Gordijn beweegt bij het raam",
+   "Inktvlakken en details verschijnen als de lijn langskomt",
+   "Knoppen krijgen bij hover en focus een tweede penhaal",
+   "Het gekozen abonnement wordt omcirkeld",
+   "Bij verminderde beweging staat alles getekend en stil"
+  ],
+  "handtekening": "Eén blauwe pennenlijn die onder het woord bureau begint, een leeg bureau bij een raam met grachtengevels en oranje ochtendzon tekent, en daarna zonder ophouden het hele verhaal doorloopt, met 64 enveloppen onderweg, tot een laatste envelop in de voet.",
+  "zwak": "De hand die de brief pakt is eenvoudiger en stijver dan wat een echte tijdschriftillustrator zou tekenen. De verbindingsstukken tussen de secties zijn op sommige plekken lange, wat vlakke bogen. Op tablet en telefoon staat de openingstekening maar deels of pas onder de tekst in het eerste scherm. De contrastmelding van kijk.js op de gevulde knoppen is vals, want het blauwe vlak is daar een SVG."
+ },
+ {
+  "id": "20-nachtploeg",
+  "klaar": true,
+  "palet": [
+   "#060d2b nachtgrond",
+   "#0f1f5c vlakken en kaarten",
+   "#3f74ff randen, licht van buiten en opgeruimde laatjes",
+   "#ffcf78 lamplicht: hoofdknop, woord leeg, klaargezette laatjes",
+   "#eef3ff tekst en brieven",
+   "#ff9d73 ochtendgloed en de zes bewaarde berichten",
+   "#8ec5ff ochtendlucht"
+  ],
+  "lettertypen": [
+   "Lexend 200, koppen tot 101 px op 1440 breed (maximaal 112 px), grote getallen tot 128 px",
+   "Lexend 300, lopende tekst 17 tot 20 px",
+   "Lexend 500, één woord per kop en de knoppen"
+  ],
+  "beweging": [
+   "brieven zweven van stapel naar stapel",
+   "laatjes gaan open en dicht",
+   "regen op het raam",
+   "klok loopt van 02:30 naar 08:30",
+   "camera zoomt per sectie naar een andere hoek",
+   "stapels op het bureau veranderen met scroll en schuif",
+   "damp boven de mok",
+   "verstuurde brief vliegt het raam uit",
+   "lamp dooft en de lucht kleurt bij de ochtend"
+  ],
+  "handtekening": "Een nachtblauw kantoortje als kijkdoos waar onder één warme lamp de post zichzelf sorteert terwijl de klok naar de ochtend loopt.",
+  "zwak": "Het warme lamplicht is vooral op het bureau te zien, waardoor de kamer als geheel erg blauw en wat eentonig is. In de ingezoomde hoeken is de compositie minder strak dan in het eerste scherm (bij abonnementen is het prikbord bijzaak, op de telefoon vullen boeken en prikbord daar het beeld). De stilstaande SVG zonder WebGL is duidelijk eenvoudiger dan de 3D-kamer. Beweging en snelheid zijn alleen op stilstaande beelden gecontroleerd, niet op een echte telefoon."
+ }
+]

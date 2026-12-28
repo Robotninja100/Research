@@ -1,0 +1,25 @@
+{
+ "ronde": 7, "vastgelegd": "voor het bouwen en voor het beoordelen", "schaal": "0 lelijk tot 5 prachtig, per onderdeel en voor het geheel",
+ "sites": [
+  {"id": "01-stapel", "soort": "bouwen", "cijfer": 4, "kleur": 4, "letter": 4, "beweging": 4, "indeling": 4, "beeld": 4, "waarom": "Het stuk zelf groot in beeld, in blauw en wit, en je ziet de stapel leeg raken. Dat lijkt op Tegels (5)."},
+  {"id": "02-blad", "soort": "bouwen", "cijfer": 5, "kleur": 4, "letter": 4, "beweging": 3, "indeling": 4, "beeld": 5, "waarom": "Echte documenten als beeld. Mozaïek kreeg daar een 5 voor."},
+  {"id": "03-spoor", "soort": "nieuw", "cijfer": 3, "kleur": 3, "letter": 3, "beweging": 3, "indeling": 3, "beeld": 3, "waarom": "Technisch en eerlijk, maar met veel dunne rijen. Kan droog overkomen."},
+  {"id": "04-kantoor", "soort": "tegenproef", "cijfer": 1, "kleur": 1, "letter": 2, "beweging": 1, "indeling": 1, "beeld": 1, "waarom": "Alles tegelijk in beeld, grijs en vol lijnen. \"Te druk\" kwam al vier keer terug."},
+  {"id": "05-diep", "soort": "nieuw", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 4, "indeling": 4, "beeld": 3, "waarom": "Blauwe lagen die over elkaar schuiven. Nieuw, helder en overzichtelijk."},
+  {"id": "06-uurwerk", "soort": "bouwen", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 4, "indeling": 4, "beeld": 3, "waarom": "Hemelsblauw met oranjerood kreeg eerder een 5 en een 4 voor kleur. De indeling is meteen te snappen."},
+  {"id": "07-potlood", "soort": "tegenproef", "cijfer": 1, "kleur": 2, "letter": 1, "beweging": 2, "indeling": 2, "beeld": 2, "waarom": "Knutselstijl en handschrift. Papierknipsel, Prikbord en Klare lijn kregen een 2."},
+  {"id": "08-draad", "soort": "nieuw", "cijfer": 4, "kleur": 3, "letter": 4, "beweging": 4, "indeling": 4, "beeld": 4, "waarom": "Je ziet het werk lopen, en beweging die werk verzet kreeg vaak een 5. Kan druk worden."},
+  {"id": "09-haver", "soort": "tegenproef", "cijfer": 2, "kleur": 1, "letter": 3, "beweging": 2, "indeling": 2, "beeld": 2, "waarom": "Beige, maar modern en strak. Test of beige zelf afvalt, of alleen de ouderwetse stijl eromheen."},
+  {"id": "10-atelier", "soort": "bouwen", "cijfer": 5, "kleur": 5, "letter": 4, "beweging": 4, "indeling": 4, "beeld": 4, "waarom": "Helder glas voor diep blauw. Bureaublad kreeg een 5 en Glas een 4 voor kleur, letter en beeld."},
+  {"id": "11-notering", "soort": "nieuw", "cijfer": 3, "kleur": 3, "letter": 3, "beweging": 3, "indeling": 3, "beeld": 4, "waarom": "Eén lijn als indeling is sterk, maar beurs en installatiebedrijf passen minder bij elkaar."},
+  {"id": "12-schuif", "soort": "nieuw", "cijfer": 4, "kleur": 2, "letter": 3, "beweging": 4, "indeling": 4, "beeld": 4, "waarom": "Uniek en bruikbaar. Grijs met oranje deed het eerder minder voor kleur."},
+  {"id": "13-paneel", "soort": "bouwen", "cijfer": 5, "kleur": 4, "letter": 4, "beweging": 5, "indeling": 5, "beeld": 4, "waarom": "Wand kreeg een 5 voor indeling, Mozaïek een 5 voor beweging. Dit is die richting als product."},
+  {"id": "14-spectrum", "soort": "nieuw", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 4, "waarom": "Kleur met een functie. Prisma kreeg een 5, maar een verloop kan ook te veel zijn."},
+  {"id": "15-tachtig", "soort": "bouwen", "cijfer": 4, "kleur": 4, "letter": 4, "beweging": 5, "indeling": 3, "beeld": 4, "waarom": "Blokjes kregen steeds een 4 voor beeld, en ze sorteren zichzelf. Kan te abstract zijn."},
+  {"id": "16-kern", "soort": "bouwen", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 3, "indeling": 3, "beeld": 3, "waarom": "Donker en messcherp met blauw. Commando en Avond kregen een 4."},
+  {"id": "17-contrast", "soort": "nieuw", "cijfer": 3, "kleur": 3, "letter": 4, "beweging": 2, "indeling": 3, "beeld": 2, "waarom": "Alleen zwart en wit, op letter gebouwd. Mooi maar kaal."},
+  {"id": "18-bundel", "soort": "bouwen", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 4, "indeling": 4, "beeld": 4, "waarom": "Tweeling van Stapel met een letter met meer karakter. Ik verwacht dat de rustige letter wint."},
+  {"id": "19-weergave", "soort": "nieuw", "cijfer": 3, "kleur": 3, "letter": 3, "beweging": 3, "indeling": 3, "beeld": 3, "waarom": "Goed gemaakt maar bekend. Veel labelkleuren kunnen druk zijn."},
+  {"id": "20-sprong", "soort": "tegenproef", "cijfer": 2, "kleur": 1, "letter": 2, "beweging": 4, "indeling": 2, "beeld": 2, "waarom": "Bont en speels, past niet bij het bedrijf. Pluim kreeg wel een 4 voor beweging."}
+ ]
+}

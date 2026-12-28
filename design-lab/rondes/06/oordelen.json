@@ -1,0 +1,27 @@
+{
+ "ronde": "06",
+ "schaal": "0 lelijk tot 5 prachtig, voor het geheel en per onderdeel.",
+ "opmerking": "Alle twintig beoordeeld. In de chat: \"oke ik heb het gedaan, alleen nu hebben ze allemaal dezelfde indeling en dat is ook niet de bedoeling. voor de volgende ronde maak het inhoudelijker iets meer dus niet die standaard dingen en het moet nogsteeds een dashboard/saas product zijn. kijk ook naar profesioneele stijlen enzo. laat ze zelf de indeling kiezen\"",
+ "oordelen": [
+  {"site": "01-helder", "cijfer": 4, "kleur": 4, "letter": 4, "beweging": 3, "indeling": 4, "beeld": 3, "tekst": ""},
+  {"site": "02-kader", "cijfer": 1, "kleur": 0, "letter": 2, "beweging": 3, "indeling": 1, "beeld": 1, "tekst": ""},
+  {"site": "03-raam", "cijfer": 3, "kleur": 4, "letter": 3, "beweging": 1, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "04-limoen", "cijfer": 4, "kleur": 2, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "05-rail", "cijfer": 4, "kleur": 3, "letter": 4, "beweging": 2, "indeling": 4, "beeld": 4, "tekst": ""},
+  {"site": "06-hemel", "cijfer": 4, "kleur": 4, "letter": 3, "beweging": 3, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "07-glas", "cijfer": 4, "kleur": 4, "letter": 4, "beweging": 3, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "08-flank", "cijfer": 4, "kleur": 3, "letter": 3, "beweging": 3, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "09-saldo", "cijfer": 4, "kleur": 2, "letter": 3, "beweging": 3, "indeling": 5, "beeld": 4, "tekst": ""},
+  {"site": "10-avond", "cijfer": 4, "kleur": 3, "letter": 3, "beweging": 4, "indeling": 5, "beeld": 3, "tekst": ""},
+  {"site": "11-dok", "cijfer": 4, "kleur": 2, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 3, "tekst": ""},
+  {"site": "12-lijn", "cijfer": 4, "kleur": 3, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "13-zilver", "cijfer": 2, "kleur": 2, "letter": 3, "beweging": 2, "indeling": 3, "beeld": 2, "tekst": ""},
+  {"site": "14-meldkamer", "cijfer": 2, "kleur": 3, "letter": 3, "beweging": 1, "indeling": 1, "beeld": 1, "tekst": ""},
+  {"site": "15-kleurkaart", "cijfer": 4, "kleur": 3, "letter": 4, "beweging": 4, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "16-vlak", "cijfer": 3, "kleur": 3, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 3, "tekst": ""},
+  {"site": "17-drieluik", "cijfer": 4, "kleur": 3, "letter": 3, "beweging": 2, "indeling": 3, "beeld": 3, "tekst": "druk"},
+  {"site": "18-horizon", "cijfer": 4, "kleur": 3, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 4, "tekst": ""},
+  {"site": "19-linde", "cijfer": 1, "kleur": 1, "letter": 1, "beweging": 2, "indeling": 1, "beeld": 1, "tekst": ""},
+  {"site": "20-pluim", "cijfer": 3, "kleur": 1, "letter": 3, "beweging": 4, "indeling": 3, "beeld": 3, "tekst": ""}
+ ]
+}

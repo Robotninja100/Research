@@ -1,0 +1,234 @@
+{
+ "ronde": 7,
+ "onderwerp": "werkplek",
+ "doel": "Een echt product met rijkere inhoud. Elke agent kiest zelf zijn indeling. Uitzoeken welke professionele stijl en indeling hij prachtig vindt.",
+ "tweelingen": [
+  {
+   "id": "18-bundel",
+   "bron": "01-stapel",
+   "verschil": "letter"
+  }
+ ],
+ "sites": [
+  {
+   "id": "01-stapel",
+   "naam": "Stapel",
+   "assen": {
+    "kleur": "wit, helder blauw, koraal",
+    "letter": "Instrument Sans",
+    "beweging": 3,
+    "vakgebied": "mailprogramma voor snelle beslissers",
+    "indeling": "Het bovenste vel"
+   }
+  },
+  {
+   "id": "02-blad",
+   "naam": "Blad",
+   "assen": {
+    "kleur": "wit, kobalt, zwart",
+    "letter": "Geist",
+    "beweging": 2,
+    "vakgebied": "documentsoftware",
+    "indeling": "Lichttafel"
+   }
+  },
+  {
+   "id": "03-spoor",
+   "naam": "Spoor",
+   "assen": {
+    "kleur": "wit, inkt, amber en smaragd",
+    "letter": "IBM Plex Sans en IBM Plex Mono",
+    "beweging": 2,
+    "vakgebied": "sporen en logboeken, zoals software voor technici",
+    "indeling": "Dagspoor"
+   }
+  },
+  {
+   "id": "04-kantoor",
+   "naam": "Kantoor",
+   "assen": {
+    "kleur": "grijs, lichtgeel, donkerblauw",
+    "letter": "Arimo",
+    "beweging": 0,
+    "vakgebied": "bedrijfssoftware waar alles tegelijk in beeld staat",
+    "indeling": "De takenstaat"
+   }
+  },
+  {
+   "id": "05-diep",
+   "naam": "Diep",
+   "assen": {
+    "kleur": "ijsblauw naar diepblauw in lagen",
+    "letter": "Albert Sans",
+    "beweging": 3,
+    "vakgebied": "kolommen die steeds dieper gaan",
+    "indeling": "Vellen"
+   }
+  },
+  {
+   "id": "06-uurwerk",
+   "naam": "Uurwerk",
+   "assen": {
+    "kleur": "hemelsblauw, wit, oranjerood",
+    "letter": "Figtree",
+    "beweging": 3,
+    "vakgebied": "agendasoftware",
+    "indeling": "Ruggengraat: de AI links, een mens rechts"
+   }
+  },
+  {
+   "id": "07-potlood",
+   "naam": "Potlood",
+   "assen": {
+    "kleur": "papierwit, potloodgrijs, markeerstift",
+    "letter": "Kalam en Patrick Hand",
+    "beweging": 2,
+    "vakgebied": "schetsboek",
+    "indeling": "Het nakijkblad"
+   }
+  },
+  {
+   "id": "08-draad",
+   "naam": "Draad",
+   "assen": {
+    "kleur": "lichtgrijs, wit, blauw en violet",
+    "letter": "Geist",
+    "beweging": 3,
+    "vakgebied": "knooppunten op een canvas, zoals automatiseringssoftware",
+    "indeling": "Het schema"
+   }
+  },
+  {
+   "id": "09-haver",
+   "naam": "Haver",
+   "assen": {
+    "kleur": "haver, zand, klei en bruin",
+    "letter": "Instrument Sans",
+    "beweging": 2,
+    "vakgebied": "warme, moderne werksoftware",
+    "indeling": "Het dagverslag"
+   }
+  },
+  {
+   "id": "10-atelier",
+   "naam": "Atelier",
+   "assen": {
+    "kleur": "diep helderblauw, helder glas, wit",
+    "letter": "Plus Jakarta Sans",
+    "beweging": 3,
+    "vakgebied": "besturingssysteem",
+    "indeling": "Naast de regel"
+   }
+  },
+  {
+   "id": "11-notering",
+   "naam": "Notering",
+   "assen": {
+    "kleur": "wit, zwart, blauw en rood",
+    "letter": "Hanken Grotesk en DM Mono",
+    "beweging": 2,
+    "vakgebied": "beursscherm, maar rustig",
+    "indeling": "De grenslijn"
+   }
+  },
+  {
+   "id": "12-schuif",
+   "naam": "Schuif",
+   "assen": {
+    "kleur": "lichtgrijs, wit, grafiet, signaaloranje",
+    "letter": "Archivo",
+    "beweging": 3,
+    "vakgebied": "mengtafel, zoals muzieksoftware",
+    "indeling": "De tafel"
+   }
+  },
+  {
+   "id": "13-paneel",
+   "naam": "Paneel",
+   "assen": {
+    "kleur": "helder blauw, wit, zwart, koraal",
+    "letter": "Manrope",
+    "beweging": 4,
+    "vakgebied": "bedieningspaneel van strakke vlakken",
+    "indeling": "Vijf vlakken"
+   }
+  },
+  {
+   "id": "14-spectrum",
+   "naam": "Spectrum",
+   "assen": {
+    "kleur": "wit met een baan van blauw via magenta naar oranje",
+    "letter": "Sora en Inter",
+    "beweging": 3,
+    "vakgebied": "moderne betaalsoftware",
+    "indeling": "Eén as"
+   }
+  },
+  {
+   "id": "15-tachtig",
+   "naam": "Tachtig",
+   "assen": {
+    "kleur": "helder blauw, wit, zwart",
+    "letter": "Wix Madefor Display",
+    "beweging": 4,
+    "vakgebied": "datavisualisatie als bediening",
+    "indeling": "Uurkolommen"
+   }
+  },
+  {
+   "id": "16-kern",
+   "naam": "Kern",
+   "assen": {
+    "kleur": "bijna zwart, wit, helder blauw",
+    "letter": "Inter Tight en JetBrains Mono",
+    "beweging": 2,
+    "vakgebied": "gereedschap voor vakmensen, donker",
+    "indeling": "Spoor"
+   }
+  },
+  {
+   "id": "17-contrast",
+   "naam": "Contrast",
+   "assen": {
+    "kleur": "alleen zwart, wit en grijs",
+    "letter": "Geist en Geist Mono",
+    "beweging": 2,
+    "vakgebied": "zonder kleur",
+    "indeling": "Het jaarverslag van vandaag"
+   }
+  },
+  {
+   "id": "18-bundel",
+   "naam": "Bundel",
+   "assen": {
+    "kleur": "wit, helder blauw, koraal",
+    "letter": "Bricolage Grotesque en Inter",
+    "beweging": 3,
+    "vakgebied": "tweeling van Stapel met een andere letter",
+    "indeling": "Het bovenste vel"
+   }
+  },
+  {
+   "id": "19-weergave",
+   "naam": "Weergave",
+   "assen": {
+    "kleur": "wit met zeven rustige labelkleuren",
+    "letter": "Inter",
+    "beweging": 2,
+    "vakgebied": "database met meerdere weergaven",
+    "indeling": "Eén tabel, vijf opgeslagen weergaven"
+   }
+  },
+  {
+   "id": "20-sprong",
+   "naam": "Sprong",
+   "assen": {
+    "kleur": "felgroen, geel, paars, roze",
+    "letter": "Baloo 2 en Nunito",
+    "beweging": 4,
+    "vakgebied": "spel met beloningen",
+    "indeling": "Het speelbord"
+   }
+  }
+ ]
+}

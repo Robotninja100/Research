@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--aqua:#c9f1ee;--turk:#6fd0cf;--zee:#2b8fa3;--diep:#0c3a4a;--perzik:#fff0dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{position:relative;font-family:"Red Hat Display",system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.6;color:var(--diep);background:#a3e2df;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#water{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#water canvas{position:absolute;left:0;top:0;width:100%;display:block}
+main,footer{position:relative;z-index:1}
+h1,h2,h3{font-weight:300;line-height:1.02;letter-spacing:-.025em}
+h2{font-size:clamp(44px,6.4vw,92px)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+section{padding:clamp(70px,9vw,140px) 0;scroll-margin-top:40px}
+
+/* glas: met WebGL tekent het water zelf de panelen, anders CSS */
+.glas{border-radius:var(--r,36px);background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(226,249,246,.55));box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.55),0 30px 60px -28px rgba(12,58,74,.35)}
+.gl .glas{background:none;box-shadow:none}
+
+header{position:fixed;z-index:20;top:18px;left:50%;transform:translateX(-50%);width:min(1240px,100% - 24px);display:flex;align-items:center;gap:30px;padding:9px 9px 9px 28px;border-radius:99px;background:linear-gradient(170deg,rgba(255,255,255,.66),rgba(221,247,244,.5));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(255,255,255,.6),0 14px 34px -18px rgba(12,58,74,.45)}
+.merk{font-weight:600;font-size:25px;letter-spacing:-.03em;margin-right:auto}
+header nav{display:flex;gap:30px;font-size:15px}
+header nav a{padding:6px 0;background:linear-gradient(var(--zee),var(--zee)) 0 100%/0 1.5px no-repeat;transition:background-size .4s}
+header nav a:hover,header nav a:focus-visible{background-size:100% 1.5px}
+.knop{display:inline-flex;align-items:center;justify-content:center;font:600 16px/1 "Red Hat Display",system-ui,sans-serif;color:var(--perzik);background:linear-gradient(175deg,#1a586b,var(--diep) 60%);border:0;border-radius:99px;padding:20px 32px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,240,220,.35),0 16px 30px -14px rgba(12,58,74,.7);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.knop:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,240,220,.5),0 24px 38px -16px rgba(12,58,74,.75),0 0 0 5px rgba(255,240,220,.55)}
+.knop:active{transform:translateY(0)}
+:focus-visible{outline:2.5px solid var(--diep);outline-offset:4px}
+header .knop{padding:15px 24px;font-size:15px}
+.knop.tweede{color:var(--diep)}
+.knop.tweede.glas{--r:99px}
+.knop.tweede:not(.x){background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.35))}
+.gl .knop.tweede{background:none;box-shadow:none}
+.gl .knop.tweede:hover{background:rgba(255,255,255,.4);box-shadow:0 0 0 1.5px #fff}
+#menu{display:none}
+
+.held{min-height:max(100vh,760px);min-height:max(100svh,760px);display:flex;align-items:center;padding:120px 0 80px}
+.held .wrap{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:30px}
+h1{font-size:clamp(52px,8.6vw,128px);line-height:.98;letter-spacing:-.035em;text-shadow:0 0 40px rgba(230,252,249,.9)}
+h1 span{display:block;white-space:nowrap}
+h1 b{font-weight:600}
+.held p{font-size:clamp(18px,1.6vw,22px);max-width:30em;margin:34px 0 38px;text-shadow:0 0 18px rgba(230,252,249,1),0 0 6px rgba(230,252,249,.9)}
+.knoppen{display:flex;gap:14px;flex-wrap:wrap}
+.toneel{position:relative;justify-self:center;width:min(440px,100%);height:600px}
+#bat{position:absolute;left:12%;top:40px;width:72%;aspect-ratio:2/3.1}
+#bat svg{width:100%;height:100%;overflow:visible}
+.gl #bat svg{display:none}
+.chip{position:absolute;padding:14px 22px;--r:24px;line-height:1.35;font-size:14px;z-index:2}
+.chip strong{display:block;font-weight:300;font-size:36px;letter-spacing:-.02em;line-height:1.1}
+.c1{left:-4%;bottom:36px}
+.c2{right:-2%;top:0}
+
+.kopblok{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.kopblok p{max-width:25em;font-size:19px;text-shadow:0 0 14px #dcf8f5,0 0 6px #dcf8f5}
+
+.stappen{display:grid;grid-template-columns:repeat(12,1fr);row-gap:34px}
+.stap{padding:38px 40px 40px;display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:center}
+.stap p{font-size:19px;max-width:24em}
+.stap h3{font-size:clamp(34px,3.6vw,52px);margin-bottom:14px}
+.stap:nth-child(1){grid-column:1/9}
+.stap:nth-child(2){grid-column:3/11}
+.stap:nth-child(3){grid-column:5/13}
+.stap svg{width:100%;height:auto;overflow:visible;font:400 14px "Red Hat Display",system-ui,sans-serif;fill:var(--diep)}
+
+.dag .paneel{padding:clamp(18px,3.4vw,52px);--r:48px}
+#stroom{width:100%}
+#stroom svg{display:block;width:100%;height:auto;overflow:visible;fill:var(--diep);font-family:"Red Hat Display",system-ui,sans-serif}
+.vloei{animation:vloei 9s linear infinite}
+@keyframes vloei{to{stroke-dashoffset:-600}}
+
+.rij{display:grid;grid-template-columns:1.1fr 2fr .9fr 1.4fr;gap:28px;align-items:center;padding:34px 44px;margin-bottom:22px;--r:44px;position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rij:hover{transform:translateX(8px)}
+.rij h3{font-size:clamp(34px,3.4vw,50px);white-space:nowrap}
+.maat{display:flex;align-items:center;gap:18px;font-weight:600;white-space:nowrap}
+.buis{display:block;height:34px;border-radius:99px;width:calc(var(--v)*(100% - 80px));background:linear-gradient(180deg,rgba(255,255,255,.85) 0,rgba(255,255,255,.1) 30%,transparent 60%,rgba(255,240,220,.7) 92%),linear-gradient(90deg,#2b8fa3,#6fd0cf 65%,#fff0dc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 14px 18px -10px rgba(12,58,74,.45)}
+.prijs{font-size:32px;font-weight:300;white-space:nowrap}
+.rij.kies::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--zee),0 0 34px rgba(255,240,220,.95),inset 0 0 40px rgba(255,240,220,.8);pointer-events:none}
+
+.citaat{text-align:center;padding:clamp(90px,13vw,200px) 0}
+.citaat blockquote{font-size:clamp(34px,5.4vw,78px);font-weight:300;line-height:1.14;letter-spacing:-.025em;max-width:14.5em;margin:0 auto;text-shadow:0 0 30px #e4fbf8,0 0 10px #d4f5f2}
+.citaat cite{display:block;font-style:normal;font-weight:600;margin-top:34px;text-shadow:0 0 12px #e4fbf8,0 0 6px #e4fbf8}
+
+.keuze{padding:clamp(28px,5vw,68px);display:grid;grid-template-columns:1.3fr 1fr;gap:56px;--r:52px}
+.keuze h2{font-size:clamp(40px,4.8vw,70px);margin-bottom:44px}
+label{display:block;font-size:16px}
+output.verbruik{display:block;font-size:clamp(56px,8vw,112px);font-weight:300;line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+output.verbruik small{font-size:.28em;letter-spacing:0;margin-left:.6em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;cursor:pointer;border-radius:99px;--p:30.8%}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 45%,rgba(255,240,220,.5)),linear-gradient(90deg,var(--zee) 0,var(--turk) var(--p),rgba(43,143,163,.2) var(--p));box-shadow:inset 0 2px 5px rgba(12,58,74,.3),0 1px 0 #fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:50px;height:50px;margin-top:-16px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,rgba(255,255,255,.35) 24%,rgba(111,208,207,.35) 55%,rgba(255,240,220,.95) 82%,#fff);border:1px solid rgba(43,143,163,.55);box-shadow:0 12px 16px -6px rgba(12,58,74,.55);transition:transform .25s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+input[type=range]::-moz-range-track{height:18px;border-radius:99px;background:rgba(43,143,163,.25)}
+input[type=range]::-moz-range-progress{height:18px;border-radius:99px;background:var(--zee)}
+input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;background:var(--perzik);border:1px solid var(--zee)}
+.einden{display:flex;justify-content:space-between;font-size:14px}
+.uitkomst{display:flex;flex-direction:column;justify-content:flex-end;border-radius:34px;padding:36px;position:relative;overflow:hidden;background:radial-gradient(120% 55% at 50% 105%,rgba(255,214,166,.38),transparent 70%),linear-gradient(170deg,#0c3a4a 30%,#17586a);color:var(--perzik);min-height:380px;box-shadow:0 30px 40px -24px rgba(12,58,74,.7),inset 0 0 0 1px rgba(255,240,220,.25)}
+.peil{position:absolute;left:0;right:0;bottom:0;height:100%;transform:translateY(var(--h,38%));transition:transform 1.1s cubic-bezier(.3,.8,.2,1);background:radial-gradient(90% 34% at 50% 52%,rgba(255,240,220,.28),transparent),linear-gradient(180deg,rgba(111,208,207,.62),rgba(43,143,163,.45) 32%,rgba(12,58,74,0) 75%)}
+.peil::before{content:"";position:absolute;left:8%;right:8%;top:0;height:2px;background:linear-gradient(90deg,transparent,#fff0dc,transparent);box-shadow:0 0 22px 5px rgba(255,240,220,.35)}
+.peil svg{position:absolute;bottom:calc(100% - 1px);left:0;width:200%;height:20px;fill:rgba(111,208,207,.55);animation:golf 11s linear infinite}
+@keyframes golf{to{transform:translateX(-50%)}}
+.uitkomst>*:not(.peil){position:relative}
+.uitkomst .naam{font-size:clamp(52px,5.6vw,80px);font-weight:300;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.uitkomst .sub{font-size:19px}
+.uitkomst .bedrag{font-weight:600;font-size:24px;margin-top:14px}
+
+.vragen .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start}
+details{margin-bottom:18px;--r:34px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 34px;font-size:clamp(20px,2.2vw,28px);font-weight:300;line-height:1.3;border-radius:34px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:44px;height:44px;border-radius:50%;position:relative;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px #fff,0 8px 14px -8px rgba(12,58,74,.6);transition:transform .45s,background .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:14px;right:14px;top:21px;height:1.5px;background:var(--diep)}
+summary i::after{transform:rotate(90deg);transition:transform .45s}
+summary:hover i{background:var(--perzik);transform:scale(1.1)}
+details[open] summary i::after{transform:rotate(0)}
+details p{padding:0 34px 32px;max-width:34em;animation:op .6s ease}
+@keyframes op{from{opacity:.2;transform:translateY(-8px)}}
+
+#bezoek{padding:clamp(240px,30vw,400px) 0 100px;color:var(--perzik);text-align:center}
+#bezoek h2{font-size:clamp(48px,8.4vw,124px)}
+#bezoek p{font-size:clamp(18px,1.7vw,22px);max-width:28em;margin:28px auto 46px}
+form{display:flex;gap:10px;align-items:center;width:min(600px,100%);margin:0 auto;padding:10px;--r:44px;text-align:left}
+.gl form.glas{background:none}
+form.glas:not(.x){background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,240,220,.6),inset 0 0 0 1px rgba(255,240,220,.3),0 30px 50px -20px #000a}
+.gl form.glas:not(.x){background:none;box-shadow:none}
+form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+form input{flex:1;min-width:0;font:300 24px "Red Hat Display",system-ui,sans-serif;color:var(--perzik);background:transparent;border:0;border-radius:99px;padding:14px 24px}
+form input::placeholder{color:#cfeae6}
+form input:focus{outline:2px solid var(--perzik);outline-offset:-2px}
+form .knop{color:var(--diep);background:linear-gradient(175deg,#fffaf2,var(--perzik));white-space:nowrap}
+#bezoek :focus-visible,footer :focus-visible{outline-color:var(--perzik)}
+#melding{min-height:1.6em;margin:22px auto 0!important;font-size:17px!important}
+footer{color:var(--perzik);padding:60px 0 46px}
+footer .wrap{border-top:1px solid rgba(255,240,220,.28);padding-top:36px;display:flex;flex-wrap:wrap;gap:20px 34px;align-items:baseline}
+footer .merk{font-size:44px;font-weight:300}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer nav a:hover{text-decoration:underline;text-underline-offset:5px}
+footer small{font-size:14px;width:100%;color:#c4e6e2}
+
+@media(max-width:1000px){
+ .held .wrap{grid-template-columns:1fr}
+ h1{font-size:clamp(52px,12.4vw,112px)}
+ .toneel{height:560px;margin-top:30px;width:min(440px,100%)}
+ .stap:nth-child(n){grid-column:1/13}
+ .rij{grid-template-columns:1fr auto;gap:14px 24px}
+ .rij .maat{grid-column:1/-1;order:3}
+ .rij .past{grid-column:1/-1;order:4}
+ .keuze,.vragen .wrap{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+ header{padding-left:22px;gap:10px;flex-wrap:wrap;border-radius:32px}
+ #menu{display:block;font:600 15px "Red Hat Display",system-ui,sans-serif;color:var(--diep);background:none;border:0;padding:12px 10px;cursor:pointer}
+ header>.knop{display:none}
+ header nav{display:none;order:3;width:100%;flex-direction:column;gap:2px;padding:6px 0 14px;font-size:24px;font-weight:300}
+ header.open{background:rgba(232,251,249,.96)}
+ header.open nav{display:flex}
+ header nav a.alleen{font-weight:600}
+}
+@media(min-width:821px){header nav a.alleen{display:none}}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 32px)}
+ .held{padding-top:96px}
+ h1{font-size:clamp(44px,14.6vw,76px)}
+ .held p{font-size:16.5px;margin:18px 0 22px}
+ .knoppen{gap:10px;flex-wrap:nowrap}.knoppen .knop{padding:17px 20px;font-size:15px;white-space:nowrap}
+ .toneel{height:420px;margin-top:-18px}
+ #bat{left:17%;width:63%}
+ #bat{left:14%;width:68%;top:46px}
+ .c1{left:0;bottom:10px}.c2{right:0}
+ .chip strong{font-size:30px}
+ .stap{grid-template-columns:1fr;padding:30px 28px}
+ .stap svg{max-width:230px}
+ .rij{padding:28px}
+ .keuze{padding:28px 20px}
+ summary{padding:22px 22px}details p{padding:0 22px 26px}
+ form{flex-direction:column;--r:40px;border-radius:40px}
+ form input{width:100%;text-align:center;flex:none}
+ form .knop{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="water" aria-hidden="true"></div>
+
+<header>
+  <a class="merk" href="#top">Nocht</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a><a class="alleen" href="#bezoek">Plan een huisbezoek</a></nav>
+  <a class="knop" href="#bezoek">Plan een huisbezoek</a>
+</header>
+
+<main id="top">
+<section class="held">
+  <div class="wrap">
+    <div>
+      <h1><span>Bewaar de</span> <span>middag voor</span> <span><b>vanavond</b></span></h1>
+      <p>Nocht is een thuisbatterij. Hij slaat overdag je zonnestroom op en geeft hem terug als de zon onder is.</p>
+      <div class="knoppen"><a class="knop" href="#bezoek">Plan een huisbezoek</a><a class="knop tweede glas" data-glas style="--r:99px" href="#werkt">Zo werkt het</a></div>
+    </div>
+    <div class="toneel">
+      <div id="bat" role="img" aria-label="De Nocht-batterij als lichtgevend glazen blok onder water">
+        <svg viewBox="0 0 200 310" aria-hidden="true">
+          <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafffc" stop-opacity=".6"/><stop offset=".4" stop-color="#8fdcda" stop-opacity=".55"/><stop offset=".45" stop-color="#fff0dc"/><stop offset="1" stop-color="#ffd9ae"/></linearGradient></defs>
+          <rect x="34" y="50" width="172" height="272" rx="30" fill="#0c3a4a" opacity=".16"/>
+          <rect x="26" y="0" width="174" height="272" rx="32" fill="#4fb4bd"/>
+          <rect x="0" y="22" width="174" height="288" rx="32" fill="url(#bg)" stroke="#fff" stroke-width="2"/>
+          <rect x="14" y="36" width="146" height="260" rx="22" fill="none" stroke="#fff" stroke-opacity=".6"/>
+        </svg>
+      </div>
+      <div class="chip c2 glas" data-glas style="--r:24px">Een kast van<br>60 bij 90 centimeter</div>
+      <div class="chip c1 glas" data-glas style="--r:24px"><strong>8,6 kWh</strong>opgeslagen voor de avond</div>
+    </div>
+  </div>
+</section>
+
+<section id="werkt">
+  <div class="wrap">
+    <div class="kopblok"><h2>Zo werkt het</h2></div>
+    <div class="stappen">
+      <article class="stap glas" data-glas>
+        <div><h3>Opslaan</h3><p>Tussen tien en vier maken je panelen meer dan je gebruikt. Nocht vangt dat op.</p></div>
+        <svg class="boog" data-van="10" data-tot="16" viewBox="0 0 200 130" role="img" aria-label="De zon van tien tot vier"></svg>
+      </article>
+      <article class="stap glas" data-glas>
+        <div><h3>Bewaren</h3><p>De stroom staat klaar in een kast van 60 bij 90 centimeter, in de garage of de bijkeuken.</p></div>
+        <svg viewBox="0 0 200 170" role="img" aria-label="Maattekening van de kast, 60 bij 90 centimeter">
+          <defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#d5f5f2"/><stop offset="1" stop-color="#ffe4c2"/></linearGradient></defs>
+          <ellipse cx="112" cy="148" rx="62" ry="8" fill="#0c3a4a" opacity=".13"/>
+          <path d="M70 14 L82 5 H158 Q164 5 164 11 V132 L152 142 Z" fill="#6fd0cf"/>
+          <rect x="62" y="12" width="92" height="134" rx="14" fill="url(#kg)" stroke="#2b8fa3" stroke-width="1.2"/>
+          <rect x="102" y="34" width="12" height="4" rx="2" fill="#2b8fa3"/>
+          <g stroke="#0c3a4a" stroke-width="1" fill="none"><path d="M44 12V146M39 12h10M39 146h10M62 160h92M62 155v10M154 155v10"/></g>
+          <text x="34" y="83" text-anchor="end">90</text><text x="108" y="178" text-anchor="middle">60 cm</text>
+        </svg>
+      </article>
+      <article class="stap glas" data-glas>
+        <div><h3>Teruggeven</h3><p>Vanaf een uur of zes draait je huis op je eigen middag.</p></div>
+        <svg class="boog" data-van="18" data-tot="24" viewBox="0 0 200 130" role="img" aria-label="De avond vanaf zes uur"></svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="dag" class="dag">
+  <div class="wrap">
+    <div class="kopblok"><h2>Een dag<br>met Nocht</h2><p>Waar de opgewekte stroom van één dag naartoe gaat.</p></div>
+    <div class="paneel glas" data-glas style="--r:48px"><div id="stroom" role="img" aria-label="Opgewekt 14,2 kWh. Direct gebruikt 4,1 kWh, opgeslagen voor de avond 8,6 kWh, teruggeleverd aan het net 1,5 kWh."></div></div>
+  </div>
+</section>
+
+<section id="modellen">
+  <div class="wrap">
+    <div class="kopblok"><h2>Modellen</h2></div>
+    <article class="rij glas" data-glas data-m="0" style="--r:44px"><h3>Nocht 5</h3><div class="maat"><span class="buis" style="--v:.333"></span>5 kWh</div><div class="prijs">€ 3.490</div><div class="past">Een of twee personen</div></article>
+    <article class="rij glas kies" data-glas data-m="1" style="--r:44px"><h3>Nocht 10</h3><div class="maat"><span class="buis" style="--v:.667"></span>10 kWh</div><div class="prijs">€ 5.890</div><div class="past">Een gezin</div></article>
+    <article class="rij glas" data-glas data-m="2" style="--r:44px"><h3>Nocht 15</h3><div class="maat"><span class="buis" style="--v:1"></span>15 kWh</div><div class="prijs">€ 7.990</div><div class="past">Een warmtepomp of elektrische auto</div></article>
+  </div>
+</section>
+
+<section class="citaat">
+  <figure class="wrap">
+    <blockquote>Om tien uur ’s avonds draait de vaatwasser nog op de middagzon.</blockquote>
+    <figcaption><cite>Familie De Wit, Zwolle</cite></figcaption>
+  </figure>
+</section>
+
+<section id="keuze">
+  <div class="wrap keuze glas" data-glas style="--r:52px">
+    <div>
+      <h2>Wat past bij jou?</h2>
+      <label for="kwh">Jaarverbruik</label>
+      <output class="verbruik" for="kwh"><span id="getal">3.500</span><small>kWh</small></output>
+      <input type="range" id="kwh" min="1500" max="8000" step="100" value="3500">
+      <div class="einden"><span>1.500 kWh</span><span>8.000 kWh</span></div>
+    </div>
+    <div class="uitkomst" aria-live="polite">
+      <div class="peil" id="peil"><svg viewBox="0 0 800 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q50 0 100 12T200 12T300 12T400 12T500 12T600 12T700 12T800 12V20H0Z"/></svg></div>
+      <div class="naam" id="naam">Nocht 10</div>
+      <div class="sub"><span id="inhoud">10 kWh</span>. <span id="past">Een gezin</span></div>
+      <div class="bedrag" id="bedrag">€ 5.890</div>
+    </div>
+  </div>
+</section>
+
+<section id="vragen" class="vragen">
+  <div class="wrap">
+    <h2>Vragen</h2>
+    <div>
+      <details class="glas" data-glas style="--r:34px" open><summary>Heb ik zonnepanelen nodig?<i></i></summary><p>Ja. Zonder panelen valt er overdag weinig te bewaren.</p></details>
+      <details class="glas" data-glas style="--r:34px"><summary>Hoe lang duurt het plaatsen?<i></i></summary><p>Eén dag. Een monteur sluit de kast aan op je meterkast.</p></details>
+      <details class="glas" data-glas style="--r:34px"><summary>Wat doet hij bij stroomuitval?<i></i></summary><p>Nocht houdt de koelkast, het licht en de wifi aan.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="bezoek">
+  <div class="wrap">
+    <h2>Plan een huisbezoek</h2>
+    <p>We kijken naar je dak, je meterkast en je verbruik.</p>
+    <form class="glas" data-glas novalidate>
+      <label for="pc">Postcode</label>
+      <input id="pc" name="postcode" placeholder="Postcode" autocomplete="postal-code" maxlength="7">
+      <button class="knop" type="submit">Kies een dag</button>
+    </form>
+    <p id="melding" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="merk" href="#top">Nocht</a>
+    <nav><a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a><a href="#bezoek">Plan een huisbezoek</a></nav>
+    <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stil=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* menu */
+const kop=$('header'), mk=$('#menu');
+const zet=o=>{kop.classList.toggle('open',o);mk.setAttribute('aria-expanded',o);mk.textContent=o?'Sluit':'Menu'};
+mk.onclick=()=>zet(!kop.classList.contains('open'));
+$('#nav').onclick=e=>{if(e.target.closest('a'))zet(false)};
+
+/* dagbogen: het deel van de dag dat telt licht op */
+$$('.boog').forEach((s,i)=>{
+  const a=+s.dataset.van, b=+s.dataset.tot, pt=u=>{const h=Math.PI*(1-(u-6)/18);return[100+84*Math.cos(h),96-78*Math.sin(h)]};
+  const boog=(u,v)=>`M${pt(u)}A84 78 0 0 1 ${pt(v)}`, m=pt((a+b)/2);
+  s.innerHTML=`<defs><radialGradient id="z${i}"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff0dc"/><stop offset="1" stop-color="#fff0dc" stop-opacity="0"/></radialGradient></defs>
+  <path d="M6 96H194" stroke="#2b8fa3" stroke-width="1" opacity=".5"/>
+  <path d="${boog(6,24)}" fill="none" stroke="#2b8fa3" stroke-width="1.5" stroke-dasharray="1 6" stroke-linecap="round"/>
+  <path d="${boog(a,b)}" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+  <path d="${boog(a,b)}" fill="none" stroke="${i?'#0c3a4a':'#2b8fa3'}" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="${m[0]}" cy="${m[1]}" r="26" fill="url(#z${i})"/>
+  <circle cx="${m[0]}" cy="${m[1]}" r="9" fill="${i?'#c9f1ee':'#fff0dc'}" stroke="#0c3a4a" stroke-width="1.2"/>
+  <text x="${i?190:30}" y="120" text-anchor="middle">${i?'middernacht':'ochtend'}</text><text x="${i?110:148}" y="120" text-anchor="middle">${i?'zes uur':'tien tot vier'}</text>`;
+  if(i){const t=s.querySelectorAll('text');t[0].setAttribute('x',184);t[1].setAttribute('x',pt(18)[0]-50)}
+});
+
+/* een dag: de stroom van 14,2 kWh, breedtes op schaal */
+const doel=$('#stroom'); let vorige=0;
+function stroom(){
+  const W=Math.round(doel.clientWidth); if(!W||W===vorige)return; vorige=W;
+  const smal=W<640, H=smal?500:520, T=14.2;
+  const k=(smal?290:320)/T, gat=smal?58:66;
+  const x0=smal?2:210, x1=smal?W*.5:W-330, bw=smal?12:18;
+  const delen=[['4,1','Direct gebruikt',4.1,'d'],['8,6','Opgeslagen voor de avond',8.6,'o'],['1,5','Teruggeleverd aan het net',1.5,'n']];
+  let bron=(H-T*k)/2, y=(H-T*k-2*gat)/2; const b0=bron;
+  let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
+  <linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="${x0}" x2="${x1}"><stop offset="0" stop-color="#fff0dc"/><stop offset="1" stop-color="#6fd0cf"/></linearGradient>
+  <linearGradient id="go" gradientUnits="userSpaceOnUse" x1="${x0}" x2="${x1}"><stop offset="0" stop-color="#fff0dc"/><stop offset=".5" stop-color="#ffd9ae"/><stop offset="1" stop-color="#f2ac7c"/></linearGradient>
+  <linearGradient id="gn" gradientUnits="userSpaceOnUse" x1="${x0}" x2="${x1}"><stop offset="0" stop-color="#fff0dc"/><stop offset="1" stop-color="#c3ecea"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+  <filter id="zacht" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="12"/></filter></defs>`;
+  let lint='', schaduw='', tekst='';
+  delen.forEach(([g,naam,v,id])=>{
+    const h=v*k, a=bron, c=y, mx=(x0+x1)/2;
+    const p=(u,w)=>`M${x0+bw} ${u}C${mx} ${u} ${mx} ${w} ${x1} ${w}`;
+    const vlak=`${p(a,c)}L${x1} ${c+h}C${mx} ${c+h} ${mx} ${a+h} ${x0+bw} ${a+h}Z`;
+    schaduw+=`<path d="${vlak}" fill="#0c3a4a" opacity=".16" transform="translate(6 22)"/>`;
+    lint+=`<path d="${vlak}" fill="url(#g${id})"/><path d="${vlak}" fill="url(#gl)"/>`;
+    [.24,.52,.79].forEach((f,j)=>{lint+=`<path class="vloei" style="animation-delay:${-j*2.7-v}s" d="${p(a+h*f,c+h*f)}" fill="none" stroke="#fff" stroke-width="${j===1?2.4:1.2}" stroke-linecap="round" stroke-dasharray="${50+j*30} ${250-j*30}" opacity=".9"/>`});
+    lint+=`<rect x="${x1-2}" y="${c}" width="${bw}" height="${h}" rx="${bw/2}" fill="${id==='o'?'#0c3a4a':'#2b8fa3'}"/>`;
+    if(id==='o')lint=`<path d="${vlak}" fill="#ffd9ae" opacity=".85" filter="url(#zacht)"/>`+lint;
+    const tx=x1+bw+(smal?10:20), cy=c+h/2;
+    if(smal){
+      const r=id==='d'?['Direct','gebruikt']:id==='o'?['Opgeslagen','voor de avond']:['Teruggeleverd','aan het net'];
+      tekst+=`<text x="${tx}" y="${cy-8}" font-size="${id==='o'?34:28}" font-weight="${id==='o'?600:300}">${g}<tspan font-size="14" font-weight="400" dx="5">kWh</tspan></text><text font-size="14" x="${tx}" y="${cy+12}">${r[0]}</text><text font-size="14" x="${tx}" y="${cy+29}">${r[1]}</text>`;
+    }else{
+      const f=id==='o'?92:52, dy=id==='o'?14:4;
+      tekst+=`<text x="${tx}" y="${cy+dy}" font-size="${f}" font-weight="300" letter-spacing="-.02em">${g}<tspan font-size="19" font-weight="600" dx="10" letter-spacing="0">kWh</tspan></text><text font-size="17" x="${tx+3}" y="${cy+dy+28}">${naam}</text>`;
+    }
+    bron+=h; y+=h+gat;
+  });
+  s+=`<g filter="url(#zacht)">${schaduw}</g>${lint}<rect x="${x0}" y="${b0}" width="${bw}" height="${T*k}" rx="${bw/2}" fill="#fff0dc" stroke="#2b8fa3"/>`;
+  if(smal) tekst+=`<text x="0" y="${b0-30}" font-size="34" font-weight="300">14,2<tspan font-size="14" font-weight="400" dx="5">kWh</tspan><tspan font-size="14" font-weight="400" dx="10">Opgewekt</tspan></text>`;
+  else tekst+=`<text x="${x0-22}" y="${H/2+6}" text-anchor="end" font-size="68" font-weight="300" letter-spacing="-.02em">14,2</text><text x="${x0-22}" y="${H/2+36}" text-anchor="end" font-size="17">kWh opgewekt</text>`;
+  doel.innerHTML=s+tekst+'</svg>';
+}
+stroom(); new ResizeObserver(stroom).observe(doel); document.fonts.ready.then(()=>{vorige=0;stroom()});
+
+/* schuif */
+const M=[['Nocht 5','5 kWh','Een of twee personen','€ 3.490'],['Nocht 10','10 kWh','Een gezin','€ 5.890'],['Nocht 15','15 kWh','Een warmtepomp of elektrische auto','€ 7.990']];
+const r=$('#kwh');
+r.oninput=()=>{
+  const v=+r.value, i=v<3000?0:v<=5000?1:2;
+  $('#getal').textContent=v.toLocaleString('nl-NL');
+  r.style.setProperty('--p',(v-1500)/65+'%');
+  ['naam','inhoud','past','bedrag'].forEach((id,j)=>$('#'+id).textContent=M[i][j]);
+  $('#peil').style.setProperty('--h',[56,38,18][i]+'%');
+  $$('.rij').forEach(e=>e.classList.toggle('kies',+e.dataset.m===i));
+};
+r.oninput();
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=$('#pc').value.trim().toUpperCase();
+  $('#melding').textContent=/^[1-9]\d{3}\s?[A-Z]{2}$/.test(v)?`Dank je. We nemen ${v} mee en stellen je een paar dagen voor.`:'Vul een postcode in, bijvoorbeeld 1234 AB.';
+};
+
+/* het water */
+const doos=$('#water'), cv=document.createElement('canvas');
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+#define NP 14
+uniform float T,S,TOP,H,CEL;
+uniform vec4 P[NP];uniform float PR[NP];uniform int N;
+uniform vec4 BAT;uniform vec4 D[10];uniform vec2 AVOND;uniform float W;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec2 hash2(vec2 p){float n=hash(p);return vec2(n,hash(p+n+17.1));}
+float ruis(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+/* afstand tot de rand tussen twee cellen: het net van lichtlijnen */
+float net(vec2 p,float t){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=hash2(i+g);
+  o=.5+.42*sin(t+6.2831*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}
+ return b-a;}
+vec2 golf(vec2 p,float t){return vec2(sin(p.y*1.7+t*.7)+sin(p.y*3.1+p.x*1.3-t*.9)*.5,sin(p.x*1.5-t*.6)+sin(p.x*2.7-p.y*1.9+t*.8)*.5);}
+float licht(vec2 px){
+ vec2 q=px/CEL;q+=golf(q*1.25,T)*.13+golf(q*.47+5.,T*.6)*.24;
+ float e=net(q,T*.55);
+ float l=exp(-e*13.)*.82+exp(-e*3.6)*.24;
+ vec2 q2=px/(CEL*.63)+13.7;q2+=golf(q2,-T*.8)*.2;
+ float e2=net(q2,-T*.45);
+ l+=exp(-e2*10.)*.28;
+ l*=.62+.75*ruis(px/(CEL*2.3)+vec2(T*.06,-T*.04));
+ return l;}
+float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float veeg(vec2 p,vec2 b,float r,vec2 d){float m=1e5;for(int i=0;i<=10;i++){m=min(m,rbox(p-d*(float(i)/10.),b,r));}return m;}
+float avond(float y){return smoothstep(AVOND.x,AVOND.y,y);}
+/* de bodem, met alles wat onder water staat */
+vec3 bodem(vec2 p,float sterk){
+ float av=avond(p.y+sin(p.x*.006+T*.2)*40.);
+ float n=ruis(p/520.+3.);
+ vec3 c=mix(vec3(.655,.894,.875),vec3(.455,.812,.808),smoothstep(.15,.95,n));
+ float zon=exp(-length((p-vec2(W*.12,60.))/vec2(W*.75,720.)));
+ c=mix(c,vec3(.86,.975,.955),clamp(zon*1.35,0.,.9));
+ c=mix(c,vec3(.047,.227,.29),av);
+ c=mix(c,vec3(.17,.56,.64),av*(1.-av)*1.1);
+ float l=licht(p)*sterk;
+ /* rustiger achter de tekst van het eerste scherm */
+ float rust=1.-.5*(1.-smoothstep(W*.34,W*.68,p.x))*(1.-smoothstep(640.,900.,p.y))*step(1000.,W);
+ l*=rust;
+ vec3 lk=mix(vec3(1.,.955,.875),vec3(1.,.87,.72),av);
+ c-=vec3(.075,.05,.035)*(1.-clamp(l*2.4,0.,1.))*(1.-av)*rust;
+ c=mix(c,lk,clamp(l*mix(.96,.5,av),0.,1.));
+ c+=vec3(.12,.09,.05)*smoothstep(.75,1.25,l)*(1.-av*.6);
+
+ if(BAT.z>0.){
+  vec2 q=p-BAT.xy,b=BAT.zw;float r=b.x*.34;vec2 d=vec2(b.x*.27,-b.x*.24);
+  if(abs(q.x)<b.x*2.6&&abs(q.y)<b.y*1.9){
+   /* schaduw op de bodem en warm licht dat eruit valt */
+   float sh=veeg(q-vec2(b.x*.34,b.x*.46),b,r,d);
+   c*=mix(vec3(1.),vec3(.5,.71,.77),(1.-smoothstep(-26.,48.,sh))*.9);
+   float gloed=exp(-max(rbox(q-vec2(0.,b.y*.22),b*vec2(1.,.78),r),0.)/(b.x*.38));
+   c=mix(c,vec3(1.,.88,.68),gloed*(.45+.2*l));
+   float sv=veeg(q,b,r,d),vf=rbox(q,b,r);
+   if(sv<1.5){
+    /* zijkanten: dik glas */
+    vec3 z=mix(vec3(.10,.47,.56),vec3(.55,.86,.86),clamp(.55-q.y/b.y*.6,0.,1.));
+    z=mix(z,vec3(.96,.72,.47),smoothstep(-.1,.9,q.y/b.y)*.85);
+    z+=l*.12;
+    z+=vec3(.5)*(1.-smoothstep(0.,2.6,abs(rbox(q-d,b,r)+1.)));
+    z=mix(z,vec3(.08,.38,.48),(1.-smoothstep(0.,2.2,abs(sv)))*.75);
+    c=mix(c,z,1.-smoothstep(-1.,1.2,sv));
+   }
+   if(vf<1.5){
+    vec2 e=vec2(1.5,0.);
+    vec2 nr=normalize(vec2(rbox(q+e.xy,b,r)-rbox(q-e.xy,b,r),rbox(q+e.yx,b,r)-rbox(q-e.yx,b,r))+1e-5);
+    float rand=clamp(1.+vf/(b.x*.24),0.,1.);
+    float lb=licht(p-nr*rand*rand*60.+vec2(9.,14.));
+    /* bovenin helder water, onderin de bewaarde middag */
+    float y=q.y/b.y;
+    float peil=-.22+.026*sin(q.x/b.x*4.+T*.9)+.014*sin(q.x/b.x*9.-T*1.4);
+    vec3 boven=mix(vec3(.80,.955,.945),vec3(.42,.75,.77),clamp((y+1.)*.95,0.,1.))+lb*.16;
+    float k=clamp((y-peil)/(1.-peil),0.,1.);
+    vec3 warm=mix(vec3(1.,.94,.82),vec3(1.,.74,.45),smoothstep(0.,.6,k));
+    warm=mix(warm,vec3(.88,.52,.36),smoothstep(.55,1.05,k));
+    vec2 kq=(q-vec2(0.,b.y*.36))/(b*vec2(.66,.42));
+    warm+=vec3(.14,.22,.2)*exp(-dot(kq,kq))+lb*.12;
+    vec3 g=mix(boven,warm,smoothstep(-.005,.005,y-peil));
+    g+=vec3(.5,.46,.36)*exp(-abs(y-peil)*b.y/3.)+vec3(.18,.13,.05)*exp(-abs(y-peil)*b.y/20.);
+    /* schuin geslepen rand */
+    float kant=dot(nr,normalize(vec2(-.6,-.8)));
+    g=mix(g,g*vec3(.72,.86,.88),smoothstep(.1,.7,rand)*(1.-smoothstep(.75,1.,rand))*.8);
+    g+=vec3(.55)*pow(rand,3.)*max(kant,0.)+vec3(.3,.2,.1)*pow(rand,3.)*max(-kant,0.);
+    g+=vec3(.8)*(1.-smoothstep(0.,2.4,abs(vf+2.4)));
+    g+=vec3(.3)*(1.-smoothstep(0.,1.8,abs(vf+b.x*.16)));
+    /* weerspiegeling */
+    g+=vec3(.22)*(1.-smoothstep(b.x*.07,b.x*.09,abs(q.x+b.x*.55+q.y*.09)))*smoothstep(.95,.1,abs(y+.15));
+    g+=vec3(.16)*(1.-smoothstep(b.x*.016,b.x*.03,abs(q.x+b.x*.38+q.y*.09)))*smoothstep(.8,.1,abs(y+.2));
+    /* standlicht */
+    vec2 sl=q-vec2(0.,-b.y*.66);
+    g=mix(g,vec3(1.,.97,.9),1.-smoothstep(-1.,1.,rbox(sl,vec2(b.x*.2,3.5),3.5)));
+    g+=vec3(.35,.3,.2)*exp(-max(rbox(sl,vec2(b.x*.2,3.5),3.5),0.)/9.);
+    g=mix(g,vec3(.06,.35,.45),(1.-smoothstep(0.,2.,abs(vf)))*.7);
+    c=mix(c,g,1.-smoothstep(-1.,1.2,vf));
+   }
+  }
+ }
+ return c;}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x/S,TOP+H-gl_FragCoord.y/S);
+ /* rimpels van de muis */
+ vec2 rim=vec2(0.);float glim=0.;
+ for(int i=0;i<10;i++){vec4 d=D[i];if(d.w<=0.)continue;float age=T-d.z;if(age<0.||age>3.)continue;
+  vec2 v=p-d.xy;float len=length(v)+.001;float x=len-age*120.;
+  float a=d.w*exp(-x*x/1400.)*exp(-age*1.5)*smoothstep(0.,.25,age);
+  float s=sin(x*.11);rim+=v/len*s*a*11.;glim+=s*a;}
+ vec2 w=p+rim+vec2(sin(p.y*.021+T*.9)+sin(p.y*.047-p.x*.013-T*1.2)*.5,sin(p.x*.019-T*.8)+sin(p.x*.041+p.y*.017+T)*.5)*2.6;
+ if(BAT.z>0.){float nb=rbox(p-BAT.xy-vec2(BAT.z*.13,-BAT.z*.12),BAT.zw*1.12,BAT.z*.4);w=mix(p+rim*.6+(w-p-rim)*.45,w,smoothstep(0.,60.,nb));}
+ /* drijvend glas */
+ float sd=1e5,sch=1e5;vec4 R=vec4(0.);float rr=0.;
+ for(int i=0;i<NP;i++){if(i>=N)break;
+  float d=rbox(p-P[i].xy,P[i].zw,PR[i]);if(d<sd){sd=d;R=P[i];rr=PR[i];}
+  sch=min(sch,rbox(p-P[i].xy-vec2(12.,24.),P[i].zw-8.,PR[i]));}
+ vec3 c;
+ if(sd<0.){
+  vec2 q=p-R.xy,e=vec2(2.,0.);
+  vec2 n=normalize(vec2(rbox(q+e.xy,R.zw,rr)-rbox(q-e.xy,R.zw,rr),rbox(q+e.yx,R.zw,rr)-rbox(q-e.yx,R.zw,rr))+1e-5);
+  float bw=min(30.,min(R.z,R.w)*.6);
+  float t=clamp(1.+sd/bw,0.,1.),buig=t*t*t;
+  float av=avond(R.y);
+  vec2 uit=w-n*buig*64.;
+  c=bodem(uit,mix(.55,1.2,t*t));
+  if(t>.02){
+   c.r=mix(c.r,bodem(w-n*buig*52.,1.).r,t*.8);
+   c.b=mix(c.b,bodem(w-n*buig*78.,1.).b,t*.8);
+  }
+  vec3 melk=mix(vec3(.91,.985,.975),vec3(.2,.43,.5),av);
+  c=mix(c,melk,(1.-t*t)*mix(.66,.42,av));
+  float kant=dot(n,normalize(vec2(-.55,-.83)));
+  c+=vec3(1.,.97,.92)*pow(t,5.)*(pow(max(kant,0.),2.)*.75+pow(max(-kant,0.),3.)*.55);
+  c=mix(c,vec3(1.,.97,.93),(1.-smoothstep(.3,2.2,abs(sd+1.3)))*mix(.95,.55,av));
+  c*=1.-.09*smoothstep(.35,.8,t)*(1.-smoothstep(.8,1.,t));
+ }else{
+  c=bodem(w,1.);
+  if(N>0){
+   float s=1.-smoothstep(-40.,46.,sch);
+   c*=mix(vec3(1.),vec3(.7,.84,.87),s*.6);
+  }
+ }
+ c+=vec3(.5,.45,.35)*max(glim,0.)*.22;
+ c+=(hash(gl_FragCoord.xy+fract(T))-.5)/90.;
+ gl_FragColor=vec4(c,1.);}`;
+
+function maak(){
+  const pr=gl.createProgram();
+  for(const [t,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){
+    const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}
+    gl.attachShader(pr,s);
+  }
+  gl.linkProgram(pr);
+  return gl.getProgramParameter(pr,gl.LINK_STATUS)?pr:null;
+}
+
+/* stilstaand beeld zonder WebGL: hetzelfde net van licht, één keer getekend */
+function stilbeeld(){
+  const n=420, c=document.createElement('canvas');c.width=c.height=n;
+  const x=c.getContext('2d'), im=x.createImageData(n,n), K=5, pts=[];
+  let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;
+  for(let i=0;i<K*K;i++)pts.push([(i%K+.1+rnd()*.8)*n/K,((i/K|0)+.1+rnd()*.8)*n/K]);
+  for(let y=0;y<n;y++)for(let u=0;u<n;u++){
+    const px=u+9*Math.sin(y/n*6.283*3), py=y+9*Math.sin(u/n*6.283*2);
+    let a=1e9,b=1e9;
+    for(const [qx,qy] of pts){let dx=Math.abs(px-qx)%n,dy=Math.abs(py-qy)%n;dx=Math.min(dx,n-dx);dy=Math.min(dy,n-dy);const d=dx*dx+dy*dy;if(d<a){b=a;a=d}else if(d<b)b=d}
+    const e=(Math.sqrt(b)-Math.sqrt(a))/(n/K), l=Math.exp(-e*13)*.85+Math.exp(-e*3.5)*.25, o=(y*n+u)*4;
+    im.data[o]=255;im.data[o+1]=244;im.data[o+2]=224;im.data[o+3]=Math.min(255,l*235);
+  }
+  x.putImageData(im,0,0);
+  const av=$('#bezoek').offsetTop;
+  doos.style.background=`url(${c.toDataURL()}) 0 0/620px,linear-gradient(180deg,#d8f7f3 0,#8fdad6 700px,#7ed3d1 ${av-200}px,#2b8fa3 ${av+100}px,#0c3a4a ${av+360}px)`;
+}
+
+const prog=gl&&maak();
+if(!prog){stilbeeld();return}
+
+gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U={};['T','S','TOP','H','CEL','P','PR','N','BAT','D','AVOND','W'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+doos.appendChild(cv);document.documentElement.classList.add('gl');
+
+const glas=$$('[data-glas]'), bat=$('#bat'), P=new Float32Array(56), PR=new Float32Array(14), D=new Float32Array(40);
+let W=0,H=0,S=1,druppel=0,laatst=0,lx=0,ly=0;
+const t0=performance.now(), nu=()=>stil.matches?12:12+(performance.now()-t0)/1000;
+
+function teken(){
+  const vh=innerHeight, w=doos.clientWidth, h=Math.min(Math.round(vh*1.3),doos.clientHeight);
+  const s=Math.min(devicePixelRatio||1,1.5)*(w<600?.8:1);
+  if(w!==W||Math.abs(h-H)>60||s!==S){W=w;H=h;S=s;cv.width=W*S;cv.height=H*S;cv.style.height=H+'px';gl.viewport(0,0,cv.width,cv.height)}
+  const sy=scrollY;
+  const top=Math.max(0,Math.min(Math.round(sy-(H-vh)/2),doos.clientHeight-H));
+  cv.style.transform=`translateY(${top}px)`;
+  let n=0;
+  for(const e of glas){
+    if(n>13)break;
+    const r=e.getBoundingClientRect(), y=r.top+sy;
+    if(y>top+H+60||y+r.height<top-60||!r.width)continue;
+    P[n*4]=r.left+r.width/2;P[n*4+1]=y+r.height/2;P[n*4+2]=r.width/2;P[n*4+3]=r.height/2;
+    PR[n]=Math.min(parseFloat(e.style.getPropertyValue('--r')||getComputedStyle(e).getPropertyValue('--r'))||36,r.height/2,r.width/2);
+    n++;
+  }
+  const b=bat.getBoundingClientRect(), by=b.top+sy, hw=b.width/2/1.14;
+  const zien=by<top+H+200&&by+b.height>top-200;
+  gl.uniform4f(U.BAT,b.left+hw,by+b.height/2+hw*.12,zien?hw:0,b.height/2-hw*.12);
+  gl.uniform1f(U.T,nu());gl.uniform1f(U.S,S);gl.uniform1f(U.TOP,top);gl.uniform1f(U.H,H);gl.uniform1f(U.W,W);
+  gl.uniform1f(U.CEL,Math.max(105,Math.min(190,W*.12)));
+  gl.uniform4fv(U.P,P);gl.uniform1fv(U.PR,PR);gl.uniform1i(U.N,n);gl.uniform4fv(U.D,D);
+  const a=$('#bezoek').getBoundingClientRect().top+sy;
+  gl.uniform2f(U.AVOND,a-60,a+Math.min(380,W*.4+140));
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+let wacht=false;
+const vraag=()=>{if(!wacht){wacht=true;requestAnimationFrame(()=>{wacht=false;teken()})}};
+function lus(t){
+  if(stil.matches){vraag();return}
+  if(!document.hidden&&t-laatst>30){laatst=t;teken()}
+  requestAnimationFrame(lus);
+}
+addEventListener('scroll',vraag,{passive:true});
+addEventListener('resize',vraag);
+new ResizeObserver(vraag).observe(document.body);
+addEventListener('toggle',vraag,true);
+stil.addEventListener('change',()=>requestAnimationFrame(lus));
+addEventListener('pointermove',e=>{
+  if(stil.matches)return;
+  const x=e.pageX,y=e.pageY, d=Math.hypot(x-lx,y-ly);
+  if(d<34)return; lx=x;ly=y;
+  D.set([x,y,nu(),Math.min(1,.35+d/200)],druppel*4);druppel=(druppel+1)%10;
+},{passive:true});
+addEventListener('pointerdown',e=>{if(!stil.matches){D.set([e.pageX,e.pageY,nu(),1.4],druppel*4);druppel=(druppel+1)%10}});
+cv.addEventListener('webglcontextlost',()=>{cv.remove();document.documentElement.classList.remove('gl');stilbeeld()});
+teken();requestAnimationFrame(lus);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+{
+ "ronde": 6,
+ "onderwerp": "dashboard",
+ "geraamte": "menu links, balk boven, vier kaarten, drie grafieken, tabel met tijdlijn",
+ "doel": "Echte dashboards, naar het voorbeeld dat de opdrachtgever stuurde. Het geraamte is overal gelijk. Uitzoeken welke kleur, letter en eigen draai hij daarop mooi vindt.",
+ "sites": [
+  {
+   "id": "01-helder",
+   "naam": "Helder",
+   "assen": {
+    "kleur": "wit, lichtgrijs, helder blauw",
+    "letter": "Geist",
+    "beweging": 2,
+    "eigen draai": "grafieken",
+    "menu": "wit met donker gekozen punt",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "02-kader",
+   "naam": "Kader",
+   "assen": {
+    "kleur": "geel, roze, groen, zwart",
+    "letter": "Space Grotesk",
+    "beweging": 3,
+    "eigen draai": "randen en schaduwen",
+    "menu": "omlijnd",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "03-raam",
+   "naam": "Raam",
+   "assen": {
+    "kleur": "wit, fris groen, landschap",
+    "letter": "Inter Tight",
+    "beweging": 2,
+    "eigen draai": "eromheen en eronder",
+    "menu": "wit in een venster",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "04-limoen",
+   "naam": "Limoen",
+   "assen": {
+    "kleur": "lichtgrijs, zwart, limoen",
+    "letter": "Onest",
+    "beweging": 3,
+    "eigen draai": "grafieken",
+    "menu": "zwarte losse kaart",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "05-rail",
+   "naam": "Rail",
+   "assen": {
+    "kleur": "wit, haarlijnen, oranje",
+    "letter": "Instrument Sans",
+    "beweging": 1,
+    "eigen draai": "sneltoetsen",
+    "menu": "dubbel menu",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "06-hemel",
+   "naam": "Hemel",
+   "assen": {
+    "kleur": "hemelsblauw, wit, oranjerood",
+    "letter": "Figtree",
+    "beweging": 2,
+    "eigen draai": "erboven",
+    "menu": "wit",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "07-glas",
+   "naam": "Glas",
+   "assen": {
+    "kleur": "kobalt, ijsblauw, koraal, glas",
+    "letter": "Plus Jakarta Sans",
+    "beweging": 2,
+    "eigen draai": "eromheen",
+    "menu": "glazen paneel",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "08-flank",
+   "naam": "Flank",
+   "assen": {
+    "kleur": "helder blauw, wit, koraal",
+    "letter": "Manrope",
+    "beweging": 3,
+    "eigen draai": "grafieken",
+    "menu": "vol blauw",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "09-saldo",
+   "naam": "Saldo",
+   "assen": {
+    "kleur": "lichtgrijs, wit, diepgroen",
+    "letter": "Hanken Grotesk",
+    "beweging": 2,
+    "eigen draai": "eronder",
+    "menu": "wit",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "10-avond",
+   "naam": "Avond",
+   "assen": {
+    "kleur": "bijna zwart, wit, blauw",
+    "letter": "Geist",
+    "beweging": 2,
+    "eigen draai": "grafieken",
+    "menu": "donker",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "11-dok",
+   "naam": "Dok",
+   "assen": {
+    "kleur": "lichtgrijs, inktblauw, turkoois",
+    "letter": "Albert Sans",
+    "beweging": 3,
+    "eigen draai": "eronder",
+    "menu": "inktblauw",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "12-lijn",
+   "naam": "Lijn",
+   "assen": {
+    "kleur": "wit, zwart, groen",
+    "letter": "Rethink Sans",
+    "beweging": 2,
+    "eigen draai": "grafieken",
+    "menu": "wit met zwarte pil",
+    "dichtheid": "heel rustig"
+   }
+  },
+  {
+   "id": "13-zilver",
+   "naam": "Zilver",
+   "assen": {
+    "kleur": "zilver, zwart, rood",
+    "letter": "Sora",
+    "beweging": 2,
+    "eigen draai": "materiaal",
+    "menu": "metaal",
+    "dichtheid": "rustig"
+   }
+  },
+  {
+   "id": "14-meldkamer",
+   "naam": "Meldkamer",
+   "assen": {
+    "kleur": "donker met zeven kleuren",
+    "letter": "Roboto Condensed",
+    "beweging": 2,
+    "eigen draai": "dichtheid",
+    "menu": "donker",
+    "dichtheid": "heel vol"
+   }
+  },
+  {
+   "id": "15-kleurkaart",
+   "naam": "Kleurkaart",
+   "assen": {
+    "kleur": "wit met kobalt, zwart, oranje, grijsblauw",
+    "letter": "Wix Madefor Display",
+    "beweging": 3,
+    "eigen draai": "de vier kaarten",
+    "menu": "wit",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "16-vlak",
+   "naam": "Vlak",
+   "assen": {
+    "kleur": "lichtblauw, wit, helder blauw, zwart, koraal",
+    "letter": "Schibsted Grotesk",
+    "beweging": 4,
+    "eigen draai": "raster en grafieken",
+    "menu": "losse vlakken",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "17-drieluik",
+   "naam": "Drieluik",
+   "assen": {
+    "kleur": "wit, indigo",
+    "letter": "DM Sans",
+    "beweging": 2,
+    "eigen draai": "vaste rechterkolom",
+    "menu": "wit",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "18-horizon",
+   "naam": "Horizon",
+   "assen": {
+    "kleur": "ochtendblauw, wit, oranje zon",
+    "letter": "Outfit",
+    "beweging": 3,
+    "eigen draai": "erboven",
+    "menu": "wit",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "19-linde",
+   "naam": "Linde",
+   "assen": {
+    "kleur": "papier, goudbruin, wijnrood",
+    "letter": "Playfair Display en EB Garamond",
+    "beweging": 1,
+    "eigen draai": "ornament",
+    "menu": "papier met ornament",
+    "dichtheid": "midden"
+   }
+  },
+  {
+   "id": "20-pluim",
+   "naam": "Pluim",
+   "assen": {
+    "kleur": "pastel",
+    "letter": "Quicksand en Nunito",
+    "beweging": 3,
+    "eigen draai": "materiaal",
+    "menu": "bol en zacht",
+    "dichtheid": "midden"
+   }
+  }
+ ]
+}

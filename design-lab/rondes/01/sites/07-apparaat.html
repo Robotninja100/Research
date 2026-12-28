@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocht</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--body:#dedcd6;--lit:#efede8;--ink:#161616;--sig:#ff5a1f;--lcd:#a9c99a;--lcdink:#17260f;--mute:#4d4b47;--seam:#b9b6ae;
+--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--body);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1344px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+h1,h2,h3{font-weight:200;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(40px,5.4vw,72px)}
+.print{font:500 13px/1.3 var(--mono);color:var(--mute)}
+
+/* behuizing */
+.plate{background:var(--lit);border-radius:10px;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #c9c6be,0 1px 0 #fff8,0 18px 40px -28px #0006;position:relative}
+.seams{display:grid;gap:2px;background:var(--seam);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--seam),0 24px 48px -30px #0007}
+.mod{background:var(--lit);position:relative;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #d5d2cb}
+.screw{position:absolute;width:11px;height:11px;border-radius:50%;background:linear-gradient(145deg,#a9a69f,#f7f6f3);box-shadow:inset 0 0 0 1px #0002;pointer-events:none}
+.screw:after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1.5px;background:#55524d;transform:rotate(var(--r,35deg))}
+.tl{top:10px;left:10px}.tr{top:10px;right:10px;--r:-20deg}.bl{bottom:10px;left:10px;--r:80deg}.br{bottom:10px;right:10px;--r:8deg}
+.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#b4b1a9;box-shadow:inset 0 1px 2px #0006,0 0 0 2px #fff9;flex:none}
+.on>.lamp,.lamp.on{background:var(--sig);box-shadow:inset 0 1px 1px #fff8,0 0 0 2px #fff9,0 0 12px 2px #ff5a1f99}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;border:0;font:500 15px var(--sans);color:var(--ink);cursor:pointer;
+background:linear-gradient(#f9f8f6,#e4e2dc);box-shadow:inset 0 1px 0 #fff,0 0 0 1px #aeaba3,0 3px 0 #aeaba3,0 6px 10px -4px #0005;transition:transform .07s,box-shadow .07s,filter .15s}
+.btn:hover{filter:brightness(1.04)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff6,0 0 0 1px #aeaba3,0 0 0 #aeaba3}
+.btn.sig{background:linear-gradient(#ff6a32,#f8511a);box-shadow:inset 0 1px 0 #ffb08f,0 0 0 1px #b93c10,0 3px 0 #b93c10,0 6px 12px -4px #0006}
+.btn.sig:active{box-shadow:0 0 0 1px #b93c10,0 0 0 #b93c10}
+
+/* kop */
+header.wrap{display:flex;align-items:center;gap:32px;padding-top:18px;padding-bottom:20px}
+.logo{font:600 27px var(--sans);letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.logo i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--sig) 0 4px,var(--ink) 4.5px)}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:9px 14px;font-size:14px;border-radius:5px}
+nav a:hover{background:var(--lit);box-shadow:0 0 0 1px var(--seam)}
+header .btn{min-height:40px;font-size:14px;padding:0 16px}
+#menuknop{display:none}
+
+/* eerste scherm */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:stretch;padding-bottom:24px}
+.intro{display:flex;flex-direction:column;justify-content:center;padding:12px 0}
+h1{font-size:clamp(52px,6.5vw,94px);line-height:.98}
+.intro p{font-size:18px;max-width:30em;margin:28px 0 32px;color:#2c2b29}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.device{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.screenmod{grid-column:1/-1;padding:30px 30px 24px}
+.lcd{background:var(--lcd);color:var(--lcdink);border-radius:5px;padding:14px 18px 10px;font-family:var(--mono);border:7px solid var(--ink);box-shadow:inset 0 3px 10px #17260f55,0 1px 0 #fff;position:relative;overflow:hidden}
+.lcd:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#17260f0d 2px 3px);pointer-events:none}
+.lcdtop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+#tijd{font:400 58px/.95 var(--mono);letter-spacing:-.06em;white-space:nowrap}
+#staat{font-size:21px;font-weight:500;text-align:right;line-height:1.2}
+#regel{font-size:13px;display:block;font-weight:400}
+.flow{width:100%;height:auto;display:block;margin-top:6px}
+.flow text{font:500 13px var(--mono);fill:var(--lcdink)}
+.cells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:8px}
+.cells i{height:14px;background:#17260f22}.cells i.f{background:var(--lcdink)}
+.lcdfoot{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+
+.knobmod{padding:18px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dial{position:relative;width:min(280px,100%);aspect-ratio:1}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial text{font:500 14px var(--mono);fill:var(--ink)}
+#knob{position:absolute;inset:17%;border-radius:50%;cursor:grab;touch-action:none;
+background:repeating-conic-gradient(#d2cfc8 0 3deg,#f4f3f0 3deg 6deg);box-shadow:0 14px 22px -8px #0008,0 3px 5px #0004,0 0 0 1px #99968f}
+#knob:active{cursor:grabbing}
+#cap{position:absolute;inset:9%;border-radius:50%;background:linear-gradient(155deg,#fbfaf8,#d6d3cc);box-shadow:inset 0 1px 1px #fff,0 1px 3px #0005;pointer-events:none}
+#wijzer{position:absolute;inset:0;transition:transform .16s cubic-bezier(.3,2.2,.5,1);pointer-events:none}
+#wijzer:before{content:"";position:absolute;left:calc(50% - 4px);top:12%;width:8px;height:30%;border-radius:4px;background:var(--sig);box-shadow:inset 0 1px 2px #0005}
+.steps{display:flex;gap:16px;align-items:center}
+.steps button{min-height:34px;width:52px;padding:0;font:400 20px var(--mono)}
+
+.side{display:grid;grid-template-rows:auto auto 1fr;gap:2px;background:var(--seam)}
+.lamps{padding:18px 24px 16px 20px;display:grid;gap:11px}
+.lamps div{display:flex;align-items:center;gap:12px;font-size:15px}
+.lamps div:not(.on){color:var(--mute)}
+.switches{padding:14px 20px;display:grid;gap:12px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;font:500 14px var(--sans);color:var(--ink);cursor:pointer;text-align:left;min-height:30px}
+.track{width:52px;height:26px;border-radius:5px;background:#2b2a28;box-shadow:inset 0 2px 4px #000a;position:relative;flex:none}
+.track:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:20px;border-radius:3px;background:repeating-linear-gradient(90deg,#efede8 0 3px,#c4c1ba 3px 5px);box-shadow:0 2px 3px #0008;transition:transform .12s cubic-bezier(.4,1.8,.6,1)}
+.sw[aria-checked=true] .track{background:var(--sig)}
+.sw[aria-checked=true] .track:after{transform:translateX(24px)}
+.speaker{min-height:80px;display:grid;place-items:center;padding:14px}
+.holes{width:100%;height:100%;min-height:52px;max-width:200px;background:radial-gradient(circle,#2a2927 0 3px,#fff 3.6px,#0000 4.4px) 0 0/13px 13px space}
+
+/* secties */
+section.wrap{padding-top:112px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:36px;flex-wrap:wrap}
+.head p{max-width:24em}
+
+.how{grid-template-columns:repeat(3,minmax(0,1fr))}
+.how article{padding:28px 30px 40px;display:flex;flex-direction:column}
+.how svg{width:100%;height:auto;margin:6px 0 24px}
+.how h3{font-size:36px;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.how text{font:500 13px var(--mono);fill:var(--ink)}
+
+.day{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.day>.mod{padding:36px}
+#gaten{display:grid;grid-template-columns:repeat(18,1fr);gap:7px}
+#gaten i{aspect-ratio:1;border-radius:50%;box-shadow:0 1px 0 #fff,inset 0 2px 3px #0006}
+#gaten .a{background:var(--ink)}#gaten .b{background:var(--sig)}#gaten .c{background:#bcb9b1}
+.cap{margin-top:22px}
+.figs{display:flex;flex-direction:column;justify-content:center}
+.fig{display:grid;grid-template-columns:18px 1fr auto;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--seam)}
+.fig:first-child{border:0;padding-top:0}
+.fig:last-child{padding-bottom:0}
+.fig s{width:18px;height:18px;border-radius:50%;text-decoration:none}
+.fig b{font:200 clamp(30px,3.4vw,48px)/1 var(--sans);letter-spacing:-.04em;white-space:nowrap}
+.fig b small{font:500 14px var(--mono);letter-spacing:0;margin-left:6px}
+
+.quote{background:var(--sig);border-radius:10px;padding:64px clamp(24px,6vw,88px);position:relative;box-shadow:inset 0 1px 0 #ffb08f,0 24px 40px -30px #0008}
+.quote{display:flex;justify-content:space-between;align-items:center;gap:40px;}
+.clock{flex:none;font:400 clamp(52px,6vw,84px)/1 var(--mono);letter-spacing:-.06em;padding:22px 26px}
+blockquote{font:200 clamp(34px,5vw,70px)/1.08 var(--sans);letter-spacing:-.035em;max-width:15em}
+.quote p{font:500 14px var(--mono);margin-top:24px}
+
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+.model{padding:30px 30px 28px;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:16px}
+.model:hover{background:#f7f6f3}
+.model .nm{display:flex;justify-content:space-between;align-items:center;font:200 40px/1 var(--sans);letter-spacing:-.035em}
+.pack{height:108px;border-radius:6px;background:#1d1c1a;box-shadow:inset 0 3px 8px #000;padding:10px;display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.pack i{border-radius:2px;background:#33312e}.pack i.f{background:linear-gradient(90deg,#f4f3f0,#b9b6ae)}
+.model.on .pack i.f{background:linear-gradient(90deg,#ff7a48,#e8490f)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15px}
+.specs span:nth-child(odd){font:500 13px/1.8 var(--mono);color:var(--mute)}
+.pris{font:300 30px var(--sans);letter-spacing:-.02em}
+
+.pick{margin-top:2px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
+.pick h3{font-size:40px;margin-bottom:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#22211f;box-shadow:inset 0 2px 3px #000,0 1px 0 #fff}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#22211f}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:52px;margin-top:-21px;border-radius:5px;border:1px solid #8f8c85;background:linear-gradient(90deg,#0000 14px,var(--sig) 14px 18px,#0000 18px),linear-gradient(#fbfaf8,#cfccc5);box-shadow:0 8px 10px -4px #0008}
+input[type=range]::-moz-range-thumb{width:32px;height:50px;border-radius:5px;border:1px solid #8f8c85;background:linear-gradient(90deg,#0000 14px,var(--sig) 14px 18px,#0000 18px),linear-gradient(#fbfaf8,#cfccc5)}
+.scale{position:relative;height:30px;font:500 13px var(--mono);margin:0 17px}
+.scale span{position:absolute;transform:translateX(-50%);top:8px;white-space:nowrap}
+.scale span:before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:6px;background:var(--ink)}
+.out{font-family:var(--mono)}
+.out div{font-size:14px}.out strong{display:block;font:400 34px/1.3 var(--mono);letter-spacing:-.04em}
+
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
+.faq .seams{align-self:start}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 28px;font:300 clamp(20px,2.2vw,28px)/1.25 var(--sans);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary .btn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;flex:none;font:300 24px var(--mono);pointer-events:none}
+summary .btn:before{content:"+"}
+details[open] summary .btn{background:var(--sig);box-shadow:0 0 0 1px #b93c10,0 1px 0 #b93c10;transform:rotate(45deg)}
+summary:hover{background:#f7f6f3}
+details p{padding:0 28px 26px;max-width:34em}
+
+.end{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.end>.mod{padding:48px}
+.end h2{margin-bottom:20px}
+.end p{max-width:28em;font-size:18px}
+.end .dark{background:var(--ink);color:var(--lit);box-shadow:none;display:flex;flex-direction:column;justify-content:center;gap:16px}
+label{font:500 13px var(--mono)}
+#postcode{width:100%;height:68px;border-radius:5px;border:0;background:var(--lcd);color:var(--lcdink);font:400 30px var(--mono);padding:0 18px;box-shadow:inset 0 3px 10px #17260f55;text-transform:uppercase}
+#postcode::placeholder{color:#3c5230}
+#melding{font:400 14px var(--mono);min-height:42px}
+
+footer.wrap{margin-top:112px;padding-bottom:28px}
+.foot{padding:32px 36px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.foot nav{flex-wrap:wrap}
+.foot .holes{width:120px;height:52px;min-height:0}
+.foot small{font:400 13px var(--mono);width:100%;border-top:1px solid var(--seam);padding-top:18px}
+
+@media(max-width:1100px){
+.hero{grid-template-columns:minmax(0,1fr);gap:28px}
+.how,.models,.day,.end,.faq{grid-template-columns:minmax(0,1fr)}
+.how article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-items:center}
+.how svg{grid-row:span 2;margin:0}
+.how h3{align-self:end}.how p{align-self:start}
+.pick{grid-template-columns:minmax(0,1fr);gap:24px}
+section.wrap{padding-top:80px}
+}
+@media(max-width:860px){
+header.wrap{flex-wrap:wrap;gap:12px}
+header>.btn{margin-left:auto}
+#menuknop{display:inline-flex}
+header nav{display:none;order:5;width:100%;margin:0;flex-direction:column}
+header nav.open{display:flex}
+header nav a{background:var(--lit);font-size:17px;padding:12px 16px}
+}
+@media(max-width:620px){
+.wrap{padding:0 12px}
+header>.btn.sig{display:none}
+#menuknop{margin-left:auto}
+.device{grid-template-columns:minmax(0,1fr)}
+.screenmod{padding:26px 14px 16px}
+.lcd{padding:10px 10px 8px;border-width:5px}
+#tijd{font-size:42px}#staat{font-size:17px}
+.flow text{font-size:26px}.flow{overflow:visible;margin:10px 0 8px}
+.side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.speaker{display:none}
+.lamps,.switches{padding:16px 14px}
+.sw{flex-direction:column;align-items:flex-start;gap:6px}
+.how article{display:block;padding:24px 22px 30px}
+.how svg{margin:0 0 18px}
+.day>.mod,.pick,.end>.mod{padding:28px 20px}
+#gaten{grid-template-columns:repeat(12,1fr);gap:6px}
+.model{padding:24px 20px}
+summary{padding:18px 16px}details p{padding:0 16px 20px}
+.foot{padding:28px 20px}
+.scale span:nth-child(even){display:none}
+.intro .btn{flex:1 1 100%}
+}
+@media(max-width:860px){.quote{flex-direction:column;align-items:flex-start;gap:28px}.clock{order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="#top"><i></i>Nocht</a>
+  <nav id="nav" aria-label="Menu"><a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a></nav>
+  <button class="btn" id="menuknop" aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="btn sig" href="#bezoek">Plan een huisbezoek</a>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="intro">
+    <h1>Bewaar de middag voor vanavond</h1>
+    <p>Nocht is een thuisbatterij. Hij slaat overdag je zonnestroom op en geeft hem terug als de zon onder is.</p>
+    <div class="row"><a class="btn sig" href="#bezoek">Plan een huisbezoek</a><a class="btn" href="#werkt">Zo werkt het</a></div>
+  </div>
+
+  <div class="seams device" role="group" aria-label="Bedieningspaneel van Nocht">
+    <div class="mod screenmod">
+      <i class="screw tl"></i><i class="screw tr"></i>
+      <div class="lcd">
+        <div class="lcdtop"><div id="tijd">13:00</div><div id="staat" aria-live="polite"><span id="woord">Opslaan</span><span id="regel">Je panelen vullen de kast</span></div></div>
+        <svg class="flow" viewBox="0 0 600 122" role="img" aria-label="Verloop van de dag: zon overdag, je huis op de batterij in de avond">
+          <path d="M150 96 C205 96 230 8 300 8 S395 96 450 96Z" fill="#17260f22" stroke="#17260f" stroke-width="2"/>
+          <path d="M0 96H150C200 96 220 74 250 76S330 84 370 76 440 32 475 38 520 66 550 62 585 92 600 94" fill="none" stroke="#17260f" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M0 96H600" stroke="#17260f" stroke-width="1"/>
+          <g id="cursor"><rect x="0" y="0" width="25" height="96" fill="#17260f2e"/><path d="M0 0V96" stroke="#17260f" stroke-width="2"/></g>
+          <text x="0" y="119">0</text><text x="150" y="119" text-anchor="middle">6</text><text x="300" y="119" text-anchor="middle">12</text><text x="450" y="119" text-anchor="middle">18</text><text x="600" y="119" text-anchor="end">24</text>
+          <text x="208" y="22" text-anchor="end">zon</text><text x="500" y="26">huis</text>
+        </svg>
+        <div class="cells" id="cells" aria-hidden="true"></div>
+        <div class="lcdfoot"><span>leeg</span><span>in de kast</span><span>vol</span></div>
+      </div>
+    </div>
+
+    <div class="mod knobmod">
+      <i class="screw bl"></i>
+      <div class="dial">
+        <svg id="schaal" viewBox="0 0 280 280" aria-hidden="true"></svg>
+        <div id="knob" role="slider" tabindex="0" aria-label="Uur van de dag" aria-valuemin="0" aria-valuemax="23" aria-valuenow="13"><div id="cap"></div><div id="wijzer"></div></div>
+      </div>
+      <div class="steps"><button class="btn" id="min" aria-label="Een uur terug">−</button><span class="print">draai door de dag</span><button class="btn" id="plus" aria-label="Een uur verder">+</button></div>
+    </div>
+
+    <div class="side">
+      <div class="mod lamps">
+        <i class="screw tr"></i>
+        <div id="l1"><i class="lamp"></i>Opslaan</div>
+        <div id="l2"><i class="lamp"></i>Bewaren</div>
+        <div id="l3"><i class="lamp"></i>Teruggeven</div>
+      </div>
+      <div class="mod switches">
+        <button class="sw" id="loop" role="switch" aria-checked="false">Dag laten lopen<span class="track"></span></button>
+        <button class="sw" id="uitval" role="switch" aria-checked="false">Stroomuitval<span class="track"></span></button>
+      </div>
+      <div class="mod speaker" aria-hidden="true"><i class="screw br"></i><div class="holes"></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="wrap" id="werkt">
+  <div class="head"><h2>Zo werkt het</h2></div>
+  <div class="seams how">
+    <article class="mod"><i class="screw tl"></i>
+      <svg viewBox="0 0 320 220" role="img" aria-label="Zonnepaneel onder de zon">
+        <g stroke="#161616" stroke-width="1.5" fill="none">
+          <circle cx="250" cy="52" r="26" fill="#ff5a1f" stroke="none"/>
+          <path d="M250 8v10M250 86v10M206 52h10M284 52h10M219 21l7 7M274 76l7 7M281 21l-7 7M226 76l-7 7"/>
+          <path d="M70 74H222L250 176H38Z" fill="#161616"/>
+          <path d="M63 99H229M55 126H236M47 151H243M108 74L91 176M146 74L144 176M184 74L197 176" stroke="#efede8"/>
+          <path d="M144 176v30M110 206h68"/>
+        </g>
+        <text x="38" y="52">10:00 – 16:00</text>
+      </svg>
+      <h3><i class="lamp on"></i>Opslaan</h3>
+      <p>Tussen tien en vier maken je panelen meer dan je gebruikt. Nocht vangt dat op.</p>
+    </article>
+    <article class="mod">
+      <svg viewBox="0 0 320 220" role="img" aria-label="Kast van 60 bij 90 centimeter">
+        <rect x="108" y="20" width="112" height="168" rx="8" fill="#dedcd6" stroke="#161616" stroke-width="1.5"/>
+        <rect x="122" y="34" width="84" height="30" rx="3" fill="#a9c99a" stroke="#161616" stroke-width="3"/>
+        <circle cx="194" cy="84" r="4.5" fill="#ff5a1f"/>
+        <g fill="#161616"><path id="p" d="M128 118h72v3h-72zM128 130h72v3h-72zM128 142h72v3h-72zM128 154h72v3h-72zM128 166h72v3h-72z"/></g>
+        <g stroke="#161616" fill="none"><path d="M82 20v168M76 20h12M76 188h12M108 204h112M108 198v12M220 198v12"/></g>
+        <text x="68" y="108" text-anchor="end">90 cm</text><text x="234" y="209">60 cm</text>
+      </svg>
+      <h3><i class="lamp on"></i>Bewaren</h3>
+      <p>De stroom staat klaar in een kast van 60 bij 90 centimeter, in de garage of de bijkeuken.</p>
+    </article>
+    <article class="mod"><i class="screw tr"></i>
+      <svg viewBox="0 0 320 220" role="img" aria-label="Huis met verlichte ramen in de avond">
+        <path d="M54 102L160 26l106 76v104H54Z" fill="#161616"/>
+        <g fill="#ff5a1f"><rect x="78" y="118" width="46" height="34" rx="2"/><rect x="196" y="118" width="46" height="34" rx="2"/><rect x="196" y="166" width="46" height="24" rx="2"/><circle cx="160" cy="80" r="12"/></g>
+        <path d="M101 118v34M219 118v34" stroke="#161616" stroke-width="2"/>
+        <rect x="140" y="152" width="40" height="54" fill="#efede8"/>
+        <path d="M30 206h260" stroke="#161616" stroke-width="1.5"/>
+        <text x="236" y="40">± 18:00</text>
+      </svg>
+      <h3><i class="lamp on"></i>Teruggeven</h3>
+      <p>Vanaf een uur of zes draait je huis op je eigen middag.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="dag">
+  <div class="head"><h2>Een dag met Nocht</h2></div>
+  <div class="seams day">
+    <div class="mod"><i class="screw tl"></i><i class="screw bl"></i>
+      <div id="gaten" role="img" aria-label="Van 14,2 kWh opgewekt is 4,1 direct gebruikt, 8,6 opgeslagen en 1,5 teruggeleverd"></div>
+      <p class="print cap">Elk gaatje is 0,1 kWh van wat je panelen die dag maakten.</p>
+    </div>
+    <div class="mod figs">
+      <div class="fig"><s style="background:linear-gradient(90deg,#161616 29%,#ff5a1f 29% 89%,#bcb9b1 89%)"></s><span>Opgewekt</span><b>14,2<small>kWh</small></b></div>
+      <div class="fig"><s style="background:#161616"></s><span>Direct gebruikt</span><b>4,1<small>kWh</small></b></div>
+      <div class="fig"><s style="background:#ff5a1f"></s><span>Opgeslagen voor de avond</span><b>8,6<small>kWh</small></b></div>
+      <div class="fig"><s style="background:#bcb9b1"></s><span>Teruggeleverd aan het net</span><b>1,5<small>kWh</small></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <figure class="quote"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+    <div><blockquote>Om tien uur ’s avonds draait de vaatwasser nog op de middagzon.</blockquote>
+    <p>Familie De Wit, Zwolle</p></div>
+    <div class="lcd clock" aria-hidden="true">22:00</div>
+  </figure>
+</section>
+
+<section class="wrap" id="modellen">
+  <div class="head"><h2>Modellen</h2></div>
+  <div class="seams models" id="models"></div>
+  <div class="plate pick" style="margin-top:20px">
+    <div>
+      <h3>Wat past bij jou?</h3>
+      <label for="verbruik">Jaarverbruik in kWh</label>
+      <input type="range" id="verbruik" min="1500" max="8000" step="100" value="3500">
+      <div class="scale" aria-hidden="true" id="scale"></div>
+    </div>
+    <div class="lcd out" aria-live="polite"><div id="kwh">3.500 kWh per jaar</div><strong id="advies">Nocht 10</strong></div>
+  </div>
+</section>
+
+<section class="wrap faq" id="vragen">
+  <h2>Vragen</h2>
+  <div class="seams">
+    <details class="mod" open><summary>Heb ik zonnepanelen nodig?<span class="btn"></span></summary><p>Ja. Zonder panelen valt er overdag weinig te bewaren.</p></details>
+    <details class="mod"><summary>Hoe lang duurt het plaatsen?<span class="btn"></span></summary><p>Eén dag. Een monteur sluit de kast aan op je meterkast.</p></details>
+    <details class="mod"><summary>Wat doet hij bij stroomuitval?<span class="btn"></span></summary><p>Nocht houdt de koelkast, het licht en de wifi aan.</p></details>
+  </div>
+</section>
+
+<section class="wrap" id="bezoek">
+  <div class="seams end">
+    <div class="mod"><i class="screw tl"></i><i class="screw bl"></i>
+      <h2>Plan een huisbezoek</h2>
+      <p>We kijken naar je dak, je meterkast en je verbruik.</p>
+    </div>
+    <form class="mod dark" id="form">
+      <label for="postcode">Postcode</label>
+      <input id="postcode" name="postcode" placeholder="1234 AB" autocomplete="postal-code" maxlength="7">
+      <button class="btn sig" type="submit">Kies een dag</button>
+      <div id="melding" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="plate foot"><i class="screw tl"></i><i class="screw tr"></i>
+    <a class="logo" href="#top"><i></i>Nocht</a>
+    <nav aria-label="Menu onderaan"><a href="#werkt">Zo werkt het</a><a href="#dag">Een dag</a><a href="#modellen">Modellen</a><a href="#vragen">Vragen</a></nav>
+    <div class="holes" aria-hidden="true"></div>
+    <small>Fictief bedrijf, gemaakt als stijlproef.</small>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const rustig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// schaal rond de draaiknop, 12 uur boven
+let s='';
+for(let h=0;h<24;h++){
+  const a=(h-12)*15*Math.PI/180,x=Math.sin(a),y=-Math.cos(a),big=h%3==0,store=h>=10&&h<16,give=h>=18||h<1;
+  s+=`<path d="M${140+x*101} ${140+y*101}L${140+x*(big?116:110)} ${140+y*(big?116:110)}" stroke="${store||give?'#ff5a1f':'#161616'}" stroke-width="${big?2.5:1.5}"/>`;
+  if(big)s+=`<text x="${140+x*129}" y="${145+y*129}" text-anchor="middle">${h}</text>`;
+}
+$('schaal').innerHTML=s;
+$('cells').innerHTML='<i></i>'.repeat(20);
+
+// vulling van de kast per uur (alleen als beeld)
+const vol=[4,3,3,2,2,2,2,2,1,1,2,5,8,11,14,17,18,18,16,14,11,9,7,5];
+let uur=9,hoek=-45,uitval=false;
+function zet(h){
+  h=((h%24)+24)%24;
+  let d=h-uur; if(d>12)d-=24; if(d<-12)d+=24;
+  hoek+=d*15; uur=h;
+  $('wijzer').style.transform=`rotate(${hoek}deg)`;
+  $('tijd').textContent=String(h).padStart(2,'0')+':00';
+  $('cursor').setAttribute('transform',`translate(${h*25} 0)`);
+  [...$('cells').children].forEach((c,i)=>c.className=i<vol[h]?'f':'');
+  const fase=h>=10&&h<16?1:h>=16&&h<18?2:(h>=18||h<1)?3:0;
+  let w=['Wachten','Opslaan','Bewaren','Teruggeven'][fase];
+  let r=[h<10?'Tot de panelen meer maken':'','Je panelen vullen de kast','De stroom staat klaar','Je huis draait op je middag'][fase];
+  if(uitval){w='Stroomuitval';r='Koelkast, licht en wifi aan'}
+  $('woord').textContent=w;$('regel').textContent=r;
+  [1,2,3].forEach(n=>$('l'+n).className=(uitval?n==3:n==fase)?'on':'');
+  $('knob').setAttribute('aria-valuenow',h);$('knob').setAttribute('aria-valuetext',h+' uur, '+w);
+}
+let timer=[],lopen;
+const stopIntro=()=>{timer.forEach(clearTimeout);timer=[]};
+zet(9);
+if(rustig)zet(13);else [10,11,12,13].forEach((h,i)=>timer.push(setTimeout(()=>zet(h),350+i*160)));
+
+function schakel(el,aan){el.setAttribute('aria-checked',aan)}
+function stopLoop(){clearInterval(lopen);lopen=null;schakel($('loop'),false)}
+function hand(h){stopIntro();stopLoop();zet(h)}
+$('loop').onclick=()=>{stopIntro();if(lopen)return stopLoop();schakel($('loop'),true);zet(uur+1);lopen=setInterval(()=>zet(uur+1),900)};
+$('uitval').onclick=()=>{uitval=!uitval;schakel($('uitval'),uitval);zet(uur)};
+$('min').onclick=()=>hand(uur-1);$('plus').onclick=()=>hand(uur+1);
+
+const knob=$('knob');let sleept=false;
+function wijs(e){
+  const r=knob.getBoundingClientRect();
+  const a=Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI;
+  const h=(Math.round(a/15)+12+24)%24; if(h!==uur){zet(h);navigator.vibrate&&navigator.userActivation?.hasBeenActive&&navigator.vibrate(4)}
+}
+knob.onpointerdown=e=>{stopIntro();stopLoop();sleept=true;knob.setPointerCapture(e.pointerId);knob.focus({preventScroll:true})};
+knob.onpointermove=e=>sleept&&wijs(e);
+knob.onpointerup=knob.onpointercancel=()=>sleept=false;
+knob.onkeydown=e=>{
+  const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:3,PageDown:-3}[e.key];
+  if(d){e.preventDefault();hand(uur+d)}
+};
+
+$('gaten').innerHTML=Array.from({length:142},(_,i)=>`<i class="${i<41?'a':i<127?'b':'c'}"></i>`).join('');
+
+const M=[[5,'€ 3.490','Een of twee personen'],[10,'€ 5.890','Een gezin'],[15,'€ 7.990','Een warmtepomp of elektrische auto']];
+$('models').innerHTML=M.map(([k,p,v],i)=>`<button class="mod model" type="button" aria-pressed="false" data-i="${i}">
+<span class="nm">Nocht ${k}<i class="lamp"></i></span>
+<span class="pack" aria-hidden="true">${Array.from({length:15},(_,j)=>`<i class="${j<k?'f':''}"></i>`).join('')}</span>
+<span class="pris">${p}</span>
+<span class="specs"><span>Inhoud</span><span>${k} kWh</span><span>Past bij</span><span>${v}</span></span></button>`).join('');
+function kies(i){
+  [...$('models').children].forEach((m,j)=>{m.classList.toggle('on',i==j);m.querySelector('.lamp').classList.toggle('on',i==j);m.setAttribute('aria-pressed',i==j)});
+  $('advies').textContent='Nocht '+M[i][0];
+}
+const sl=$('verbruik');
+function reken(){const v=+sl.value;$('kwh').textContent=v.toLocaleString('nl-NL')+' kWh per jaar';kies(v<3000?0:v<=5000?1:2)}
+sl.oninput=reken;reken();
+[...$('models').children].forEach((m,i)=>m.onclick=()=>{sl.value=[2200,4000,6500][i];reken()});
+$('scale').innerHTML=[1500,3000,5000,6500,8000].map(v=>`<span style="left:${(v-1500)/65}%">${v.toLocaleString('nl-NL')}</span>`).join('');
+
+$('menuknop').onclick=()=>{const o=$('nav').classList.toggle('open');$('menuknop').setAttribute('aria-expanded',o)};
+$('nav').onclick=()=>{$('nav').classList.remove('open');$('menuknop').setAttribute('aria-expanded',false)};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const p=$('postcode').value.trim().toUpperCase();
+  $('melding').textContent=/^\d{4}\s?[A-Z]{2}$/.test(p)?`Genoteerd voor ${p}. Dit is een proef, er wordt niets verstuurd.`:'Vul een postcode in zoals 1234 AB.';
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuchter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;1,500;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--wit:#fff;--grijs:#e8ebef;--rood:#f5142d;--rood2:#de0b23;--staal:#0d1b2e;--licht:#6cc5ff;--snel:cubic-bezier(.16,.9,.2,1);--rand:max(20px,calc((100vw - 1320px)/2))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:500 17px/1.55 "Saira","Arial Narrow",sans-serif;background:var(--grijs);color:var(--staal);overflow-x:clip}
+h1,h2,h3,.cur{font-weight:800;font-style:italic;line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(46px,7vw,100px);text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--licht);outline-offset:3px}
+.schuin{clip-path:polygon(var(--s,18px) 0,100% 0,calc(100% - var(--s,18px)) 100%,0 100%)}
+.glans{box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(0,0,0,.22)}
+section{position:relative;padding:110px var(--rand) 100px;overflow:hidden;scroll-margin-top:0}
+
+/* knoppen */
+.knopvak{display:inline-block}
+.knopvak:focus-within{filter:drop-shadow(0 0 0 var(--licht)) drop-shadow(3px 3px 0 var(--licht)) drop-shadow(-3px -3px 0 var(--licht))}
+.knop{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 38px;border:0;font:800 italic 20px/1 "Saira",sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#fff;background:linear-gradient(180deg,var(--rood2),#d40a21);overflow:hidden;isolation:isolate;--s:14px}
+.knop::before{content:"";position:absolute;inset:0;background:var(--staal);transform:translateX(-112%) skewX(-18deg);transition:transform .28s var(--snel);z-index:-1;width:110%}
+.knop:hover::before,.knop:focus-visible::before{transform:translateX(-4%) skewX(-18deg)}
+.knop:active{transform:translateY(2px)}
+.knop.twee{background:#fff;color:var(--staal)}
+.knop.twee:hover,.knop.twee:focus-visible{color:#fff}
+
+/* kop van de pagina */
+header{position:relative;z-index:20;display:flex;align-items:stretch;justify-content:space-between;height:76px;background:var(--staal);color:#fff;padding-right:var(--rand);border-bottom:4px solid var(--rood)}
+.merk{display:flex;align-items:center;padding:0 48px 0 var(--rand);background:linear-gradient(180deg,#f5142d,#dc0b23);text-decoration:none;font:800 italic 32px/1 "Saira",sans-serif;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%);color:#fff}
+nav{display:flex;align-items:center;gap:6px}
+nav a:not(.knop){padding:10px 16px;text-decoration:none;position:relative;font-size:17px}
+nav a:not(.knop)::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:4px;background:var(--licht);transform:skewX(-30deg) scaleX(0);transition:transform .22s var(--snel)}
+nav a:not(.knop):hover::after,nav a:not(.knop):focus-visible::after{transform:skewX(-30deg) scaleX(1)}
+nav .knopvak{margin-left:14px}
+nav .knop{min-height:46px;font-size:17px;padding:0 28px}
+.menuknop{display:none;align-self:center;background:#fff;color:var(--staal);border:0;font:800 italic 17px "Saira",sans-serif;text-transform:uppercase;padding:11px 22px;--s:10px;cursor:pointer}
+
+/* opening */
+.hero{padding:0;display:flex;flex-direction:column;min-height:max(720px,calc(100svh - 76px));background:linear-gradient(180deg,#fff 0,var(--grijs) 100%)}
+.hero .baan{position:absolute;inset:0;pointer-events:none}
+.baan i{position:absolute;top:-10%;bottom:-10%;transform:skewX(-17deg)}
+.baan .b1{left:55%;right:-20%;background:linear-gradient(200deg,#ff2a42,#f5142d 45%,#c30a1f);box-shadow:inset 3px 0 0 rgba(255,255,255,.7)}
+.baan .b2{left:52.3%;width:1.6%;background:var(--staal)}
+.baan .b3{left:50.6%;width:.55%;background:var(--licht)}
+.heroin{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:40px;align-items:center;padding:36px var(--rand) 30px}
+h1{font-size:clamp(70px,11vw,164px);text-transform:uppercase;line-height:.86}
+h1 span{display:block;width:max-content}
+h1 .r3{font-size:.6em;background:var(--staal);color:#fff;padding:.1em .42em .14em .24em;margin-top:.14em;--s:.25em}
+.onder{font-size:21px;max-width:30em;margin:26px 0 30px;line-height:1.5}
+.knoppen{display:flex;flex-wrap:wrap;gap:14px}
+.hero .knop.twee{box-shadow:inset 0 0 0 3px var(--staal)}
+.beeld{position:relative;min-width:0}
+.stand{position:relative;z-index:2;filter:drop-shadow(0 22px 22px rgba(30,0,8,.38))}
+.standkop{display:flex;justify-content:space-between;align-items:stretch;background:#fff;--s:14px;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);height:52px}
+.standkop b{font:800 italic 25px/52px "Saira",sans-serif;text-transform:uppercase;padding-left:32px;white-space:nowrap}
+.standkop span{background:var(--licht);font:800 italic 18px/52px "Saira",sans-serif;text-transform:uppercase;padding:0 22px 0 30px;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+.cijfers{display:grid;grid-template-columns:repeat(3,1fr);background:var(--staal);gap:3px}
+.vak{background:linear-gradient(180deg,#1a2e4a,#0d1b2e 55%);color:#fff;text-align:center;padding:14px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.28)}
+.vak .rol{font-size:clamp(90px,9.6vw,150px);padding:0}
+.vak small{display:block;font:800 italic clamp(16px,1.6vw,23px)/48px "Saira",sans-serif;text-transform:uppercase;margin-top:8px}
+.vak.nu small{background:var(--rood2)}.vak.later small{background:var(--licht);color:var(--staal)}.vak.niet small{background:var(--grijs);color:var(--staal)}
+.streep{display:flex;gap:3px;height:16px;padding:0;background:var(--staal);border-top:4px solid var(--staal);border-bottom:4px solid var(--staal)}
+.streep i{flex:1;transform:skewX(-20deg);background:var(--grijs)}
+.streep i:nth-child(-n+21){background:var(--licht)}.streep i:nth-child(-n+9){background:var(--rood)}
+
+.rol{display:inline-flex;font-weight:800;font-style:italic;line-height:1;height:1em;overflow:hidden;font-variant-numeric:tabular-nums;vertical-align:top;padding:0 .08em}
+.rol s{display:flex;text-decoration:none}
+.rol s span{display:block;height:1em;width:.64em;overflow:hidden}
+.rol s i{display:block;transition:transform .45s var(--snel)}
+.rol s u{display:block;height:1em;text-align:center;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.veld3d{display:block;width:100%;margin-top:-6px;filter:drop-shadow(0 20px 18px rgba(30,0,8,.35))}
+
+.balk{position:relative;display:grid;grid-template-columns:1fr 1.25fr 2.1fr;background:var(--staal);color:#fff;padding:0 var(--rand);border-top:4px solid #fff}
+.balk a{display:flex;gap:14px;align-items:center;min-height:66px;text-decoration:none;font:800 italic 22px "Saira",sans-serif;text-transform:uppercase;position:relative;padding-left:20px;overflow:hidden}
+.balk a::before{content:"";position:absolute;left:6px;right:6px;bottom:0;height:8px;background:var(--licht);transform:skewX(-35deg)}
+.balk a:first-child::before{background:var(--rood)}.balk a:last-child::before{background:#fff}
+.balk a:hover{background:#1a2e4a}
+
+/* grafische wissel */
+.wissel{position:absolute;left:0;right:0;top:0;height:14px;pointer-events:none;z-index:6;overflow:hidden}
+.wissel i{position:absolute;top:0;height:100%;transform:skewX(-35deg)}
+.wissel i:nth-child(1){left:-2%;width:38%;background:var(--rood)}
+.wissel i:nth-child(2){left:36.8%;width:9%;background:var(--staal)}
+.wissel i:nth-child(3){left:46.6%;width:3%;background:var(--licht)}
+.donker .wissel i:nth-child(2){background:#fff}
+.veeg{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.veeg i{position:absolute;top:-5%;bottom:-5%;width:36%;left:0;opacity:0;background:var(--rood)}
+.veeg i:nth-child(2){background:var(--staal);width:24%}
+.veeg i:nth-child(3){background:var(--licht);width:7%}
+.live .veeg i{animation:veeg .48s cubic-bezier(.5,.05,.4,1) both}
+.live .veeg i:nth-child(2){animation-delay:.05s}.live .veeg i:nth-child(3){animation-delay:.1s}
+@keyframes veeg{0%{transform:translateX(-70vw) skewX(-18deg);opacity:1}99%{opacity:1}100%{transform:translateX(140vw) skewX(-18deg);opacity:0}}
+.live .in{animation:in .42s var(--snel) both;animation-delay:var(--d,0s)}
+@keyframes in{from{transform:translateX(-90px);opacity:0}}
+.live .wissel i{animation:in .4s var(--snel) both}
+.titel{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 26px;margin-bottom:50px}
+.etiket{display:inline-block;background:var(--licht);color:var(--staal);font:800 italic 20px/1 "Saira",sans-serif;text-transform:uppercase;padding:9px 26px 10px;--s:11px}
+
+/* werkwijze */
+.donker{background:var(--staal);color:#fff}
+#werkwijze{background:linear-gradient(115deg,#0d1b2e 0 62%,#142742 62% 80%,#0d1b2e 80%)}
+.tijd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.deel{display:flex;flex-direction:column;background:#fff;color:var(--staal)}
+.deel svg{display:block;width:100%;height:auto;background:#1a2e4a;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
+.deel div{padding:26px 30px 30px;flex:1}
+.deel h3{font-size:44px;text-transform:uppercase;margin-bottom:10px}
+.klok{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.klok span{height:22px;background:var(--rood);transform-origin:left;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.klok span:nth-child(2){background:var(--licht)}.klok span:nth-child(3){background:#fff}
+.live .klok span{animation:open .2s linear both}.live .klok span:nth-child(2){animation-delay:.15s}.live .klok span:nth-child(3){animation-delay:.3s}
+@keyframes open{from{transform:scaleX(0)}}
+
+/* voorbeeld */
+#voorbeeld{background:linear-gradient(180deg,#fff,var(--grijs))}
+.keuze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.keuze button{border:0;cursor:pointer;background:#cfd5dd;color:var(--staal);font:800 italic clamp(17px,2vw,27px)/1.1 "Saira",sans-serif;text-transform:uppercase;min-height:70px;padding:10px 24px;--s:20px;transition:background .18s}
+.keuze button:hover{background:#b9e1ff}
+.keuze button[aria-pressed=true]{background:var(--staal);color:#fff;box-shadow:inset 0 -8px 0 var(--rood)}
+.keuze button:focus-visible{outline:0;background:var(--licht);color:var(--staal)}
+.scherm{position:relative;background:#fff;box-shadow:0 30px 50px -24px rgba(13,27,46,.55);overflow:hidden}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.kant{padding:30px 40px 34px;background:var(--grijs)}
+.kant+.kant{background:linear-gradient(180deg,#17304f,#0d1b2e);color:#fff}
+.kant h3{font-size:30px;text-transform:uppercase}
+.groot{display:flex;align-items:flex-end;gap:14px;margin:8px 0 22px}
+.groot .rol{font-size:clamp(110px,15vw,210px);padding:0}
+.groot em{font:800 italic clamp(19px,2.2vw,30px)/1.1 "Saira",sans-serif;text-transform:uppercase;padding-bottom:.6em}
+.uren{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;height:34px}
+.uren i{background:var(--staal);transform:skewX(-20deg) scaleX(0);transform-origin:left;transition:transform .3s var(--snel)}
+.uren i.aan{transform:skewX(-20deg) scaleX(1)}
+.kant+.kant .uren i{background:var(--licht)}
+.uren.leeg{position:relative}
+.oordeel{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border-top:5px solid #fff;background:var(--staal);color:#fff}
+.stempel{display:flex;align-items:center;justify-content:center;min-width:360px;padding:26px 56px 28px 40px;font:800 italic clamp(40px,5vw,70px)/1 "Saira",sans-serif;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%);background:var(--rood2);color:#fff}
+.stempel.Later{background:var(--licht);color:var(--staal)}.stempel.Niet{background:#fff;color:var(--staal)}
+.reden{padding:24px 36px;font-size:clamp(20px,2.3vw,30px);line-height:1.35;align-self:center}
+.wis .stempel{animation:in .36s var(--snel) both}.wis .reden{animation:in .42s var(--snel) .06s both}
+.scherm .veeg i{width:30%}
+.scherm.wis .veeg i{animation:veeg .46s cubic-bezier(.5,.05,.4,1) both}
+
+/* audit */
+#audit{background:linear-gradient(180deg,#0d1b2e,#112440)}
+.totaal{display:flex;align-items:center;gap:16px;background:#fff;color:var(--staal);padding:6px 40px 6px 28px;--s:20px}
+.totaal .rol{font-size:66px}
+.totaal b{font:800 italic 22px/1.1 "Saira",sans-serif;text-transform:uppercase}
+.opstelling{display:grid;grid-template-columns:9fr 11fr 14fr;gap:6px;border:6px solid #fff;background:#fff;box-shadow:0 40px 50px -20px rgba(0,0,0,.6)}
+.zone{display:flex;flex-direction:column;background:repeating-linear-gradient(105deg,#1b3252 0 46px,#1f3a5e 46px 92px)}
+.zkop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 24px 8px 22px;background:var(--rood2);box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+.zkop h3{font-size:clamp(24px,2.6vw,38px);text-transform:uppercase}
+.zkop .rol{font-size:clamp(64px,6.4vw,98px)}
+.zone.later .zkop{background:var(--licht);color:var(--staal)}.zone.niet .zkop{background:var(--grijs);color:var(--staal)}
+.spelers{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:18px;padding:30px 8px;min-height:450px;position:relative}
+.spelers::before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.28)}
+.rij{display:flex;justify-content:space-evenly;position:relative}
+.shirt{width:clamp(46px,4.8vw,66px);filter:drop-shadow(5px 8px 3px rgba(0,0,0,.45));transition:transform .15s var(--snel)}
+.shirt:hover{transform:translateY(-7px) scale(1.12)}
+.shirt svg{display:block;width:100%}
+.shirt text{font:800 italic 24px "Saira",sans-serif}
+.live .shirt{animation:loop .4s var(--snel) both;animation-delay:var(--d)}
+@keyframes loop{from{transform:translate(-70px,26px);opacity:0}}
+
+/* diensten */
+#diensten{background:var(--grijs)}
+.rijen{display:grid;gap:14px}
+.dienst{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.5fr) 300px;background:#fff;transition:transform .2s var(--snel);box-shadow:0 18px 30px -22px rgba(13,27,46,.7)}
+.dienst:hover{transform:translateX(12px)}
+.dienst .naam{background:var(--staal);color:#fff;padding:30px 50px 30px 30px;clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
+.dienst h3{font-size:clamp(34px,3.6vw,52px);text-transform:uppercase}
+.dienst .duur{margin-top:10px;font-size:18px;color:#fff}
+.past{padding:26px 24px;align-self:center}
+.past p{font-size:23px;line-height:1.35;margin-bottom:16px}
+.lengte{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:14px}
+.lengte i{background:#d5dae1;transform:skewX(-30deg)}
+.lengte i.v{background:var(--rood)}
+.lengte i.m{background:linear-gradient(90deg,var(--rood),#f5142d55)}
+.prijs{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px 20px 20px 34px;background:linear-gradient(180deg,#f5142d,#d30920);color:#fff;font:800 italic 46px/1 "Saira",sans-serif;text-transform:uppercase;clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+.prijs small{display:block;font-size:24px;margin-bottom:4px}
+
+/* citaat */
+.citaat{background:linear-gradient(120deg,#ff2740,#f5142d 40%,#c8091f);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:60px;align-items:center}
+.citaat blockquote p{font:800 italic clamp(38px,4.6vw,66px)/1.04 "Saira",sans-serif;text-transform:uppercase}
+.strap{display:flex;margin-top:34px;flex-wrap:wrap}
+.strap b{background:#fff;color:var(--staal);font:800 italic 26px/1 "Saira",sans-serif;text-transform:uppercase;padding:15px 36px 16px 26px;--s:14px}
+.strap span{background:var(--staal);padding:14px 34px;font-size:18px;margin-left:-10px;--s:14px}
+.plan{background:var(--staal);padding:22px;box-shadow:0 40px 50px -22px rgba(50,0,8,.7),inset 0 2px 0 rgba(255,255,255,.35);transform:perspective(1200px) rotateY(-9deg)}
+.plan svg{display:block;width:100%}
+.live .plan .blok{animation:in .4s var(--snel) both;animation-delay:var(--d)}
+
+/* schuif */
+#begin{background:#fff}
+.meter{display:grid;grid-template-columns:330px minmax(0,1fr);gap:6px}
+.teller{background:var(--staal);color:#fff;text-align:center;padding:26px 10px 24px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.teller .rol{font-size:190px}
+.teller b{display:block;font:800 italic 23px/1.1 "Saira",sans-serif;text-transform:uppercase}
+.regel{background:var(--grijs);padding:34px 40px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.regel label{font-size:23px;line-height:1.35}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:64px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:28px;background:linear-gradient(90deg,var(--rood) var(--p),#c3cad4 var(--p));transform:skewX(-20deg)}
+input[type=range]::-moz-range-track{height:28px;background:linear-gradient(90deg,var(--rood) var(--p),#c3cad4 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:62px;margin-top:-17px;background:var(--staal);border:4px solid #fff;box-shadow:0 4px 12px rgba(13,27,46,.5)}
+input[type=range]::-moz-range-thumb{width:22px;height:54px;background:var(--staal);border:4px solid #fff;border-radius:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--licht)}
+.zones{display:grid;grid-template-columns:16fr 30fr 34fr;gap:4px}
+.zones div{background:#fff;padding:10px 6px 12px;text-align:center;font:800 italic 17px/1.15 "Saira",sans-serif;text-transform:uppercase;border-bottom:6px solid #c3cad4;min-width:0}
+.zones div.aan{background:var(--staal);color:#fff;border-color:var(--rood)}
+.uitslag{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 30px;background:var(--rood2);color:#fff;padding:24px 40px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+.uitslag strong{font:800 italic clamp(40px,5.4vw,76px)/1 "Saira",sans-serif;text-transform:uppercase}
+.uitslag span{font:800 italic clamp(22px,2.4vw,32px)/1.2 "Saira",sans-serif}
+.wis2 strong,.wis2 span{animation:in .3s var(--snel) both}
+
+/* vragen */
+#vragen{background:var(--grijs);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:50px;align-items:start}
+#vragen h2{font-size:clamp(60px,8vw,124px)}
+details{margin-bottom:10px;background:#fff;box-shadow:0 14px 24px -20px rgba(13,27,46,.8)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:stretch;justify-content:space-between;gap:16px;min-height:84px;font:800 italic clamp(22px,2.4vw,31px)/1.1 "Saira",sans-serif;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary span{align-self:center;padding:18px 0 18px 30px}
+summary i{flex:0 0 92px;position:relative;background:var(--staal);clip-path:polygon(24px 0,100% 0,100% 100%,0 100%);transition:background .2s}
+summary i::before,summary i::after{content:"";position:absolute;left:44px;top:calc(50% - 3px);width:26px;height:6px;background:#fff;transition:transform .25s var(--snel)}
+summary i::after{transform:rotate(90deg)}
+summary:hover i,summary:focus-visible i,details[open] summary i{background:var(--rood)}
+summary:focus-visible{outline:4px solid var(--licht);outline-offset:-4px}
+details[open] i::after{transform:rotate(0)}
+details p{padding:22px 30px 28px;font-size:21px;background:var(--staal);color:#fff;border-top:5px solid var(--licht);transform-origin:top}
+details[open] p{animation:klap .28s var(--snel)}
+@keyframes klap{from{transform:scaleY(0)}}
+
+/* afsluiter */
+.slot{background:var(--staal);color:#fff;padding-top:130px;padding-bottom:130px}
+.slot .baan .b1{left:62%;background:linear-gradient(200deg,#ff2a42,#f5142d 45%,#b9081c)}
+.slot .baan .b2{left:59.4%;background:#fff}.slot .baan .b3{left:57.6%}
+.slot .in0{position:relative;max-width:760px}
+.slot h2{font-size:clamp(56px,9.4vw,142px);line-height:.88}
+.slot p{font-size:23px;margin:26px 0 32px;max-width:24em}
+form{display:flex;flex-wrap:wrap;gap:10px}
+.veld{flex:1 1 300px;min-width:0}
+.veld label{display:block;font-size:15px;margin-bottom:6px}
+.veld input{width:100%;height:60px;border:0;border-bottom:6px solid var(--licht);padding:0 20px;font:500 19px "Saira",sans-serif;background:#fff;color:var(--staal)}
+.veld input:focus{outline:3px solid var(--licht);outline-offset:2px;border-bottom-color:var(--rood)}
+form .knopvak{align-self:flex-end}
+form .knop{min-height:60px}
+#dank{margin:22px 0 0;font-weight:800;font-style:italic;font-size:22px;min-height:1.5em;color:var(--licht)}
+.klokgroot{position:absolute;z-index:1;right:var(--rand);top:50%;width:min(340px,28vw);transform:translateY(-50%)}
+
+footer{background:#fff;padding:0 var(--rand) 34px;border-top:10px solid var(--rood)}
+.voetrij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:30px 0 22px;border-bottom:3px solid var(--staal)}
+.voetrij b{font:800 italic 52px/1 "Saira",sans-serif;text-transform:uppercase}
+.voetrij nav{flex-wrap:wrap}
+.voetrij nav a:not(.knop)::after{background:var(--rood)}
+footer p{font-size:14px;padding-top:16px}
+
+@media(max-width:1100px){
+  .menuknop{display:block}
+  header nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--staal);flex-direction:column;align-items:stretch;padding:10px var(--rand) 22px;border-bottom:4px solid var(--rood)}
+  header nav.open{display:flex}
+  header nav a:not(.knop){padding:14px 0;font-size:21px}
+  header nav a:not(.knop)::after{left:0;right:auto;width:60px}
+  header nav .knopvak{margin:10px 0 0}header nav .knop{width:100%}
+  .heroin{grid-template-columns:minmax(0,1fr);gap:56px;padding-top:44px}
+  .hero .baan i{top:auto;bottom:-10%;height:52%}
+  .baan .b1{left:14%}.baan .b2{left:9%;width:3%}.baan .b3{left:6%;width:1.2%}
+  .beeld{max-width:700px;width:100%;margin:0 auto}
+  .vak .rol{font-size:clamp(72px,18vw,150px)}
+  .citaat,#vragen{grid-template-columns:minmax(0,1fr)}
+  .dienst{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .prijs{grid-column:1/-1;clip-path:none;padding:20px}
+  .prijs small{display:inline;margin-right:10px}
+  .klokgroot{display:none}
+}
+@media(min-width:861px) and (max-width:1100px){.zones div{font-size:13px;padding-inline:2px}}
+@media(max-width:860px){
+  section{padding:80px 20px 70px}
+  .hero{padding:0}
+  .tijd,.duel,.meter,.opstelling{grid-template-columns:minmax(0,1fr)}
+  .klok{display:none}
+  .oordeel{grid-template-columns:minmax(0,1fr)}
+  .stempel{min-width:0;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%);justify-content:flex-start;padding:20px 30px}
+  .spelers{min-height:0;padding:32px 10px}
+  .shirt{width:54px}
+  .slot .baan i{display:none}
+  .balk{padding:0;grid-template-columns:repeat(3,auto)}
+  .balk a{font-size:16px;justify-content:center;padding:0 6px;min-height:58px}
+}
+@media(max-width:560px){
+  .merk{font-size:26px;padding-right:40px}
+  header{padding-right:14px}
+  .keuze{grid-template-columns:minmax(0,1fr)}
+  .keuze button{min-height:56px;text-align:left}
+  .dienst{grid-template-columns:minmax(0,1fr)}
+  .dienst .naam{clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),0 100%)}
+  .standkop b{font-size:18px;padding-left:22px}.standkop span{font-size:14px;padding:0 12px 0 22px}
+  .kant,.regel{padding:24px 22px}
+  .reden{padding:22px}
+  .uitslag{padding:22px}
+  .zones div{font-size:13px;padding-inline:2px}
+  .zones div:first-child{font-size:0;min-height:40px}
+  .zones div:first-child::after{content:"1–7";font-size:13px}
+  .zones{grid-template-columns:14fr 33fr 33fr}
+  summary i{flex-basis:66px;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}
+  summary i::before,summary i::after{left:28px;width:22px}
+  summary span{padding-left:20px}
+  .plan{transform:none;padding:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.veeg{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="merk" href="#top">Nuchter</a>
+  <button class="menuknop schuin" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Menu">
+    <a href="#werkwijze">Werkwijze</a><a href="#voorbeeld">Voorbeeld</a><a href="#diensten">Diensten</a><a href="#vragen">Vragen</a>
+    <span class="knopvak"><a class="knop schuin glans" href="#gesprek">Plan een gesprek</a></span>
+  </nav>
+</header>
+<main id="top">
+
+<section class="hero">
+  <div class="baan" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="heroin">
+    <div>
+      <h1><span class="in">Eerst</span> <span class="in" style="--d:.05s">kijken,</span> <span class="r3 schuin glans in" style="--d:.1s">dan pas AI</span></h1>
+      <p class="onder">Nuchter is een adviesbureau voor AI. We lopen een dag mee, kiezen wat de moeite waard is en bouwen het samen met je team.</p>
+      <div class="knoppen">
+        <span class="knopvak"><a class="knop schuin glans" href="#gesprek">Plan een gesprek</a></span>
+        <span class="knopvak"><a class="knop twee schuin" href="#voorbeeld">Bekijk een voorbeeld</a></span>
+      </div>
+    </div>
+    <div class="beeld in" style="--d:.08s">
+      <div class="stand">
+        <div class="standkop"><b>Bekeken: 38 taken</b><span>Voorbeeld</span></div>
+        <div class="cijfers">
+          <div class="vak nu"><span class="rol" data-n="9"></span><small>Nu doen</small></div>
+          <div class="vak later"><span class="rol" data-n="12"></span><small>Later</small></div>
+          <div class="vak niet"><span class="rol" data-n="17"></span><small>Niet doen</small></div>
+        </div>
+        <div class="streep" aria-hidden="true" data-streep></div>
+      </div>
+      <svg class="veld3d" viewBox="0 0 700 250" role="img" aria-label="Een werkvloer van boven, met medewerkers en de looplijn van een meekijkdag"></svg>
+    </div>
+  </div>
+  <div class="balk">
+    <a href="#werkwijze">Meekijken</a><a href="#werkwijze">Kiezen</a><a href="#werkwijze">Bouwen</a>
+  </div>
+</section>
+
+<section id="werkwijze" class="donker">
+  <div class="wissel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="titel in"><h2>Zo werken we</h2></div>
+  <div class="tijd">
+    <article class="deel in" style="--d:.04s">
+      <svg viewBox="0 0 400 230" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"><rect x="18" y="18" width="364" height="194"/><path d="M150 18v76M150 134v78M262 118h120"/></g>
+        <g fill="#35537c"><rect x="38" y="40" width="70" height="34"/><rect x="38" y="150" width="90" height="38"/><rect x="290" y="44" width="68" height="40"/><rect x="200" y="150" width="34" height="46"/><rect x="300" y="160" width="62" height="30"/></g>
+        <path d="M46 114C90 90 112 92 150 113S220 60 262 62S330 100 322 132S270 196 252 160S210 100 176 138" fill="none" stroke="#6cc5ff" stroke-width="5" stroke-dasharray="13 8"/>
+        <path d="M166 128l5 22 17-15z" fill="#6cc5ff"/>
+        <g fill="none" stroke="#f5142d" stroke-width="6"><ellipse cx="322" cy="134" rx="34" ry="20"/><ellipse cx="96" cy="100" rx="28" ry="17"/></g>
+        <g fill="#fff"><circle cx="46" cy="114" r="11"/><circle cx="96" cy="96" r="9"/><circle cx="322" cy="128" r="9"/></g>
+      </svg>
+      <div><h3>Meekijken</h3><p>We lopen een dag mee en schrijven op waar de tijd blijft.</p></div>
+    </article>
+    <article class="deel in" style="--d:.1s">
+      <svg viewBox="0 0 400 230" aria-hidden="true">
+        <g transform="skewX(-12)" >
+          <g fill="#f5142d"><rect x="66" y="34" width="86" height="34"/><rect x="66" y="76" width="86" height="34"/></g>
+          <g fill="#6cc5ff"><rect x="170" y="34" width="86" height="34"/><rect x="170" y="76" width="86" height="34"/><rect x="170" y="118" width="86" height="34"/></g>
+          <g fill="#e8ebef"><rect x="274" y="34" width="86" height="34"/><rect x="274" y="76" width="86" height="34"/><rect x="274" y="118" width="86" height="34"/><rect x="274" y="160" width="86" height="34"/></g>
+          <g stroke="#fff" stroke-width="5"><path d="M66 206h86" stroke="#f5142d"/><path d="M170 206h86" stroke="#6cc5ff"/><path d="M274 206h86"/></g>
+        </g>
+        <path d="M54 146c2-24 14-34 34-36" fill="none" stroke="#fff" stroke-width="7"/><path d="M82 97l22 12-20 15z" fill="#fff"/>
+        <rect x="22" y="152" width="68" height="32" fill="#fff" transform="rotate(-9 56 168)"/>
+      </svg>
+      <div><h3>Kiezen</h3><p>Je krijgt een lijst: nu doen, later of niet doen. Met de reden erbij.</p></div>
+    </article>
+    <article class="deel in" style="--d:.16s">
+      <svg viewBox="0 0 400 230" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"><rect x="18" y="18" width="364" height="194"/><circle cx="200" cy="115" r="56"/></g>
+        <g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="11 8"><path d="M96 150Q150 70 280 70"/><path d="M304 86Q322 150 228 178"/><path d="M200 172Q130 190 100 166"/></g>
+        <g fill="#fff"><path d="M278 58l26 12-25 13z"/><path d="M236 164l-24 17 27 10z"/><path d="M108 182l-18-22 29-2z"/></g>
+        <g stroke="#fff" stroke-width="4"><circle cx="86" cy="150" r="20" fill="#f5142d"/><circle cx="310" cy="70" r="20" fill="#6cc5ff"/><circle cx="208" cy="180" r="20" fill="#6cc5ff"/></g>
+        <g transform="translate(200 108)"><path d="M-32 14h64l-8 16h-48z" fill="#6cc5ff"/><path d="M-22 14V-22h44v36" fill="#fff"/><path d="M-12-10h24M-12 0h16" stroke="#0d1b2e" stroke-width="5"/></g>
+      </svg>
+      <div><h3>Bouwen</h3><p>We maken het samen met je team en blijven tot het vanzelf loopt.</p></div>
+    </article>
+  </div>
+  <div class="klok" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<section id="voorbeeld">
+  <div class="wissel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="titel in"><h2>Zo ziet ons advies eruit</h2><span class="etiket schuin glans">Voorbeeld</span></div>
+  <div class="keuze in" role="group" aria-label="Kies een taak">
+    <button type="button" class="schuin" aria-pressed="true">Offertes maken</button>
+    <button type="button" class="schuin" aria-pressed="false">Facturen controleren</button>
+    <button type="button" class="schuin" aria-pressed="false">Klachten afhandelen</button>
+  </div>
+  <div class="scherm in" style="--d:.06s" aria-live="polite">
+    <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="duel">
+      <div class="kant"><h3>Nu</h3><div class="groot"><span class="rol" id="nu" data-n="6"></span><em>uur per<br>week</em></div><div class="uren" id="unu" aria-hidden="true"></div></div>
+      <div class="kant"><h3>Met AI</h3><div class="groot"><span class="rol" id="ai" data-n="2"></span><em>uur per<br>week</em></div><div class="uren" id="uai" aria-hidden="true"></div></div>
+    </div>
+    <div class="oordeel"><div class="stempel" id="stempel">Nu doen</div><p class="reden" id="reden">De gegevens staan al klaar in jullie systeem.</p></div>
+  </div>
+</section>
+
+<section id="audit" class="donker">
+  <div class="wissel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="titel in"><h2>Wat een audit oplevert</h2><span class="etiket schuin glans">Voorbeeld</span><div class="totaal schuin"><b>Bekeken:</b><span class="rol" data-n="38"></span><b>taken</b></div></div>
+  <div class="opstelling">
+    <div class="zone nu"><div class="zkop"><h3>Nu doen</h3><span class="rol" data-n="9"></span></div><div class="spelers" data-rijen="3,3,3" aria-hidden="true"></div></div>
+    <div class="zone later"><div class="zkop"><h3>Later</h3><span class="rol" data-n="12"></span></div><div class="spelers" data-rijen="4,4,4" aria-hidden="true"></div></div>
+    <div class="zone niet"><div class="zkop"><h3>Niet doen</h3><span class="rol" data-n="17"></span></div><div class="spelers" data-rijen="4,5,4,4" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section id="diensten">
+  <div class="wissel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="titel in"><h2>Diensten</h2></div>
+  <div class="rijen">
+    <div class="in"><article class="dienst">
+      <div class="naam"><h3>Kennismaking</h3><p class="duur">Een uur aan jouw tafel</p></div>
+      <div class="past"><p>Als je wilt weten of het iets voor je is</p><div class="lengte" data-l="0" aria-hidden="true"></div></div>
+      <div class="prijs">Gratis</div>
+    </article></div>
+    <div class="in" style="--d:.07s"><article class="dienst">
+      <div class="naam"><h3>AI-audit</h3><p class="duur">Twee weken</p></div>
+      <div class="past"><p>Als je wilt weten waar je begint</p><div class="lengte" data-l="2" aria-hidden="true"></div></div>
+      <div class="prijs">€ 3.500</div>
+    </article></div>
+    <div class="in" style="--d:.14s"><article class="dienst">
+      <div class="naam"><h3>Samen bouwen</h3><p class="duur">Vanaf zes weken</p></div>
+      <div class="past"><p>Als je weet wat je wilt en het moet gaan werken</p><div class="lengte" data-l="6" aria-hidden="true"></div></div>
+      <div class="prijs"><span><small>Vanaf</small>€ 9.000</span></div>
+    </article></div>
+  </div>
+</section>
+
+<section class="citaat">
+  <div class="wissel" aria-hidden="true" style="filter:brightness(0) invert(1)"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <blockquote class="in">
+    <p>“Ik dacht dat we een chatbot nodig hadden. We hadden een betere planning nodig.”</p>
+    <footer class="strap" style="background:none;border:0;padding:0"><b class="schuin">Joost Vermeer</b><span class="schuin">bakker in Deventer</span></footer>
+  </blockquote>
+  <div class="plan in" style="--d:.08s"><svg viewBox="0 0 520 330" role="img" aria-label="Een planbord van een bakkerij waarop de diensten netjes op hun plek staan"></svg></div>
+</section>
+
+<section id="begin">
+  <div class="wissel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="titel in"><h2>Waar begin je?</h2></div>
+  <div class="meter in" style="--d:.05s">
+    <div class="teller"><span class="rol" id="uren" data-n="20"></span><b>uur per week</b></div>
+    <div class="regel">
+      <label for="schuif">Hoeveel uur per week kost terugkerend werk jullie nu?</label>
+      <input type="range" id="schuif" min="1" max="80" step="1" value="20" style="--p:24%">
+      <div class="zones" aria-hidden="true"><div>Kennismaking</div><div class="aan">AI-audit</div><div>Samen bouwen</div></div>
+    </div>
+    <div class="uitslag" id="uitslag" aria-live="polite"><strong id="unaam">AI-audit</strong><span id="uinfo">Twee weken · € 3.500</span></div>
+  </div>
+</section>
+
+<section id="vragen">
+  <div class="wissel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h2 class="in">Vragen</h2>
+  <div class="in" style="--d:.06s">
+    <details open><summary><span>Is mijn bedrijf te klein voor AI?</span><i aria-hidden="true"></i></summary><p>Zelden. Als iets elke week terugkomt, is het de moeite van het bekijken waard.</p></details>
+    <details><summary><span>Wat gebeurt er met onze gegevens?</span><i aria-hidden="true"></i></summary><p>Die blijven in jullie eigen systemen. We trainen er geen AI mee.</p></details>
+    <details><summary><span>Kost het banen?</span><i aria-hidden="true"></i></summary><p>Meestal kost het vooral vervelend werk. Je team beslist mee over wat er verandert.</p></details>
+  </div>
+</section>
+
+<section id="gesprek" class="slot">
+  <div class="baan" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="wissel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="veeg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="klokgroot" viewBox="0 0 340 340" role="img" aria-label="Een wedstrijdklok die op een uur staat"></svg>
+  <div class="in0">
+    <h2 class="in">Plan een<br>gesprek</h2>
+    <p class="in" style="--d:.05s">Een uur aan jouw tafel, gratis en zonder verplichting.</p>
+    <form class="in" style="--d:.1s">
+      <div class="veld"><label for="mail">E-mailadres</label><input id="mail" type="email" required autocomplete="email" placeholder="jij@bedrijf.nl"></div>
+      <span class="knopvak"><button class="knop schuin glans" type="submit">Kies een moment</button></span>
+    </form>
+    <div id="dank" role="status"></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="voetrij"><b>Nuchter</b><nav aria-label="Menu onderaan"><a href="#werkwijze">Werkwijze</a><a href="#voorbeeld">Voorbeeld</a><a href="#diensten">Diensten</a><a href="#vragen">Vragen</a></nav></div>
+  <p>Fictief bedrijf, gemaakt als stijlproef.</p>
+</footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rust=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(n,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+
+/* rollende cijfers */
+const reeks=Array.from({length:10},(_,i)=>'<u>'+i+'</u>').join('');
+function zet(r,n){
+  const s=String(n);r.dataset.n=n;
+  let vak=r.querySelector('[aria-hidden]');
+  if(!vak){r.innerHTML='<span class="sr"></span><s aria-hidden="true"></s>';vak=r.querySelector('[aria-hidden]')}
+  r.querySelector('.sr').textContent=s;
+  while(vak.children.length<s.length)vak.insertAdjacentHTML('afterbegin','<span><i>'+reeks+'</i></span>');
+  while(vak.children.length>s.length)vak.firstChild.remove();
+  [...s].forEach((c,i)=>vak.children[i].firstChild.style.transform='translateY(-'+c*10+'%)');
+}
+$$('.rol').forEach(r=>zet(r,r.dataset.n));
+function draai(r){const n=r.dataset.n;const is=r.querySelectorAll('s i');is.forEach(i=>{i.style.transition='none';i.style.transform='translateY(-90%)'});r.offsetHeight;is.forEach(i=>i.style.transition='');zet(r,n)}
+
+$('[data-streep]').innerHTML='<i></i>'.repeat(38);
+
+/* rugnummers */
+let nr=0;
+const kleur=[['#f5142d','#fff','#fff'],['#6cc5ff','#0d1b2e','#fff'],['#e8ebef','#0d1b2e','#8a97aa']];
+$$('.spelers').forEach((z,k)=>{
+  const [v,t,a]=kleur[k];let i=0;
+  z.dataset.rijen.split(',').forEach(a2=>{
+    const rij=document.createElement('div');rij.className='rij';
+    for(let j=0;j<a2;j++){nr++;
+      rij.insertAdjacentHTML('beforeend',`<span class="shirt" style="--d:${(i++*.012).toFixed(3)}s"><svg viewBox="0 0 60 60"><path d="M19 4 3 13l5 15 8-3v31h28V25l8 3 5-15L41 4c-3 7-19 7-22 0z" fill="${v}"/><path d="M19 4c3 7 19 7 22 0" fill="none" stroke="${a}" stroke-width="3"/><path d="M16 56h28v-6H16z" fill="#000" opacity=".16"/><path d="M19 4 3 13" stroke="#fff" stroke-width="2" opacity=".8"/><text x="30" y="41" text-anchor="middle" fill="${t}">${nr}</text></svg></span>`)}
+    z.appendChild(rij);
+  });
+});
+
+/* werkvloer in perspectief */
+(()=>{
+  const s=$('.veld3d');
+  const P=(x,y)=>{const t=y,b=520+t*170;return[350+(x-.5)*b,14+t*(.55+.45*t)*220]};
+  const vlak=(pts,a)=>el('polygon',{points:pts.map(p=>P(...p).join(',')).join(' '),...a},s);
+  const onder=[P(0,1),P(1,1)];
+  el('polygon',{points:`${onder[0]} ${onder[1]} ${onder[1][0]},${onder[1][1]+12} ${onder[0][0]},${onder[0][1]+12}`,fill:'#06101d'},s);
+  for(let i=0;i<10;i++)vlak([[i/10,0],[(i+1)/10,0],[(i+1)/10,1],[i/10,1]],{fill:i%2?'#1f3a5e':'#1b3252'});
+  const lijn=(pts,a={})=>vlak(pts,{fill:'none',stroke:'#fff','stroke-width':2.5,'stroke-opacity':.75,...a});
+  lijn([[.02,.05],[.98,.05],[.98,.95],[.02,.95]]);
+  [[.06,.1,.17,.2],[.4,.1,.13,.18],[.8,.12,.13,.2],[.07,.74,.2,.14],[.68,.72,.14,.16]].forEach(([x,y,w,h])=>{
+    vlak([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],{fill:'#e8ebef'});
+    const a=P(x,y+h),b=P(x+w,y+h);el('polygon',{points:`${a} ${b} ${b[0]},${b[1]+9} ${a[0]},${a[1]+9}`,fill:'#8f9bad'},s)});
+  const weg=[[.15,.5],[.3,.3],[.46,.42],[.66,.26],[.84,.5],[.74,.64],[.56,.56],[.42,.74]].map(p=>P(...p));
+  let d='M'+weg[0];for(let i=1;i<weg.length-1;i++)d+=` Q${weg[i]} ${(weg[i][0]+weg[i+1][0])/2},${(weg[i][1]+weg[i+1][1])/2}`;d+=' T'+weg.at(-1);
+  el('path',{d,fill:'none',stroke:'#6cc5ff','stroke-width':5,'stroke-dasharray':'13 8'},s);
+  const ring=(x,y,r)=>{const p=P(x,y);el('ellipse',{cx:p[0],cy:p[1]+2,rx:r,ry:r*.42,fill:'none',stroke:'#f5142d','stroke-width':6},s)};
+  ring(.3,.34,30);ring(.84,.5,38);
+  [[.3,.34],[.47,.37],[.84,.5],[.19,.66],[.62,.3],[.57,.6],[.76,.78],[.42,.76],[.15,.5]].forEach(([x,y],i)=>{
+    const p=P(x,y),m=.75+y*.45,g=el('g',{transform:`translate(${p}) scale(${m})`},s),w=i==8;
+    el('ellipse',{cx:7,cy:2,rx:17,ry:6,fill:'#000',opacity:.4},g);
+    el('path',{d:'M-11 0V-19L-16-15-22-24-10-32Q0-26 10-32L22-24 16-15 11-19V0z',fill:w?'#6cc5ff':'#fff'},g);
+    el('circle',{cy:-39,r:8,fill:w?'#6cc5ff':'#fff',stroke:'#0d1b2e','stroke-width':2},g)});
+})();
+
+/* planbord */
+(()=>{
+  const s=$('.plan svg');
+  el('rect',{width:520,height:330,fill:'#132642'},s);
+  for(let i=0;i<=8;i++){const x=86+i*52;el('path',{d:`M${x} 46V316`,stroke:'#fff','stroke-opacity':.16,'stroke-width':2},s);
+    if(i<8){const t=el('text',{x:x+4,y:32,fill:'#fff','font-family':'Saira','font-style':'italic','font-weight':800,'font-size':17},s);t.textContent=String(i+4).padStart(2,'0')}}
+  [[[0,3,'r'],[3,2,'w'],[6,2,'b']],[[0,2,'w'],[2,4,'r']],[[1,3,'b'],[4,3,'w']],[[2,2,'r'],[4,4,'b']],[[3,3,'w'],[6,2,'r']]].forEach((rij,r)=>{
+    const y=54+r*53;
+    el('circle',{cx:44,cy:y+20,r:18,fill:'#e8ebef'},s);el('path',{d:`M34 ${y+30}q10-16 20 0z M44 ${y+9}a7 7 0 1 0 .1 0z`,fill:'#0d1b2e'},s);
+    el('path',{d:`M14 ${y+47}H502`,stroke:'#fff','stroke-opacity':.16},s);
+    rij.forEach(([a,l,k],j)=>{const g=el('g',{class:'blok',style:`--d:${(r*.025+j*.04).toFixed(3)}s`},s),x=88+a*52,w=l*52-6;
+      el('path',{d:`M${x+9} ${y}H${x+w}L${x+w-9} ${y+40}H${x}Z`,fill:{r:'#f5142d',w:'#e8ebef',b:'#6cc5ff'}[k]},g);
+      el('path',{d:`M${x+9} ${y+1}H${x+w}`,stroke:'#fff','stroke-width':2},g)});
+  });
+  el('path',{d:'M294 40V318',stroke:'#fff','stroke-width':4},s);el('path',{d:'M283 38h22l-11 14z',fill:'#fff'},s);
+})();
+
+/* grote klok */
+(()=>{
+  const s=$('.klokgroot');
+  el('circle',{cx:170,cy:170,r:166,fill:'#0d1b2e',stroke:'#fff','stroke-width':6},s);
+  for(let i=0;i<60;i++)el('path',{d:`M170 22V${i%5?40:54}`,stroke:i%5?'#8ea0bb':'#fff','stroke-width':i%5?3:7,transform:`rotate(${i*6} 170 170)`},s);
+  const t=el('text',{x:164,y:197,fill:'#fff','text-anchor':'middle','font-family':'Saira','font-style':'italic','font-weight':800,'font-size':84},s);t.textContent='60:00';
+  const u=el('text',{x:170,y:240,fill:'#6cc5ff','text-anchor':'middle','font-family':'Saira','font-style':'italic','font-weight':800,'font-size':27},s);u.textContent='EEN UUR';
+})();
+
+/* dienstlengte */
+$$('.lengte').forEach(l=>{const n=+l.dataset.l;l.innerHTML=Array.from({length:12},(_,i)=>`<i class="${n==0?(i==0?'v':''):i<n?'v':(n==6?'m':'')}"></i>`).join('');if(n==0){const f=l.firstChild;f.style.transform='skewX(-30deg) scaleX(.3)';f.style.transformOrigin='left'}});
+
+/* voorbeeld */
+const taken=[[6,2,'Nu doen','De gegevens staan al klaar in jullie systeem.'],[4,1,'Later','Eerst moeten alle leveranciers digitaal factureren.'],[3,3,'Niet doen','Een boze klant wil een mens spreken.']];
+['unu','uai'].forEach(i=>$('#'+i).innerHTML='<i></i>'.repeat(6));
+function balken(n,a){[['#unu',n],['#uai',a]].forEach(([q,v])=>$$(q+' i').forEach((b,i)=>{b.style.transitionDelay=i*25+'ms';b.classList.toggle('aan',i<v)}))}
+balken(6,2);
+const scherm=$('.scherm');
+$$('.keuze button').forEach((b,k)=>b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  $$('.keuze button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const [n,a,o,r]=taken[k];
+  scherm.classList.remove('wis','in');scherm.offsetWidth;scherm.classList.add('wis');
+  zet($('#nu'),n);zet($('#ai'),a);balken(n,a);
+  const s=$('#stempel');s.textContent=o;s.className='stempel '+o.split(' ')[0];$('#reden').textContent=r;
+});
+
+/* schuif */
+const sch=$('#schuif'),info={Kennismaking:'Een uur aan jouw tafel · Gratis','AI-audit':'Twee weken · € 3.500','Samen bouwen':'Vanaf zes weken · Vanaf € 9.000'};
+let vorige='AI-audit';
+sch.oninput=()=>{
+  const u=+sch.value,k=u<8?0:u<=40?1:2,naam=Object.keys(info)[k];
+  sch.style.setProperty('--p',(u-1)/79*100+'%');
+  zet($('#uren'),u);
+  $$('.zones div').forEach((d,i)=>d.classList.toggle('aan',i==k));
+  if(naam!==vorige){vorige=naam;$('#unaam').textContent=naam;$('#uinfo').textContent=info[naam];const v=$('#uitslag');v.classList.remove('wis2');v.offsetWidth;v.classList.add('wis2')}
+};
+
+$('form').onsubmit=e=>{e.preventDefault();$('#dank').textContent='Genoteerd. We sturen je een paar momenten om uit te kiezen.';e.target.reset()};
+
+const mk=$('.menuknop'),menu=$('#menu');
+mk.onclick=()=>{const o=menu.classList.toggle('open');mk.setAttribute('aria-expanded',o);mk.textContent=o?'Sluit':'Menu'};
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');mk.setAttribute('aria-expanded',false);mk.textContent='Menu'}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))mk.click()});
+
+/* elke sectie wisselt in beeld; zonder script staat alles er al */
+if(!rust&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('live');e.target.querySelectorAll('.rol').forEach(draai);if(e.target.id==='voorbeeld'){$$('.uren i').forEach(i=>i.classList.remove('aan'));void scherm.offsetWidth;const t=taken[$$('.keuze button').findIndex(b=>b.getAttribute('aria-pressed')==='true')];setTimeout(()=>balken(t[0],t[1]),60)}}}),{rootMargin:'0px 0px -18% 0px',threshold:0});
+  $$('section').forEach(s=>io.observe(s));
+}
+})();
+</script>
+</body>
+</html>

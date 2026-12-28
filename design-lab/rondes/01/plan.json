@@ -1,0 +1,306 @@
+{
+ "ronde": 1,
+ "doel": "Breed verkennen. Nog geen voorkennis, dus geen voorspellingen en geen tegenproeven.",
+ "sites": [
+  {
+   "id": "01-zwitsers",
+   "naam": "Zwitsers raster",
+   "assen": {
+    "grond": "licht",
+    "kleur": "zwart-wit met één felle kleur",
+    "letter": "strakke schreefloze",
+    "beweging": 1,
+    "dichtheid": 3,
+    "vorm": "scherp",
+    "beeld": "abstract en typografisch",
+    "indeling": "raster, asymmetrisch",
+    "toon": "zakelijk"
+   }
+  },
+  {
+   "id": "02-avondsalon",
+   "naam": "Avondsalon",
+   "assen": {
+    "grond": "donker",
+    "kleur": "diep aubergine, oud roze, champagne",
+    "letter": "schreef met veel contrast",
+    "beweging": 2,
+    "dichtheid": 1,
+    "vorm": "fijn en scherp",
+    "beeld": "sfeerbeeld met licht",
+    "indeling": "gecentreerd, ruim",
+    "toon": "luxe"
+   }
+  },
+  {
+   "id": "03-ochtendkrant",
+   "naam": "Ochtendkrant",
+   "assen": {
+    "grond": "gekleurd papier",
+    "kleur": "zalmroze, inkt, petrol",
+    "letter": "krantenschreef met smalle schreefloze",
+    "beweging": 0,
+    "dichtheid": 5,
+    "vorm": "scherp, lijnen",
+    "beeld": "infographic en gravure",
+    "indeling": "kolommen, vol",
+    "toon": "journalistiek"
+   }
+  },
+  {
+   "id": "04-rauw",
+   "naam": "Rauw",
+   "assen": {
+    "grond": "felle kleur",
+    "kleur": "zuurgeel, zwart, wit",
+    "letter": "extra vet en typemachine",
+    "beweging": 3,
+    "dichtheid": 4,
+    "vorm": "hoekig, dikke rand, harde schaduw",
+    "beeld": "grove tekening, stickers",
+    "indeling": "gestapeld en scheef",
+    "toon": "brutaal"
+   }
+  },
+  {
+   "id": "05-productkaarten",
+   "naam": "Productkaarten",
+   "assen": {
+    "grond": "licht",
+    "kleur": "koel grijswit met kobalt",
+    "letter": "vriendelijke schreefloze",
+    "beweging": 2,
+    "dichtheid": 3,
+    "vorm": "grote ronde hoeken",
+    "beeld": "gerenderd product en mini-interfaces",
+    "indeling": "tegels (bento)",
+    "toon": "technisch vriendelijk"
+   }
+  },
+  {
+   "id": "06-papierknipsel",
+   "naam": "Papierknipsel",
+   "assen": {
+    "grond": "gekleurd",
+    "kleur": "veel volle kleuren",
+    "letter": "ronde vriendelijke vette",
+    "beweging": 2,
+    "dichtheid": 2,
+    "vorm": "organisch",
+    "beeld": "geknipte illustratie",
+    "indeling": "vrij, golvende secties",
+    "toon": "warm en speels"
+   }
+  },
+  {
+   "id": "07-apparaat",
+   "naam": "Apparaat",
+   "assen": {
+    "grond": "licht",
+    "kleur": "lichtgrijs, zwart, oranje",
+    "letter": "kleine technische schreefloze en mono",
+    "beweging": 2,
+    "dichtheid": 4,
+    "vorm": "hard met kleine rondingen",
+    "beeld": "bedienbaar paneel",
+    "indeling": "paneel met modules",
+    "toon": "ingenieursmatig"
+   }
+  },
+  {
+   "id": "08-stille-kamer",
+   "naam": "Stille kamer",
+   "assen": {
+    "grond": "licht",
+    "kleur": "papierwit, grijs, één stip vermiljoen",
+    "letter": "fijne Japanse schreef",
+    "beweging": 1,
+    "dichtheid": 1,
+    "vorm": "leeg, dunne lijnen",
+    "beeld": "één klein, precies beeld",
+    "indeling": "extreem ruim, verticale tekst",
+    "toon": "stil"
+   }
+  },
+  {
+   "id": "09-bewegende-letters",
+   "naam": "Bewegende letters",
+   "assen": {
+    "grond": "felle kleur",
+    "kleur": "lila en oranjerood",
+    "letter": "variabele letter, extreem",
+    "beweging": 4,
+    "dichtheid": 2,
+    "vorm": "scherp, vlak",
+    "beeld": "alleen letters",
+    "indeling": "schermvullende woorden",
+    "toon": "luid"
+   }
+  },
+  {
+   "id": "10-zeventig",
+   "naam": "Zeventig",
+   "assen": {
+    "grond": "warm gekleurd",
+    "kleur": "bruin, oranje, oker, crème",
+    "letter": "dikke retro schrijfletter",
+    "beweging": 2,
+    "dichtheid": 3,
+    "vorm": "rond, gestreept",
+    "beeld": "zonnestralen en strepen",
+    "indeling": "banden en bogen",
+    "toon": "nostalgisch vrolijk"
+   }
+  },
+  {
+   "id": "11-tuin",
+   "naam": "Tuin",
+   "assen": {
+    "grond": "gekleurd, natuur",
+    "kleur": "diepgroen, mos, zachtroze",
+    "letter": "zachte schreef",
+    "beweging": 2,
+    "dichtheid": 2,
+    "vorm": "organisch",
+    "beeld": "gelaagd landschap",
+    "indeling": "landschap door de pagina",
+    "toon": "rustig en natuurlijk"
+   }
+  },
+  {
+   "id": "12-blauwdruk",
+   "naam": "Blauwdruk",
+   "assen": {
+    "grond": "gekleurd, blauw",
+    "kleur": "blauwdrukblauw met wit",
+    "letter": "smalle technische",
+    "beweging": 3,
+    "dichtheid": 4,
+    "vorm": "lijntekening",
+    "beeld": "explosietekening",
+    "indeling": "technisch tekenblad",
+    "toon": "technisch, eerlijk"
+   }
+  },
+  {
+   "id": "13-speelgoed",
+   "naam": "Speelgoed",
+   "assen": {
+    "grond": "pastel",
+    "kleur": "mint, roze, botergeel, lavendel",
+    "letter": "ronde dikke",
+    "beweging": 4,
+    "dichtheid": 2,
+    "vorm": "opgeblazen rond",
+    "beeld": "3D-achtig kleispeelgoed",
+    "indeling": "speelveld",
+    "toon": "vrolijk"
+   }
+  },
+  {
+   "id": "14-lichtglas",
+   "naam": "Lichtglas",
+   "assen": {
+    "grond": "licht verloop",
+    "kleur": "perzik, lila, ijsblauw",
+    "letter": "moderne geometrische",
+    "beweging": 3,
+    "dichtheid": 2,
+    "vorm": "glas, ronde hoeken",
+    "beeld": "vloeiend licht",
+    "indeling": "zwevende panelen",
+    "toon": "toekomstgericht"
+   }
+  },
+  {
+   "id": "15-modeblad",
+   "naam": "Modeblad",
+   "assen": {
+    "grond": "licht",
+    "kleur": "wit, zwart, bordeaux",
+    "letter": "grote sierlijke schreef, cursief",
+    "beweging": 2,
+    "dichtheid": 2,
+    "vorm": "scherp",
+    "beeld": "stilleven in vlakken",
+    "indeling": "tijdschrift, asymmetrisch, zijwaarts",
+    "toon": "modieus"
+   }
+  },
+  {
+   "id": "16-bauhaus",
+   "naam": "Bauhaus",
+   "assen": {
+    "grond": "licht",
+    "kleur": "rood, blauw, geel, zwart",
+    "letter": "geometrische schreefloze",
+    "beweging": 3,
+    "dichtheid": 3,
+    "vorm": "cirkel, vierkant, driehoek",
+    "beeld": "geometrische compositie",
+    "indeling": "mozaïek van vlakken",
+    "toon": "energiek en ordelijk"
+   }
+  },
+  {
+   "id": "17-een-dag",
+   "naam": "Eén dag",
+   "assen": {
+    "grond": "verandert van licht naar donker",
+    "kleur": "luchtkleuren van ochtend tot nacht",
+    "letter": "heldere moderne schreefloze",
+    "beweging": 4,
+    "dichtheid": 1,
+    "vorm": "zacht, filmisch",
+    "beeld": "filmisch landschap",
+    "indeling": "schermvullend scrollverhaal",
+    "toon": "verhalend"
+   }
+  },
+  {
+   "id": "18-risodruk",
+   "naam": "Risodruk",
+   "assen": {
+    "grond": "papier",
+    "kleur": "fluorroze, blauwgroen, geel, overdruk",
+    "letter": "dikke grappige",
+    "beweging": 2,
+    "dichtheid": 3,
+    "vorm": "korrelig, onregelmatig",
+    "beeld": "zeefdrukillustratie met raster",
+    "indeling": "affiche en zine",
+    "toon": "eigenzinnig"
+   }
+  },
+  {
+   "id": "19-pixelbureau",
+   "naam": "Pixelbureau",
+   "assen": {
+    "grond": "gekleurd",
+    "kleur": "zeegroen, lichtgrijs, helderblauw",
+    "letter": "pixelletter",
+    "beweging": 2,
+    "dichtheid": 4,
+    "vorm": "pixels, vensters",
+    "beeld": "pixelkunst",
+    "indeling": "vensters op een bureaublad",
+    "toon": "nostalgisch en grappig"
+   }
+  },
+  {
+   "id": "20-een-kleur",
+   "naam": "Eén kleur",
+   "assen": {
+    "grond": "gekleurd, warm",
+    "kleur": "alles in terracotta",
+    "letter": "rustige schreefloze, licht",
+    "beweging": 1,
+    "dichtheid": 2,
+    "vorm": "bogen en volumes",
+    "beeld": "architectuur met licht en schaduw",
+    "indeling": "ruim, grote volumes",
+    "toon": "kalm en warm"
+   }
+  }
+ ]
+}

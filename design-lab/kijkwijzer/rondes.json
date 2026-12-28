@@ -1,0 +1,740 @@
+[
+ {
+  "ronde": "01",
+  "sites": [
+   {
+    "id": "01-zwitsers",
+    "naam": "Zwitsers raster"
+   },
+   {
+    "id": "02-avondsalon",
+    "naam": "Avondsalon"
+   },
+   {
+    "id": "03-ochtendkrant",
+    "naam": "Ochtendkrant"
+   },
+   {
+    "id": "04-rauw",
+    "naam": "Rauw"
+   },
+   {
+    "id": "05-productkaarten",
+    "naam": "Productkaarten"
+   },
+   {
+    "id": "06-papierknipsel",
+    "naam": "Papierknipsel"
+   },
+   {
+    "id": "07-apparaat",
+    "naam": "Apparaat"
+   },
+   {
+    "id": "08-stille-kamer",
+    "naam": "Stille kamer"
+   },
+   {
+    "id": "09-bewegende-letters",
+    "naam": "Bewegende letters"
+   },
+   {
+    "id": "10-zeventig",
+    "naam": "Zeventig"
+   },
+   {
+    "id": "11-tuin",
+    "naam": "Tuin"
+   },
+   {
+    "id": "12-blauwdruk",
+    "naam": "Blauwdruk"
+   },
+   {
+    "id": "13-speelgoed",
+    "naam": "Speelgoed"
+   },
+   {
+    "id": "14-lichtglas",
+    "naam": "Lichtglas"
+   },
+   {
+    "id": "15-modeblad",
+    "naam": "Modeblad"
+   },
+   {
+    "id": "16-bauhaus",
+    "naam": "Bauhaus"
+   },
+   {
+    "id": "17-een-dag",
+    "naam": "Eén dag"
+   },
+   {
+    "id": "18-risodruk",
+    "naam": "Risodruk"
+   },
+   {
+    "id": "19-pixelbureau",
+    "naam": "Pixelbureau"
+   },
+   {
+    "id": "20-een-kleur",
+    "naam": "Eén kleur"
+   }
+  ]
+ },
+ {
+  "ronde": "02",
+  "sites": [
+   {
+    "id": "01-lichtkamer",
+    "naam": "Lichtkamer",
+    "voorspeld": 5
+   },
+   {
+    "id": "02-kas",
+    "naam": "Kas",
+    "voorspeld": 3
+   },
+   {
+    "id": "03-marktplein",
+    "naam": "Marktplein",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "04-duinen",
+    "naam": "Duinen",
+    "voorspeld": 4
+   },
+   {
+    "id": "05-muur-en-blad",
+    "naam": "Muur en blad",
+    "voorspeld": 3
+   },
+   {
+    "id": "06-waterlicht",
+    "naam": "Waterlicht",
+    "voorspeld": 4
+   },
+   {
+    "id": "07-prikbord",
+    "naam": "Prikbord",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "08-avondsteen",
+    "naam": "Avondsteen",
+    "voorspeld": 3
+   },
+   {
+    "id": "09-vlakken",
+    "naam": "Vlakken",
+    "voorspeld": 3
+   },
+   {
+    "id": "10-glazen-huis",
+    "naam": "Glazen huis",
+    "voorspeld": 4
+   },
+   {
+    "id": "11-nevel",
+    "naam": "Nevel",
+    "voorspeld": 4
+   },
+   {
+    "id": "12-twee-zonnen",
+    "naam": "Twee zonnen",
+    "voorspeld": 3
+   },
+   {
+    "id": "13-schaduwspel",
+    "naam": "Schaduwspel",
+    "voorspeld": 4
+   },
+   {
+    "id": "14-zijde",
+    "naam": "Zijde",
+    "voorspeld": 4
+   },
+   {
+    "id": "15-binnenplaats",
+    "naam": "Binnenplaats",
+    "voorspeld": 5
+   },
+   {
+    "id": "16-grand-theatre",
+    "naam": "Grand théâtre",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "17-open-lucht",
+    "naam": "Open lucht",
+    "voorspeld": 3
+   },
+   {
+    "id": "18-zachte-vorm",
+    "naam": "Zachte vorm",
+    "voorspeld": 4
+   },
+   {
+    "id": "19-zonneschijf",
+    "naam": "Zonneschijf",
+    "voorspeld": 4
+   },
+   {
+    "id": "20-kustlijn",
+    "naam": "Kustlijn",
+    "voorspeld": 4
+   }
+  ]
+ },
+ {
+  "ronde": "03",
+  "sites": [
+   {
+    "id": "01-vuurtoren",
+    "naam": "Vuurtoren",
+    "voorspeld": 5
+   },
+   {
+    "id": "02-luchtkussen",
+    "naam": "Luchtkussen",
+    "voorspeld": 4
+   },
+   {
+    "id": "03-tegels",
+    "naam": "Tegels",
+    "voorspeld": 3
+   },
+   {
+    "id": "04-schrijftafel",
+    "naam": "Schrijftafel",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "05-prisma",
+    "naam": "Prisma",
+    "voorspeld": 4
+   },
+   {
+    "id": "06-kleurdoos",
+    "naam": "Kleurdoos",
+    "voorspeld": 4
+   },
+   {
+    "id": "07-postkantoor",
+    "naam": "Postkantoor",
+    "voorspeld": 5
+   },
+   {
+    "id": "08-vertrekhal",
+    "naam": "Vertrekhal",
+    "voorspeld": 3
+   },
+   {
+    "id": "09-zwerm",
+    "naam": "Zwerm",
+    "voorspeld": 4
+   },
+   {
+    "id": "10-papiervlucht",
+    "naam": "Papiervlucht",
+    "voorspeld": 4
+   },
+   {
+    "id": "11-beeldscherm",
+    "naam": "Beeldscherm",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "12-geschilderd",
+    "naam": "Geschilderd",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-bureaublad",
+    "naam": "Bureaublad",
+    "voorspeld": 4
+   },
+   {
+    "id": "14-kobalt",
+    "naam": "Kobalt",
+    "voorspeld": 4
+   },
+   {
+    "id": "15-chroom",
+    "naam": "Chroom",
+    "voorspeld": 3
+   },
+   {
+    "id": "16-knikkerbaan",
+    "naam": "Knikkerbaan",
+    "voorspeld": 5
+   },
+   {
+    "id": "17-formulier",
+    "naam": "Formulier",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "18-linnen",
+    "naam": "Linnen",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "19-inktlijn",
+    "naam": "Inktlijn",
+    "voorspeld": 3
+   },
+   {
+    "id": "20-nachtploeg",
+    "naam": "Nachtploeg",
+    "voorspeld": 4
+   }
+  ]
+ },
+ {
+  "ronde": "04",
+  "sites": [
+   {
+    "id": "01-mozaiek",
+    "naam": "Mozaïek",
+    "voorspeld": 5
+   },
+   {
+    "id": "02-hoogtelijnen",
+    "naam": "Hoogtelijnen",
+    "voorspeld": 4
+   },
+   {
+    "id": "03-sierglas",
+    "naam": "Sierglas",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "04-stadskaart",
+    "naam": "Stadskaart",
+    "voorspeld": 4
+   },
+   {
+    "id": "05-uitzending",
+    "naam": "Uitzending",
+    "voorspeld": 3
+   },
+   {
+    "id": "06-cijferwerk",
+    "naam": "Cijferwerk",
+    "voorspeld": 5
+   },
+   {
+    "id": "07-trappen",
+    "naam": "Trappen",
+    "voorspeld": 4
+   },
+   {
+    "id": "08-balans",
+    "naam": "Balans",
+    "voorspeld": 5
+   },
+   {
+    "id": "09-commando",
+    "naam": "Commando",
+    "voorspeld": 4
+   },
+   {
+    "id": "10-klare-lijn",
+    "naam": "Klare lijn",
+    "voorspeld": 4
+   },
+   {
+    "id": "11-steentjes",
+    "naam": "Steentjes",
+    "voorspeld": 4
+   },
+   {
+    "id": "12-wissel",
+    "naam": "Wissel",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-vouwblad",
+    "naam": "Vouwblad",
+    "voorspeld": 5
+   },
+   {
+    "id": "14-vilt",
+    "naam": "Vilt",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "15-strepen",
+    "naam": "Strepen",
+    "voorspeld": 4
+   },
+   {
+    "id": "16-blokjes",
+    "naam": "Blokjes",
+    "voorspeld": 5
+   },
+   {
+    "id": "17-kermis",
+    "naam": "Kermis",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "18-raamwerk",
+    "naam": "Raamwerk",
+    "voorspeld": 4
+   },
+   {
+    "id": "19-lagen",
+    "naam": "Lagen",
+    "voorspeld": 5
+   },
+   {
+    "id": "20-leesblad",
+    "naam": "Leesblad",
+    "voorspeld": 2,
+    "tegenproef": true
+   }
+  ]
+ },
+ {
+  "ronde": "05",
+  "sites": [
+   {
+    "id": "01-etages",
+    "naam": "Etages",
+    "voorspeld": 4
+   },
+   {
+    "id": "02-plattegrond",
+    "naam": "Plattegrond",
+    "voorspeld": 5
+   },
+   {
+    "id": "03-wand",
+    "naam": "Wand",
+    "voorspeld": 5
+   },
+   {
+    "id": "04-grootboek",
+    "naam": "Grootboek",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "05-cockpit",
+    "naam": "Cockpit",
+    "voorspeld": 4
+   },
+   {
+    "id": "06-koers",
+    "naam": "Koers",
+    "voorspeld": 3
+   },
+   {
+    "id": "07-moestuin",
+    "naam": "Moestuin",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "08-vraagbaak",
+    "naam": "Vraagbaak",
+    "voorspeld": 3
+   },
+   {
+    "id": "09-rekenblad",
+    "naam": "Rekenblad",
+    "voorspeld": 3
+   },
+   {
+    "id": "10-nachtwand",
+    "naam": "Nachtwand",
+    "voorspeld": 4
+   },
+   {
+    "id": "11-stroom",
+    "naam": "Stroom",
+    "voorspeld": 4
+   },
+   {
+    "id": "12-oppervlak",
+    "naam": "Oppervlak",
+    "voorspeld": 3
+   },
+   {
+    "id": "13-montage",
+    "naam": "Montage",
+    "voorspeld": 4
+   },
+   {
+    "id": "14-wolk",
+    "naam": "Wolk",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "15-ringen",
+    "naam": "Ringen",
+    "voorspeld": 3
+   },
+   {
+    "id": "16-kristal",
+    "naam": "Kristal",
+    "voorspeld": 4
+   },
+   {
+    "id": "17-vensters",
+    "naam": "Vensters",
+    "voorspeld": 4
+   },
+   {
+    "id": "18-beheer",
+    "naam": "Beheer",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "19-weekrooster",
+    "naam": "Weekrooster",
+    "voorspeld": 3
+   },
+   {
+    "id": "20-punten",
+    "naam": "Punten",
+    "voorspeld": 4
+   }
+  ]
+ },
+ {
+  "ronde": "06",
+  "sites": [
+   {
+    "id": "01-helder",
+    "naam": "Helder",
+    "voorspeld": 4
+   },
+   {
+    "id": "02-kader",
+    "naam": "Kader",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "03-raam",
+    "naam": "Raam",
+    "voorspeld": 5
+   },
+   {
+    "id": "04-limoen",
+    "naam": "Limoen",
+    "voorspeld": 4
+   },
+   {
+    "id": "05-rail",
+    "naam": "Rail",
+    "voorspeld": 3
+   },
+   {
+    "id": "06-hemel",
+    "naam": "Hemel",
+    "voorspeld": 4
+   },
+   {
+    "id": "07-glas",
+    "naam": "Glas",
+    "voorspeld": 4
+   },
+   {
+    "id": "08-flank",
+    "naam": "Flank",
+    "voorspeld": 4
+   },
+   {
+    "id": "09-saldo",
+    "naam": "Saldo",
+    "voorspeld": 4
+   },
+   {
+    "id": "10-avond",
+    "naam": "Avond",
+    "voorspeld": 3
+   },
+   {
+    "id": "11-dok",
+    "naam": "Dok",
+    "voorspeld": 3
+   },
+   {
+    "id": "12-lijn",
+    "naam": "Lijn",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-zilver",
+    "naam": "Zilver",
+    "voorspeld": 3
+   },
+   {
+    "id": "14-meldkamer",
+    "naam": "Meldkamer",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "15-kleurkaart",
+    "naam": "Kleurkaart",
+    "voorspeld": 3
+   },
+   {
+    "id": "16-vlak",
+    "naam": "Vlak",
+    "voorspeld": 4
+   },
+   {
+    "id": "17-drieluik",
+    "naam": "Drieluik",
+    "voorspeld": 4
+   },
+   {
+    "id": "18-horizon",
+    "naam": "Horizon",
+    "voorspeld": 4
+   },
+   {
+    "id": "19-linde",
+    "naam": "Linde",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "20-pluim",
+    "naam": "Pluim",
+    "voorspeld": 2,
+    "tegenproef": true
+   }
+  ]
+ },
+ {
+  "ronde": "07",
+  "sites": [
+   {
+    "id": "01-stapel",
+    "naam": "Stapel",
+    "voorspeld": 4
+   },
+   {
+    "id": "02-blad",
+    "naam": "Blad",
+    "voorspeld": 5
+   },
+   {
+    "id": "03-spoor",
+    "naam": "Spoor",
+    "voorspeld": 3
+   },
+   {
+    "id": "04-kantoor",
+    "naam": "Kantoor",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "05-diep",
+    "naam": "Diep",
+    "voorspeld": 4
+   },
+   {
+    "id": "06-uurwerk",
+    "naam": "Uurwerk",
+    "voorspeld": 4
+   },
+   {
+    "id": "07-potlood",
+    "naam": "Potlood",
+    "voorspeld": 1,
+    "tegenproef": true
+   },
+   {
+    "id": "08-draad",
+    "naam": "Draad",
+    "voorspeld": 4
+   },
+   {
+    "id": "09-haver",
+    "naam": "Haver",
+    "voorspeld": 2,
+    "tegenproef": true
+   },
+   {
+    "id": "10-atelier",
+    "naam": "Atelier",
+    "voorspeld": 5
+   },
+   {
+    "id": "11-notering",
+    "naam": "Notering",
+    "voorspeld": 3
+   },
+   {
+    "id": "12-schuif",
+    "naam": "Schuif",
+    "voorspeld": 4
+   },
+   {
+    "id": "13-paneel",
+    "naam": "Paneel",
+    "voorspeld": 5
+   },
+   {
+    "id": "14-spectrum",
+    "naam": "Spectrum",
+    "voorspeld": 4
+   },
+   {
+    "id": "15-tachtig",
+    "naam": "Tachtig",
+    "voorspeld": 4
+   },
+   {
+    "id": "16-kern",
+    "naam": "Kern",
+    "voorspeld": 4
+   },
+   {
+    "id": "17-contrast",
+    "naam": "Contrast",
+    "voorspeld": 3
+   },
+   {
+    "id": "18-bundel",
+    "naam": "Bundel",
+    "voorspeld": 4
+   },
+   {
+    "id": "19-weergave",
+    "naam": "Weergave",
+    "voorspeld": 3
+   },
+   {
+    "id": "20-sprong",
+    "naam": "Sprong",
+    "voorspeld": 2,
+    "tegenproef": true
+   }
+  ]
+ }
+]

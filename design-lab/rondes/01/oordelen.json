@@ -1,0 +1,87 @@
+{
+ "ronde": "01",
+ "schaal": "1 lelijk, 2 niet echt, 3 gaat wel, 4 mooi, 5 prachtig",
+ "opmerking": "Alleen cijfers. Geen oordelen per onderdeel en geen toelichting gegeven. De ronde is in ongeveer twee minuten beoordeeld, dus dit is vooral de eerste indruk.",
+ "oordelen": [
+  {
+   "site": "01-zwitsers",
+   "cijfer": 3
+  },
+  {
+   "site": "02-avondsalon",
+   "cijfer": 1
+  },
+  {
+   "site": "03-ochtendkrant",
+   "cijfer": 2
+  },
+  {
+   "site": "04-rauw",
+   "cijfer": 2
+  },
+  {
+   "site": "05-productkaarten",
+   "cijfer": 3
+  },
+  {
+   "site": "06-papierknipsel",
+   "cijfer": 2
+  },
+  {
+   "site": "07-apparaat",
+   "cijfer": 3
+  },
+  {
+   "site": "08-stille-kamer",
+   "cijfer": 3
+  },
+  {
+   "site": "09-bewegende-letters",
+   "cijfer": 1
+  },
+  {
+   "site": "10-zeventig",
+   "cijfer": 2
+  },
+  {
+   "site": "11-tuin",
+   "cijfer": 2
+  },
+  {
+   "site": "12-blauwdruk",
+   "cijfer": 3
+  },
+  {
+   "site": "13-speelgoed",
+   "cijfer": 3
+  },
+  {
+   "site": "14-lichtglas",
+   "cijfer": 4
+  },
+  {
+   "site": "15-modeblad",
+   "cijfer": 3
+  },
+  {
+   "site": "16-bauhaus",
+   "cijfer": 2
+  },
+  {
+   "site": "17-een-dag",
+   "cijfer": 4
+  },
+  {
+   "site": "18-risodruk",
+   "cijfer": 2
+  },
+  {
+   "site": "19-pixelbureau",
+   "cijfer": 2
+  },
+  {
+   "site": "20-een-kleur",
+   "cijfer": 4
+  }
+ ]
+}

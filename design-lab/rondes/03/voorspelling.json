@@ -1,0 +1,228 @@
+{
+ "ronde": 3,
+ "vastgelegd": "voor het bouwen en voor het beoordelen",
+ "schaal": "0 lelijk tot 5 prachtig, per onderdeel en voor het geheel",
+ "sites": [
+  {
+   "id": "01-vuurtoren",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Heldere blauwe lucht en zee van Kustlijn, met een echt ding en een duidelijk verhaal van nacht naar ochtend."
+  },
+  {
+   "id": "02-luchtkussen",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Opgeblazen glanzende vormen: nieuw, maar wel tastbaar en met kleuren als Zijde op wit."
+  },
+  {
+   "id": "03-tegels",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 2,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Moderne productstijl met een felle accentkleur. Indeling en letter zullen passen, limoen is een gok."
+  },
+  {
+   "id": "04-schrijftafel",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 1,
+   "letter": 1,
+   "beweging": 1,
+   "indeling": 3,
+   "beeld": 2,
+   "waarom": "Bruin, warm, klassiek en schreef. Zelfde familie als Avondsalon en Ochtendkrant."
+  },
+  {
+   "id": "05-prisma",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Wit met helder gekleurd licht, zoals Zijde, maar met een glazen ding dat je kunt vastpakken."
+  },
+  {
+   "id": "06-kleurdoos",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Tweeling van Kobalt met vier heldere kleuren. Laat zien of meer kleuren beter is dan één.",
+   "tweeling_van": "14-kobalt"
+  },
+  {
+   "id": "07-postkantoor",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 5,
+   "beeld": 5,
+   "waarom": "Het glazen huis dat een 5 kreeg, in helder blauw en wit en met meer te zien. De directste test of ik goed zit."
+  },
+  {
+   "id": "08-vertrekhal",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 2,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Bewegwijzering en klapborden: grafisch, geel en zwart. Nieuw, met een duidelijke rol voor beweging."
+  },
+  {
+   "id": "09-zwerm",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Duizenden deeltjes op wit die samen voorwerpen vormen. Nieuw, met beweging als hoofdzaak en kleuren van blauw naar koraal."
+  },
+  {
+   "id": "10-papiervlucht",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Wit papier met scherpe schaduwen op helder blauw. Tastbaar, luchtig en met beweging die een rol heeft."
+  },
+  {
+   "id": "11-beeldscherm",
+   "soort": "tegenproef",
+   "cijfer": 1,
+   "kleur": 1,
+   "letter": 1,
+   "beweging": 2,
+   "indeling": 2,
+   "beeld": 2,
+   "waarom": "Groen op zwart met schrijfmachineletters. Technisch, retro en hard. Zelfde familie als Pixelbureau."
+  },
+  {
+   "id": "12-geschilderd",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Een geschilderd landschap als uit een tekenfilm: heldere lucht, veel sfeer. Nieuw, met kleuren in de goede hoek."
+  },
+  {
+   "id": "13-bureaublad",
+   "soort": "nieuw",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "De site is een computerscherm met vensters die opruimen. Nieuw, speels en modern, met helder blauw."
+  },
+  {
+   "id": "14-kobalt",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 3,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "De zachte vormen die een 5 kregen, met één helder blauw in plaats van terracotta."
+  },
+  {
+   "id": "15-chroom",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 2,
+   "letter": 4,
+   "beweging": 3,
+   "indeling": 4,
+   "beeld": 3,
+   "waarom": "Vloeibaar metaal en bijna geen kleur. Nieuw. Laat zien of het zonder kleur kan."
+  },
+  {
+   "id": "16-knikkerbaan",
+   "soort": "bouwen",
+   "cijfer": 5,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 5,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Tastbaar, veel beweging met een duidelijke rol, en heldere kleuren op wit en lichtblauw."
+  },
+  {
+   "id": "17-formulier",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 1,
+   "letter": 2,
+   "beweging": 1,
+   "indeling": 2,
+   "beeld": 1,
+   "waarom": "Vol, plat en ambtelijk, met kleine letters en flets papier. Geen beeld om vast te pakken."
+  },
+  {
+   "id": "18-linnen",
+   "soort": "tegenproef",
+   "cijfer": 2,
+   "kleur": 1,
+   "letter": 2,
+   "beweging": 2,
+   "indeling": 3,
+   "beeld": 1,
+   "waarom": "Rustig en smaakvol, maar beige, abstract en met de letter die steeds afviel. Test de nieuwe inzichten, niet de oude."
+  },
+  {
+   "id": "19-inktlijn",
+   "soort": "nieuw",
+   "cijfer": 3,
+   "kleur": 3,
+   "letter": 3,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 4,
+   "waarom": "Eén getekende lijn die het verhaal vertelt. Nieuw: getekend in plaats van 3D, met heel weinig kleur."
+  },
+  {
+   "id": "20-nachtploeg",
+   "soort": "bouwen",
+   "cijfer": 4,
+   "kleur": 4,
+   "letter": 4,
+   "beweging": 4,
+   "indeling": 4,
+   "beeld": 5,
+   "waarom": "Donker mocht bij Avondsteen. Nu in diepblauw met warm licht en een rijk 3D-tafereel."
+  }
+ ]
+}
