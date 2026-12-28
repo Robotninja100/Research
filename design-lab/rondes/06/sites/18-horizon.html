@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuchter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--inkt:#0e1b33;--grijs:#596884;--grond:#f4f7fb;--lijn:#e3e9f3;--blauw:#2563eb;--diep:#17408f;--zacht:#eaf1fd;--zon:#ff7a1a;--r:12px;--g:16px;--menu:224px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--grond)}
+body{font:400 15px/1.45 Outfit,system-ui,sans-serif;color:var(--inkt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--blauw);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+nav{position:fixed;inset:0 auto 0 0;width:var(--menu);background:#fff;border-right:1px solid var(--lijn);display:flex;flex-direction:column;padding:18px 14px;gap:2px;overflow-y:auto;z-index:30}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.02em;padding:0 10px 22px}
+.logo svg{width:28px;height:28px;flex:none}
+nav button{display:flex;align-items:center;gap:11px;width:100%;height:40px;flex:none;padding:0 12px;border-radius:8px;font-weight:500;color:#33425f;transition:background .15s}
+nav button:hover{background:var(--zacht)}
+nav button:active{background:#dbe7fb}
+nav button[aria-current=page],nav button[aria-pressed=true]{background:var(--diep);color:#fff}
+nav .n{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--grijs)}
+nav button[aria-current] .n,nav button[aria-pressed=true] .n{color:#fff}
+nav .tel{background:var(--zon);color:var(--inkt)!important;font-weight:600;min-width:22px;height:20px;border-radius:6px;display:grid;place-items:center}
+nav h2{font-size:13px;font-weight:500;color:var(--grijs);padding:22px 12px 8px}
+nav .af{height:34px;font-weight:400}
+.klant{margin-top:auto;padding:14px 12px 2px;border-top:1px solid var(--lijn);font-size:14px;color:var(--grijs)}
+.klant b{display:block;color:var(--inkt);font-weight:600}
+
+.werk{margin-left:var(--menu);position:relative;min-height:100vh;padding-bottom:32px}
+.kop{position:absolute;left:0;right:0;top:0;height:270px;overflow:hidden;background:linear-gradient(#cfe6ff,#fff 82%)}
+.kop svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kop .op{animation:op .9s cubic-bezier(.2,.8,.2,1) backwards}
+.kop .op2{animation-duration:1.15s}.kop .op3{animation-duration:1.4s}
+@keyframes op{from{transform:translateY(46px)}}
+.kop .as{font-size:13px;fill:#fff;font-weight:500}
+.kop .punt{cursor:default;outline:0}
+.kop .punt circle.p{fill:#fff;stroke:var(--diep);stroke-width:2}
+.kop .punt:hover circle.p,.kop .punt:focus-visible circle.p{fill:var(--zon);stroke:#fff}
+.werk[data-scherm=taken] .kop,.werk[data-scherm=wacht] .kop{height:190px}
+
+header{position:relative;height:64px;display:flex;align-items:center;gap:14px;padding:0 24px;z-index:20}
+.kruimel{display:flex;gap:8px;color:var(--grijs);white-space:nowrap}
+.kruimel b{color:var(--inkt);font-weight:600}
+.zoek{margin-left:auto;width:290px;height:38px;display:flex;align-items:center;gap:9px;padding:0 12px;background:#fff;border-radius:9px;box-shadow:0 1px 2px #17408f26;color:var(--grijs)}
+.zoek:focus-within{box-shadow:0 0 0 2px var(--blauw)}
+.zoek input{border:0;outline:0;background:none;width:100%;min-width:0;color:var(--inkt)}
+.zoek input::placeholder{color:var(--grijs)}
+.knop-i{width:38px;height:38px;display:grid;place-items:center;background:#fff;border-radius:9px;box-shadow:0 1px 2px #17408f26;flex:none;position:relative}
+.knop-i:hover{background:var(--zacht)}.knop-i:active{background:#dbe7fb}
+.knop-i[aria-expanded=true]{background:var(--diep);color:#fff}
+.stip{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--zon);border:1.5px solid #fff}
+.ik{display:flex;align-items:center;gap:9px;font-weight:500;white-space:nowrap;background:#fff;height:38px;padding:0 12px 0 5px;border-radius:9px;box-shadow:0 1px 2px #17408f26}
+.ik i{font-style:normal;width:28px;height:28px;border-radius:7px;background:var(--diep);color:#fff;display:grid;place-items:center;font-size:13px}
+#menuknop{display:none;width:auto;padding:0 12px;gap:7px;grid-auto-flow:column;font-weight:500}
+.pop{position:absolute;top:58px;right:24px;width:340px;background:#fff;border-radius:var(--r);box-shadow:0 12px 36px #0e1b3330,0 0 0 1px var(--lijn);padding:20px;animation:in .2s ease backwards}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+
+main{position:relative;padding:0 24px}
+main{pointer-events:none}main>section>:not(.titel){pointer-events:auto}
+.titel{height:162px;padding-top:6px;pointer-events:none}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.titel p{color:#3d4d6c}
+[data-s=taken] .titel,[data-s=wacht] .titel{height:90px}
+
+.kaart{background:#fff;border-radius:var(--r);box-shadow:0 1px 2px #0e1b3314,0 0 0 1px #0e1b330d;padding:20px 22px;min-width:0}
+h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.sub{font-size:14px;color:var(--grijs)}
+.feiten{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g)}
+.feit{position:relative;padding:18px 22px 16px;box-shadow:0 8px 20px -10px #0e1b3366,0 0 0 1px #0e1b330d}
+.feit .naam{color:var(--grijs);font-weight:500}
+.feit .get{display:block;font-size:38px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.feit .get small{font-size:17px;font-weight:500;letter-spacing:0;color:var(--grijs);margin-left:6px}
+.feit .d{font-size:14px;color:var(--grijs)}
+.feit .d b{font-weight:600;color:var(--blauw)}
+.feit>svg{position:absolute;top:18px;right:18px;width:36px;height:36px;padding:8px;border-radius:9px;background:var(--zacht);color:var(--diep)}
+
+.grafieken{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--g);margin-top:var(--g)}
+.graf{display:flex;flex-direction:column;height:314px}
+.gkop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-height:52px}
+.vlak{flex:1;min-height:0;position:relative}
+.vlak svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.voet{border-top:1px solid var(--lijn);padding-top:11px;margin-top:8px;font-size:14px;color:var(--grijs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voet b{color:var(--inkt);font-weight:600}
+.vlak text{font-size:13px;fill:var(--grijs);font-variant-numeric:tabular-nums}
+.vlak text.w{fill:var(--inkt);font-weight:600}
+.vlak line{stroke:#e7edf6;stroke-width:1;shape-rendering:crispEdges}
+.vlak line.nul{stroke:#b9c5da}
+.staaf{outline:0}
+.staaf .l{fill:#4a86f7}.staaf .s{fill:#1d4fbf}
+.staaf:hover .l,.staaf:focus-visible .l{fill:var(--zon)}.staaf:hover .s,.staaf:focus-visible .s{fill:#d95f06}
+.staaf .groei{transform-box:fill-box;transform-origin:50% 100%;animation:gr .6s cubic-bezier(.2,.8,.2,1) backwards}
+.staaf .breed{transform-box:fill-box;transform-origin:0 50%;animation:br .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes gr{from{transform:scaleY(0)}}@keyframes br{from{transform:scaleX(0)}}
+.seg{display:inline-flex;background:var(--grond);padding:3px;border-radius:9px;gap:2px;flex:none}
+.seg button{height:28px;padding:0 10px;border-radius:7px;font-size:14px;font-weight:500;color:var(--grijs);white-space:nowrap}
+.seg button:hover{color:var(--inkt);background:#e8eef8}
+.seg button[aria-pressed=true]{background:#fff;color:var(--inkt);box-shadow:0 1px 3px #0e1b3326}
+
+.onder{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:var(--g);margin-top:var(--g);align-items:start}
+.zij{display:grid;gap:var(--g)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:500;color:var(--grijs);text-align:left;padding:0 8px 8px;border-bottom:1px solid var(--lijn)}
+td{padding:0 8px;height:52px;border-bottom:1px solid var(--lijn)}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.r{text-align:right}
+tbody tr{transition:background .15s;cursor:pointer}tbody tr:hover{background:#f6f9fe}
+td button{font-weight:500}td button:hover{color:var(--blauw)}
+.lbl{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px;border-radius:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.lbl::before{content:"";width:7px;height:7px}
+.Draait{background:#e5eefe;color:#1747b0}.Draait::before{background:var(--blauw);border-radius:50%}
+.Inbouw{background:#fff0e3;color:#8f4100}.Inbouw::before{background:var(--zon);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.Later{background:#eef1f7;color:#47566f}.Later::before{border:1.5px solid #47566f;border-radius:50%}
+.Nietdoen{background:#fff;color:#47566f;box-shadow:inset 0 0 0 1px #d5ddea}.Nietdoen::before{height:2px;background:#47566f}
+.Gepauzeerd{background:#0e1b33;color:#fff}.Gepauzeerd::before{width:8px;border-left:3px solid #fff;border-right:3px solid #fff;height:9px}
+.tijd{list-style:none;margin-top:14px}
+.tijd li{display:grid;grid-template-columns:40px 9px 1fr;gap:10px;font-size:14px;padding-bottom:14px;position:relative}
+.tijd li:last-child{padding-bottom:0}
+.tijd time{color:var(--grijs);font-variant-numeric:tabular-nums}
+.tijd i{width:9px;height:9px;margin-top:6px;background:var(--blauw);transform:rotate(45deg)}
+.tijd li:not(:last-child)::after{content:"";position:absolute;left:54px;top:19px;bottom:1px;width:1px;background:var(--lijn)}
+.verwacht b{display:block;font-size:34px;font-weight:700;letter-spacing:-.025em;margin:6px 0 0;line-height:1.15;font-variant-numeric:tabular-nums}
+.kort button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--lijn);font-size:14px;font-weight:500}
+.kort button:hover{color:var(--blauw)}
+.kort{margin-top:var(--g)}
+@media(min-width:901px){.onder{align-items:stretch}.zij{grid-template-rows:auto 1fr}.kort{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}.kort h3,.kort>p{grid-column:1/-1;margin-bottom:12px}.kort .link{justify-content:flex-start}.kort button:not(.link){background:var(--grond);border:0;border-radius:8px;padding:12px 16px}}
+.kort small{display:block;font-weight:400;color:var(--grijs);font-size:13px}
+.link{display:inline-flex!important;align-items:center;gap:6px;color:var(--blauw);font-weight:600;margin-top:12px;width:auto!important;border:0!important;padding:0!important}
+
+.balk{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 12px;border-radius:8px;background:var(--zacht);color:var(--diep);font-weight:500;font-size:14px}
+.chip:hover{background:#dbe7fb}.chip svg.i{width:14px;height:14px}
+#aantal{margin-left:auto;color:var(--grijs);font-variant-numeric:tabular-nums}
+.rij{display:grid;grid-template-columns:minmax(0,1fr) 170px 120px 130px 20px;align-items:center;gap:12px;width:100%;min-height:48px;border-top:1px solid var(--lijn);transition:background .15s;padding:6px 8px}
+button.rij:hover{background:#f6f9fe}button.rij:active{background:var(--zacht)}
+.rij.hoofd{min-height:32px;font-size:13px;color:var(--grijs);font-weight:500;border:0}
+.rij .nm{font-weight:500}.rij .m{color:var(--grijs);font-variant-numeric:tabular-nums}
+.rij>svg{color:#93a1bb}
+.leeg{padding:48px 0 32px;text-align:center;color:var(--grijs)}
+.leeg b{display:block;color:var(--inkt);font-size:19px;font-weight:600}
+
+.wlijst{display:grid;gap:var(--g);max-width:960px}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}
+.wk h3{font-size:18px}
+.wk .wa{grid-column:1;background:var(--grond);border-radius:8px;padding:10px 14px;margin-top:4px}
+.wk .acties{grid-column:2;grid-row:1/span 3;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:9px;font-weight:600;transition:background .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.hoofdk{background:var(--blauw);color:#fff}.hoofdk:hover{background:#1c52cc}
+.tweede{box-shadow:inset 0 0 0 1px #c9d4e6;background:#fff}.tweede:hover{background:var(--zacht)}
+.uit{animation:schuif .35s ease backwards}
+@keyframes schuif{from{opacity:0;transform:translateX(24px)}}
+.klaar{margin-bottom:var(--g);max-width:960px;display:flex;gap:14px;align-items:center}
+.klaar svg.i{width:40px;height:40px;padding:9px;border-radius:9px;background:var(--diep);color:#fff}
+
+.scherm{position:fixed;inset:0;background:#0e1b3355;z-index:40;animation:dof .25s backwards}
+@keyframes dof{from{opacity:0}}
+.paneel{position:absolute;inset:0 0 0 auto;width:min(420px,100%);background:#fff;padding:24px 28px;overflow-y:auto;box-shadow:-16px 0 40px #0e1b3326;animation:rechts .35s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rechts{from{transform:translateX(100%)}}
+.paneel h2{font-size:25px;font-weight:700;letter-spacing:-.02em;margin:14px 0 10px;line-height:1.2}
+.pkop{display:flex;justify-content:space-between;align-items:center;color:var(--grijs)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--lijn);border-block:1px solid var(--lijn);margin:20px 0}
+dl div{background:#fff;padding:12px 0}dl div:nth-child(even){padding-left:16px}
+dt{font-size:13px;color:var(--grijs)}dd{font-size:21px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.paneel .vlak{height:150px;flex:none;margin-top:8px}
+.paneel .btn{width:100%;margin-top:22px}
+
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--inkt);color:#fff;border-radius:8px;padding:7px 11px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 6px 16px #0e1b3340}
+#tip b{display:block;font-size:16px;font-weight:600}
+
+@media(min-width:1600px){.onder{grid-template-columns:minmax(0,1fr) 400px}:root{--g:20px}}
+@media(max-width:1150px){.grafieken{grid-template-columns:1fr 1fr}.graf:first-child{grid-column:1/-1}.onder{grid-template-columns:1fr}.feit>svg{display:none}}
+@media(max-width:900px){
+ nav{transform:translateX(-105%);transition:transform .25s,visibility .25s;visibility:hidden;width:260px}
+ nav.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0e1b3355}
+ .werk{margin-left:0}#menuknop{display:grid}.kruimel,.ik span{display:none}.ik{padding:0 5px}
+ .zoek{width:auto;flex:1}
+ header{padding:0 14px;gap:10px}main{padding:0 14px}.pop{right:14px;width:min(340px,calc(100vw - 28px))}
+ .feiten{grid-template-columns:1fr 1fr;gap:10px}
+ .rij{grid-template-columns:minmax(0,1fr) auto 18px;gap:2px 10px;padding:8px 0}
+ .rij.hoofd{display:none}.rij .nm{grid-column:1}.rij .m{grid-column:1;grid-row:2;font-size:14px}.rij .m.u{display:none}.rij .lbl{grid-column:2;grid-row:1/span 2}.rij>svg{grid-column:3;grid-row:1/span 2}
+}
+@media(max-width:640px){
+ .grafieken{grid-template-columns:1fr}.kaart{padding:18px}.feit{padding:14px}.feit .get{font-size:32px}.feit .get small{display:block;margin:0;font-size:14px}.feit .get small.eenheid{display:inline;margin-left:5px}.feit .d{display:block;line-height:1.3;min-height:36px}
+ table,tbody{display:block}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--lijn)}
+ td{display:block;height:auto;padding:0;border:0}
+ td:nth-child(1){grid-column:1}td:nth-child(3){grid-column:2;grid-row:1}
+ td:nth-child(2){grid-column:1/-1;font-size:14px;color:var(--grijs)}
+ td:nth-child(n+4){grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px}
+ td:nth-child(n+4)::before{content:attr(data-l);color:var(--grijs)}
+ .wk{grid-template-columns:1fr}.wk .wa,.wk .acties{grid-column:1;grid-row:auto}.wk .acties{margin-top:8px}.wk .acties .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="menu" aria-label="Hoofdmenu"></nav>
+<div class="werk" id="werk" data-scherm="overzicht">
+ <div class="kop" id="kop"><svg id="berg" role="group" aria-label="Uren bespaard per week als bergkam"></svg></div>
+ <header>
+  <button class="knop-i" id="menuknop" aria-expanded="false" aria-controls="menu"></button>
+  <div class="kruimel"><span>Kwint Installaties</span><span aria-hidden="true">/</span><b id="waar">Overzicht</b></div>
+  <label class="zoek"><span class="sr">Zoek een taak</span><span id="loep"></span><input id="q" type="search" placeholder="Zoek een taak" autocomplete="off"></label>
+  <button class="knop-i" id="bel" aria-label="Net gebeurd" aria-expanded="false"></button>
+  <div class="ik"><i aria-hidden="true">SK</i><span>Sanne Kwint</span></div>
+  <div class="pop" id="pop" hidden></div>
+ </header>
+ <main>
+  <section data-s="overzicht">
+   <div class="titel"><h1>Overzicht</h1><p>Vrijdag 18 december, week 51</p></div>
+   <div class="feiten" id="feiten"></div>
+   <div class="grafieken">
+    <article class="kaart graf" data-grafiek><div class="gkop"><div><h3>Bespaarde uren per week</h3><p class="sub" id="bereik"></p></div><div class="seg" role="group" aria-label="Periode"><button data-p="4" aria-pressed="false">4 weken</button><button data-p="12" aria-pressed="true">12 weken</button></div></div><div class="vlak" id="g1"></div><p class="voet" id="totaal"></p></article>
+    <article class="kaart graf" data-grafiek><div class="gkop"><div><h3>Klussen per dag</h3><p class="sub">Deze week</p></div></div><div class="vlak" id="g2"></div><p class="voet"><b>650 klussen</b> in vijf dagen</p></article>
+    <article class="kaart graf" data-grafiek><div class="gkop"><div><h3>Waar de tijd vrijkomt</h3><p class="sub">Uren per afdeling, week 51</p></div></div><div class="vlak" id="g3"></div><p class="voet"><b>27 uur</b> in totaal</p></article>
+   </div>
+   <div class="onder">
+    <article class="kaart"><h3>Wat er nu draait</h3><p class="sub">Week 51</p>
+     <table><thead><tr><th>Taak</th><th>Afdeling</th><th>Stand</th><th class="r">Verwerkt</th><th class="r">Zonder hulp</th><th class="r">Uur bespaard</th></tr></thead><tbody id="nu"></tbody></table></article>
+    <div class="zij">
+     <article class="kaart"><h3>Net gebeurd</h3><ol class="tijd" id="tijd"></ol></article>
+     <article class="kaart verwacht"><h3>Verwacht volgende week</h3><b id="verwacht" aria-live="polite"></b><p class="sub" id="verwachtsub"></p></article>
+    </div>
+   </div>
+   <article class="kaart kort" id="kort"></article>
+  </section>
+  <section data-s="taken" hidden>
+   <div class="titel"><h1>Taken</h1><p>Alles wat we bij Kwint Installaties hebben bekeken</p></div>
+   <article class="kaart">
+    <div class="balk"><div class="seg" id="filters" role="group" aria-label="Stand" style="flex-wrap:wrap"></div><button class="chip" id="chip" hidden></button><p id="aantal" aria-live="polite"></p></div>
+    <div id="lijst"></div>
+   </article>
+  </section>
+  <section data-s="wacht" hidden>
+   <div class="titel"><h1>Wacht op jou</h1><p id="wsub"></p></div>
+   <div id="klaar"></div>
+   <div class="wlijst" id="wlijst"></div>
+  </section>
+ </main>
+</div>
+<div class="scherm" id="scherm" hidden><aside class="paneel" id="paneel" role="dialog" aria-modal="true" aria-labelledby="ptitel"></aside></div>
+<div id="tip" hidden></div>
+<script>
+const D={"bedrijf":{"naam":"Kwint Installaties","plaats":"Deventer","mensen":32,"gebruiker":"Sanne Kwint","datum":"Vrijdag 18 december","week":51},"bespaardPerWeek":[{"week":40,"uur":4},{"week":41,"uur":6},{"week":42,"uur":7},{"week":43,"uur":9},{"week":44,"uur":12},{"week":45,"uur":14},{"week":46,"uur":15},{"week":47,"uur":19},{"week":48,"uur":21},{"week":49,"uur":22},{"week":50,"uur":26},{"week":51,"uur":27}],"dagen":["ma","di","wo","do","vr"],"bespaardPerDag":[6,5,5,6,5],"bespaardPerAfdeling":[{"afdeling":"Administratie","uur":9},{"afdeling":"Verkoop","uur":8},{"afdeling":"Planning","uur":5},{"afdeling":"Buitendienst","uur":4},{"afdeling":"Magazijn","uur":1}],"taken":[{"naam":"Offertes opstellen","afdeling":"Verkoop","stand":"Draait","was":14,"nu":6,"bespaart":8,"perDag":[4,3,4,4,3],"verwerkt":18,"zonderHulp":15,"reden":"De gegevens staan al klaar in jullie systeem."},{"naam":"Inkoopfacturen boeken","afdeling":"Administratie","stand":"Draait","was":9,"nu":3,"bespaart":6,"perDag":[15,12,13,14,10],"verwerkt":64,"zonderHulp":59,"reden":"Bijna alle leveranciers factureren digitaal."},{"naam":"Afspraken bevestigen","afdeling":"Planning","stand":"Draait","was":6,"nu":1,"bespaart":5,"perDag":[26,21,22,24,19],"verwerkt":112,"zonderHulp":110,"reden":"Elke bevestiging gaat op dezelfde manier."},{"naam":"Werkbonnen uitwerken","afdeling":"Buitendienst","stand":"Draait","was":7,"nu":3,"bespaart":4,"perDag":[8,10,10,10,9],"verwerkt":47,"zonderHulp":41,"reden":"Monteurs spreken hun bon in vanuit de bus."},{"naam":"Mail sorteren","afdeling":"Administratie","stand":"Draait","was":5,"nu":2,"bespaart":3,"perDag":[96,74,71,78,67],"verwerkt":386,"zonderHulp":371,"reden":"Elke mail hoort bij een van zes afdelingen."},{"naam":"Voorraad bijbestellen","afdeling":"Magazijn","stand":"Draait","was":2,"nu":1,"bespaart":1,"perDag":[6,4,5,3,5],"verwerkt":23,"zonderHulp":22,"reden":"De voorraad staat al goed in het systeem."},{"naam":"Monteurs inplannen","afdeling":"Planning","stand":"In bouw","was":10,"klaarOp":"11 januari","reden":"De planner test nog twee weken mee."},{"naam":"Onderhoud inplannen","afdeling":"Planning","stand":"In bouw","was":6,"klaarOp":"18 januari","reden":"Begint zodra monteurs inplannen draait."},{"naam":"Foto's bij werkbonnen","afdeling":"Buitendienst","stand":"In bouw","was":3,"klaarOp":"25 januari","reden":"We leren hem jullie onderdelen herkennen."},{"naam":"Facturen versturen","afdeling":"Administratie","stand":"Later","was":5,"reden":"Eerst één prijslijst voor iedereen."},{"naam":"Herinneringen sturen","afdeling":"Administratie","stand":"Later","was":2,"reden":"Kan zodra facturen versturen draait."},{"naam":"Urenbriefjes controleren","afdeling":"Personeel","stand":"Later","was":4,"reden":"Monteurs vullen ze nu nog op papier in."},{"naam":"Voorraad tellen","afdeling":"Magazijn","stand":"Later","was":4,"reden":"Eerst streepjescodes op de stellingen."},{"naam":"Retouren verwerken","afdeling":"Magazijn","stand":"Later","was":2,"reden":"Eerst één vaste plek voor retouren."},{"naam":"Garantie uitzoeken","afdeling":"Buitendienst","stand":"Later","was":3,"reden":"Serienummers staan nog niet in het systeem."},{"naam":"Handleidingen opzoeken","afdeling":"Buitendienst","stand":"Later","was":2,"reden":"We verzamelen ze nu."},{"naam":"Prijslijsten bijwerken","afdeling":"Verkoop","stand":"Later","was":3,"reden":"Twee leveranciers sturen nog losse bestanden."},{"naam":"Subsidies uitzoeken","afdeling":"Verkoop","stand":"Later","was":3,"reden":"De regels veranderen in het voorjaar."},{"naam":"Verlof verwerken","afdeling":"Personeel","stand":"Later","was":1,"reden":"Levert nu te weinig tijd op."},{"naam":"Routes plannen","afdeling":"Planning","stand":"Later","was":3,"reden":"Kan zodra monteurs inplannen draait."},{"naam":"Website bijwerken","afdeling":"Verkoop","stand":"Later","was":2,"reden":"Wacht op de nieuwe website."},{"naam":"Klachten afhandelen","afdeling":"Verkoop","stand":"Niet doen","was":3,"reden":"Een boze klant wil een mens spreken."},{"naam":"Offertes bespreken","afdeling":"Verkoop","stand":"Niet doen","was":6,"reden":"Klanten kopen van een mens."},{"naam":"Badkamers ontwerpen","afdeling":"Verkoop","stand":"Niet doen","was":8,"reden":"Dit is jullie vak."},{"naam":"Showroom bemannen","afdeling":"Verkoop","stand":"Niet doen","was":12,"reden":"Mensen willen kijken en voelen."},{"naam":"Storingen verhelpen","afdeling":"Buitendienst","stand":"Niet doen","was":40,"reden":"Dit blijft handwerk."},{"naam":"Ketels keuren","afdeling":"Buitendienst","stand":"Niet doen","was":22,"reden":"Dat mag alleen een erkende monteur."},{"naam":"Installaties opleveren","afdeling":"Buitendienst","stand":"Niet doen","was":9,"reden":"De klant tekent bij de monteur."},{"naam":"Leerlingen begeleiden","afdeling":"Personeel","stand":"Niet doen","was":8,"reden":"Een vak leer je van een collega."},{"naam":"Sollicitaties beoordelen","afdeling":"Personeel","stand":"Niet doen","was":2,"reden":"Een mens kiest een mens."},{"naam":"Gesprekken met het team","afdeling":"Personeel","stand":"Niet doen","was":2,"reden":"Dat hoort persoonlijk."},{"naam":"Ziekmeldingen bespreken","afdeling":"Personeel","stand":"Niet doen","was":1,"reden":"Dit is te gevoelig."},{"naam":"Lonen betalen","afdeling":"Administratie","stand":"Niet doen","was":3,"reden":"Het loonpakket doet dit al goed."},{"naam":"Btw aangeven","afdeling":"Administratie","stand":"Niet doen","was":1,"reden":"Dit doet de boekhouder."},{"naam":"Prijzen onderhandelen","afdeling":"Magazijn","stand":"Niet doen","was":2,"reden":"Dit gaat op vertrouwen."},{"naam":"Bussen inladen","afdeling":"Magazijn","stand":"Niet doen","was":10,"reden":"Daar zijn handen voor nodig."},{"naam":"Spoedklussen verdelen","afdeling":"Planning","stand":"Niet doen","was":5,"reden":"De planner kent de mensen."},{"naam":"Overleg voeren","afdeling":"Planning","stand":"Niet doen","was":4,"reden":"Hier komen jullie ideeën vandaan."}],"wachtOpJou":[{"titel":"Offerte voor familie Bakker","detail":"Warmtepomp met boiler, € 11.480","waarom":"De korting is 8 procent. Dat is meer dan normaal.","knoppen":["Goedkeuren","Afwijzen"]},{"titel":"Factuur van Groothandel Meijer","detail":"€ 1.964","waarom":"Dat is € 212 meer dan de bestelling.","knoppen":["Goedkeuren","Afwijzen"]},{"titel":"Mail van mevrouw Dijkstra","detail":"Haar lekkage is nog niet opgelost","waarom":"Zij wil een mens spreken. Bel haar zelf even.","knoppen":["Ik bel zelf"]}],"netGebeurd":[["10:42","Afspraak met familie De Boer bevestigd"],["10:38","Factuur van Groothandel Meijer tegengehouden"],["10:31","14 mails gesorteerd"],["10:24","Werkbon 2291 uitgewerkt"],["10:17","Offerte voor familie Bakker klaargezet"]],"verwerktPerWeek":[{"week":40,"klussen":96},{"week":41,"klussen":148},{"week":42,"klussen":171},{"week":43,"klussen":224},{"week":44,"klussen":298},{"week":45,"klussen":342},{"week":46,"klussen":371},{"week":47,"klussen":463},{"week":48,"klussen":521},{"week":49,"klussen":548},{"week":50,"klussen":604},{"week":51,"klussen":650}],"zonderHulpPerWeek":[{"week":40,"procent":71},{"week":41,"procent":74},{"week":42,"procent":78},{"week":43,"procent":80},{"week":44,"procent":83},{"week":45,"procent":85},{"week":46,"procent":86},{"week":47,"procent":89},{"week":48,"procent":91},{"week":49,"procent":92},{"week":50,"procent":94},{"week":51,"procent":95}],"verwerktPerDag":[155,124,125,133,113],"vorigeWeek":{"uur":26,"klussen":604,"zonderHulp":94,"wachten":5},"takenPerAfdeling":[{"afdeling":"Administratie","taken":6},{"afdeling":"Verkoop","taken":8},{"afdeling":"Planning","taken":6},{"afdeling":"Buitendienst","taken":7},{"afdeling":"Magazijn","taken":5},{"afdeling":"Personeel","taken":6}]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rustig=matchMedia('(prefers-reduced-motion: reduce)');
+const ICO={overzicht:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+taken:'<path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.3 1.3L7 5M3.5 12l1.3 1.3L7 11M3.5 18l1.3 1.3L7 17"/>',
+wacht:'<path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/>',
+Administratie:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',Verkoop:'<path d="M3.5 12.5V4h8.500l8.500 8.500-8.500 8.500zM8 8.500h.01"/>',
+Planning:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',Buitendienst:'<path d="M15 4a5 5 0 0 0-5 6.500L4 16.500 7.500 20l6-6A5 5 0 0 0 20 9l-3.500 2.500-3-3L16 5z"/>',
+Magazijn:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',Personeel:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.800 3 5.500"/>',
+klok:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',stapel:'<path d="M12 4l8.500 4.500L12 13 3.500 8.500zM4 12.500l8 4.500 8-4.500M4 16.500l8 4.500 8-4.500"/>',
+vink:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',loep:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',bel:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',kruis:'<path d="M6 6l12 12M18 6L6 18"/>',pijl:'<path d="M9 5l7 7-7 7"/>',pauze:'<path d="M8 5v14M16 5v14"/>',speel:'<path d="M7 5l11 7-11 7z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+
+const S={scherm:'overzicht',periode:12,stand:'Alles',afd:null,q:'',pauze:new Set(),keuze:[null,null,null],open:null};
+const stand=t=>S.pauze.has(t.naam)?'Gepauzeerd':t.stand;
+const lbl=s=>`<span class="lbl ${s.replace(' ','')}">${s}</span>`;
+const wachten=()=>S.keuze.filter(k=>!k).length;
+const verwacht=()=>D.taken.filter(t=>stand(t)==='Draait').reduce((a,t)=>a+t.bespaart,0);
+
+/* menu */
+function menu(){
+ const w=wachten(), nu=S.scherm;
+ const item=(s,n,extra)=>`<button data-ga="${s}" ${nu===s&&!(s==='taken'&&S.afd)?'aria-current="page"':''}>${ic(s)}<span>${n}</span>${extra||''}</button>`;
+ $('#menu').innerHTML=`<div class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#17408f"/><circle cx="9" cy="9" r="3.5" fill="#ff7a1a"/><path d="M3 23L12 14l4 3.500L22 9l3 4v10z" fill="#fff"/></svg>Nuchter</div>`
+ +item('overzicht','Overzicht')+item('taken','Taken',`<span class="n">${D.taken.length}</span>`)+item('wacht','Wacht op jou',w?`<span class="n tel">${w}</span>`:'')
+ +'<h2>Afdelingen</h2>'+D.takenPerAfdeling.map(a=>`<button class="af" data-afd="${a.afdeling}" aria-pressed="${nu==='taken'&&S.afd===a.afdeling}">${ic(a.afdeling)}<span>${a.afdeling}</span><span class="n">${a.taken}</span></button>`).join('')
+ +`<div class="klant"><b>Kwint Installaties</b>${D.bedrijf.plaats}, ${D.bedrijf.mensen} mensen</div>`;
+}
+function ga(s){
+ S.scherm=s; $('#werk').dataset.scherm=s;
+ $$('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s);
+ $('#waar').textContent={overzicht:'Overzicht',taken:'Taken',wacht:'Wacht op jou'}[s];
+ if(s!=='taken')S.q=$('#q').value=''; sluitMenu(); menu(); berg(false); if(s==='overzicht')grafieken(true); scrollTo({top:0,behavior:'instant'});
+}
+function sluitMenu(){$('#menu').classList.remove('open');$('#menuknop').setAttribute('aria-expanded','false')}
+
+/* bergkam: 34 punten, zodat 12 weken (om de 3) en 4 weken (om de 11) precies vallen */
+const N=33;
+function reeks(p){const v=D.bespaardPerWeek.slice(-p).map(w=>w.uur);return Array.from({length:N+1},(_,i)=>{const f=i/N*(v.length-1),a=Math.floor(f),b=Math.min(a+1,v.length-1);return v[a]+(v[b]-v[a])*(f-a)})}
+const ACHTER={12:[[178,146,138,118,156,146,184,172,196],[194,170,180,142,178,166,200,182,212],[204,212,186,202,178,212,192,216,206]],
+              4:[[170,182,138,146,128,176,150,188,170],[196,160,186,150,196,160,190,172,200],[190,204,196,172,206,186,214,198,218]]};
+let kam={v:reeks(12),a:ACHTER[12].map(x=>[...x]),f:0},raf=0;
+function berg(anim){
+ const doel={v:reeks(S.periode),a:ACHTER[S.periode],f:S.periode===4?1:0};
+ cancelAnimationFrame(raf);
+ if(!anim||rustig.matches){kam={v:doel.v,a:doel.a.map(x=>[...x]),f:doel.f};return teken()}
+ const van={v:[...kam.v],a:kam.a.map(x=>[...x]),f:kam.f},t0=performance.now();
+ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+ const stap=now=>{const t=Math.max(0,now-t0);
+  const k=ease(Math.min(1,t/800));
+  kam.v=van.v.map((y,i)=>y+(doel.v[i]-y)*k);
+  kam.f=van.f+(doel.f-van.f)*k;
+  kam.a=van.a.map((laag,j)=>{const q=ease(Math.min(1,t/(1400-j*150)));return laag.map((y,i)=>y+(doel.a[j][i]-y)*q)});
+  teken(); if(t<1400)raf=requestAnimationFrame(stap)};
+ raf=requestAnimationFrame(stap);
+}
+const P=a=>a.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+function teken(){
+ const svg=$('#berg'),W=svg.clientWidth||1000,over=S.scherm==='overzicht',H=over?270:190,smal=W<640;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const basis=226,amp=116/27, x0=smal?28:56, x1=W-(smal?34:92);
+ const zx=W*(smal?.65:.6), zy=over?(smal?90:100-18*kam.f):86;
+ let h=`<circle cx="${zx}" cy="${zy}" r="${smal?13:19}" fill="#ff7a1a"/>`;
+ const kleur=[['#a9c8ee','#97bbe8'],['#7ea8e2','#6b96d6'],['#4a7bc9','#3c6cba']];
+ kam.a.forEach((laag,j)=>{
+  const pts=laag.map((y,i)=>[i/(laag.length-1)*W,over?y+(j===0?0:4):y*.52+62+j*4]);
+  let s=`<g class="op ${j?j>1?'op3':'op2':''}"><path d="M0 ${H}L${P(pts)}L${W} ${H}Z" fill="${kleur[j][0]}"/>`;
+  for(let i=1;i<pts.length-1;i++){const [x,y]=pts[i];if(y<pts[i-1][1]&&y<=pts[i+1][1]){const n=pts[i+1];
+   s+=`<path d="M${P([[x,y],n,[x+(n[0]-x)*.35,H],[x-8,H],[x+9,y+(H-y)*.45]])}Z" fill="${kleur[j][1]}"/>`}}
+  h+=s+'</g>';
+ });
+ if(!over){const k=kam.v.map((v,i)=>[i/N*W,192-v*1.9]);h+=`<g class="op"><path d="M0 ${H}L${P(k)}L${W} ${H}Z" fill="#17408f"/></g>`}
+ if(over){
+  const X=i=>x0+i/N*(x1-x0), Y=v=>basis-v*amp;
+  const kp=kam.v.map((v,i)=>[X(i),Y(v)]), eind=kp[N];
+  const lijn=[[0,kp[0][1]+10],...kp,[W,eind[1]+(W-x1)*.55]];
+  h+=`<g class="op"><path d="M0 ${H}L${P(lijn)}L${W} ${H}Z" fill="#17408f"/>`;
+  /* schaduwkant onder elke week */
+  for(const [p,dek] of [[12,1-kam.f],[4,kam.f]]){ if(dek<.01)continue; const s=N/(p-1); h+=`<g fill="#10316f" opacity="${dek}">`;
+   for(let i=0;i<=N;i+=s){const [x,y]=kp[i],nx=i<N?kp[i+s]:[W,lijn[lijn.length-1][1]],dx=nx[0]-x;
+    h+=`<path d="M${P([[x,y],[x+dx*.2,y+(H-y)*.4],[x+dx*.66,H],[x+dx*.14,H],[x-dx*.06,y+(H-y)*.52]])}Z"/>`}
+   h+='</g>'}
+  h+=`<path d="M${P(lijn)}" fill="none" stroke="#d6e6ff" stroke-width="2" stroke-linejoin="round"/>`;
+  const data=D.bespaardPerWeek.slice(-S.periode), stap=(x1-x0)/(data.length-1), s=N/(data.length-1);
+  data.forEach((w,i)=>{const x=X(i*s),y=Y(kam.v[Math.round(i*s)]);
+   const toon=!smal||S.periode===4||i%2===1;
+   if(toon)h+=`<text class="as" x="${x}" y="${basis-3}" text-anchor="middle">${i===0&&!smal?'week ':''}${w.week}</text>`;
+   h+=`<g class="punt" tabindex="0" role="img" aria-label="Week ${w.week}: ${w.uur} uur bespaard" data-tip="${w.uur} uur|Week ${w.week}"><circle cx="${x}" cy="${y}" r="${Math.min(16,stap/2)}" fill="transparent"/><circle class="p" cx="${x}" cy="${y}" r="${smal?3:4}"/></g>`});
+  const [fx,fy]=eind;
+  h+=`<g aria-hidden="true"><path d="M${fx} ${fy-4}V${fy-38}" stroke="#0e1b33" stroke-width="2"/><path d="M${fx} ${fy-38}H${fx-70}L${fx-62} ${fy-27}L${fx-70} ${fy-16}H${fx}Z" fill="#ff7a1a"/><text x="${fx-32}" y="${fy-22}" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#0e1b33">27 uur</text></g></g>`;
+ }
+ const had=svg.dataset.had; svg.innerHTML=h;
+ if(had)svg.querySelectorAll('.op').forEach(e=>e.classList.remove('op','op2','op3'));
+ setTimeout(()=>svg.dataset.had=1,1500);
+}
+
+/* kaarten */
+function feiten(){
+ const w=wachten();
+ const k=[['Uren bespaard','27','uur','<b>1 meer</b> dan vorige week','klok'],['Klussen verwerkt','650','klussen','<b>46 meer</b> dan vorige week','stapel'],
+ ['Zonder hulp','95','procent','<b>1 punt meer</b> dan vorige week','vink','618 van de 650'],['Wachten op jou',w,'','vorige week 5','wacht']];
+ $('#feiten').innerHTML=k.map(f=>`<article class="kaart feit" data-feit><p class="naam">${f[0]}</p><span class="get">${f[1]}${f[5]?`<small>${f[5]}</small>`:f[2]==='uur'?'<small class="eenheid">uur</small>':''}</span><p class="d">${f[3]}</p>${ic(f[4])}</article>`).join('');
+}
+
+/* grafieken */
+function staven(el,data,{max,stap,anim}){
+ const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const l=28,t=20,b=22,h=H-t-b,n=data.length,vak=(W-l)/n,bw=Math.min(34,vak*.62);
+ let s='';
+ for(let v=0;v<=max;v+=stap){const y=Math.round(t+h-v/max*h)+.5;s+=`<line class="${v?'':'nul'}" x1="${l}" x2="${W}" y1="${y}" y2="${y}"/><text x="0" y="${y+4}">${v}</text>`}
+ data.forEach((d,i)=>{const x=l+vak*i+(vak-bw)/2,bh=d.v/max*h,y=t+h-bh;
+  s+=`<g class="staaf" tabindex="0" role="img" aria-label="${d.lang}: ${d.tip}" data-tip="${d.tip}|${d.lang}"><rect x="${l+vak*i}" y="${t}" width="${vak}" height="${h}" fill="transparent"/><g class="${anim?'groei':''}" style="animation-delay:${i*35}ms"><rect class="l" x="${x}" y="${y}" width="${bw/2+.3}" height="${bh}"/><rect class="s" x="${x+bw/2}" y="${y}" width="${bw/2}" height="${bh}"/></g>${d.toon?`<text class="w" x="${x+bw/2}" y="${y-6}" text-anchor="middle">${d.v}</text>`:''}<text x="${x+bw/2}" y="${H-4}" text-anchor="middle">${d.as}</text></g>`});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+function uren(anim){
+ const d=D.bespaardPerWeek.slice(-S.periode);
+ staven($('#g1'),d.map((w,i)=>({v:w.uur,as:w.week,lang:'Week '+w.week,tip:w.uur+' uur',toon:S.periode===4||i===d.length-1})),{max:30,stap:10,anim});
+ $('#bereik').textContent=`Week ${d[0].week} tot en met 51`;
+ $('#totaal').innerHTML=`<b>${d.reduce((a,w)=>a+w.uur,0)} uur</b> in ${S.periode} weken`;
+}
+function grafieken(anim){
+ uren(anim);
+ const dag=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag'];
+ staven($('#g2'),D.verwerktPerDag.map((v,i)=>({v,as:D.dagen[i],lang:dag[i],tip:v+' klussen',toon:true})),{max:160,stap:40,anim});
+ const el=$('#g3'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const rij=H/5,l=100,max=9,br=W-l-22;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">`+D.bespaardPerAfdeling.map((a,i)=>{const y=rij*i+(rij-20)/2,w=a.uur/max*br;
+  return `<g class="staaf" tabindex="0" role="img" aria-label="${a.afdeling}: ${a.uur} uur" data-tip="${a.uur} uur|${a.afdeling}"><rect x="0" y="${rij*i}" width="${W}" height="${rij}" fill="transparent"/><text x="0" y="${y+15}" style="fill:#0e1b33">${a.afdeling}</text><g class="${anim?'breed':''}" style="animation-delay:${i*60}ms"><rect class="l" x="${l}" y="${y}" width="${w}" height="10.3"/><rect class="s" x="${l}" y="${y+10}" width="${w}" height="10"/></g><text class="w" x="${l+w+7}" y="${y+15}">${a.uur}</text></g>`}).join('')+`<line class="nul" x1="${l-.5}" x2="${l-.5}" y1="2" y2="${H-2}"/></svg>`;
+}
+
+/* tabel, zijkant */
+const vind=n=>D.taken.find(t=>t.naam===n);
+function nu(){
+ $('#nu').innerHTML=D.taken.filter(t=>t.stand==='Draait').map(t=>`<tr data-taak="${t.naam}"><td><button data-taak="${t.naam}">${t.naam}</button></td><td>${t.afdeling}</td><td>${lbl(stand(t))}</td><td class="r" data-l="Verwerkt">${t.verwerkt}</td><td class="r" data-l="Zonder hulp">${t.zonderHulp}</td><td class="r" data-l="Uur bespaard">${t.bespaart}</td></tr>`).join('');
+ $('#verwacht').textContent=verwacht()+' uur';
+ $('#verwachtsub').textContent=S.pauze.size?`${S.pauze.size===1?'1 taak staat':S.pauze.size+' taken staan'} op pauze`:'Uit alle taken die draaien';
+}
+const tijdlijn=()=>D.netGebeurd.map(([t,w])=>`<li><time>${t}</time><i></i><span>${w}</span></li>`).join('');
+function lijst(){
+ $('#filters').innerHTML=['Alles','Draait','In bouw','Later','Niet doen'].map(s=>`<button data-stand="${s}" aria-pressed="${S.stand===s}">${s}</button>`).join('');
+ $('#chip').hidden=!S.afd; $('#chip').innerHTML=S.afd?`${S.afd}<span class="sr">, filter wissen</span>${ic('kruis')}`:'';
+ const q=S.q.trim().toLowerCase();
+ const r=D.taken.filter(t=>(S.stand==='Alles'||stand(t)===S.stand)&&(!S.afd||t.afdeling===S.afd)&&(!q||t.naam.toLowerCase().includes(q)));
+ $('#aantal').textContent=r.length===1?'1 taak':r.length+' taken';
+ $('#lijst').innerHTML=r.length?`<div class="rij hoofd"><span>Taak</span><span>Afdeling</span><span>Uren per week</span><span>Stand</span></div>`+r.map(t=>`<button class="rij" data-taak="${t.naam}"><span class="nm">${t.naam}</span><span class="m">${t.afdeling}</span><span class="m u">${t.was} uur</span><span>${lbl(stand(t))}</span>${ic('pijl')}</button>`).join(''):'<div class="leeg"><b>Geen taak gevonden</b>Probeer een ander woord of kies Alles.</div>';
+}
+
+/* wacht op jou */
+const uitslag={Goedkeuren:'Goedgekeurd',Afwijzen:'Afgewezen','Ik bel zelf':'Jij belt'};
+function wacht(welk){
+ const w=wachten();
+ $('#wsub').textContent=w?`${w} ${w===1?'ding doet':'dingen doet'} de AI niet zelf`:'Alles is afgehandeld';
+ $('#klaar').innerHTML=w?'':`<div class="kaart klaar uit">${ic('vink')}<div><h3>Niets wacht op jou</h3><p class="sub">Je keuzes staan hieronder en kun je nog terugdraaien.</p></div></div>`;
+ $('#wlijst').innerHTML=D.wachtOpJou.map((d,i)=>`<article class="kaart wk"><h3>${d.titel}</h3><p>${d.detail}</p><p class="wa">${d.waarom}</p><div class="acties ${welk===i?'uit':''}">${S.keuze[i]?`<span class="lbl Draait">${uitslag[S.keuze[i]]}</span><button class="btn tweede" data-terug="${i}">Ongedaan maken</button>`:d.knoppen.map((k,j)=>`<button class="btn ${j?'tweede':'hoofdk'}" data-kies="${i}" data-k="${k}">${k}</button>`).join('')}</div></article>`).join('');
+ const open=D.wachtOpJou.map((d,i)=>[d,i]).filter(([d,i])=>!S.keuze[i]);
+ $('#kort').innerHTML='<h3>Wacht op jou</h3>'+(open.length?open.map(([d])=>`<button data-ga="wacht"><span>${d.titel}<small>${d.detail}</small></span>${ic('pijl')}</button>`).join(''):'<p class="sub" style="margin-top:8px">Niets wacht op jou</p>')+`<button class="link" data-ga="wacht">Naar het scherm ${ic('pijl')}</button>`;
+ feiten(); menu();
+}
+
+/* paneel */
+let terugFocus=null;
+function paneel(naam,anim=true){
+ const t=vind(naam),s=stand(t);S.open=naam;
+ let rij=[['Afdeling',t.afdeling],['Uren per week',t.was+' uur']];
+ if(t.stand==='Draait')rij.push(['Uren nu',t.nu+' uur'],['Bespaard',t.bespaart+' uur'],['Verwerkt',t.verwerkt],['Zonder hulp',t.zonderHulp]);
+ if(t.stand==='In bouw')rij.push(['Klaar op',t.klaarOp],['Stand','In bouw']);
+ $('#paneel').innerHTML=`<div class="pkop"><span>Taak</span><button class="knop-i" id="dicht" aria-label="Sluiten">${ic('kruis')}</button></div><h2 id="ptitel">${t.naam}</h2>${lbl(s)}<dl>${rij.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><h3>${t.stand==='Niet doen'?'Waarom we dit niet doen':'Reden'}</h3><p>${t.reden}</p>`
+ +(t.perDag?`<h3 style="margin-top:22px">Verwerkt per dag</h3><div class="vlak" id="pg"></div><button class="btn ${S.pauze.has(naam)?'hoofdk':'tweede'}" id="pauze">${ic(S.pauze.has(naam)?'speel':'pauze')}${S.pauze.has(naam)?'Hervatten':'Pauzeren'}</button>`:'');
+ if(!anim){$('#scherm').style.animation='none';$('#paneel').style.animation='none'}else{terugFocus=document.activeElement;$('#scherm').style.animation='';$('#paneel').style.animation=''}
+ $('#scherm').hidden=false;document.body.style.overflow='hidden';
+ if(t.perDag){const m=Math.max(...t.perDag),st=m>50?50:m>10?10:2;staven($('#pg'),t.perDag.map((v,i)=>({v,as:D.dagen[i],lang:D.dagen[i],tip:String(v),toon:true})),{max:Math.ceil(m/st)*st,stap:st,anim})}
+ (anim?$('#dicht'):$('#pauze')||$('#dicht')).focus({preventScroll:true});
+}
+function dicht(){if($('#scherm').hidden)return;$('#scherm').hidden=true;document.body.style.overflow='';$('#tip').hidden=true;const n=S.open;S.open=null;
+ const e=terugFocus&&terugFocus.isConnected?terugFocus:$(`section:not([hidden]) button[data-taak="${n}"]`);e&&e.focus({preventScroll:true})}
+
+function bel(open){$('#pop').hidden=!open;$('#bel').setAttribute('aria-expanded',open)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,tr[data-taak]');
+ if(!e.target.closest('#pop,#bel'))bel(false);
+ if(e.target.id==='scherm')return dicht();
+ if($('#menu').classList.contains('open')&&!e.target.closest('#menu,#menuknop'))sluitMenu();
+ if(!b)return;
+ const d=b.dataset;
+ if(b.id==='menuknop'){const o=$('#menu').classList.toggle('open');b.setAttribute('aria-expanded',o)}
+ else if(b.id==='bel')bel($('#pop').hidden);
+ else if(d.ga){if(d.ga==='taken'){S.afd=null;S.stand='Alles';S.q=$('#q').value='';lijst()}ga(d.ga)}
+ else if(d.afd){S.afd=d.afd;S.stand='Alles';S.q=$('#q').value='';lijst();ga('taken')}
+ else if(d.p){S.periode=+d.p;$$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));uren(true);berg(true)}
+ else if(d.stand){S.stand=d.stand;lijst();$(`[data-stand="${d.stand}"]`).focus()}
+ else if(b.id==='chip'){S.afd=null;lijst();menu()}
+ else if(d.taak)paneel(d.taak);
+ else if(b.id==='dicht')dicht();
+ else if(b.id==='pauze'){const n=S.open;S.pauze.has(n)?S.pauze.delete(n):S.pauze.add(n);nu();lijst();paneel(n,false)}
+ else if(d.kies){S.keuze[+d.kies]=d.k;wacht(+d.kies);$(`[data-terug="${d.kies}"]`).focus({preventScroll:true})}
+ else if(d.terug){S.keuze[+d.terug]=null;wacht(+d.terug);$(`[data-kies="${d.terug}"]`).focus({preventScroll:true})}
+});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;if(S.scherm!=='taken'){if(!S.q)return;S.afd=null;S.stand='Alles';lijst();ga('taken');$('#q').focus()}else lijst()});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){dicht();bel(false);sluitMenu()}
+ if(e.key==='Tab'&&!$('#scherm').hidden){const f=$$('#paneel button,#paneel [tabindex]'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+function tip(e){const g=e.target.closest&&e.target.closest('[data-tip]'),t=$('#tip');if(!g){t.hidden=true;return}
+ const [v,l]=g.dataset.tip.split('|');t.innerHTML=`<b>${v}</b>${l}`;t.hidden=false;
+ const doel=g.querySelector('.p')||g.querySelector('.groei,.breed,g')||g,r=doel.getBoundingClientRect(),w=t.offsetWidth/2;
+ t.style.left=Math.max(w+6,Math.min(innerWidth-w-6,r.left+r.width/2))+'px';t.style.top=(r.top-8)+'px';}
+document.addEventListener('pointerover',tip);document.addEventListener('focusin',tip);
+addEventListener('scroll',()=>$('#tip').hidden=true,{passive:true});
+
+$('#menuknop').innerHTML=ic('menu')+'Menu';$('#loep').innerHTML=ic('loep');$('#loep').style.display='grid';
+$('#bel').innerHTML=ic('bel')+'<span class="stip"></span>';
+$('#tijd').innerHTML=tijdlijn();$('#pop').innerHTML=`<h3>Net gebeurd</h3><ol class="tijd">${tijdlijn()}</ol>`;
+wacht();nu();lijst();berg(false);grafieken(true);
+let breedte=innerWidth;
+addEventListener('resize',()=>{berg(false);grafieken(false)});
+document.fonts.ready.then(()=>{berg(false)});
+</script>
+</body>
+</html>

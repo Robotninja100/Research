@@ -55,6 +55,7 @@ Maak `rondes/MM/plan.json` en twintig briefs, in dezelfde vorm als ronde 01:
 ## 7. Publiceren
 - Voeg de ronde toe aan `design-lab/kijkwijzer/rondes.json`, met per site `id`, `naam`, `voorspeld` en bij een tegenproef `tegenproef: true`. Het overzicht laat de voorspelling pas zien als alle sites van die ronde een cijfer hebben.
 - Publiceer met `publish_files` naar dezelfde kijkwijzer: `kijkwijzer/rondes.json` als `rondes.json`, sites als `rMM/<id>.html`, beelden als `rMM/<id>.jpg`.
+- De kijkwijzer opent op de eerste site zonder cijfer in de nieuwste ronde. Een oudere ronde mag dus half af blijven.
 
 ## 8. Klaar?
 Stel voor om te stoppen als twee ronden achter elkaar de volgorde in minstens 85 procent van de paren goed is, ook zonder tegenproeven duidelijk beter is dan gokken, alle tegenproeven bij de laagste cijfers horen en meerdere sites in dezelfde richting een 5 kregen, ook op kleur. Maak dan van de winnende richting een designsysteem: kleuren, letters, maten, vormen, beweging en onderdelen.

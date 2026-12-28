@@ -1,0 +1,596 @@
+[
+ {
+  "id": "01-helder",
+  "klaar": true,
+  "palet": [
+   "#f3f5f9 grond",
+   "#ffffff kaarten, menu en balk",
+   "#e4e8f0 haarlijn",
+   "#10131a tekst, gekozen menupunt, pictogramvierkant en hoofdknop",
+   "#626b7c bijschriften",
+   "#1f5eff grafieken, links en teller",
+   "#b4c9ff eerdere weken in de hoofdgrafiek",
+   "#eef3ff label Draait en gekozen rij",
+   "#12894a alleen voor een stijging"
+  ],
+  "lettertypen": [
+   "Geist 700, getallen en titels, grootste maat 36 px",
+   "Geist 500, menu en labels, 14 px",
+   "Geist 400, tekst en aslabels, 13 tot 14 px"
+  ],
+  "beweging": [
+   "staven groeien bij openen",
+   "staven schuiven bij 4 of 12 weken",
+   "totaal telt mee",
+   "lijn tekent zich",
+   "liggende balken schuiven uit",
+   "detailpaneel schuift van rechts",
+   "uitslag komt zacht op na goedkeuren",
+   "knoppen drukken licht in",
+   "pijl schuift bij hover"
+  ],
+  "handtekening": "Twaalf lichtblauwe staven met ronde kopjes en week 51 in vol blauw, die bij 4 weken soepel opschuiven tot vier brede kolommen terwijl het totaal meetelt van 182 naar 96 uur.",
+  "zwak": "Het bestand staat in /home/user/Research/design-lab/rondes/06/sites/01-helder.html en kijk.js geeft geen meldingen. De stijl is bewust ingetogen, dus naast uitgesprokener ontwerpen kan hij gewoon ogen, en er is niets extra's boven of achter het dashboard. Bij 4 weken blijven de staven even hoog (zelfde schaal), alleen breedte en plek veranderen. De tooltip van de hoogste staaf valt even over de knoppen 4 en 12 weken, en staat daardoor ook in bureau.png, omdat de muis van het controlescript daar rust. Het scherm Wacht op jou heeft onder de drie kaarten veel lege ruimte."
+ },
+ {
+  "id": "02-kader",
+  "klaar": true,
+  "palet": [
+   "#fff7e0 grond",
+   "#ffffff kaarten, menu en balk",
+   "#ffd60a uren, gekozen knop en menupunt",
+   "#ff5fa2 klussen, niet doen en wachten",
+   "#00c46a zonder hulp, draait en afdelingsblokken",
+   "#000000 randen, tekst en harde schaduwen"
+  ],
+  "lettertypen": [
+   "Space Grotesk 700 voor koppen, getallen en knoppen, tot 52px",
+   "Space Grotesk 500 voor tekst, 13 tot 17px"
+  ],
+  "beweging": [
+   "Kaarten en knoppen zakken bij een klik in hun eigen schaduw",
+   "Staven schieten hard omhoog met een kleine doorslag",
+   "Urenblokken per afdeling klikken een voor een op hun plek",
+   "Kaarten en rijen knallen kort op hun plek bij een schermwissel",
+   "Venster met details springt open",
+   "Stempel Goedgekeurd, Afgewezen of Jij belt slaat op de kaart",
+   "Staaf komt iets los bij aanwijzen of focus",
+   "Alles staat stil bij verminderde beweging"
+  ],
+  "handtekening": "Een omlijnd dashboard waarin alles dik zwart omkaderd is met een harde schaduw, en de vrijgekomen tijd als losse groene blokken van één uur per afdeling is gestapeld.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/06/sites/02-kader.html. Met overal randen en schaduwen is het drukker dan het voorbeeld. Op 1280 breken enkele taaknamen in de tabel over twee regels. De gele balk Verwacht volgende week is hoger dan nodig, omdat hij de linkerkolom gelijk met de rechter laat eindigen. De lijntjes in de vier kaarten zijn klein en zonder tooltip, en op de telefoon zijn de regels in de tabel wat onrustig verdeeld."
+ },
+ {
+  "id": "03-raam",
+  "klaar": true,
+  "palet": [
+   "#f5f6f7 grond in het venster",
+   "#ffffff kaarten en menu",
+   "#15181c tekst",
+   "#666d76 bijschriften",
+   "#2f9e44 grafieken",
+   "#1f7a32 verschil, teller en hover",
+   "#1d2025 gekozen menupunt, pictogramvlakken en knoppen",
+   "#7fb6ea lucht buiten",
+   "#deBE3e geel veld, met groen gras"
+  ],
+  "lettertypen": [
+   "Inter Tight 700, getallen en titels, grootste maat 40 px (vier kaarten 34 px)",
+   "Inter Tight 500, menu en knoppen, 14 px",
+   "Inter Tight 400, tekst 14 px en bijschriften 13 px"
+  ],
+  "beweging": [
+   "Weekstaven bouwen blokje voor blokje op, ook bij 4 of 12 weken",
+   "Lijn van klussen per dag tekent zich en de punten verschijnen daarna",
+   "Liggende balken groeien vanaf nul",
+   "Nieuw scherm komt zacht omhoog",
+   "Detailpaneel schuift van rechts in (op de telefoon van onder)",
+   "Uitslag na goedkeuren vervaagt in",
+   "Delen van de balk bij Verwacht volgende week verschuiven na pauzeren",
+   "Het landschap staat stil"
+  ],
+  "handtekening": "Een strak wit dashboard als venster met matglasrand voor een op canvas geschilderd olieverflandschap, dat onderaan opengaat in een veld met daarop de kaart Verwacht volgende week; de weekstaven bestaan uit losse blokjes van één uur. Bestand: /home/user/Research/design-lab/rondes/06/sites/03-raam.html",
+  "zwak": "Op het eerste scherm van 1280 px zie je van het landschap alleen de smalle rand van 28 px die de brief vraagt, dus het schilderij komt pas onderaan of op 1920 px goed uit. De bergen zijn wat regelmatig en de wolken hebben zichtbare draaistreken. Op Taken en Wacht op jou blijft onder korte lijsten leeg grijs vlak over."
+ },
+ {
+  "id": "04-limoen",
+  "klaar": true,
+  "palet": [
+   "#ebecee grond",
+   "#ffffff kaarten",
+   "#0e0f11 menu, hoofdgrafiekkaart, detailpaneel en tekst",
+   "#c8f31d accent: alleen op zwart of als vlak met zwarte tekst",
+   "#63676e bijschriften",
+   "#474a51 #83878f #bfc2c8 grijstinten in de verdeelbalk"
+  ],
+  "lettertypen": [
+   "Onest 800, cijfers in de kaarten tot 44 px",
+   "Onest 600, titels tot 24 px",
+   "Onest 400 en 500, tekst 14 px en bijschriften 13 px"
+  ],
+  "beweging": [
+   "weekstaven schieten omhoog zonder veren",
+   "dagcapsules lopen vol",
+   "verdeelbalk schuift in",
+   "knoppen vullen met limoen",
+   "zwart paneel schuift van rechts",
+   "takenrijen komen na elkaar binnen",
+   "uitkomst schuift in na goedkeuren",
+   "blokjes krimpen bij pauzeren"
+  ],
+  "handtekening": "Eén zwarte kaart met dikke, rond afgesloten limoenen staven, gearceerd tot week 51 die vol oplicht, in een verder stil wit dashboard naast een los zwart menu.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/06/sites/04-limoen.html. De arcering kan bij twaalf smalle staven nog wat druk ogen. Magazijn (1 uur) is in de liggende balk maar een dun limoenen streepje, met weinig contrast op wit. Het scherm Wacht op jou heeft veel lege ruimte onder de drie kaarten. De controle meldt nog contrast 1.0 bij \"Wacht op jou\"; dat is volgens mij vals alarm, omdat het gekozen menupunt zijn limoenen vlak via een pseudo-element krijgt."
+ },
+ {
+  "id": "05-rail",
+  "klaar": true,
+  "palet": [
+   "#ffffff vlakken en vakken",
+   "#f8f8f9 smalle strook, onderbalk en gekozen rij",
+   "#e6e6e9 haarlijnen",
+   "#17171c tekst, kleine lijnen, dagkolommen en blokjes",
+   "#6a6a75 bijschriften",
+   "#f2540b accent: gekozen punt, hoofdgrafiek en wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "Instrument Sans 600, tot 32 px (getallen en titels)",
+   "Instrument Sans 500, 14 px (menu en namen)",
+   "Instrument Sans 400, 14 px (tekst), 13 px (bijschriften)"
+  ],
+  "beweging": [
+   "Hover, gekozen en ingedrukt in 120 ms",
+   "Schermwissel vervaagt in 120 ms",
+   "Hoofdgrafiek vervaagt in bij 4 of 12 weken",
+   "Detailpaneel en vensters schuiven 6 px in",
+   "Loodlijn met punt volgt muis of pijltjes"
+  ],
+  "handtekening": "Een wit haarlijnraster met dubbel menu, waarin elke knop klein zijn werkende sneltoets draagt.",
+  "zwak": "Het bestand is /home/user/Research/design-lab/rondes/06/sites/05-rail.html. De controle geeft geen meldingen. De bel staat volgens de brief in de smalle strook en niet in de bovenbalk. Wacht op jou laat onder de drie dingen veel wit over. De toetsjes en de onderbalk maken het beeld iets voller dan strikt nodig. De kaart Wachten op jou heeft vijf hokjes in plaats van een lijn over twaalf weken, omdat die cijfers niet in de gegevens staan."
+ },
+ {
+  "id": "06-hemel",
+  "klaar": true,
+  "palet": [
+   "#38a3ff baan, staven en gekozen menupunt",
+   "#ffffff kaarten, menu en wolken",
+   "#f2f6fb grond",
+   "#ff4d23 accent: gekozen week, lijn klussen per dag, teller wacht op jou",
+   "#0f1a2b tekst en hoofdknoppen",
+   "#5a6780 bijschriften",
+   "#9ccfff tweede wolkentint"
+  ],
+  "lettertypen": [
+   "Figtree 800, getallen en titels, grootste 56px (teller op Wacht op jou); 40px in de vier kaarten, 34px paginatitel",
+   "Figtree 600, menu en namen, 14px",
+   "Figtree 400, tekst en bijschriften, 13 tot 16px"
+  ],
+  "beweging": [
+   "Wolken schuiven een stukje op bij wisselen van scherm (niet op de telefoon)",
+   "Uurstaven bouwen opnieuw op bij 4 of 12 weken",
+   "Liggende balken en lijn groeien in",
+   "Scherm komt zacht in beeld",
+   "Detailpaneel schuift van rechts in",
+   "Knoppen drukken licht in"
+  ],
+  "handtekening": "Een strakke hemelsblauwe baan met vlakke witte wolken waar de vier kaarten half overheen vallen, met daaronder staven van losse blokjes waarin elk blokje 1 uur is.",
+  "zwak": "Bestand: /home/user/Research/design-lab/rondes/06/sites/06-hemel.html. De witte paginatitel op het blauw haalt ongeveer 2,7:1, iets onder de norm voor grote tekst (de brief vraagt wit; de melding van kijk.js over 1,1:1 lijkt vals omdat hij de baan niet als ondergrond ziet). Wacht op jou en een lege zoekuitslag laten op 1280x1000 veel grond onder de kaarten leeg. De tooltip op de hoogste staaf kan de knoppen 4 en 12 weken even raken. Onder 1360 px vallen de kleine urenbalkjes in de tabel Wat er nu draait weg."
+ },
+ {
+  "id": "07-glas",
+  "klaar": true,
+  "palet": [
+   "#1238d6 achtergrond, gekozen knoppen en vulling van de buisjes",
+   "#2f7bff helderblauwe baan en lichte kant van de vulling",
+   "#bfe0ff ijsblauwe baan en lege buisjes",
+   "#ff6a4d koraalbaan en wat op Sanne wacht",
+   "#ffffff op 81 tot 88 procent glazen kaarten",
+   "#0b1330 tekst",
+   "#46507a bijschriften"
+  ],
+  "lettertypen": [
+   "Plus Jakarta Sans 800 voor getallen en paginatitels, tot 44 px",
+   "Plus Jakarta Sans 600 voor kaarttitels en menu, 15 px",
+   "Plus Jakarta Sans 500 voor lopende tekst 14 px en bijschriften 13 px"
+  ],
+  "beweging": [
+   "Banen schuiven een paar pixels met de muis mee",
+   "Glazen buisjes lopen na elkaar vol",
+   "Buisjes vullen opnieuw bij 4 of 12 weken",
+   "Detailpaneel schuift van rechts in",
+   "Besluit bij Wacht op jou komt zacht in beeld"
+  ],
+  "handtekening": "Glazen buisjes die zich met blauw vullen, op helder geslepen kaarten voor grote gebogen banen in kobalt, ijsblauw en koraal.",
+  "zwak": "Waar de banen achter de kaarten liggen, kleurt het glas zichtbaar roze of blauw, wat sommige kaarten onrustiger maakt dan het voorbeeld. De kaart Waar de tijd vrijkomt staat op 1280 pixels vrij krap. Het bestand staat in /home/user/Research/design-lab/rondes/06/sites/07-glas.html (niet gecommit)."
+ },
+ {
+  "id": "08-flank",
+  "klaar": true,
+  "palet": [
+   "#1746ff vlak van het menu, eerste feitkaart, blokjes en paneelkop",
+   "#f6f7fb grond van het witte vel",
+   "#ffffff kaarten en gekozen menupunt",
+   "#0c1130 tekst",
+   "#5d6380 bijschriften",
+   "#a9baff stillere grafieken",
+   "#ff5a43 alleen wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "Manrope 800, getallen en titels, tot 38 px",
+   "Manrope 600, menu en knoppen, 14 px",
+   "Manrope 500, tekst en bijschriften, 13 tot 14 px"
+  ],
+  "beweging": [
+   "blokjes vallen binnen een halve seconde op hun plek",
+   "bij 4 of 12 weken vallen ze weg en stapelen opnieuw",
+   "kolom licht op, de rest dimt",
+   "paneel schuift van rechts",
+   "urenblokjes vallen in het paneel",
+   "lijst komt zacht terug na filteren",
+   "uitslag schuift in na goedkeuren",
+   "verwachte blokjes krimpen na pauzeren"
+  ],
+  "handtekening": "Elk bespaard uur is een blauw blokje: in 12 weken staan ze als smalle torens, en bij 4 weken stapelen dezelfde uren zich opnieuw op als grote tegels, drie breed, op een wit vel dat met een grote ronding over de volle blauwe flank schuift.",
+  "zwak": "Bij 1280 bij 1000 is van de tabel alleen het begin te zien, en Verwacht volgende week staat pas na scrollen in beeld. Bij 4 weken scheelt 26 of 27 uur maar één tegel in de bovenste rij, dus dat verschil lees je vooral aan het getal. Het scherm Wacht op jou laat onderaan veel leegte."
+ },
+ {
+  "id": "09-saldo",
+  "klaar": true,
+  "palet": [
+   "#f4f4f6 grond",
+   "#ffffff kaarten en menu",
+   "#111114 tekst",
+   "#6b6b76 bijschriften",
+   "#0a5c43 grafieken, gekozen knop, bespaarde uren",
+   "#dff3e9 vlak achter pictogrammen en status Draait"
+  ],
+  "lettertypen": [
+   "Hanken Grotesk 700, getallen in de kaarten 38px (saldo in het detailblad 44px)",
+   "Hanken Grotesk 700, paginatitel 26px",
+   "Hanken Grotesk 600, kaarttitels 16px",
+   "Hanken Grotesk 400/500, tekst 14px, bijschriften 13px"
+  ],
+  "beweging": [
+   "Getallen rollen naar hun nieuwe stand",
+   "Het vlak in de schakelaars glijdt (weken en taakfilter)",
+   "De weeklijn schuift en rekt bij 4 of 12 weken",
+   "Het detailblad schuift als een afschrift van onderaf",
+   "Schermen en het belvak komen zacht in",
+   "Bij pauzeren doven blokjes in Verwacht volgende week"
+  ],
+  "handtekening": "Uren als saldo: rechtsboven de rekensom 'Was 43 uur min nu 16 uur is terug 27 uur', en elke taak als een bijschrijving met een rond pictogram en '+ 8 uur' in diepgroen.",
+  "zwak": "Het is het rustige bankmodel, dus weinig verrassing buiten de rekensom en de blokjes. Op de telefoon staan de weeknummers bij 12 weken krap en is het overzicht lang. Bij de factuur van Meijer staat als eigen bijschrift 'Bedrag van de factuur', omdat het bedrag zelf groot rechts staat. De pictogrammen van de niet-lopende taken zijn soms maar losjes passend. Bestand: /home/user/Research/design-lab/rondes/06/sites/09-saldo.html"
+ },
+ {
+  "id": "10-avond",
+  "klaar": true,
+  "palet": [
+   "#0b0c0f grond en tekst op witte of blauwe vlakken",
+   "#15171c kaarten, menu en balk",
+   "#262a32 haarlijn en gekozen periodeknop",
+   "#f4f6fa tekst, gekozen menupunt, icoontegels en volle knoppen",
+   "#9aa3b2 bijschriften",
+   "#4b82ff accent voor grafieken, links en telbadge",
+   "#2e4576 eerdere weken in de staafgrafiek",
+   "#3ecf7f verschil omhoog"
+  ],
+  "lettertypen": [
+   "Geist 700, tot 36px (grote getallen)",
+   "Geist 500, 13 tot 14px (menu, labels, knoppen)",
+   "Geist 400, 13 tot 14px (tekst en bijschriften)"
+  ],
+  "beweging": [
+   "staven en balken groeien in",
+   "daglijn tekent zich",
+   "weekgrafiek schuift tussen 12 en 4 weken",
+   "tooltip vervaagt in",
+   "detailpaneel schuift binnen",
+   "knoppen drukken in",
+   "uitslag komt omhoog"
+  ],
+  "handtekening": "De vier witte icoontegels en het wit gevulde menupunt die als lichtpunten op het bijna zwarte dashboard staan.",
+  "zwak": "De vier witte tegels en de witte tooltip trekken in het donker meer aandacht dan hun zwarte tegenhangers in 01-helder. De eerdere weken (#2e4576) zijn rustiger dan in het licht. Het bestand staat op /home/user/Research/design-lab/rondes/06/sites/10-avond.html; bel, lege staat, pauzelabel en telefoonmenu zijn ook op beeld bekeken, niet elke hovertoestand."
+ },
+ {
+  "id": "11-dok",
+  "klaar": true,
+  "palet": [
+   "#eef1f5 grond en lege baan achter de staven",
+   "#ffffff kaarten en balk",
+   "#101a33 menu, strook onderaan, staaf van deze week, hoofdknoppen",
+   "#131722 tekst",
+   "#616a7b bijschriften",
+   "#00b8c4 turkoois accent in grafieken, markeringen en statuspunt Draait",
+   "#00737b turkoois voor links en pijlen op wit"
+  ],
+  "lettertypen": [
+   "Albert Sans 800, tot 40 px (getallen in de vier kaarten)",
+   "Albert Sans 600, tot 24 px (paginatitel), kaarttitels 16 px",
+   "Albert Sans 400, 14 px tekst en 13 px bijschriften"
+  ],
+  "beweging": [
+   "Lijn bij nu in de strook klopt heel rustig",
+   "Goedkeuren, afwijzen of zelf bellen laat een nieuwe witte markering in de strook vallen",
+   "Strook zoomt in op 10:00 tot 11:00, markeringen schuiven uit elkaar",
+   "Staven groeien na elkaar op vanaf nul, ook bij 4 of 12 weken",
+   "Detailpaneel schuift van rechts in en stopt boven de strook",
+   "Schermen en afgehandelde kaarten komen zacht omhoog of omlaag in beeld",
+   "Alles staat stil bij verminderde beweging"
+  ],
+  "handtekening": "Een rustig wit dashboard dat samen met het inktblauwe menu en de vaste strook eronder een L vormt, met daarin de werkdag van 08:00 tot 17:00 en een markering voor alles wat de AI deed, gekoppeld aan de tijdlijn. Bestand: /home/user/Research/design-lab/rondes/06/sites/11-dok.html",
+  "zwak": "Op de hele dag staan de vijf markeringen als een kluit tegen de lijn bij nu; pas na de knop 10:00 tot 11:00 zijn ze goed te onderscheiden, en op de telefoon staat dan maar om en om een tijd erbij. Op 1280 bij 1000 kost de strook ruimte, zodat van de tabel maar drie rijen in het eerste scherm staan. De schermen Taken en Wacht op jou zijn verzorgd maar sober, met op Wacht op jou veel leeg vlak."
+ },
+ {
+  "id": "12-lijn",
+  "klaar": true,
+  "palet": [
+   "#ffffff grond en menu",
+   "#f5f6f6 kaarten zonder rand",
+   "#0a0a0a tekst, knoppen, gekozen pil en loodlijn",
+   "#00c853 lijnen in grafieken en tijdlijn",
+   "#00803a groene tekst bij stijging",
+   "#63666a bijschriften"
+  ],
+  "lettertypen": [
+   "Rethink Sans 800, titels en getallen, tot 44px",
+   "Rethink Sans 700, knoppen en taaknamen, 14px",
+   "Rethink Sans 500, tekst en assen, 13 tot 14px"
+  ],
+  "beweging": [
+   "grafieklijnen tekenen zich in een halve seconde",
+   "cijfers rollen bij een andere week",
+   "loodlijn schuift met de muis mee",
+   "taakrij klapt open in de tabel",
+   "afdelingslijn wordt dikker en zwart bij hover",
+   "streep onder een afgehandeld ding",
+   "scherm komt zacht op"
+  ],
+  "handtekening": "Alles is een lijn: wijs in de dikke groene weeklijn een week aan en een zwarte loodlijn loopt mee, terwijl de cijferkaarten en het weekmerk naar diezelfde week rollen.",
+  "zwak": "Bij het aanwijzen van een oudere week worden de kaart Wachten op jou en de twee kleine grafieken lichter, omdat daar geen weekcijfers van zijn. Dat kan als uitgeschakeld overkomen, en kijk.js meldt daardoor nog een contrastpunt op de '2'. Omdat de muis in bureau.png en breed.png boven de grafiek staat, tonen die week 50 in plaats van 51. De schermen Taken en Wacht op jou zijn sober en hebben onderaan veel wit. Bestand: /home/user/Research/design-lab/rondes/06/sites/12-lijn.html"
+ },
+ {
+  "id": "13-zilver",
+  "klaar": true,
+  "palet": [
+   "#d3d6db grond van geborsteld aluminium (verloop #dde0e4 naar #cbcfd5)",
+   "#ffffff en #f2f3f5 gefreesde kaarten",
+   "#0c0d0f tekst, pinnen en gekozen menupunt",
+   "#565b63 bijschriften",
+   "#ff2d20 rood lampje, alleen voor wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "Sora 700, getallen, tot 38 px (34 px bij Verwacht volgende week)",
+   "Sora 600, titels, tot 22 px",
+   "Sora 400, tekst en assen, 13 tot 14 px"
+  ],
+  "beweging": [
+   "Zwarte pinnen komen uit geboorde gaatjes omhoog",
+   "Pinnen per afdeling schuiven uit naar rechts",
+   "Metalen schuifschakelaar 4 en 12 weken klikt over en de grafiek bouwt opnieuw op",
+   "Wijzer van de 95-procentmeter draait in",
+   "Bek van de schuifmaat schuift naar 27 uur en het pijltje voor volgende week verschuift bij pauzeren",
+   "Knoppen gaan hoorbaar-stevig een paar pixels in bij indrukken",
+   "Lade schuift rechts uit het apparaat",
+   "Kort infaden bij een ander scherm"
+  ],
+  "handtekening": "Glanzende zwarte pinnen die uit geborsteld aluminium omhoog komen, afgelezen langs schaalstreepjes als op een schuifmaat (/home/user/Research/design-lab/rondes/06/sites/13-zilver.html).",
+  "zwak": "De geborstelde grond is vooral naast en onder korte schermen (Wacht op jou, een korte takenlijst) veel leeg metaal en kan als wat korrelig overkomen. De schuifmaat onder de tabel en de kolom rechts vallen op 1280 bij 1000 pas na scrollen in beeld. De kleine grafieken in de vier kaarten verdwijnen onder 1180 pixels breed."
+ },
+ {
+  "id": "14-meldkamer",
+  "klaar": true,
+  "palet": [
+   "#101522 grond",
+   "#1a2133 kaart en menu",
+   "#eef2fc tekst en gekozen knop",
+   "#9eabc8 bijschrift",
+   "#3d8bff Administratie",
+   "#ff8a2b Verkoop",
+   "#a970ff Planning",
+   "#22d3d8 Buitendienst",
+   "#ffc933 Magazijn en Gepauzeerd",
+   "#ff74c0 Personeel",
+   "#2fd07a draait, totalen, goedkeuren",
+   "#ff4d5e wacht op jou"
+  ],
+  "lettertypen": [
+   "Roboto Condensed 700, getallen op de vier kaarten 46px",
+   "Roboto Condensed 700, kaarttitels 15px",
+   "Roboto Condensed 400, tekst 14px, bijschriften 13px"
+  ],
+  "beweging": [
+   "staven groeien na elkaar op",
+   "lijnen tekenen zich",
+   "ringen en vlakken vervagen in",
+   "balken in Uren was en nu en Taken per afdeling rekken uit",
+   "lampen van het meldbord lichten een voor een op",
+   "hoofdgrafiek bouwt opnieuw bij 4 of 12 weken",
+   "detailpaneel schuift van rechts in",
+   "taakrijen schuiven in bij filteren",
+   "alles stil bij reduced motion"
+  ],
+  "handtekening": "Het meldbord boven de cijfers: alle 38 taken als lampjes per afdeling in eigen kleur (vol is draait, gearceerd in bouw, omlijnd later, dof niet doen), elk aanklikbaar.",
+  "zwak": "Het scherm is bewust heel vol, dus met de eerdere opmerking 'te druk' is dat een risico; de tabel begint op 1280 bij 1000 pas onder twee rijen kleine grafieken en valt net buiten het eerste scherm of staat er maar met de kop in, terwijl de vaste opdracht het begin ervan in beeld wil. Verder heeft 'Wachten op jou' maar twee meetpunten voor zijn lijntje, is het scherm Taken gefilterd onderaan leeg, en laten de kleine grafieken in het detailpaneel op de telefoon rechts ruimte over. Bestand: /home/user/Research/design-lab/rondes/06/sites/14-meldkamer.html (kijk.js geeft geen meldingen; niets gecommit)."
+ },
+ {
+  "id": "15-kleurkaart",
+  "klaar": true,
+  "palet": [
+   "#1f4bff kaart uren, urengrafieken, hoofdknop, bovenkant detailvenster",
+   "#0f1014 kaart klussen, dagstaven, tekst, gekozen menupunt",
+   "#ff6b1a kaart zonder hulp en de meters in de tabel",
+   "#cfdcf5 kaart wachten en blok Wacht op jou",
+   "#f5f6f9 kaartvlakken",
+   "#ffffff grond en menu",
+   "#5f6573 bijschriften"
+  ],
+  "lettertypen": [
+   "Wix Madefor Display 800, tot 48 px (getallen in de vier kaarten)",
+   "Wix Madefor Display 700, tot 26 px (paginatitel)",
+   "Wix Madefor Display 600, tot 18 px (kaarttitels)",
+   "Wix Madefor Display 400, 14 px (tekst)"
+  ],
+  "beweging": [
+   "Blokken in de grafieken bouwen zich van onder op",
+   "Klik op een feitkaart: de bijbehorende grafiek, tabel of lijst krijgt een rand in de kaartkleur en bouwt opnieuw op",
+   "4 of 12 weken bouwt de hoofdgrafiek opnieuw",
+   "Feitkaart komt omhoog bij hover en zakt bij indrukken",
+   "Detailvenster schuift en schaalt open",
+   "Schermen en afgehandelde kaarten faden in",
+   "Blok in de wachtkaart loopt leeg na goedkeuren",
+   "Bij reduced motion staat alles stil"
+  ],
+  "handtekening": "Vier volle kleurvlakken met een grafiek tot aan de onderrand, waarna de grafieken eronder in dezelfde kleur uit losse, telbare blokken zijn opgebouwd. Bestand: /home/user/Research/design-lab/rondes/06/sites/15-kleurkaart.html",
+  "zwak": "De 100 streepjes in de oranje kaart staan in twee rijen van 50 en ogen op 1280 px dicht, als een streepjescode. De kaart Wacht op jou onder de tabel is een groot leeg blauw vlak als niets meer wacht. Op 1280 bij 1000 is van de tabel alleen de bovenste helft te zien. De beweging is alleen als stilstaande beelden bekeken, niet als animatie."
+ },
+ {
+  "id": "16-vlak",
+  "klaar": true,
+  "palet": [
+   "#e8edf9 grond",
+   "#ffffff vlakken",
+   "#1a56ff helder blauw: gekozen menupunt, hoofdgrafiek, staven en open taak",
+   "#0a0c12 bijna zwart: logo, tekst, gekozen filter en de staaf van deze week",
+   "#ff5340 koraal: alleen wat op Sanne wacht",
+   "#596075 bijschriften",
+   "#5c86ff, #93afff, #bfd0ff, #dfe7ff blauwtinten in de vlakverdeling"
+  ],
+  "lettertypen": [
+   "Schibsted Grotesk 800 voor getallen en titels, grootste maat 40 px",
+   "Schibsted Grotesk 700 voor knoppen en namen, 14 tot 18 px",
+   "Schibsted Grotesk 500 voor tekst en bijschriften, 13 tot 14 px"
+  ],
+  "beweging": [
+   "Vlakken klappen bij openen van een scherm trapsgewijs in",
+   "Urenblokjes vallen een voor een op hun plek, ook bij 4 of 12 weken",
+   "Dagstaven groeien vanaf nul",
+   "Vlakverdeling zoomt vak voor vak in",
+   "Taakrij groeit uit tot blauw vlak, de rijen eronder schuiven",
+   "Detailcellen klappen open",
+   "Filteren schuift de rijen naar hun nieuwe plek",
+   "Goedkeuren klapt het vlak om en het raster sluit het gat"
+  ],
+  "handtekening": "Een groot blauw vlak waarop elk bespaard uur een wit blokje is, met deze week in het zwart, in een raster van vlakken die met precies 8 pixels op elkaar aansluiten.",
+  "zwak": "Het menu eindigt in een hoog, bijna leeg wit vlak en het scherm Wacht op jou is onderaan leeg. Op 1280 bij 1000 staat de tabel maar net niet helemaal in beeld. Rond 900 pixels breed zit Magazijn krap in de vlakverdeling. De bewegingen zelf heb ik alleen op hun eindstand gezien, niet als film. Bestand: /home/user/Research/design-lab/rondes/06/sites/16-vlak.html"
+ },
+ {
+  "id": "17-drieluik",
+  "klaar": true,
+  "palet": [
+   "#fbfbfd grond en menu",
+   "#ffffff kaarten en rechterkolom",
+   "#e9eaf2 haarlijn",
+   "#16172b tekst en tooltip",
+   "#666882 bijschriften",
+   "#4338f0 accent: gekozen menupunt, week 51, knoppen",
+   "#c5c2fb eerdere weken en dagen in de grafieken",
+   "#eceaff lichte tint: weekbalk in de kalender en gekozen rij",
+   "#e5383b alleen bij wat op Sanne wacht"
+  ],
+  "lettertypen": [
+   "DM Sans 700 voor getallen en titels, grootste maat 34px",
+   "DM Sans 500 voor menu en knoppen, 14px",
+   "DM Sans 400 voor tekst 14px en bijschriften 13px"
+  ],
+  "beweging": [
+   "rechterkolom schuift bij openen in drie blokken binnen",
+   "details van een taak schuiven in de rechterkolom",
+   "kalender, wachtlijst en tijdlijn schuiven terug bij Terug",
+   "knoppen schuiven bij na Goedkeuren, Afwijzen of Ongedaan maken",
+   "menu op de telefoon schuift open",
+   "kaarten en grafieken staan stil"
+  ],
+  "handtekening": "De volronde capsule: week 51 is een balk in de decemberkalender en dezelfde vorm als de staven, met ernaast een gearceerde capsule voor wat volgende week verwacht wordt, die krimpt van 27 naar 19 uur als je Offertes opstellen pauzeert.",
+  "zwak": "Op 1280 bij 1000 is van de tabel alleen de kop te zien. Het ontwerp is rustig en netjes maar weinig uitgesproken. Op de telefoon staat de rechterkolom met Wacht op jou helemaal onderaan (wel bereikbaar via de vierde kaart en het menu). De witte cijfers in de rode tellers halen 4,2:1 contrast. Bestand: /home/user/Research/design-lab/rondes/06/sites/17-drieluik.html"
+ },
+ {
+  "id": "18-horizon",
+  "klaar": true,
+  "palet": [
+   "#cfe6ff naar #ffffff lucht",
+   "#a9c8ee achterste berglaag",
+   "#7ea8e2 tweede berglaag",
+   "#4a7bc9 derde berglaag",
+   "#17408f voorste bergkam en gekozen menupunt",
+   "#2563eb knoppen en grafieken (staven met zonkant #4a86f7 en schaduwkant #1d4fbf)",
+   "#ff7a1a zon, vlaggetje en wachtteller",
+   "#f4f7fb grond",
+   "#ffffff kaarten en menu",
+   "#0e1b33 tekst",
+   "#596884 bijschriften"
+  ],
+  "lettertypen": [
+   "Outfit 700, 38 px (getallen in de feitkaarten)",
+   "Outfit 700, 30 px (schermtitel)",
+   "Outfit 600, 16 px (kaarttitels)",
+   "Outfit 500, 15 px (menu)",
+   "Outfit 400, 15 px (tekst), bijschriften 13 px"
+  ],
+  "beweging": [
+   "bergkam vormt zich om bij 4 of 12 weken",
+   "achterste berglagen schuiven trager mee",
+   "bergen rijzen bij het openen",
+   "staven groeien opnieuw op",
+   "taakpaneel schuift van rechts in",
+   "keuze bij Wacht op jou schuift in",
+   "menu schuift open op de telefoon"
+  ],
+  "handtekening": "De voorste bergkam is de echte lijn van de bespaarde uren, met een oranje vlaggetje van 27 uur op week 51, en de vier kaarten vallen over de voet van de berg.",
+  "zwak": "Bij 4 weken liggen de vier waarden dicht bij elkaar, dus de kam wordt eerlijk maar een vlak plateau. De schaduwkanten onder de toppen zijn regelmatig en weinig bergachtig. De hoofdgrafiek in de kaart eronder toont dezelfde uren nog een keer. Op Taken en Wacht op jou is het landschap maar een smalle rand, en onder Wacht op jou blijft veel leeg. Bestand: /home/user/Research/design-lab/rondes/06/sites/18-horizon.html"
+ },
+ {
+  "id": "19-linde",
+  "klaar": true,
+  "palet": [
+   "#f3ead8 papier (achtergrond)",
+   "#fbf6ea kaarten en menu",
+   "#b79a63 dubbele haarlijn, hoekjes en ornamenten",
+   "#3a2a1a tekst en randen van de staven",
+   "#7a1f2b wijnrood: accent, gekozen punt, huidige week, knoppen",
+   "#6b6b3a olijf: arcering, bomen, stand Draait"
+  ],
+  "lettertypen": [
+   "Playfair Display 600, titels en getallen, grootste maat 46 px",
+   "EB Garamond 500 en 600 (ook cursief) voor tekst op 17 px, met kleine kapitalen voor labels"
+  ],
+  "beweging": [
+   "Niveau 1: alleen langzaam faden",
+   "Schermen faden in",
+   "Weekgrafiek fadet uit en in bij 4 of 12 weken",
+   "Detailblad, sluier en bel-venster faden in",
+   "Hover en gekozen knoppen kleuren rustig om",
+   "Alles staat stil bij prefers-reduced-motion"
+  ],
+  "handtekening": "Boven de vier kaarten ligt een getekende gravure van een lindelaan, waar de kaarten met sierhoekjes overheen vallen, met daaronder gearceerde grafiekstaven en een lakzegel met lindeblad bij de details. Bestand: /home/user/Research/design-lab/rondes/06/sites/19-linde.html",
+  "zwak": "De hoekjes en dubbele lijnen op elke kaart maken het iets drukker dan het voorbeeld. De gravure is met code getekend: de bomen lijken op elkaar en op de telefoon vervaagt de linkerhelft sterk. De arcering kan op sommige schermen licht flikkeren (niet op een echt scherm getest). Het detailblad ligt midden boven het werkvlak en niet precies over de tabel."
+ },
+ {
+  "id": "20-pluim",
+  "klaar": true,
+  "palet": [
+   "#f1ecfa grond van het dashboard",
+   "#f7f3fd kaarten",
+   "#5a4f73 tekst",
+   "#d7c8ff lila: gekozen menupunt en knoppen, Administratie",
+   "#ffc9de roze: Verkoop, Wacht op jou, Afgewezen",
+   "#c5f0dc mint: Buitendienst, Draait, Goedkeuren",
+   "#ffdcc2 perzik: Magazijn, Gepauzeerd",
+   "#c9e4ff babyblauw: Planning, klussen per dag, lucht",
+   "#fbe9ae boter: Personeel"
+  ],
+  "lettertypen": [
+   "Quicksand 700 voor titels en getallen, grootste maat 40 px",
+   "Nunito 500 en 700 voor tekst, 15 px basis, bijschriften 13 px"
+  ],
+  "beweging": [
+   "Staven poffen verend op, een voor een",
+   "Aangewezen staaf zwelt op, ingedrukt wordt hij platgeknepen",
+   "Ring draait verend binnen, segment veert uit",
+   "Knoppen en menupunten veren na",
+   "Detailvenster veert open",
+   "Beslissingen veren in beeld",
+   "Wolken drijven langzaam"
+  ],
+  "handtekening": "Bolle pastelstaven van klei met een glansje die je bijna kunt indrukken, in een kussenzacht dashboard dat tussen kleiwolken en pastelheuvels ligt (bestand: /home/user/Research/design-lab/rondes/06/sites/20-pluim.html).",
+  "zwak": "De pastelstaven en het dunne segment van Magazijn hebben weinig contrast met de kaart en leunen op schaduw en het getal erbij. De weekstaven wisselen van kleur zoals de brief vraagt, maar gebruiken dezelfde pastels als de afdelingen, waardoor kleur daar niets betekent. Onder de drie kaarten van Wacht op jou blijft op een groot scherm veel leeg vlak. De heuvels zie je pas goed als je helemaal naar beneden scrolt."
+ }
+]

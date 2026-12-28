@@ -64,7 +64,7 @@ textarea{width:100%;min-height:72px;resize:vertical;font:inherit;color:inherit;b
 .tegel em{font-style:normal;color:var(--zacht);white-space:nowrap}
 .tegel.klaar em{color:var(--ink);font-weight:600}
 
-@media(max-width:600px){.tegels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tegel div{display:block;font-size:14px;padding:8px 10px}.apparaat{display:none}claude-header{gap:4px;padding-inline:8px}}
+@media(max-width:600px){.tegels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tegel div{display:block;font-size:14px;padding:8px 10px}.tegel em{display:block}.apparaat{display:none}claude-header{gap:4px;padding-inline:8px}}
 @media(min-width:1000px){
   body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 372px}
   claude-header{grid-column:1/3}
@@ -135,6 +135,8 @@ const oordeel = s => oordelen[sleutel(s)] || {};
 // Let op: 0 is een geldig cijfer. Vergelijk dus nooit met alleen 'waar of niet waar'.
 const cijfers = s => DELEN.map(([k]) => oordeel(s)[k]).filter(Number.isFinite);
 const klaar = s => cijfers(s).length > 0;
+// Alleen de nieuwste ronde telt mee voor wat er nog te doen is. Een oudere ronde mag half af blijven.
+const nieuwste = () => sites.filter(s => s.ronde === rondes.at(-1).ronde);
 function eind(s) {
   const c = oordeel(s).cijfer, alle = cijfers(s);
   return Number.isFinite(c) ? c : alle.reduce((a, b) => a + b, 0) / alle.length;
@@ -193,8 +195,8 @@ function overzicht() {
   document.body.classList.add('lijst');
   $('overzicht').hidden = false; $('toneel').hidden = $('paneel').hidden = true;
   $('naam').textContent = 'Stijlproeven'; $('teller').textContent = '';
-  const open = sites.filter(s => !klaar(s)).length;
-  $('kop').textContent = open ? `Nog ${open} van ${sites.length} te bekijken` : 'Alles is beoordeeld';
+  const deze = nieuwste(), open = deze.filter(s => !klaar(s)).length;
+  $('kop').textContent = open ? `Ronde ${Number(deze[0].ronde)}: nog ${open} van ${deze.length} te bekijken` : `Ronde ${Number(deze[0].ronde)} is beoordeeld`;
   $('sub').textContent = open ? 'Kies een site om te bekijken of om je oordeel aan te passen.' : 'Zeg in de chat "volgende ronde". Dan gebruik ik jouw oordelen voor twintig nieuwe sites.';
   $('lijst').replaceChildren(...[...rondes].reverse().map(r => {
     const sec = document.createElement('section'), h = document.createElement('h2'), t = document.createElement('div');
@@ -286,7 +288,7 @@ async function start() {
   const kies = () => {
     const h = location.hash.slice(1), i = sites.findIndex(s => sleutel(s) === h);
     if (h === 'overzicht') return overzicht();
-    const eerste = sites.findIndex(s => !klaar(s));
+    const eerste = sites.indexOf(nieuwste().find(s => !klaar(s)));
     i >= 0 ? toon(i) : eerste < 0 ? overzicht() : toon(eerste);
   };
   const klok = new Promise(r => setTimeout(r, 6000, 'laat'));
